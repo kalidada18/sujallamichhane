@@ -42,16 +42,18 @@ export const CompanyInfo = () => {
                 }}
               />
               <motion.div 
-                className="relative p-8 rounded-full bg-[#0A1020] border border-cyber-accent/20"
+                className="relative p-4 rounded-full bg-[#0A1020] border border-cyber-accent/20 overflow-hidden"
                 initial={{ scale: 0.8, opacity: 0 }}
                 whileInView={{ scale: 1, opacity: 1 }}
                 transition={{ duration: 0.5 }}
               >
-                <img 
-                  src="/lovable-uploads/9ee531a3-f266-424d-b0aa-580b916ed43c.png"
-                  alt="Kaal Bhairav Security"
-                  className="h-24 w-24 object-contain"
-                />
+                <div className="w-32 h-32 rounded-full overflow-hidden flex items-center justify-center bg-[#0A1020]">
+                  <img 
+                    src="/lovable-uploads/9ee531a3-f266-424d-b0aa-580b916ed43c.png"
+                    alt="Kaal Bhairav Security"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
               </motion.div>
             </div>
           </div>
