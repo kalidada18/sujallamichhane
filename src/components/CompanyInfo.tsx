@@ -14,14 +14,46 @@ export const CompanyInfo = () => {
           className="text-center mb-12"
         >
           <div className="flex justify-center mb-8">
-            <motion.img 
-              src="/lovable-uploads/9ee531a3-f266-424d-b0aa-580b916ed43c.png"
-              alt="Kaal Bhairav Security"
-              className="h-24 object-contain"
-              initial={{ scale: 0.8, opacity: 0 }}
-              whileInView={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.5 }}
-            />
+            <div className="relative">
+              <motion.div
+                className="absolute inset-0 rounded-full border-2 border-cyber-accent"
+                animate={{
+                  scale: [1, 1.1, 1],
+                  rotate: [0, 180, 360],
+                  borderWidth: ["2px", "1px", "2px"],
+                }}
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                  ease: "linear",
+                }}
+              />
+              <motion.div
+                className="absolute inset-0 rounded-full border-2 border-cyber-accent/50"
+                animate={{
+                  scale: [1.1, 1, 1.1],
+                  rotate: [360, 180, 0],
+                  borderWidth: ["1px", "2px", "1px"],
+                }}
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                  ease: "linear",
+                }}
+              />
+              <motion.div 
+                className="relative p-8 rounded-full bg-[#0A1020] border border-cyber-accent/20"
+                initial={{ scale: 0.8, opacity: 0 }}
+                whileInView={{ scale: 1, opacity: 1 }}
+                transition={{ duration: 0.5 }}
+              >
+                <img 
+                  src="/lovable-uploads/9ee531a3-f266-424d-b0aa-580b916ed43c.png"
+                  alt="Kaal Bhairav Security"
+                  className="h-24 w-24 object-contain"
+                />
+              </motion.div>
+            </div>
           </div>
 
           <motion.h2 
