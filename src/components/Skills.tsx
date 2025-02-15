@@ -1,0 +1,81 @@
+
+import { motion } from "framer-motion";
+import { Activity, Shield, Search, Server, Bell } from "lucide-react";
+
+const skills = [
+  {
+    title: "Cybersecurity & Threat Analysis",
+    rating: 9,
+    icon: Shield,
+    description: "Conduct in-depth assessments, penetration testing, and vulnerability management",
+  },
+  {
+    title: "OSINT & Digital Forensics",
+    rating: 9,
+    icon: Search,
+    description: "Advanced Open-Source Intelligence methodologies for investigations",
+  },
+  {
+    title: "Network Security & Administration",
+    rating: 8,
+    icon: Activity,
+    description: "Design and implement secure networks with high availability",
+  },
+  {
+    title: "Linux & Server Management",
+    rating: 8,
+    icon: Server,
+    description: "Deploy and secure Linux-based infrastructure for enterprises",
+  },
+  {
+    title: "Security Monitoring Tools",
+    rating: 9,
+    icon: Bell,
+    description: "Expertise in Zabbix, Sophos, and Uptime Kuma",
+  },
+];
+
+export const Skills = () => {
+  return (
+    <section className="py-20 bg-cyber-dark">
+      <div className="container mx-auto px-4">
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 0.8 }}
+          className="text-center mb-12"
+        >
+          <h2 className="text-3xl font-bold text-white mb-4">Skills & Expertise</h2>
+          <p className="text-cyber-light/60">Professional competencies and technical expertise</p>
+        </motion.div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {skills.map((skill, index) => (
+            <motion.div
+              key={skill.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              className="glass-card p-6 rounded-lg"
+            >
+              <div className="flex items-center gap-4 mb-4">
+                <skill.icon className="h-8 w-8 text-cyber-accent" />
+                <h3 className="text-xl font-semibold text-white">{skill.title}</h3>
+              </div>
+              <p className="text-cyber-light/60 mb-4">{skill.description}</p>
+              <div className="w-full bg-white/10 rounded-full h-2">
+                <div
+                  className="skill-bar"
+                  style={{ width: `${skill.rating * 10}%` }}
+                />
+              </div>
+              <p className="text-right text-sm text-cyber-light/60 mt-2">
+                {skill.rating}/10
+              </p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
