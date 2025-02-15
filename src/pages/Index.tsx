@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { Hero } from "@/components/Hero";
 import { Skills } from "@/components/Skills";
 import { Tools } from "@/components/Tools";
+import { CompanyInfo } from "@/components/CompanyInfo";
 import { motion, AnimatePresence } from "framer-motion";
 
 const Index = () => {
@@ -16,11 +17,12 @@ const Index = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="bg-black min-h-screen"
+        className="bg-[#0A1020] min-h-screen"
       >
         <Hero />
         <Skills />
         <Tools />
+        <CompanyInfo />
       </motion.div>
     </AnimatePresence>
   );
