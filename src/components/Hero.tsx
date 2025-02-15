@@ -2,19 +2,42 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Mail, Linkedin } from "lucide-react";
 import { Button } from "./ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 
 export const Hero = () => {
   return (
-    <section className="min-h-screen flex items-center justify-center matrix-bg relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-black/50 to-black/90" />
+    <section className="min-h-screen flex items-center justify-center relative overflow-hidden bg-[#0A0F1C]">
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/90" />
+      <div className="absolute inset-0 bg-[url('/lovable-uploads/d58b6543-a86a-40c4-984e-99146b23ce9c.png')] bg-cover bg-center opacity-10" />
       
       <div className="container mx-auto px-4 z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="text-center space-y-6"
+          className="text-center space-y-8"
         >
+          <div className="flex justify-center mb-8">
+            <motion.div
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{ duration: 0.5 }}
+            >
+              <Avatar className="w-32 h-32 border-4 border-cyber-accent/20">
+                <AvatarImage src="/lovable-uploads/19ddbe24-f3ac-4a03-82fb-a98388814a97.png" alt="Sujal Lamichhane" />
+                <AvatarFallback>SL</AvatarFallback>
+              </Avatar>
+            </motion.div>
+          </div>
+
+          <div className="flex justify-center mb-8">
+            <img 
+              src="/lovable-uploads/9ee531a3-f266-424d-b0aa-580b916ed43c.png" 
+              alt="Kaal Bhairav Security" 
+              className="h-16 object-contain"
+            />
+          </div>
+
           <h1 className="text-4xl md:text-6xl font-bold text-white">
             Sujal Lamichhane
           </h1>

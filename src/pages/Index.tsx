@@ -2,6 +2,7 @@
 import { useEffect } from "react";
 import { Hero } from "@/components/Hero";
 import { Skills } from "@/components/Skills";
+import { Tools } from "@/components/Tools";
 import { motion, AnimatePresence } from "framer-motion";
 
 const Index = () => {
@@ -19,6 +20,7 @@ const Index = () => {
       >
         <Hero />
         <Skills />
+        <Tools />
       </motion.div>
     </AnimatePresence>
   );
