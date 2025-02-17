@@ -26,8 +26,12 @@ export default {
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         cyber: {
+          dark: "#0A1020",
+          darker: "#050A15",
           accent: "#00F5FF",
-          dark: "#1A1F2C",
+          purple: "#6E3AD6",
+          blue: "#2563EB",
+          green: "#4ADE80",
           light: "#E6F1FF",
           muted: "#64748B",
         },
@@ -60,10 +64,12 @@ export default {
           foreground: "hsl(var(--card-foreground))",
         },
       },
-      borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+      fontFamily: {
+        orbitron: ["Orbitron", "sans-serif"],
+        jetbrains: ["JetBrains Mono", "monospace"],
+      },
+      boxShadow: {
+        neon: "0 0 5px theme('colors.cyber.accent'), 0 0 20px theme('colors.cyber.accent')",
       },
       keyframes: {
         "accordion-down": {
@@ -79,8 +85,18 @@ export default {
           "50%": { transform: "translateY(-10px)" },
         },
         glow: {
-          "0%, 100%": { opacity: "1" },
-          "50%": { opacity: "0.5" },
+          "0%, 100%": { 
+            boxShadow: "0 0 5px theme('colors.cyber.accent'), 0 0 20px theme('colors.cyber.accent')",
+            opacity: "1"
+          },
+          "50%": { 
+            boxShadow: "0 0 2px theme('colors.cyber.accent'), 0 0 10px theme('colors.cyber.accent')",
+            opacity: "0.8"
+          },
+        },
+        "matrix-fade": {
+          "0%": { opacity: "0", transform: "translateY(10px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
         },
       },
       animation: {
@@ -88,6 +104,7 @@ export default {
         "accordion-up": "accordion-up 0.2s ease-out",
         float: "float 3s ease-in-out infinite",
         glow: "glow 2s ease-in-out infinite",
+        "matrix-fade": "matrix-fade 0.5s ease-out forwards",
       },
     },
   },
