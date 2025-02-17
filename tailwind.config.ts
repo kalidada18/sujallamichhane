@@ -1,4 +1,3 @@
-
 import type { Config } from "tailwindcss";
 
 export default {
@@ -28,8 +27,9 @@ export default {
         cyber: {
           dark: "#0A1020",
           darker: "#050A15",
-          accent: "#00F5FF",
+          accent: "#8B5CF6", // Vibrant purple matching logo
           purple: "#6E3AD6",
+          gold: "#FFD700", // Gold accent from logo
           blue: "#2563EB",
           green: "#4ADE80",
           light: "#E6F1FF",
@@ -70,6 +70,7 @@ export default {
       },
       boxShadow: {
         neon: "0 0 5px theme('colors.cyber.accent'), 0 0 20px theme('colors.cyber.accent')",
+        'neon-gold': "0 0 5px theme('colors.cyber.gold'), 0 0 20px theme('colors.cyber.gold')",
       },
       keyframes: {
         "accordion-down": {
