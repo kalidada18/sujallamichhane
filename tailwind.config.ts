@@ -1,3 +1,4 @@
+
 import type { Config } from "tailwindcss";
 
 export default {
@@ -27,12 +28,12 @@ export default {
         cyber: {
           dark: "#0A1020",
           darker: "#050A15",
-          accent: "#8B5CF6", // Vibrant purple matching logo
-          purple: "#6E3AD6",
-          gold: "#FFD700", // Gold accent from logo
-          blue: "#2563EB",
-          green: "#4ADE80",
-          light: "#E6F1FF",
+          accent: "#4F46E5", // More professional indigo
+          purple: "#6366F1",
+          gold: "#FFD700",
+          blue: "#3B82F6",
+          green: "#10B981",
+          light: "#F8FAFC",
           muted: "#64748B",
         },
         primary: {
@@ -65,12 +66,13 @@ export default {
         },
       },
       fontFamily: {
-        orbitron: ["Orbitron", "sans-serif"],
-        jetbrains: ["JetBrains Mono", "monospace"],
+        sans: ["Inter", "system-ui", "sans-serif"],
+        mono: ["Roboto Mono", "monospace"],
       },
       boxShadow: {
         neon: "0 0 5px theme('colors.cyber.accent'), 0 0 20px theme('colors.cyber.accent')",
         'neon-gold': "0 0 5px theme('colors.cyber.gold'), 0 0 20px theme('colors.cyber.gold')",
+        'neon-soft': "0 0 10px rgba(79, 70, 229, 0.2)",
       },
       keyframes: {
         "accordion-down": {
@@ -92,12 +94,16 @@ export default {
           },
           "50%": { 
             boxShadow: "0 0 2px theme('colors.cyber.accent'), 0 0 10px theme('colors.cyber.accent')",
-            opacity: "0.8"
+            opacity: "0.9"
           },
         },
         "matrix-fade": {
           "0%": { opacity: "0", transform: "translateY(10px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        "soft-pulse": {
+          "0%, 100%": { opacity: "1" },
+          "50%": { opacity: "0.8" },
         },
       },
       animation: {
@@ -106,6 +112,7 @@ export default {
         float: "float 3s ease-in-out infinite",
         glow: "glow 2s ease-in-out infinite",
         "matrix-fade": "matrix-fade 0.5s ease-out forwards",
+        "soft-pulse": "soft-pulse 3s ease-in-out infinite",
       },
     },
   },

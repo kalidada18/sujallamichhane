@@ -1,5 +1,5 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -29,38 +29,31 @@
   }
 
   body {
-    @apply bg-cyber-dark text-cyber-light font-jetbrains antialiased;
+    @apply bg-cyber-dark text-cyber-light font-sans antialiased;
     background: linear-gradient(135deg, #0A1020 0%, #1a1034 100%);
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-orbitron;
+    @apply font-sans font-semibold tracking-tight;
   }
 }
 
 .cyber-button {
   @apply relative overflow-hidden px-6 py-3 rounded-md bg-transparent 
-         border border-cyber-accent text-cyber-accent font-orbitron
+         border border-cyber-accent text-cyber-accent font-sans font-medium
          transition-all duration-300 hover:bg-cyber-accent/10
-         hover:shadow-neon;
-}
-
-.cyber-button-gold {
-  @apply relative overflow-hidden px-6 py-3 rounded-md bg-transparent 
-         border border-cyber-gold text-cyber-gold font-orbitron
-         transition-all duration-300 hover:bg-cyber-gold/10
-         hover:shadow-neon-gold;
+         hover:shadow-neon-soft transform hover:-translate-y-0.5;
 }
 
 .glass-card {
-  @apply bg-white/5 backdrop-blur-lg border border-white/10 rounded-lg shadow-xl
-         hover:bg-white/10 transition-all duration-300
-         hover:border-cyber-accent/50 hover:shadow-neon;
+  @apply bg-white/5 backdrop-blur-lg border border-white/10 rounded-lg
+         transition-all duration-300 hover:bg-white/10
+         hover:border-cyber-accent/30 hover:shadow-neon-soft;
 }
 
 .matrix-bg {
-  background: linear-gradient(135deg, rgba(10, 16, 32, 0.95), rgba(26, 16, 52, 0.95)),
-    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%238B5CF6' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background: linear-gradient(135deg, rgba(10, 16, 32, 0.97), rgba(26, 16, 52, 0.97)),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234F46E5' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
 }
 
 .glitch-hover {
@@ -69,48 +62,32 @@
 
 .glitch-hover:hover {
   animation: glitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
-  color: theme('colors.cyber.gold');
-  text-shadow: 0 0 8px theme('colors.cyber.gold');
+  color: theme('colors.cyber.accent');
+  text-shadow: 0 0 8px theme('colors.cyber.accent');
 }
 
 @keyframes glitch {
-  0% {
-    transform: translate(0);
-  }
-  20% {
-    transform: translate(-2px, 2px);
-  }
-  40% {
-    transform: translate(-2px, -2px);
-  }
-  60% {
-    transform: translate(2px, 2px);
-  }
-  80% {
-    transform: translate(2px, -2px);
-  }
-  100% {
-    transform: translate(0);
-  }
+  0% { transform: translate(0); }
+  20% { transform: translate(-1px, 1px); }
+  40% { transform: translate(-1px, -1px); }
+  60% { transform: translate(1px, 1px); }
+  80% { transform: translate(1px, -1px); }
+  100% { transform: translate(0); }
 }
 
 .neon-border {
-  @apply border border-cyber-accent shadow-[0_0_10px_rgba(139,92,246,0.3)];
-}
-
-.neon-border-gold {
-  @apply border border-cyber-gold shadow-[0_0_10px_rgba(255,215,0,0.3)];
+  @apply border border-cyber-accent/50 shadow-neon-soft;
 }
 
 .cyber-grid {
   background-size: 50px 50px;
   background-image: 
-    linear-gradient(to right, rgba(139, 92, 246, 0.1) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(139, 92, 246, 0.1) 1px, transparent 1px);
+    linear-gradient(to right, rgba(79, 70, 229, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(79, 70, 229, 0.05) 1px, transparent 1px);
 }
 
 .hover-glow {
-  @apply transition-all duration-300 hover:text-cyber-gold hover:shadow-[0_0_10px_rgba(255,215,0,0.5)];
+  @apply transition-all duration-300 hover:text-cyber-accent hover:shadow-neon-soft;
 }
 
 .animate-float {
@@ -118,14 +95,36 @@
 }
 
 @keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
 
 .gradient-text {
-  @apply bg-gradient-to-r from-cyber-accent to-cyber-gold bg-clip-text text-transparent;
+  @apply bg-gradient-to-r from-cyber-accent via-cyber-blue to-cyber-purple bg-clip-text text-transparent;
+}
+
+.nav-link {
+  @apply relative py-2 text-cyber-light/80 hover:text-cyber-light transition-colors duration-200;
+}
+
+.nav-link::after {
+  content: '';
+  @apply absolute bottom-0 left-0 w-full h-0.5 bg-cyber-accent transform scale-x-0 
+         transition-transform duration-200 origin-center;
+}
+
+.nav-link:hover::after {
+  @apply scale-x-100;
+}
+
+.section-transition {
+  @apply transition-all duration-500 ease-out transform;
+}
+
+.section-transition:not(.visible) {
+  @apply opacity-0 translate-y-4;
+}
+
+.section-transition.visible {
+  @apply opacity-100 translate-y-0;
 }
