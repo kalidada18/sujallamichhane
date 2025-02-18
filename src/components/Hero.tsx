@@ -24,7 +24,7 @@ export const Hero = () => {
               transition={{ duration: 0.5, type: "spring", stiffness: 100 }}
             >
               <Avatar className="w-32 h-32 border-4 border-cyber-accent/20">
-                <AvatarImage src="/lovable-uploads/19ddbe24-f3ac-4a03-82fb-a98388814a97.png" alt="Sujal Lamichhane" />
+                <AvatarImage src="/lovable-uploads/8dd6fa0c-f1d4-4d35-a47d-f28e92d4b9c0.png" alt="Sujal Lamichhane" />
                 <AvatarFallback>SL</AvatarFallback>
               </Avatar>
             </motion.div>
@@ -47,27 +47,42 @@ export const Hero = () => {
             Securing the Digital Future | Ethical Hacker | Cybersecurity Expert
           </motion.p>
           <motion.p 
-            className="text-lg md:text-xl text-cyber-light/60 max-w-2xl mx-auto"
+            className="text-lg md:text-xl text-cyber-light/60 max-w-3xl mx-auto"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.6 }}
           >
-            Building Kaal Bhairav Security: a cybersecurity and digital forensics company 
-            that aims to secure Nepal's digital future.
+            I am a passionate cybersecurity student with a strong foundation in networking, penetration testing, and digital forensics. 
+            My expertise lies in ethical hacking, threat analysis, and security operations, with hands-on experience in setting up secure 
+            network infrastructures, conducting vulnerability assessments, and analyzing cyber threats. I actively work on cyber security 
+            research, testing real-world attack scenarios in isolated environments, and leveraging advanced forensic techniques for malware 
+            analysis, traffic inspection, and incident response. My aim is to build a cybersecurity and forensics company that strengthens 
+            digital safety, enhances cybercrime investigations, and contributes to Nepal's cybersecurity landscape. I am dedicated to 
+            innovating in cyber defense and ensuring a more secure digital future.
           </motion.p>
           
           <motion.div 
-            className="flex items-center justify-center gap-4 mt-8"
+            className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.6 }}
           >
             <Button
-              className="bg-cyber-accent text-black hover:bg-cyber-accent/90 px-6 py-4"
+              className="bg-cyber-accent text-black hover:bg-cyber-accent/90 hover:scale-105 transform transition-all duration-300 px-6 py-4 w-full sm:w-auto"
               asChild
             >
               <a href="#contact">
-                Hire Me <ArrowRight className="ml-2 h-4 w-4" />
+                Work with Me <ArrowRight className="ml-2 h-4 w-4" />
+              </a>
+            </Button>
+            
+            <Button
+              variant="outline"
+              className="border-cyber-accent text-cyber-accent hover:bg-cyber-accent/10 hover:scale-105 transform transition-all duration-300 px-6 py-4 w-full sm:w-auto"
+              asChild
+            >
+              <a href="#connect">
+                Connect with Me <Linkedin className="ml-2 h-4 w-4" />
               </a>
             </Button>
             
@@ -75,21 +90,11 @@ export const Hero = () => {
               <Button
                 variant="outline"
                 size="icon"
-                className="border-cyber-accent text-cyber-accent hover:bg-cyber-accent hover:text-black"
+                className="border-cyber-accent text-cyber-accent hover:bg-cyber-accent hover:text-black hover:scale-110 transform transition-all duration-300"
                 asChild
               >
                 <a href="mailto:lamichhanesujal18@gmail.com" target="_blank" rel="noopener noreferrer">
                   <Mail className="h-4 w-4" />
-                </a>
-              </Button>
-              <Button
-                variant="outline"
-                size="icon"
-                className="border-cyber-accent text-cyber-accent hover:bg-cyber-accent hover:text-black"
-                asChild
-              >
-                <a href="https://linkedin.com/in/sujal-lamichhane" target="_blank" rel="noopener noreferrer">
-                  <Linkedin className="h-4 w-4" />
                 </a>
               </Button>
             </div>
