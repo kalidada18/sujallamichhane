@@ -126,13 +126,13 @@ export const Hero = () => {
           </motion.div>
 
           <motion.div 
-            className="mt-12"
+            className="mt-24 mb-16"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.6 }}
           >
             <motion.h3 
-              className="text-3xl md:text-4xl font-bold text-white mb-8"
+              className="text-3xl md:text-4xl font-bold text-white mb-12"
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ 
@@ -144,22 +144,29 @@ export const Hero = () => {
               About Me
             </motion.h3>
             <motion.div 
-              className="space-y-6 text-xl md:text-2xl text-cyber-light/60 max-w-3xl mx-auto"
+              className="space-y-8 text-base md:text-lg font-sans text-cyber-light/70 max-w-4xl mx-auto px-4"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.6 }}
             >
               <p className="leading-relaxed">
-                As a dedicated cybersecurity professional, I specialize in ethical hacking 
-                and digital security with a proven track record of success. My expertise 
-                encompasses comprehensive penetration testing, advanced network security, 
-                and thorough vulnerability assessment.
+                Welcome to my digital domain. I am a dedicated cybersecurity professional with a passion for protecting digital assets and securing information systems. My journey in the field of cybersecurity has been driven by a deep fascination with understanding and defending against evolving cyber threats.
               </p>
+              
               <p className="leading-relaxed">
-                Leveraging my strong foundation in Kali Linux and cutting-edge security tools, 
-                I excel at identifying and mitigating complex security risks. My methodical 
-                approach ensures robust protection against emerging threats in today's 
-                ever-evolving digital landscape.
+                In the realm of ethical hacking, I specialize in conducting thorough penetration testing and vulnerability assessments. My expertise extends to implementing robust security measures across various platforms and networks. Through hands-on experience with cutting-edge security tools and methodologies, I've developed a comprehensive approach to identifying and mitigating potential security risks.
+              </p>
+              
+              <p className="leading-relaxed">
+                My proficiency in Kali Linux and various security frameworks allows me to adapt quickly to new challenges and stay ahead of emerging threats. I take pride in my ability to translate complex technical concepts into actionable security solutions, ensuring that systems remain protected against sophisticated cyber attacks.
+              </p>
+              
+              <p className="leading-relaxed">
+                Beyond technical skills, I bring a methodical and detail-oriented approach to every project. Whether it's conducting security audits, implementing defense strategies, or responding to incidents, I maintain a strong focus on delivering comprehensive solutions that address both immediate and long-term security needs.
+              </p>
+              
+              <p className="leading-relaxed">
+                I am constantly expanding my knowledge through continuous learning and staying updated with the latest developments in cybersecurity. My goal is to contribute to creating a more secure digital environment while helping organizations strengthen their security posture against evolving cyber threats.
               </p>
             </motion.div>
           </motion.div>
