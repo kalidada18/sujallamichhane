@@ -61,12 +61,24 @@ export const Hero = () => {
           </div>
 
           <motion.h1 
-            className="text-4xl md:text-6xl font-bold text-white"
+            className="text-4xl md:text-6xl font-bold relative"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.6 }}
           >
-            Sujal Lamichhane
+            <motion.span
+              className="inline-block bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue bg-clip-text text-transparent"
+              animate={{
+                backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
+              }}
+              transition={{
+                duration: 5,
+                repeat: Infinity,
+                ease: "linear"
+              }}
+            >
+              Sujal Lamichhane
+            </motion.span>
           </motion.h1>
           
           <motion.div
@@ -126,16 +138,6 @@ export const Hero = () => {
               <Link to="/contact">
                 Work with Me <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
-            </Button>
-            
-            <Button
-              variant="outline"
-              className="border-cyber-accent text-cyber-accent hover:bg-cyber-accent/10 hover:scale-105 transform transition-all duration-300 px-6 py-4 w-full sm:w-auto"
-              asChild
-            >
-              <a href="#connect">
-                Connect with Me <Linkedin className="ml-2 h-4 w-4" />
-              </a>
             </Button>
           </motion.div>
         </motion.div>
