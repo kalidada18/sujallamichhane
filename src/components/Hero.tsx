@@ -15,13 +15,13 @@ export const Hero = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="text-center space-y-6 sm:space-y-8 pt-20 sm:pt-32"
+          className="text-center space-y-4 sm:space-y-6 pt-16 sm:pt-24"
         >
           <HeroAvatar />
           <HeroName />
           
           <motion.div
-            className="space-y-4 mt-6 sm:mt-8"
+            className="space-y-4"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.6 }}
