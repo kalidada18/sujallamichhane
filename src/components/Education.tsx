@@ -1,6 +1,6 @@
 
 import { motion } from "framer-motion";
-import { GraduationCap, Calendar } from "lucide-react";
+import { GraduationCap, Calendar, CheckCircle2 } from "lucide-react";
 
 const education = [
   {
@@ -14,7 +14,8 @@ const education = [
     school: "Orchid Science College of Science and Management",
     degree: "Computer Science",
     period: "2020 - 2022",
-    type: "College"
+    type: "College",
+    status: "Completed"
   },
   {
     school: "Lyceum International Model School",
@@ -59,9 +60,17 @@ export const Education = () => {
                     {edu.affiliation && (
                       <p className="text-cyber-accent/80 text-sm mb-2">{edu.affiliation}</p>
                     )}
-                    <div className="flex items-center text-cyber-light/60">
-                      <Calendar className="h-4 w-4 mr-2" />
-                      <span className="text-sm">{edu.period}</span>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center text-cyber-light/60">
+                        <Calendar className="h-4 w-4 mr-2" />
+                        <span className="text-sm">{edu.period}</span>
+                      </div>
+                      {edu.status === "Completed" && (
+                        <div className="flex items-center text-cyber-accent">
+                          <CheckCircle2 className="h-4 w-4 mr-1" />
+                          <span className="text-sm">Completed</span>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
