@@ -8,7 +8,8 @@ const education = [
     degree: "Bachelor's in Computer Science",
     period: "2022 - 2026",
     type: "Bachelors",
-    affiliation: "Affiliated with University of Computer Science and Skills (WSIU), Lodz, Poland"
+    affiliation: "Affiliated with University of Computer Science and Skills (WSIU), Lodz, Poland",
+    status: "In Progress"
   },
   {
     school: "Orchid Science College of Science and Management",
@@ -21,7 +22,8 @@ const education = [
     school: "Lyceum International Model School",
     degree: "High School",
     period: "Completed 2020",
-    type: "School"
+    type: "School",
+    status: "Completed"
   }
 ];
 

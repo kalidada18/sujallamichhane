@@ -6,6 +6,7 @@ import { Tools } from "@/components/Tools";
 import { Education } from "@/components/Education";
 import { Certifications } from "@/components/Certifications";
 import { HireMe } from "@/components/HireMe";
+import { Footer } from "@/components/Footer";
 
 const Index = () => {
   useEffect(() => {
@@ -20,6 +21,7 @@ const Index = () => {
       <Education />
       <Certifications />
       <HireMe />
+      <Footer />
     </div>
   );
 };

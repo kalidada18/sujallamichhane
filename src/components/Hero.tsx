@@ -1,6 +1,5 @@
-
 import { motion } from "framer-motion";
-import { ArrowRight, Mail, Linkedin } from "lucide-react";
+import { ArrowRight, Linkedin, Instagram, Facebook, Twitter } from "lucide-react";
 import { Button } from "./ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { useEffect, useState } from "react";
@@ -10,17 +9,30 @@ export const Hero = () => {
   const fullText = "Ethical Hacker & Cybersecurity Expert";
   
   useEffect(() => {
-    let currentIndex = 0;
-    const interval = setInterval(() => {
-      if (currentIndex <= fullText.length) {
-        setDisplayText(fullText.slice(0, currentIndex));
-        currentIndex++;
-      } else {
-        clearInterval(interval);
+    const animateText = async () => {
+      while (true) {
+        let currentIndex = 0;
+        // Type text
+        while (currentIndex <= fullText.length) {
+          setDisplayText(fullText.slice(0, currentIndex));
+          currentIndex++;
+          await new Promise(resolve => setTimeout(resolve, 100));
+        }
+        // Wait 3 seconds
+        await new Promise(resolve => setTimeout(resolve, 3000));
+        // Clear text
+        while (currentIndex >= 0) {
+          setDisplayText(fullText.slice(0, currentIndex));
+          currentIndex--;
+          await new Promise(resolve => setTimeout(resolve, 50));
+        }
+        // Wait before starting again
+        await new Promise(resolve => setTimeout(resolve, 500));
       }
-    }, 100); // Adjust speed of typing
+    };
 
-    return () => clearInterval(interval);
+    animateText();
+    return () => {}; // Cleanup function
   }, []);
 
   return (
@@ -63,7 +75,7 @@ export const Hero = () => {
             transition={{ delay: 0.3, duration: 0.6 }}
           >
             <motion.h2 
-              className="text-3xl md:text-5xl font-bold bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue bg-clip-text text-transparent min-h-[4rem]"
+              className="text-2xl md:text-5xl font-bold bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue bg-clip-text text-transparent min-h-[4rem] px-4"
             >
               {displayText}
               <span className="animate-pulse">|</span>
