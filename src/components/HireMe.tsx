@@ -71,28 +71,34 @@ export const HireMe = () => {
               Why Choose Me?
             </h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8 relative">
+            <div className="flex flex-col gap-6 mt-8">
               <AnimatePresence>
-                {features.map((feature) => (
+                {features.map((feature, index) => (
                   <motion.div
                     key={feature.id}
                     layoutId={`card-${feature.id}`}
+                    initial={{ opacity: 0, x: -50 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.5, delay: index * 0.1 }}
                     onClick={() => setSelectedCard(selectedCard === feature.id ? null : feature.id)}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.9 }}
-                    whileHover={{ scale: 1.02 }}
                     className={`p-6 glass-card rounded-lg cursor-pointer transition-all duration-300 
-                      ${selectedCard && selectedCard !== feature.id ? 'opacity-50 scale-95' : ''}`}
-                    style={{
-                      zIndex: selectedCard === feature.id ? 10 : 1,
-                      position: 'relative'
-                    }}
+                      ${selectedCard && selectedCard !== feature.id ? 'opacity-50' : ''}`}
                   >
                     <div className="flex items-center gap-4">
-                      <div className={`${feature.color}`}>
+                      <motion.div 
+                        className={`${feature.color}`}
+                        animate={{ 
+                          scale: [1, 1.2, 1],
+                          rotate: [0, 360]
+                        }}
+                        transition={{ 
+                          duration: 2,
+                          repeat: Infinity,
+                          repeatType: "reverse"
+                        }}
+                      >
                         {feature.icon}
-                      </div>
+                      </motion.div>
                       <div className="flex-1">
                         <h3 className="text-xl font-semibold text-white mb-2">{feature.title}</h3>
                         <p className="text-cyber-light/60">{feature.description}</p>
@@ -102,27 +108,10 @@ export const HireMe = () => {
                 ))}
               </AnimatePresence>
             </div>
-
-            {selectedCard === 5 && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.3 }}
-                className="mt-8 p-6 glass-card rounded-lg border border-cyber-accent/20"
-              >
-                <h3 className="text-xl font-semibold text-cyber-accent mb-4">My Success Philosophy</h3>
-                <p className="text-cyber-light/80 italic">
-                  "Since childhood, I've lived by one principle: if I desire something, I will achieve it no matter what. 
-                  Every obstacle is just another challenge to overcome, every setback a lesson to learn from. 
-                  This mindset has driven me to excel in cybersecurity and will continue to fuel my growth."
-                </p>
-              </motion.div>
-            )}
           </motion.div>
         </motion.div>
       </div>
 
-      {/* Background blur effects */}
       <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
         <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-cyber-accent/20 rounded-full blur-[100px]" />
         <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-cyber-purple/20 rounded-full blur-[100px]" />
