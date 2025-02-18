@@ -1,3 +1,4 @@
+
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Button } from "./ui/button";
@@ -27,7 +28,7 @@ export const Hero = () => {
   };
 
   return (
-    <section className="min-h-screen flex items-center justify-center relative overflow-hidden bg-[#0A1020]">
+    <section className="min-h-screen relative overflow-hidden bg-[#0A1020]">
       <div className="absolute inset-0">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/90" />
         <div className="absolute top-0 left-0 w-full h-full">
@@ -37,12 +38,45 @@ export const Hero = () => {
         </div>
       </div>
       
-      <div className="container mx-auto px-4 z-10">
+      <div className="container mx-auto px-4 z-10 relative">
+        {/* Work with Me Button in top right */}
+        <motion.div 
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2, duration: 0.6 }}
+          className="absolute top-4 right-4"
+        >
+          <div className="relative group">
+            <div className="absolute -inset-1 bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue rounded-lg blur opacity-0 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
+            <Button
+              onClick={handleWorkWithMe}
+              className="relative bg-cyber-accent text-black hover:bg-cyber-accent/90 hover:scale-105 transform transition-all duration-500 px-8 py-4 text-base"
+            >
+              Work with Me <ArrowRight className="ml-2 h-5 w-5" />
+            </Button>
+            {showEmoji && (
+              <motion.div
+                initial={{ scale: 0 }}
+                animate={{ scale: [1, 1.5, 0] }}
+                transition={{ duration: 0.5 }}
+                className="absolute"
+                style={{ 
+                  left: emojiPosition.x, 
+                  top: emojiPosition.y,
+                  pointerEvents: 'none'
+                }}
+              >
+                🎉
+              </motion.div>
+            )}
+          </div>
+        </motion.div>
+
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="text-center space-y-8"
+          className="text-center space-y-8 pt-32" // Added padding top for profile section
         >
           <div className="flex justify-center">
             <motion.div
@@ -98,7 +132,7 @@ export const Hero = () => {
           </motion.div>
 
           <motion.div 
-            className="mt-8 mb-12"
+            className="mt-12 mb-12"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.6 }}
@@ -125,33 +159,6 @@ export const Hero = () => {
                 I am a dedicated cybersecurity professional with a passion for protecting digital assets and securing information systems. Specializing in ethical hacking, penetration testing, and vulnerability assessments, I leverage my expertise in Kali Linux and advanced security frameworks to stay ahead of evolving cyber threats. My methodical approach ensures robust security implementations, risk mitigation, and effective incident response. With hands-on experience in cutting-edge security tools, I translate complex technical concepts into actionable solutions. Continuously learning and adapting, I strive to strengthen cybersecurity defenses and contribute to a safer digital landscape.
               </p>
             </motion.div>
-          </motion.div>
-
-          <motion.div className="flex flex-col items-center justify-center gap-4 mt-8">
-            <div className="relative group">
-              <div className="absolute -inset-1 bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue rounded-lg blur opacity-0 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
-              <Button
-                onClick={handleWorkWithMe}
-                className="relative bg-cyber-accent text-black hover:bg-cyber-accent/90 hover:scale-105 transform transition-all duration-500 px-12 py-6 text-lg"
-              >
-                Work with Me <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-              {showEmoji && (
-                <motion.div
-                  initial={{ scale: 0 }}
-                  animate={{ scale: [1, 1.5, 0] }}
-                  transition={{ duration: 0.5 }}
-                  className="absolute"
-                  style={{ 
-                    left: emojiPosition.x, 
-                    top: emojiPosition.y,
-                    pointerEvents: 'none'
-                  }}
-                >
-                  🎉
-                </motion.div>
-              )}
-            </div>
           </motion.div>
         </motion.div>
       </div>
