@@ -104,7 +104,7 @@ export const HireMe = () => {
               </AnimatePresence>
             </div>
 
-            {feature.id === 5 && (
+            {selectedCard === 5 && (
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
