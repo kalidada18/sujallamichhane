@@ -1,4 +1,3 @@
-
 import { motion } from "framer-motion";
 import { ArrowRight, Mail, Linkedin } from "lucide-react";
 import { Button } from "./ui/button";
@@ -24,7 +23,7 @@ export const Hero = () => {
               transition={{ duration: 0.5, type: "spring", stiffness: 100 }}
             >
               <Avatar className="w-32 h-32 border-4 border-cyber-accent/20">
-                <AvatarImage src="/lovable-uploads/8dd6fa0c-f1d4-4d35-a47d-f28e92d4b9c0.png" alt="Sujal Lamichhane" />
+                <AvatarImage src="/lovable-uploads/100dea00-2a24-40d2-b9ef-a3afe770222d.png" alt="Sujal Lamichhane" />
                 <AvatarFallback>SL</AvatarFallback>
               </Avatar>
             </motion.div>
@@ -38,28 +37,36 @@ export const Hero = () => {
           >
             Sujal Lamichhane
           </motion.h1>
-          <motion.p 
-            className="text-xl md:text-2xl text-cyber-light/80"
+          
+          <motion.div
+            className="space-y-4"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.6 }}
           >
-            Securing the Digital Future | Ethical Hacker | Cybersecurity Expert
-          </motion.p>
-          <motion.p 
-            className="text-lg md:text-xl text-cyber-light/60 max-w-3xl mx-auto"
+            <h2 className="text-xl md:text-2xl text-cyber-accent font-semibold">
+              Ethical Hacker & Cybersecurity Expert
+            </h2>
+            <p className="text-lg text-cyber-light/80">
+              Securing the Digital Future | Python Automation Specialist | AI Security Researcher
+            </p>
+          </motion.div>
+
+          <motion.div 
+            className="mt-8 space-y-6 text-lg md:text-xl text-cyber-light/60 max-w-3xl mx-auto"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.6 }}
           >
-            I am a passionate cybersecurity student with a strong foundation in networking, penetration testing, and digital forensics. 
-            My expertise lies in ethical hacking, threat analysis, and security operations, with hands-on experience in setting up secure 
-            network infrastructures, conducting vulnerability assessments, and analyzing cyber threats. I actively work on cyber security 
-            research, testing real-world attack scenarios in isolated environments, and leveraging advanced forensic techniques for malware 
-            analysis, traffic inspection, and incident response. My aim is to build a cybersecurity and forensics company that strengthens 
-            digital safety, enhances cybercrime investigations, and contributes to Nepal's cybersecurity landscape. I am dedicated to 
-            innovating in cyber defense and ensuring a more secure digital future.
-          </motion.p>
+            <p>
+              I am a passionate cybersecurity student with a strong foundation in networking, penetration testing, and digital forensics. 
+              My expertise lies in ethical hacking, threat analysis, and security operations.
+            </p>
+            <p>
+              Specialized in Python programming for security automation and AI-driven security solutions. Proficient in Kali Linux 
+              with extensive experience in setting up secure network infrastructures and conducting vulnerability assessments.
+            </p>
+          </motion.div>
           
           <motion.div 
             className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8"
@@ -85,19 +92,6 @@ export const Hero = () => {
                 Connect with Me <Linkedin className="ml-2 h-4 w-4" />
               </a>
             </Button>
-            
-            <div className="flex gap-4">
-              <Button
-                variant="outline"
-                size="icon"
-                className="border-cyber-accent text-cyber-accent hover:bg-cyber-accent hover:text-black hover:scale-110 transform transition-all duration-300"
-                asChild
-              >
-                <a href="mailto:lamichhanesujal18@gmail.com" target="_blank" rel="noopener noreferrer">
-                  <Mail className="h-4 w-4" />
-                </a>
-              </Button>
-            </div>
           </motion.div>
         </motion.div>
       </div>

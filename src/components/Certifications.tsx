@@ -4,28 +4,17 @@ import { Award, ExternalLink } from "lucide-react";
 
 const certifications = [
   {
-    title: "CompTIA Security+",
-    issuer: "CompTIA",
-    date: "2023",
-    link: "#"
-  },
-  {
     title: "CEH (Certified Ethical Hacker)",
     issuer: "EC-Council",
-    date: "2023",
-    link: "#"
-  },
-  {
-    title: "OSCP (Offensive Security Certified Professional)",
-    issuer: "Offensive Security",
     date: "In Progress",
-    link: "#"
+    link: "#",
+    status: "progress"
   }
 ];
 
 export const Certifications = () => {
   return (
-    <section className="py-20 bg-[#0A1020]">
+    <section className="py-20 bg-gradient-to-b from-[#0A1020] to-[#0c1428]">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0 }}
@@ -33,23 +22,21 @@ export const Certifications = () => {
           transition={{ duration: 0.8 }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl font-bold text-white mb-4">Certifications</h2>
-          <p className="text-cyber-light/60">Professional certifications and achievements</p>
+          <h2 className="text-3xl font-bold text-white mb-4">Certification Journey</h2>
+          <p className="text-cyber-light/60">Currently pursuing advanced certifications in cybersecurity</p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-1 gap-6 max-w-2xl mx-auto">
           {certifications.map((cert, index) => (
-            <motion.a
+            <motion.div
               key={cert.title}
-              href={cert.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glass-card p-6 rounded-lg group cursor-pointer"
+              className="glass-card p-6 rounded-lg group cursor-pointer relative overflow-hidden"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              whileHover={{ scale: 1.05 }}
+              whileHover={{ scale: 1.02 }}
             >
+              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue" />
               <div className="flex items-center gap-4 mb-4">
                 <Award className="h-8 w-8 text-cyber-accent group-hover:text-cyber-gold transition-colors duration-300" />
                 <div className="flex-1">
@@ -58,10 +45,14 @@ export const Certifications = () => {
                   </h3>
                   <p className="text-sm text-cyber-light/60">{cert.issuer}</p>
                 </div>
-                <ExternalLink className="h-5 w-5 text-cyber-light/40 group-hover:text-cyber-accent transition-colors duration-300" />
+                {cert.status === "progress" && (
+                  <div className="animate-pulse px-3 py-1 rounded-full bg-cyber-accent/20 text-cyber-accent text-sm">
+                    In Progress
+                  </div>
+                )}
               </div>
               <p className="text-cyber-light/60 text-right text-sm">{cert.date}</p>
-            </motion.a>
+            </motion.div>
           ))}
         </div>
       </div>
