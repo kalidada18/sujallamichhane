@@ -7,7 +7,8 @@ const education = [
     school: "Forbes College",
     degree: "Bachelor's in Computer Science",
     period: "2022 - 2026",
-    type: "Bachelors"
+    type: "Bachelors",
+    affiliation: "Affiliated with University of Computer Science and Skills (WSIU), Lodz, Poland"
   },
   {
     school: "Orchid Science College of Science and Management",
@@ -55,6 +56,9 @@ export const Education = () => {
                   <div className="flex-1">
                     <h3 className="text-xl font-semibold text-white mb-2">{edu.school}</h3>
                     <p className="text-cyber-light/80 mb-2">{edu.degree}</p>
+                    {edu.affiliation && (
+                      <p className="text-cyber-accent/80 text-sm mb-2">{edu.affiliation}</p>
+                    )}
                     <div className="flex items-center text-cyber-light/60">
                       <Calendar className="h-4 w-4 mr-2" />
                       <span className="text-sm">{edu.period}</span>

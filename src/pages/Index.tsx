@@ -3,8 +3,9 @@ import { useEffect } from "react";
 import { Hero } from "@/components/Hero";
 import { Skills } from "@/components/Skills";
 import { Tools } from "@/components/Tools";
-import { Certifications } from "@/components/Certifications";
 import { Education } from "@/components/Education";
+import { Certifications } from "@/components/Certifications";
+import { HireMe } from "@/components/HireMe";
 import { motion, AnimatePresence } from "framer-motion";
 
 const Index = () => {
@@ -25,6 +26,7 @@ const Index = () => {
         <Tools />
         <Education />
         <Certifications />
+        <HireMe />
       </motion.div>
     </AnimatePresence>
   );

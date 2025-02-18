@@ -1,3 +1,4 @@
+
 import { motion } from "framer-motion";
 import { ArrowRight, Mail, Linkedin } from "lucide-react";
 import { Button } from "./ui/button";
@@ -44,28 +45,35 @@ export const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.6 }}
           >
-            <h2 className="text-xl md:text-2xl text-cyber-accent font-semibold">
+            <motion.h2 
+              className="text-3xl md:text-5xl font-bold bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue bg-clip-text text-transparent"
+              whileHover={{ scale: 1.05 }}
+              transition={{ duration: 0.3 }}
+            >
               Ethical Hacker & Cybersecurity Expert
-            </h2>
+            </motion.h2>
             <p className="text-lg text-cyber-light/80">
-              Securing the Digital Future | Python Automation Specialist | AI Security Researcher
+              Securing the Digital Future
             </p>
           </motion.div>
 
           <motion.div 
-            className="mt-8 space-y-6 text-lg md:text-xl text-cyber-light/60 max-w-3xl mx-auto"
+            className="mt-12"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.6 }}
           >
-            <p>
-              I am a passionate cybersecurity student with a strong foundation in networking, penetration testing, and digital forensics. 
-              My expertise lies in ethical hacking, threat analysis, and security operations.
-            </p>
-            <p>
-              Specialized in Python programming for security automation and AI-driven security solutions. Proficient in Kali Linux 
-              with extensive experience in setting up secure network infrastructures and conducting vulnerability assessments.
-            </p>
+            <h3 className="text-2xl font-semibold text-cyber-accent mb-4">About Me</h3>
+            <div className="space-y-6 text-lg md:text-xl text-cyber-light/60 max-w-3xl mx-auto">
+              <p>
+                I am a passionate cybersecurity student with a strong foundation in networking, penetration testing, and digital forensics. 
+                My expertise lies in ethical hacking, threat analysis, and security operations.
+              </p>
+              <p>
+                Proficient in Kali Linux with extensive experience in setting up secure network infrastructures and conducting 
+                vulnerability assessments.
+              </p>
+            </div>
           </motion.div>
           
           <motion.div 
