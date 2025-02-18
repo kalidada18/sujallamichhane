@@ -42,9 +42,9 @@ export const Hero = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="text-center space-y-16"
+          className="text-center space-y-8"
         >
-          <div className="flex justify-center mt-20">
+          <div className="flex justify-center">
             <motion.div
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
@@ -87,7 +87,7 @@ export const Hero = () => {
           </motion.h1>
           
           <motion.div
-            className="space-y-4 mt-12"
+            className="space-y-4 mt-8"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.6 }}
@@ -97,7 +97,37 @@ export const Hero = () => {
             </h2>
           </motion.div>
 
-          <motion.div className="flex flex-col items-center justify-center gap-4">
+          <motion.div 
+            className="mt-8 mb-12"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4, duration: 0.6 }}
+          >
+            <motion.h3 
+              className="text-3xl md:text-4xl font-bold text-white mb-8"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ 
+                duration: 0.5,
+                type: "spring",
+                stiffness: 100
+              }}
+            >
+              About Me
+            </motion.h3>
+            <motion.div 
+              className="text-base md:text-lg font-sans text-cyber-light/70 max-w-3xl mx-auto px-4"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2, duration: 0.6 }}
+            >
+              <p className="leading-relaxed">
+                I am a dedicated cybersecurity professional with a passion for protecting digital assets and securing information systems. Specializing in ethical hacking, penetration testing, and vulnerability assessments, I leverage my expertise in Kali Linux and advanced security frameworks to stay ahead of evolving cyber threats. My methodical approach ensures robust security implementations, risk mitigation, and effective incident response. With hands-on experience in cutting-edge security tools, I translate complex technical concepts into actionable solutions. Continuously learning and adapting, I strive to strengthen cybersecurity defenses and contribute to a safer digital landscape.
+              </p>
+            </motion.div>
+          </motion.div>
+
+          <motion.div className="flex flex-col items-center justify-center gap-4 mt-8">
             <div className="relative group">
               <div className="absolute -inset-1 bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue rounded-lg blur opacity-0 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
               <Button
@@ -122,36 +152,6 @@ export const Hero = () => {
                 </motion.div>
               )}
             </div>
-          </motion.div>
-
-          <motion.div 
-            className="mt-24 mb-16"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.6 }}
-          >
-            <motion.h3 
-              className="text-3xl md:text-4xl font-bold text-white mb-12"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ 
-                duration: 0.5,
-                type: "spring",
-                stiffness: 100
-              }}
-            >
-              About Me
-            </motion.h3>
-            <motion.div 
-              className="space-y-8 text-base md:text-lg font-sans text-cyber-light/70 max-w-4xl mx-auto px-4"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.6 }}
-            >
-              <p className="leading-relaxed">
-                I am a dedicated cybersecurity professional with a passion for protecting digital assets and securing information systems. Specializing in ethical hacking, penetration testing, and vulnerability assessments, I leverage my expertise in Kali Linux and advanced security frameworks to stay ahead of evolving cyber threats. My methodical approach ensures robust security implementations, risk mitigation, and effective incident response. With hands-on experience in cutting-edge security tools, I translate complex technical concepts into actionable solutions. Continuously learning and adapting, I strive to strengthen cybersecurity defenses and contribute to a safer digital landscape.
-              </p>
-            </motion.div>
           </motion.div>
         </motion.div>
       </div>

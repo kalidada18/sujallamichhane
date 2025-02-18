@@ -5,15 +5,15 @@ import { Activity, Shield, Search, Server, Bell } from "lucide-react";
 const skills = [
   {
     title: "Cybersecurity & Threat Analysis",
-    rating: 10,
+    rating: 9,
     icon: Shield,
     description: "Expert-level security assessments, penetration testing, and vulnerability management",
   },
   {
     title: "OSINT & Digital Forensics",
-    rating: 10,
+    rating: 8,
     icon: Search,
-    description: "Mastery in Open-Source Intelligence methodologies and digital investigations",
+    description: "Advanced Open-Source Intelligence methodologies and digital investigations",
   },
   {
     title: "Network Security & Administration",
@@ -23,22 +23,21 @@ const skills = [
   },
   {
     title: "Linux & Server Management",
-    rating: 9,
+    rating: 8,
     icon: Server,
     description: "Professional-grade Linux infrastructure deployment and security",
   },
   {
     title: "Security Monitoring Tools",
-    rating: 10,
+    rating: 9,
     icon: Bell,
     description: "Expert proficiency in Zabbix, Sophos, and Uptime Kuma",
   },
 ];
 
 const getRatingColor = (rating: number) => {
-  if (rating === 10) return "bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue";
-  if (rating === 9) return "bg-gradient-to-r from-cyber-blue to-cyber-purple";
-  return "bg-cyber-accent";
+  const baseColor = "bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue";
+  return baseColor;
 };
 
 export const Skills = () => {
