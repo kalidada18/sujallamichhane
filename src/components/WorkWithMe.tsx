@@ -64,20 +64,16 @@ export const WorkWithMe = () => {
               whileHover={{ scale: 1.05 }}
               className="relative group"
             >
-              <div className="absolute -inset-1 bg-gradient-to-r from-cyber-blue via-cyber-purple to-cyber-accent rounded-lg blur opacity-0 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
+              <div className="absolute -inset-1 bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue rounded-lg blur opacity-0 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
               <Button
                 onClick={handleDownloadResume}
-                className="relative bg-cyber-dark border border-cyber-accent text-cyber-accent hover:bg-cyber-accent/10 px-8 py-6 text-lg rounded-lg"
+                className="relative bg-cyber-accent text-black hover:bg-cyber-accent/90 px-8 py-6 text-lg rounded-lg"
                 disabled={isDownloading}
               >
-                <motion.div
-                  className="flex items-center"
-                  animate={isDownloading ? { rotate: 360 } : {}}
-                  transition={{ duration: 1, repeat: isDownloading ? Infinity : 0 }}
-                >
+                <div className="flex items-center">
                   <Download className="mr-2 h-5 w-5" />
                   Download Resume
-                </motion.div>
+                </div>
               </Button>
             </motion.div>
           </div>
