@@ -1,41 +1,10 @@
-
 import { motion } from "framer-motion";
 import { ArrowRight, Linkedin } from "lucide-react";
 import { Button } from "./ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 export const Hero = () => {
-  const [displayText, setDisplayText] = useState("");
-  const fullText = "Ethical Hacker & Cybersecurity Expert";
-  
-  useEffect(() => {
-    const animateText = async () => {
-      while (true) {
-        // Clear text with wave effect
-        const chars = displayText.split('');
-        for (let i = chars.length - 1; i >= 0; i--) {
-          setDisplayText(chars.slice(0, i).join(''));
-          await new Promise(resolve => setTimeout(resolve, 50));
-        }
-        
-        // Type text with wave effect
-        const newChars = fullText.split('');
-        for (let i = 0; i <= newChars.length; i++) {
-          setDisplayText(newChars.slice(0, i).join(''));
-          await new Promise(resolve => setTimeout(resolve, 100));
-        }
-        
-        // Wait for 30 seconds before repeating
-        await new Promise(resolve => setTimeout(resolve, 30000));
-      }
-    };
-
-    animateText();
-    return () => {}; // Cleanup function
-  }, []);
-
   return (
     <section className="min-h-screen flex items-center justify-center relative overflow-hidden bg-[#0A1020]">
       <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/90" />
@@ -66,19 +35,27 @@ export const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.6 }}
           >
-            <motion.span
-              className="inline-block bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue bg-clip-text text-transparent"
+            <motion.div
+              className="inline-block"
               animate={{
-                backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
+                background: [
+                  "linear-gradient(45deg, #9b87f5, #7E69AB)",
+                  "linear-gradient(45deg, #8B5CF6, #D946EF)",
+                  "linear-gradient(45deg, #6E59A5, #9b87f5)"
+                ],
+                backgroundClip: "text",
+                WebkitBackgroundClip: "text",
+                color: "transparent"
               }}
               transition={{
-                duration: 5,
+                duration: 3,
                 repeat: Infinity,
-                ease: "linear"
+                repeatType: "reverse",
+                ease: "easeInOut"
               }}
             >
               Sujal Lamichhane
-            </motion.span>
+            </motion.div>
           </motion.h1>
           
           <motion.div
@@ -87,23 +64,9 @@ export const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.6 }}
           >
-            <motion.h2 
-              className="text-2xl md:text-5xl font-bold bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue bg-clip-text text-transparent min-h-[4rem] px-4"
-            >
-              {displayText}
-              <motion.span
-                animate={{
-                  opacity: [1, 0],
-                  transition: {
-                    duration: 0.5,
-                    repeat: Infinity,
-                    repeatType: "reverse"
-                  }
-                }}
-              >
-                |
-              </motion.span>
-            </motion.h2>
+            <h2 className="text-2xl md:text-5xl font-bold text-cyber-accent">
+              Ethical Hacker & Cybersecurity Expert
+            </h2>
           </motion.div>
 
           <motion.div 
@@ -135,9 +98,9 @@ export const Hero = () => {
               className="bg-cyber-accent text-black hover:bg-cyber-accent/90 hover:scale-105 transform transition-all duration-300 px-6 py-4 w-full sm:w-auto"
               asChild
             >
-              <Link to="/contact">
-                Work with Me <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
+              <a href="https://www.linkedin.com/in/sujal-lamichhane/" target="_blank" rel="noopener noreferrer">
+                Work with Me <Linkedin className="ml-2 h-4 w-4" />
+              </a>
             </Button>
           </motion.div>
         </motion.div>
