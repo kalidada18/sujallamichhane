@@ -1,4 +1,3 @@
-
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Button } from "./ui/button";
@@ -12,7 +11,6 @@ export const Hero = () => {
   const [showEmoji, setShowEmoji] = useState(false);
   const [emojiPosition, setEmojiPosition] = useState({ x: 0, y: 0 });
 
-  // Prevent inspection
   useEffect(() => {
     const preventInspect = (e: KeyboardEvent) => {
       if (
@@ -32,7 +30,6 @@ export const Hero = () => {
     window.addEventListener('keydown', preventInspect);
     window.addEventListener('contextmenu', preventRightClick);
 
-    // Disable console
     console.log = function() {};
     console.warn = function() {};
     console.error = function() {};
@@ -141,7 +138,7 @@ export const Hero = () => {
           </motion.div>
 
           <motion.div 
-            className="mt-12 mb-12"
+            className="mt-8 mb-20"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.6 }}
@@ -171,7 +168,7 @@ export const Hero = () => {
           </motion.div>
 
           <motion.div 
-            className="flex justify-center mt-8"
+            className="flex justify-center"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.6 }}
@@ -206,3 +203,5 @@ export const Hero = () => {
     </section>
   );
 };
+
+export default Hero;

@@ -56,8 +56,8 @@ const NotFound = () => {
           transition={{ duration: 0.5, delay: 0.4 }}
           className="space-y-4"
         >
-          <p className="text-2xl text-white mb-2">There is no such webpage inside this portfolio</p>
-          <p className="text-xl text-cyber-light/70 mb-8">You are in wrong direction</p>
+          <p className="text-2xl text-white mb-2">Oops! Looks like you've ventured into uncharted digital territory</p>
+          <p className="text-xl text-cyber-light/70 mb-8">This page seems to have disappeared into the cyber void</p>
           
           <div className="relative group">
             <div className="absolute -inset-1 bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue rounded-lg blur opacity-0 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
