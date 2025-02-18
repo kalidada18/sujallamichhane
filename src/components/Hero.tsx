@@ -3,12 +3,29 @@ import { motion } from "framer-motion";
 import { ArrowRight, Mail, Linkedin } from "lucide-react";
 import { Button } from "./ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
+import { useEffect, useState } from "react";
 
 export const Hero = () => {
+  const [displayText, setDisplayText] = useState("");
+  const fullText = "Ethical Hacker & Cybersecurity Expert";
+  
+  useEffect(() => {
+    let currentIndex = 0;
+    const interval = setInterval(() => {
+      if (currentIndex <= fullText.length) {
+        setDisplayText(fullText.slice(0, currentIndex));
+        currentIndex++;
+      } else {
+        clearInterval(interval);
+      }
+    }, 100); // Adjust speed of typing
+
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <section className="min-h-screen flex items-center justify-center relative overflow-hidden bg-[#0A1020]">
       <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/90" />
-      <div className="absolute inset-0 bg-gradient-to-r from-blue-900/20 to-cyan-900/20" />
       
       <div className="container mx-auto px-4 z-10">
         <motion.div
@@ -46,15 +63,11 @@ export const Hero = () => {
             transition={{ delay: 0.3, duration: 0.6 }}
           >
             <motion.h2 
-              className="text-3xl md:text-5xl font-bold bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue bg-clip-text text-transparent"
-              whileHover={{ scale: 1.05 }}
-              transition={{ duration: 0.3 }}
+              className="text-3xl md:text-5xl font-bold bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue bg-clip-text text-transparent min-h-[4rem]"
             >
-              Ethical Hacker & Cybersecurity Expert
+              {displayText}
+              <span className="animate-pulse">|</span>
             </motion.h2>
-            <p className="text-lg text-cyber-light/80">
-              Securing the Digital Future
-            </p>
           </motion.div>
 
           <motion.div 
