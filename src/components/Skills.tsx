@@ -72,14 +72,8 @@ export const Skills = () => {
                 <motion.div
                   className={`h-full rounded-full ${getRatingColor(skill.rating)}`}
                   initial={{ width: "0%" }}
-                  whileInView={{ width: `${skill.rating * 10}%` }}
-                  transition={{ 
-                    duration: 2,
-                    ease: "easeInOut",
-                    repeat: Infinity,
-                    repeatType: "reverse",
-                    repeatDelay: 1
-                  }}
+                  animate={{ width: `${skill.rating * 10}%` }}
+                  transition={{ duration: 1, ease: "easeOut" }}
                 />
               </div>
               <p className="text-right text-sm text-cyber-light/60 mt-2 font-mono">
