@@ -18,14 +18,23 @@ export const AboutMe = () => {
         About Me
       </motion.h3>
       <motion.div 
-        className="text-sm sm:text-base md:text-lg font-sans text-cyber-light/70 max-w-3xl mx-auto px-4"
+        className="relative max-w-3xl mx-auto rounded-xl overflow-hidden"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2, duration: 0.6 }}
       >
-        <p className="leading-relaxed">
-          I am a dedicated cybersecurity professional with a passion for protecting digital assets and securing information systems. Specializing in ethical hacking, penetration testing, and vulnerability assessments, I leverage my expertise in Kali Linux and advanced security frameworks to stay ahead of evolving cyber threats. My methodical approach ensures robust security implementations, risk mitigation, and effective incident response. With hands-on experience in cutting-edge security tools, I translate complex technical concepts into actionable solutions. Continuously learning and adapting, I strive to strengthen cybersecurity defenses and contribute to a safer digital landscape.
-        </p>
+        {/* Gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-cyber-purple/10 via-cyber-accent/10 to-cyber-blue/10 backdrop-blur-xl rounded-xl" />
+        
+        {/* Border gradient */}
+        <div className="absolute inset-0 rounded-xl border border-white/10 bg-gradient-to-r from-cyber-purple/20 via-cyber-accent/20 to-cyber-blue/20 opacity-50" />
+        
+        {/* Content */}
+        <div className="relative z-10 p-6 sm:p-8">
+          <p className="text-sm sm:text-base md:text-lg font-sans text-cyber-light/90 leading-relaxed">
+            I am a dedicated cybersecurity professional with a passion for protecting digital assets and securing information systems. Specializing in ethical hacking, penetration testing, and vulnerability assessments, I leverage my expertise in Kali Linux and advanced security frameworks to stay ahead of evolving cyber threats. My methodical approach ensures robust security implementations, risk mitigation, and effective incident response. With hands-on experience in cutting-edge security tools, I translate complex technical concepts into actionable solutions. Continuously learning and adapting, I strive to strengthen cybersecurity defenses and contribute to a safer digital landscape.
+          </p>
+        </div>
       </motion.div>
     </motion.div>
   );
