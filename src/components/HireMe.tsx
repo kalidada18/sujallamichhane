@@ -1,7 +1,6 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, Shield, Target, Zap, Flame } from "lucide-react";
-import { Button } from "./ui/button";
 import { useState } from "react";
 
 interface FeatureCard {
@@ -119,22 +118,6 @@ export const HireMe = () => {
                 </p>
               </motion.div>
             )}
-            
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              className="mt-12"
-            >
-              <Button
-                className="bg-cyber-accent text-black hover:bg-cyber-accent/90 transform transition-all duration-300 px-8 py-6 text-lg"
-                asChild
-                onClick={() => {
-                  const workWithMeSection = document.querySelector('#contact');
-                  workWithMeSection?.scrollIntoView({ behavior: 'smooth' });
-                }}
-              >
-                <a href="#contact">Let's Secure Your Future Together</a>
-              </Button>
-            </motion.div>
           </motion.div>
         </motion.div>
       </div>

@@ -21,7 +21,7 @@ const education = [
   {
     school: "Lyceum International Model School",
     degree: "High School",
-    period: "Completed 2020",
+    period: "2007 - 2020",
     type: "School",
     status: "Completed"
   }
