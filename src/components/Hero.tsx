@@ -1,3 +1,4 @@
+
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Button } from "./ui/button";
@@ -18,7 +19,11 @@ export const Hero = () => {
     });
     setShowEmoji(true);
     setTimeout(() => {
-      navigate('/contact');
+      navigate('/contact', { 
+        state: { 
+          animation: 'fade-slide' 
+        } 
+      });
     }, 500);
   };
 
@@ -38,15 +43,15 @@ export const Hero = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="text-center space-y-8"
+          className="text-center space-y-16"
         >
-          <div className="flex justify-center mb-8">
+          <div className="flex justify-center mt-20">
             <motion.div
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ duration: 0.5, type: "spring", stiffness: 100 }}
             >
-              <Avatar className="w-32 h-32 border-4 border-cyber-accent/20">
+              <Avatar className="w-40 h-40 border-4 border-cyber-accent/20">
                 <AvatarImage src="/lovable-uploads/100dea00-2a24-40d2-b9ef-a3afe770222d.png" alt="Sujal Lamichhane" />
                 <AvatarFallback>SL</AvatarFallback>
               </Avatar>
@@ -54,7 +59,7 @@ export const Hero = () => {
           </div>
 
           <motion.h1 
-            className="text-4xl md:text-6xl font-bold relative"
+            className="text-4xl md:text-6xl font-bold relative mt-8"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.6 }}
@@ -83,7 +88,7 @@ export const Hero = () => {
           </motion.h1>
           
           <motion.div
-            className="space-y-4"
+            className="space-y-4 mt-12"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.6 }}
@@ -94,12 +99,12 @@ export const Hero = () => {
           </motion.div>
 
           <motion.div 
-            className="mt-12"
+            className="mt-20"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.6 }}
           >
-            <h3 className="text-2xl font-semibold text-cyber-accent mb-4">About Me</h3>
+            <h3 className="text-2xl font-semibold text-cyber-accent mb-8">About Me</h3>
             <div className="space-y-6 text-lg md:text-xl text-cyber-light/60 max-w-3xl mx-auto">
               <p>
                 I am a passionate cybersecurity student with a deep-rooted commitment to protecting digital assets and securing information systems. 
@@ -116,13 +121,14 @@ export const Hero = () => {
             </div>
           </motion.div>
           
-          <motion.div className="flex flex-col items-center justify-center gap-4 mt-8">
-            <div className="relative">
+          <motion.div className="flex flex-col items-center justify-center gap-4 mt-16">
+            <div className="relative group">
+              <div className="absolute -inset-1 bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue rounded-lg blur opacity-0 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
               <Button
                 onClick={handleWorkWithMe}
-                className="bg-cyber-accent text-black hover:bg-cyber-accent/90 hover:scale-105 transform transition-all duration-300 px-6 py-4"
+                className="relative bg-cyber-accent text-black hover:bg-cyber-accent/90 hover:scale-105 transform transition-all duration-500 px-12 py-6 text-lg"
               >
-                Work with Me <ArrowRight className="ml-2 h-4 w-4" />
+                Work with Me <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
               {showEmoji && (
                 <motion.div

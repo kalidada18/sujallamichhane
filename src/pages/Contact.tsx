@@ -1,6 +1,5 @@
-
 import { motion } from "framer-motion";
-import { Instagram, Facebook, Twitter, Mail, ArrowLeft } from "lucide-react";
+import { Instagram, Facebook, Twitter, Mail, ArrowLeft, Linkedin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 
@@ -28,6 +27,13 @@ const Contact = () => {
       label: "X",
       username: "@sujalsixnine",
       color: "hover:text-cyber-accent"
+    },
+    {
+      icon: <Linkedin className="h-6 w-6" />,
+      url: "https://www.linkedin.com/in/sujal-lamichhane/",
+      label: "LinkedIn",
+      username: "Sujal Lamichhane",
+      color: "hover:text-[#0077b5]"
     }
   ];
 
