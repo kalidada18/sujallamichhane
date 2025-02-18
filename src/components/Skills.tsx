@@ -35,6 +35,12 @@ const skills = [
   },
 ];
 
+const getRatingColor = (rating: number) => {
+  if (rating >= 9) return "bg-gradient-to-r from-cyber-purple to-cyber-accent";
+  if (rating >= 8) return "bg-gradient-to-r from-cyber-blue to-cyber-purple";
+  return "bg-cyber-accent";
+};
+
 export const Skills = () => {
   return (
     <section className="py-20 bg-cyber-dark">
@@ -56,20 +62,20 @@ export const Skills = () => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="glass-card p-6 rounded-lg"
+              className="glass-card p-6 rounded-lg hover:scale-105 transition-transform duration-300"
             >
               <div className="flex items-center gap-4 mb-4">
                 <skill.icon className="h-8 w-8 text-cyber-accent" />
                 <h3 className="text-xl font-semibold text-white">{skill.title}</h3>
               </div>
               <p className="text-cyber-light/60 mb-4">{skill.description}</p>
-              <div className="w-full bg-white/10 rounded-full h-2">
+              <div className="w-full bg-white/10 rounded-full h-2.5">
                 <div
-                  className="skill-bar"
+                  className={`h-full rounded-full ${getRatingColor(skill.rating)} transition-all duration-500`}
                   style={{ width: `${skill.rating * 10}%` }}
                 />
               </div>
-              <p className="text-right text-sm text-cyber-light/60 mt-2">
+              <p className="text-right text-sm text-cyber-light/60 mt-2 font-mono">
                 {skill.rating}/10
               </p>
             </motion.div>
