@@ -25,7 +25,7 @@ const Contact = () => {
     {
       icon: <Twitter className="h-6 w-6" />,
       url: "https://x.com/sujalsixnine?t=t69Ej7IpxLdprMIg4_scNw&s=09",
-      label: "X (Twitter)",
+      label: "X",
       username: "@sujalsixnine",
       color: "hover:text-cyber-accent"
     }

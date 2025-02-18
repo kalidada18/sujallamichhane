@@ -1,6 +1,7 @@
 
 import { motion } from "framer-motion";
-import { Award, ExternalLink } from "lucide-react";
+import { Award, Timer, Download } from "lucide-react";
+import { Button } from "./ui/button";
 
 const certifications = [
   {
@@ -13,6 +14,17 @@ const certifications = [
 ];
 
 export const Certifications = () => {
+  const handleDownloadResume = () => {
+    // Replace with your actual resume file path
+    const resumeUrl = "/resume.pdf";
+    const link = document.createElement('a');
+    link.href = resumeUrl;
+    link.download = "Sujal_Lamichhane_Resume.pdf";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   return (
     <section className="py-20 bg-gradient-to-b from-[#0A1020] to-[#0c1428]">
       <div className="container mx-auto px-4">
@@ -46,8 +58,21 @@ export const Certifications = () => {
                   <p className="text-sm text-cyber-light/60">{cert.issuer}</p>
                 </div>
                 {cert.status === "progress" && (
-                  <div className="animate-pulse px-3 py-1 rounded-full bg-cyber-accent/20 text-cyber-accent text-sm">
-                    In Progress
+                  <div className="flex items-center gap-2 text-cyber-gold">
+                    <motion.div
+                      animate={{
+                        y: [0, -5, 0],
+                        rotateY: [0, 180, 360]
+                      }}
+                      transition={{
+                        duration: 2,
+                        repeat: Infinity,
+                        ease: "easeInOut"
+                      }}
+                    >
+                      <Timer className="h-5 w-5" />
+                    </motion.div>
+                    <span className="text-sm">In Progress</span>
                   </div>
                 )}
               </div>
@@ -55,6 +80,22 @@ export const Certifications = () => {
             </motion.div>
           ))}
         </div>
+
+        <motion.div 
+          className="mt-12 text-center"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+        >
+          <Button
+            onClick={handleDownloadResume}
+            className="bg-cyber-accent hover:bg-cyber-accent/90 text-white px-6 py-3 rounded-lg font-medium 
+                     transition-all duration-300 hover:scale-105 hover:shadow-neon group"
+          >
+            <Download className="mr-2 h-5 w-5 group-hover:animate-bounce" />
+            Download Resume
+          </Button>
+        </motion.div>
       </div>
     </section>
   );
