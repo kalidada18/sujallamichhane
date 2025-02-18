@@ -33,45 +33,46 @@ export const WorkWithMe = () => {
   };
 
   return (
-    <section className="py-20 bg-gradient-to-b from-cyber-dark to-[#080810]">
+    <section className="py-16 sm:py-20 bg-gradient-to-b from-cyber-dark to-[#080810]">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
           transition={{ duration: 0.8 }}
           className="text-center max-w-3xl mx-auto"
         >
-          <h2 className="text-4xl font-bold text-white mb-8">Work With Me</h2>
-          <p className="text-cyber-light/70 mb-12 text-lg">
+          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-6 sm:mb-8">Work With Me</h2>
+          <p className="text-base sm:text-lg text-cyber-light/70 mb-8 sm:mb-12 px-4">
             Let's collaborate on securing your digital assets and creating robust cybersecurity solutions.
           </p>
 
-          <div className="flex flex-col md:flex-row gap-6 justify-center items-center">
+          <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center">
             <motion.div
               whileHover={{ scale: 1.05 }}
-              className="relative group"
+              className="relative group w-full sm:w-auto"
             >
               <div className="absolute -inset-1 bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue rounded-lg blur opacity-0 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
               <Button
                 onClick={handleWorkWithMe}
-                className="relative bg-cyber-accent text-black hover:bg-cyber-accent/90 px-8 py-6 text-lg rounded-lg"
+                className="relative w-full sm:w-auto bg-cyber-accent text-black hover:bg-cyber-accent/90 px-6 sm:px-8 py-4 sm:py-6 text-base sm:text-lg rounded-lg"
               >
-                Work with Me <ArrowRight className="ml-2 h-5 w-5" />
+                Work with Me <ArrowRight className="ml-2 h-4 sm:h-5 w-4 sm:w-5" />
               </Button>
             </motion.div>
 
             <motion.div
               whileHover={{ scale: 1.05 }}
-              className="relative group"
+              className="relative group w-full sm:w-auto"
             >
               <div className="absolute -inset-1 bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue rounded-lg blur opacity-0 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
               <Button
                 onClick={handleDownloadResume}
-                className="relative bg-cyber-accent text-black hover:bg-cyber-accent/90 px-8 py-6 text-lg rounded-lg"
+                className="relative w-full sm:w-auto bg-cyber-accent text-black hover:bg-cyber-accent/90 px-6 sm:px-8 py-4 sm:py-6 text-base sm:text-lg rounded-lg"
                 disabled={isDownloading}
               >
-                <div className="flex items-center">
-                  <Download className="mr-2 h-5 w-5" />
+                <div className="flex items-center justify-center">
+                  <Download className="mr-2 h-4 sm:h-5 w-4 sm:w-5" />
                   Download Resume
                 </div>
               </Button>
