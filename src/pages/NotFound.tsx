@@ -11,6 +11,13 @@ const NotFound = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
+    // Play error sound when component mounts
+    const audio = new Audio('/error.mp3');
+    audio.volume = 0.5; // Set volume to 50%
+    audio.play().catch(error => {
+      console.error("Error playing sound:", error);
+    });
+
     console.error(
       "404 Error: User attempted to access non-existent route:",
       location.pathname
@@ -56,9 +63,9 @@ const NotFound = () => {
             <div className="absolute -inset-1 bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue rounded-lg blur opacity-0 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
             <Button
               onClick={handleGoBack}
-              className="relative bg-cyber-accent hover:bg-cyber-accent/90 text-black px-8 py-6 text-lg rounded-lg transform transition-all duration-500 hover:scale-105 flex items-center gap-2"
+              className="relative bg-cyber-accent hover:bg-cyber-accent/90 text-black px-12 py-8 text-2xl rounded-lg transform transition-all duration-500 hover:scale-105 flex items-center gap-3"
             >
-              <ArrowLeft className="w-5 h-5" />
+              <ArrowLeft className="w-8 h-8" />
               Go Back Home
             </Button>
           </div>
