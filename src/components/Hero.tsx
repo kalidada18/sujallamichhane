@@ -1,8 +1,10 @@
+
 import { motion } from "framer-motion";
-import { ArrowRight, Linkedin, Instagram, Facebook, Twitter } from "lucide-react";
+import { ArrowRight, Linkedin } from "lucide-react";
 import { Button } from "./ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
 export const Hero = () => {
   const [displayText, setDisplayText] = useState("");
@@ -11,23 +13,22 @@ export const Hero = () => {
   useEffect(() => {
     const animateText = async () => {
       while (true) {
-        let currentIndex = 0;
-        // Type text
-        while (currentIndex <= fullText.length) {
-          setDisplayText(fullText.slice(0, currentIndex));
-          currentIndex++;
-          await new Promise(resolve => setTimeout(resolve, 100));
-        }
-        // Wait 3 seconds
-        await new Promise(resolve => setTimeout(resolve, 3000));
-        // Clear text
-        while (currentIndex >= 0) {
-          setDisplayText(fullText.slice(0, currentIndex));
-          currentIndex--;
+        // Clear text with wave effect
+        const chars = displayText.split('');
+        for (let i = chars.length - 1; i >= 0; i--) {
+          setDisplayText(chars.slice(0, i).join(''));
           await new Promise(resolve => setTimeout(resolve, 50));
         }
-        // Wait before starting again
-        await new Promise(resolve => setTimeout(resolve, 500));
+        
+        // Type text with wave effect
+        const newChars = fullText.split('');
+        for (let i = 0; i <= newChars.length; i++) {
+          setDisplayText(newChars.slice(0, i).join(''));
+          await new Promise(resolve => setTimeout(resolve, 100));
+        }
+        
+        // Wait before repeating
+        await new Promise(resolve => setTimeout(resolve, 3000));
       }
     };
 
@@ -78,7 +79,18 @@ export const Hero = () => {
               className="text-2xl md:text-5xl font-bold bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue bg-clip-text text-transparent min-h-[4rem] px-4"
             >
               {displayText}
-              <span className="animate-pulse">|</span>
+              <motion.span
+                animate={{
+                  opacity: [1, 0],
+                  transition: {
+                    duration: 0.5,
+                    repeat: Infinity,
+                    repeatType: "reverse"
+                  }
+                }}
+              >
+                |
+              </motion.span>
             </motion.h2>
           </motion.div>
 
@@ -111,9 +123,9 @@ export const Hero = () => {
               className="bg-cyber-accent text-black hover:bg-cyber-accent/90 hover:scale-105 transform transition-all duration-300 px-6 py-4 w-full sm:w-auto"
               asChild
             >
-              <a href="#contact">
+              <Link to="/contact">
                 Work with Me <ArrowRight className="ml-2 h-4 w-4" />
-              </a>
+              </Link>
             </Button>
             
             <Button
