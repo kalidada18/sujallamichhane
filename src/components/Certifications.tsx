@@ -1,6 +1,6 @@
 
 import { motion } from "framer-motion";
-import { Award, Timer, Cricket, GameController } from "lucide-react";
+import { Award, Timer, Gamepad } from "lucide-react";
 
 const certifications = [
   {
