@@ -29,14 +29,17 @@ export const Hero = () => {
             <h2 className="text-xl sm:text-2xl md:text-5xl font-bold text-cyber-accent">
               Ethical Hacker & Cybersecurity Expert
             </h2>
-            <motion.p 
-              className="text-sm sm:text-base md:text-lg text-cyber-light/70"
+            <motion.div 
+              className="relative max-w-2xl mx-auto"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.4, duration: 0.6 }}
             >
-              Constantly exploring new ways to protect digital space.
-            </motion.p>
+              <div className="absolute inset-0 bg-gradient-to-r from-cyber-purple/5 via-cyber-accent/5 to-cyber-blue/5 backdrop-blur-sm rounded-lg" />
+              <p className="relative z-10 text-sm sm:text-base md:text-lg text-cyber-light/90 py-2 px-4 italic font-light">
+                "Constantly exploring new ways to protect digital space."
+              </p>
+            </motion.div>
           </motion.div>
 
           <AboutMe />
