@@ -1,42 +1,37 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Linkedin, Twitter, Facebook, Instagram } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "./ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
+import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 
 export const Hero = () => {
-  const [showSocials, setShowSocials] = useState(false);
+  const navigate = useNavigate();
+  const [showEmoji, setShowEmoji] = useState(false);
+  const [emojiPosition, setEmojiPosition] = useState({ x: 0, y: 0 });
 
-  const socials = [
-    {
-      name: "LinkedIn",
-      icon: <Linkedin className="h-5 w-5" />,
-      url: "https://www.linkedin.com/in/sujal-lamichhane/",
-      color: "hover:bg-[#0077b5]"
-    },
-    {
-      name: "X (Twitter)",
-      icon: <Twitter className="h-5 w-5" />,
-      url: "https://twitter.com/your-twitter",
-      color: "hover:bg-black"
-    },
-    {
-      name: "Facebook",
-      icon: <Facebook className="h-5 w-5" />,
-      url: "https://facebook.com/your-facebook",
-      color: "hover:bg-[#1877f2]"
-    },
-    {
-      name: "Instagram",
-      icon: <Instagram className="h-5 w-5" />,
-      url: "https://instagram.com/your-instagram",
-      color: "hover:bg-[#e4405f]"
-    }
-  ];
+  const handleWorkWithMe = (e: React.MouseEvent) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    setEmojiPosition({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top
+    });
+    setShowEmoji(true);
+    setTimeout(() => {
+      navigate('/contact');
+    }, 500);
+  };
 
   return (
     <section className="min-h-screen flex items-center justify-center relative overflow-hidden bg-[#0A1020]">
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/90" />
+      <div className="absolute inset-0">
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/90" />
+        <div className="absolute top-0 left-0 w-full h-full">
+          <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-cyber-accent/20 rounded-full blur-[100px] animate-pulse" />
+          <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-cyber-purple/20 rounded-full blur-[100px] animate-pulse" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cyber-blue/10 rounded-full blur-[120px] animate-pulse" />
+        </div>
+      </div>
       
       <div className="container mx-auto px-4 z-10">
         <motion.div
@@ -122,39 +117,29 @@ export const Hero = () => {
           </motion.div>
           
           <motion.div className="flex flex-col items-center justify-center gap-4 mt-8">
-            <Button
-              onClick={() => setShowSocials(!showSocials)}
-              className="bg-cyber-accent text-black hover:bg-cyber-accent/90 hover:scale-105 transform transition-all duration-300 px-6 py-4"
-            >
-              Work with Me <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
-
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ 
-                height: showSocials ? "auto" : 0,
-                opacity: showSocials ? 1 : 0
-              }}
-              transition={{ duration: 0.3 }}
-              className="overflow-hidden"
-            >
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-4">
-                {socials.map((social) => (
-                  <motion.a
-                    key={social.name}
-                    href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`flex items-center gap-2 px-4 py-2 rounded-lg bg-cyber-accent/10 ${social.color} transition-colors duration-300`}
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    {social.icon}
-                    <span className="text-white">{social.name}</span>
-                  </motion.a>
-                ))}
-              </div>
-            </motion.div>
+            <div className="relative">
+              <Button
+                onClick={handleWorkWithMe}
+                className="bg-cyber-accent text-black hover:bg-cyber-accent/90 hover:scale-105 transform transition-all duration-300 px-6 py-4"
+              >
+                Work with Me <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+              {showEmoji && (
+                <motion.div
+                  initial={{ scale: 0 }}
+                  animate={{ scale: [1, 1.5, 0] }}
+                  transition={{ duration: 0.5 }}
+                  className="absolute"
+                  style={{ 
+                    left: emojiPosition.x, 
+                    top: emojiPosition.y,
+                    pointerEvents: 'none'
+                  }}
+                >
+                  🎉
+                </motion.div>
+              )}
+            </div>
           </motion.div>
         </motion.div>
       </div>
