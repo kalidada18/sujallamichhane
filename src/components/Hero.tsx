@@ -98,43 +98,7 @@ export const Hero = () => {
             </h2>
           </motion.div>
 
-          <motion.div 
-            className="mt-20"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.6 }}
-          >
-            <motion.h3 
-              className="text-3xl md:text-4xl font-bold text-cyber-accent mb-8"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ 
-                duration: 0.5,
-                type: "spring",
-                stiffness: 100
-              }}
-            >
-              About Me
-            </motion.h3>
-            <motion.div 
-              className="space-y-6 text-xl md:text-2xl text-cyber-light/60 max-w-3xl mx-auto"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.6 }}
-            >
-              <p>
-                As a dedicated cybersecurity enthusiast, I specialize in ethical hacking and digital security. 
-                My expertise spans across penetration testing, network security, and vulnerability assessment, 
-                allowing me to provide comprehensive protection against evolving cyber threats.
-              </p>
-              <p>
-                With a strong foundation in Kali Linux and security tools, I bring a methodical approach to 
-                identifying and mitigating security risks while staying ahead of emerging threats in the digital landscape.
-              </p>
-            </motion.div>
-          </motion.div>
-          
-          <motion.div className="flex flex-col items-center justify-center gap-4 mt-12 mb-8">
+          <motion.div className="flex flex-col items-center justify-center gap-4">
             <div className="relative group">
               <div className="absolute -inset-1 bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue rounded-lg blur opacity-0 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
               <Button
@@ -159,6 +123,45 @@ export const Hero = () => {
                 </motion.div>
               )}
             </div>
+          </motion.div>
+
+          <motion.div 
+            className="mt-12"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4, duration: 0.6 }}
+          >
+            <motion.h3 
+              className="text-3xl md:text-4xl font-bold text-white mb-8"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ 
+                duration: 0.5,
+                type: "spring",
+                stiffness: 100
+              }}
+            >
+              About Me
+            </motion.h3>
+            <motion.div 
+              className="space-y-6 text-xl md:text-2xl text-cyber-light/60 max-w-3xl mx-auto"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2, duration: 0.6 }}
+            >
+              <p className="leading-relaxed">
+                As a dedicated cybersecurity professional, I specialize in ethical hacking 
+                and digital security with a proven track record of success. My expertise 
+                encompasses comprehensive penetration testing, advanced network security, 
+                and thorough vulnerability assessment.
+              </p>
+              <p className="leading-relaxed">
+                Leveraging my strong foundation in Kali Linux and cutting-edge security tools, 
+                I excel at identifying and mitigating complex security risks. My methodical 
+                approach ensures robust protection against emerging threats in today's 
+                ever-evolving digital landscape.
+              </p>
+            </motion.div>
           </motion.div>
         </motion.div>
       </div>

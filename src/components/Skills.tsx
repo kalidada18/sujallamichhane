@@ -5,39 +5,39 @@ import { Activity, Shield, Search, Server, Bell } from "lucide-react";
 const skills = [
   {
     title: "Cybersecurity & Threat Analysis",
-    rating: 9,
+    rating: 10,
     icon: Shield,
-    description: "Conduct in-depth assessments, penetration testing, and vulnerability management",
+    description: "Expert-level security assessments, penetration testing, and vulnerability management",
   },
   {
     title: "OSINT & Digital Forensics",
-    rating: 9,
+    rating: 10,
     icon: Search,
-    description: "Advanced Open-Source Intelligence methodologies for investigations",
+    description: "Mastery in Open-Source Intelligence methodologies and digital investigations",
   },
   {
     title: "Network Security & Administration",
-    rating: 8,
+    rating: 9,
     icon: Activity,
-    description: "Design and implement secure networks with high availability",
+    description: "Advanced network security architecture and implementation",
   },
   {
     title: "Linux & Server Management",
-    rating: 8,
+    rating: 9,
     icon: Server,
-    description: "Deploy and secure Linux-based infrastructure for enterprises",
+    description: "Professional-grade Linux infrastructure deployment and security",
   },
   {
     title: "Security Monitoring Tools",
-    rating: 9,
+    rating: 10,
     icon: Bell,
-    description: "Expertise in Zabbix, Sophos, and Uptime Kuma",
+    description: "Expert proficiency in Zabbix, Sophos, and Uptime Kuma",
   },
 ];
 
 const getRatingColor = (rating: number) => {
-  if (rating >= 9) return "bg-gradient-to-r from-cyber-purple to-cyber-accent";
-  if (rating >= 8) return "bg-gradient-to-r from-cyber-blue to-cyber-purple";
+  if (rating === 10) return "bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue";
+  if (rating === 9) return "bg-gradient-to-r from-cyber-blue to-cyber-purple";
   return "bg-cyber-accent";
 };
 
