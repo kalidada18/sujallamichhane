@@ -104,24 +104,37 @@ export const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.6 }}
           >
-            <h3 className="text-2xl font-semibold text-cyber-accent mb-8">About Me</h3>
-            <div className="space-y-6 text-lg md:text-xl text-cyber-light/60 max-w-3xl mx-auto">
+            <motion.h3 
+              className="text-3xl md:text-4xl font-bold text-cyber-accent mb-8"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ 
+                duration: 0.5,
+                type: "spring",
+                stiffness: 100
+              }}
+            >
+              About Me
+            </motion.h3>
+            <motion.div 
+              className="space-y-6 text-xl md:text-2xl text-cyber-light/60 max-w-3xl mx-auto"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2, duration: 0.6 }}
+            >
               <p>
-                I am a passionate cybersecurity student with a deep-rooted commitment to protecting digital assets and securing information systems. 
-                With a strong foundation in networking, penetration testing, and digital forensics, I bring a comprehensive approach to cybersecurity challenges.
+                As a dedicated cybersecurity enthusiast, I specialize in ethical hacking and digital security. 
+                My expertise spans across penetration testing, network security, and vulnerability assessment, 
+                allowing me to provide comprehensive protection against evolving cyber threats.
               </p>
               <p>
-                My expertise lies in ethical hacking, threat analysis, and security operations. I excel at identifying vulnerabilities and implementing robust security measures 
-                to protect against evolving cyber threats. Throughout my journey, I've developed a keen eye for detail and a methodical approach to problem-solving.
+                With a strong foundation in Kali Linux and security tools, I bring a methodical approach to 
+                identifying and mitigating security risks while staying ahead of emerging threats in the digital landscape.
               </p>
-              <p>
-                Proficient in Kali Linux with extensive experience in setting up secure network infrastructures and conducting vulnerability assessments. My hands-on experience 
-                with various security tools and frameworks enables me to adapt quickly to new security challenges and stay ahead of emerging threats.
-              </p>
-            </div>
+            </motion.div>
           </motion.div>
           
-          <motion.div className="flex flex-col items-center justify-center gap-4 mt-16">
+          <motion.div className="flex flex-col items-center justify-center gap-4 mt-12 mb-8">
             <div className="relative group">
               <div className="absolute -inset-1 bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue rounded-lg blur opacity-0 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
               <Button
