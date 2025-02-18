@@ -27,8 +27,8 @@ export const Hero = () => {
           await new Promise(resolve => setTimeout(resolve, 100));
         }
         
-        // Wait before repeating
-        await new Promise(resolve => setTimeout(resolve, 3000));
+        // Wait for 30 seconds before repeating
+        await new Promise(resolve => setTimeout(resolve, 30000));
       }
     };
 
