@@ -69,10 +69,18 @@ export const Skills = () => {
                 <h3 className="text-xl font-semibold text-white">{skill.title}</h3>
               </div>
               <p className="text-cyber-light/60 mb-4">{skill.description}</p>
-              <div className="w-full bg-white/10 rounded-full h-2.5">
-                <div
-                  className={`h-full rounded-full ${getRatingColor(skill.rating)} transition-all duration-500`}
-                  style={{ width: `${skill.rating * 10}%` }}
+              <div className="w-full bg-white/10 rounded-full h-2.5 overflow-hidden">
+                <motion.div
+                  className={`h-full rounded-full ${getRatingColor(skill.rating)}`}
+                  initial={{ width: "0%" }}
+                  whileInView={{ width: `${skill.rating * 10}%` }}
+                  transition={{ 
+                    duration: 2,
+                    ease: "easeInOut",
+                    repeat: Infinity,
+                    repeatType: "reverse",
+                    repeatDelay: 1
+                  }}
                 />
               </div>
               <p className="text-right text-sm text-cyber-light/60 mt-2 font-mono">

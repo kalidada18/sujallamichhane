@@ -1,4 +1,3 @@
-
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Button } from "./ui/button";
@@ -150,23 +149,7 @@ export const Hero = () => {
               transition={{ delay: 0.2, duration: 0.6 }}
             >
               <p className="leading-relaxed">
-                Welcome to my digital domain. I am a dedicated cybersecurity professional with a passion for protecting digital assets and securing information systems. My journey in the field of cybersecurity has been driven by a deep fascination with understanding and defending against evolving cyber threats.
-              </p>
-              
-              <p className="leading-relaxed">
-                In the realm of ethical hacking, I specialize in conducting thorough penetration testing and vulnerability assessments. My expertise extends to implementing robust security measures across various platforms and networks. Through hands-on experience with cutting-edge security tools and methodologies, I've developed a comprehensive approach to identifying and mitigating potential security risks.
-              </p>
-              
-              <p className="leading-relaxed">
-                My proficiency in Kali Linux and various security frameworks allows me to adapt quickly to new challenges and stay ahead of emerging threats. I take pride in my ability to translate complex technical concepts into actionable security solutions, ensuring that systems remain protected against sophisticated cyber attacks.
-              </p>
-              
-              <p className="leading-relaxed">
-                Beyond technical skills, I bring a methodical and detail-oriented approach to every project. Whether it's conducting security audits, implementing defense strategies, or responding to incidents, I maintain a strong focus on delivering comprehensive solutions that address both immediate and long-term security needs.
-              </p>
-              
-              <p className="leading-relaxed">
-                I am constantly expanding my knowledge through continuous learning and staying updated with the latest developments in cybersecurity. My goal is to contribute to creating a more secure digital environment while helping organizations strengthen their security posture against evolving cyber threats.
+                I am a dedicated cybersecurity professional with a passion for protecting digital assets and securing information systems. Specializing in ethical hacking, penetration testing, and vulnerability assessments, I leverage my expertise in Kali Linux and advanced security frameworks to stay ahead of evolving cyber threats. My methodical approach ensures robust security implementations, risk mitigation, and effective incident response. With hands-on experience in cutting-edge security tools, I translate complex technical concepts into actionable solutions. Continuously learning and adapting, I strive to strengthen cybersecurity defenses and contribute to a safer digital landscape.
               </p>
             </motion.div>
           </motion.div>
