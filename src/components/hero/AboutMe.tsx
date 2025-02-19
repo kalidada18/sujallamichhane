@@ -15,7 +15,7 @@ export const AboutMe = () => {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.5, type: "spring", stiffness: 100 }}
       >
-        <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white animate-glow font-playfair tracking-wider">
+        <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white font-playfair tracking-wider">
           About Me
         </h3>
       </motion.div>
