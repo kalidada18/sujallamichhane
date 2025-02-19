@@ -1,69 +1,59 @@
-# Welcome to your Lovable project
 
-## Project info
+# Sujal Lamichhane - Cybersecurity Portfolio
 
-**URL**: https://lovable.dev/projects/590f737d-6b7d-4c2d-9f17-29a17c523aa6
+## About Me
 
-## How can I edit this code?
+I am Sujal Lamichhane, a dedicated Cybersecurity Professional with a strong focus on ethical hacking, network defense, and digital forensics. My expertise spans across various domains of cybersecurity, including penetration testing, threat management, and security operations.
 
-There are several ways of editing your application.
+Currently pursuing advanced certifications like CEH and OSCP, I am committed to staying at the forefront of cybersecurity practices and technologies. My diverse certification portfolio from industry leaders like Cisco, EC-Council, and Fortinet demonstrates my comprehensive understanding of cybersecurity principles and practices.
 
-**Use Lovable**
+## Project Overview
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/590f737d-6b7d-4c2d-9f17-29a17c523aa6) and start prompting.
+This portfolio website showcases my professional journey, skills, and achievements in the cybersecurity field. Built with modern web technologies, it features:
 
-Changes made via Lovable will be committed automatically to this repo.
+- Interactive UI with cybersecurity-themed design
+- Comprehensive showcase of certifications and achievements
+- Responsive design for optimal viewing across all devices
+- Professional animations and transitions
+- Real-time certification progress tracking
 
-**Use your preferred IDE**
+## Technical Stack
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with .
+This project is built with cutting-edge technologies:
 
 - Vite
 - TypeScript
 - React
 - shadcn-ui
 - Tailwind CSS
+- Framer Motion for animations
 
-## How can I deploy this project?
+## Getting Started
 
-Simply open [Lovable](https://lovable.dev/projects/590f737d-6b7d-4c2d-9f17-29a17c523aa6) and click on Share -> Publish.
+To run this project locally:
 
-## I want to use a custom domain - is that possible?
+```sh
+# Clone the repository
+git clone <repository-url>
 
-We don't support custom domains (yet). If you want to deploy your project under your own domain then we recommend using Netlify. Visit our docs for more details: [Custom domains](https://docs.lovable.dev/tips-tricks/custom-domain/)
+# Navigate to the project directory
+cd <project-directory>
+
+# Install dependencies
+npm install
+
+# Start the development server
+npm run dev
+```
+
+## Deployment
+
+The website is deployed and accessible at [your-deployment-url]. For custom domain deployment, refer to our documentation on [Custom domains](https://docs.lovable.dev/tips-tricks/custom-domain/).
+
+## Contact
+
+For professional inquiries or collaboration opportunities, feel free to reach out through my LinkedIn profile or professional email.
+
+---
+
+Built with ❤️ using [Lovable](https://lovable.dev)

@@ -7,13 +7,13 @@ const inProgressCerts = [
   {
     title: "Certified Ethical Hacker (CEH)",
     issuer: "EC-Council",
-    expectedDate: "2024-06-15", // Example date
+    expectedDate: "2024-06-15",
     status: "in-progress"
   },
   {
     title: "Offensive Security Certified Professional (OSCP)",
     issuer: "Offensive Security",
-    expectedDate: "2024-08-30", // Example date
+    expectedDate: "2024-08-30",
     status: "in-progress"
   }
 ];
@@ -38,6 +38,20 @@ const certifications = [
     issuer: "Cisco",
     date: "2024",
     link: "https://www.credly.com/badges/c72a03fc-63f4-40f9-932b-fac4528e338a/linked_in_profile",
+    status: "completed"
+  },
+  {
+    title: "Network Defense",
+    issuer: "Cisco",
+    date: "2024",
+    link: "https://www.credly.com/badges/9474ea0c-6627-430c-b43e-8900ea565901/linked_in_profile",
+    status: "completed"
+  },
+  {
+    title: "Fortinet FortiGate 7.4 Operator",
+    issuer: "Fortinet",
+    date: "2024",
+    link: "https://www.credly.com/badges/044f674e-5897-486a-bca5-04bf264dd5d6/linked_in_profile",
     status: "completed"
   },
   {
@@ -98,14 +112,10 @@ const Timer = ({ targetDate }: { targetDate: string }) => {
     const calculateTimeLeft = () => {
       const difference = new Date(targetDate).getTime() - new Date().getTime();
       
-      if (difference <= 0) {
-        return "Time to complete!";
-      }
-
       const days = Math.floor(difference / (1000 * 60 * 60 * 24));
       const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
       
-      return `${days}d ${hours}h remaining`;
+      return `${days}d ${hours}h`;
     };
 
     const timer = setInterval(() => {
