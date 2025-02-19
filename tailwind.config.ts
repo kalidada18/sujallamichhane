@@ -1,4 +1,3 @@
-
 import type { Config } from "tailwindcss";
 
 export default {
@@ -68,6 +67,7 @@ export default {
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],
         mono: ["Roboto Mono", "monospace"],
+        playfair: ["Playfair Display", "serif"],
       },
       boxShadow: {
         neon: "0 0 5px theme('colors.cyber.accent'), 0 0 20px theme('colors.cyber.accent')",
