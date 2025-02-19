@@ -1,25 +1,41 @@
 
 import { motion } from "framer-motion";
-import { Award, ExternalLink } from "lucide-react";
+import { Award, ExternalLink, Clock } from "lucide-react";
+import { useState, useEffect } from "react";
+
+const inProgressCerts = [
+  {
+    title: "Certified Ethical Hacker (CEH)",
+    issuer: "EC-Council",
+    expectedDate: "2024-06-15", // Example date
+    status: "in-progress"
+  },
+  {
+    title: "Offensive Security Certified Professional (OSCP)",
+    issuer: "Offensive Security",
+    expectedDate: "2024-08-30", // Example date
+    status: "in-progress"
+  }
+];
 
 const certifications = [
   {
     title: "Junior Cybersecurity Analyst Career Path",
-    issuer: "IBM",
+    issuer: "Cisco",
     date: "2024",
     link: "https://www.credly.com/badges/a12232cc-d265-4028-b230-07b8a08b62b0/linked_in_profile",
     status: "completed"
   },
   {
     title: "Cyber Threat Management",
-    issuer: "IBM",
+    issuer: "Cisco",
     date: "2024",
     link: "https://www.credly.com/badges/4acab3a6-4433-4be3-af45-356bb0742905/linked_in_profile",
     status: "completed"
   },
   {
     title: "Ethical Hacker",
-    issuer: "IBM",
+    issuer: "Cisco",
     date: "2024",
     link: "https://www.credly.com/badges/c72a03fc-63f4-40f9-932b-fac4528e338a/linked_in_profile",
     status: "completed"
@@ -75,6 +91,40 @@ const certifications = [
   }
 ];
 
+const Timer = ({ targetDate }: { targetDate: string }) => {
+  const [timeLeft, setTimeLeft] = useState("");
+
+  useEffect(() => {
+    const calculateTimeLeft = () => {
+      const difference = new Date(targetDate).getTime() - new Date().getTime();
+      
+      if (difference <= 0) {
+        return "Time to complete!";
+      }
+
+      const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      
+      return `${days}d ${hours}h remaining`;
+    };
+
+    const timer = setInterval(() => {
+      setTimeLeft(calculateTimeLeft());
+    }, 1000);
+
+    setTimeLeft(calculateTimeLeft());
+
+    return () => clearInterval(timer);
+  }, [targetDate]);
+
+  return (
+    <div className="flex items-center gap-2 text-cyber-accent">
+      <Clock className="h-4 w-4" />
+      <span className="text-sm">{timeLeft}</span>
+    </div>
+  );
+};
+
 export const Certifications = () => {
   return (
     <section className="py-20 bg-gradient-to-b from-[#0A1020] to-[#0c1428]">
@@ -89,34 +139,66 @@ export const Certifications = () => {
           <p className="text-cyber-light/60">Showcasing my commitment to cybersecurity excellence</p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl mx-auto">
-          {certifications.map((cert, index) => (
-            <motion.a
-              href={cert.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              key={cert.title}
-              className="glass-card p-6 rounded-lg group cursor-pointer relative overflow-hidden hover:scale-[1.02] transition-transform duration-300"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-            >
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue" />
-              <div className="flex items-start gap-4">
-                <Award className="h-8 w-8 text-cyber-accent group-hover:text-cyber-gold transition-colors duration-300 mt-1 flex-shrink-0" />
-                <div className="flex-1">
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-lg font-semibold text-white group-hover:text-cyber-accent transition-colors duration-300">
+        {/* In Progress Certifications */}
+        <div className="mb-12">
+          <h3 className="text-xl font-semibold text-cyber-accent mb-6 text-center">In Progress</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl mx-auto">
+            {inProgressCerts.map((cert, index) => (
+              <motion.div
+                key={cert.title}
+                className="glass-card p-6 rounded-lg relative overflow-hidden border-2 border-cyber-accent/30"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+              >
+                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue" />
+                <div className="flex items-start gap-4">
+                  <Award className="h-8 w-8 text-cyber-accent animate-pulse mt-1 flex-shrink-0" />
+                  <div className="flex-1">
+                    <h3 className="text-lg font-semibold text-white mb-2">
                       {cert.title}
                     </h3>
-                    <ExternalLink className="h-4 w-4 text-cyber-light/40 group-hover:text-cyber-accent transition-colors duration-300" />
+                    <p className="text-sm text-cyber-light/60 mb-3">{cert.issuer}</p>
+                    <Timer targetDate={cert.expectedDate} />
                   </div>
-                  <p className="text-sm text-cyber-light/60 mt-1">{cert.issuer}</p>
-                  <p className="text-cyber-light/40 text-sm mt-2">{cert.date}</p>
                 </div>
-              </div>
-            </motion.a>
-          ))}
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        {/* Completed Certifications */}
+        <div>
+          <h3 className="text-xl font-semibold text-white mb-6 text-center">Completed</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl mx-auto">
+            {certifications.map((cert, index) => (
+              <motion.a
+                href={cert.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                key={cert.title}
+                className="glass-card p-6 rounded-lg group cursor-pointer relative overflow-hidden hover:scale-[1.02] transition-transform duration-300"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+              >
+                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue" />
+                <div className="flex items-start gap-4">
+                  <Award className="h-8 w-8 text-cyber-accent group-hover:text-cyber-gold transition-colors duration-300 mt-1 flex-shrink-0" />
+                  <div className="flex-1">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-lg font-semibold text-white group-hover:text-cyber-accent transition-colors duration-300">
+                        {cert.title}
+                      </h3>
+                      <ExternalLink className="h-4 w-4 text-cyber-light/40 group-hover:text-cyber-accent transition-colors duration-300" />
+                    </div>
+                    <p className="text-sm text-cyber-light/60 mt-1">{cert.issuer}</p>
+                    <p className="text-cyber-light/40 text-sm mt-2">{cert.date}</p>
+                  </div>
+                </div>
+              </motion.a>
+            ))}
+          </div>
         </div>
       </div>
     </section>
