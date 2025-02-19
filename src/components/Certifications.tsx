@@ -146,20 +146,40 @@ export const Certifications = () => {
             {inProgressCerts.map((cert, index) => (
               <motion.div
                 key={cert.title}
-                className="glass-card p-6 rounded-lg relative overflow-hidden border-2 border-cyber-accent/30"
+                className="relative"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
               >
-                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue" />
-                <div className="flex items-start gap-4">
-                  <Award className="h-8 w-8 text-cyber-accent animate-pulse mt-1 flex-shrink-0" />
-                  <div className="flex-1">
-                    <h3 className="text-lg font-semibold text-white mb-2">
-                      {cert.title}
-                    </h3>
-                    <p className="text-sm text-cyber-light/60 mb-3">{cert.issuer}</p>
-                    <Timer targetDate={cert.expectedDate} />
+                <div className="absolute left-0 top-0 bottom-0 w-1 bg-cyber-accent/20" />
+                <div className="glass-card p-6 ml-6 rounded-lg relative overflow-hidden border-2 border-cyber-accent/30">
+                  <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue" />
+                  <div className="flex items-start gap-4">
+                    <div className="bg-cyber-accent/10 p-3 rounded-full">
+                      <Award className="h-6 w-6 text-cyber-accent animate-pulse" />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="text-xl font-semibold text-white mb-2">{cert.title}</h3>
+                      <p className="text-cyber-light/80 mb-2">{cert.issuer}</p>
+                      <Timer targetDate={cert.expectedDate} />
+                      <div className="mt-4 flex items-center text-cyber-gold">
+                        <motion.div
+                          animate={{
+                            y: [0, -5, 0],
+                            rotateY: [0, 180, 360]
+                          }}
+                          transition={{
+                            duration: 2,
+                            repeat: Infinity,
+                            ease: "easeInOut"
+                          }}
+                          className="mr-2"
+                        >
+                          <Clock className="h-4 w-4" />
+                        </motion.div>
+                        <span className="text-sm">In Progress</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </motion.div>
