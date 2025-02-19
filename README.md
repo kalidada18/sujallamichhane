@@ -32,23 +32,49 @@ This project is built with cutting-edge technologies:
 
 To run this project locally:
 
-```sh
-# Clone the repository
+1. Clone the repository:
+```bash
 git clone <repository-url>
-
-# Navigate to the project directory
 cd <project-directory>
+```
 
-# Install dependencies
+2. Install dependencies:
+```bash
 npm install
+```
 
-# Start the development server
+3. Start the development server:
+```bash
 npm run dev
 ```
 
+The application will be available at `http://localhost:8080`
+
 ## Deployment
 
-The website is deployed and accessible at [your-deployment-url]. For custom domain deployment, refer to our documentation on [Custom domains](https://docs.lovable.dev/tips-tricks/custom-domain/).
+### Deploy to Cloudflare Pages
+
+1. Push your code to GitHub repository
+
+2. Set up Cloudflare Pages:
+   - Log in to Cloudflare dashboard
+   - Go to Pages > Create a project
+   - Connect your GitHub repository
+   - Configure build settings:
+     - Framework preset: Vite
+     - Build command: `npm run build`
+     - Build output directory: `dist`
+     - Node.js version: 18.x or higher
+
+3. Deploy:
+   - Click "Save and Deploy"
+   - Cloudflare will automatically build and deploy your site
+   - Your site will be available at `<project-name>.pages.dev`
+
+### Important Deployment Notes:
+- Ensure you're using `package-lock.json` (npm) instead of `bun.lockb`
+- Remove `bun.lockb` if it exists in your repository
+- Commit and push all changes before deploying
 
 ## Contact
 
