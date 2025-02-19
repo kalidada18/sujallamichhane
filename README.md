@@ -62,7 +62,7 @@ The application will be available at `http://localhost:8080`
    - Connect your GitHub repository
    - Configure build settings:
      - Framework preset: Vite
-     - Build command: `npm run build`
+     - Build command: `bun install --no-frozen-lockfile && bun run build`
      - Build output directory: `dist`
      - Node.js version: 18.x or higher
 
@@ -80,6 +80,4 @@ The application will be available at `http://localhost:8080`
 
 For professional inquiries or collaboration opportunities, feel free to reach out through my LinkedIn profile or professional email.
 
----
 
-Built with ❤️ using [Lovable](https://lovable.dev)
