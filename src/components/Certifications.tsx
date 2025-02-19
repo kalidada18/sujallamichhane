@@ -1,21 +1,77 @@
 
 import { motion } from "framer-motion";
-import { Award, Timer } from "lucide-react";
+import { Award, ExternalLink } from "lucide-react";
 
 const certifications = [
   {
-    title: "CEH (Certified Ethical Hacker)",
-    issuer: "EC-Council",
-    date: "In Progress",
-    link: "#",
-    status: "progress"
+    title: "Junior Cybersecurity Analyst Career Path",
+    issuer: "IBM",
+    date: "2024",
+    link: "https://www.credly.com/badges/a12232cc-d265-4028-b230-07b8a08b62b0/linked_in_profile",
+    status: "completed"
   },
   {
-    title: "OSCP (Offensive Security Certified Professional)",
-    issuer: "Offensive Security",
-    date: "In Progress",
-    link: "#",
-    status: "progress"
+    title: "Cyber Threat Management",
+    issuer: "IBM",
+    date: "2024",
+    link: "https://www.credly.com/badges/4acab3a6-4433-4be3-af45-356bb0742905/linked_in_profile",
+    status: "completed"
+  },
+  {
+    title: "Ethical Hacker",
+    issuer: "IBM",
+    date: "2024",
+    link: "https://www.credly.com/badges/c72a03fc-63f4-40f9-932b-fac4528e338a/linked_in_profile",
+    status: "completed"
+  },
+  {
+    title: "Fortinet Certified Associate Cybersecurity",
+    issuer: "Fortinet",
+    date: "2024",
+    link: "https://www.credly.com/badges/9bc1df77-e415-4dc3-8db8-8210a0437633/linked_in_profile",
+    status: "completed"
+  },
+  {
+    title: "Digital Forensics Essentials (DFE)",
+    issuer: "EC-Council",
+    date: "2024",
+    link: "https://codered.eccouncil.org/certificate/30e057d6-8b86-4bc7-9d41-c114b1b19988?logged=false",
+    status: "completed"
+  },
+  {
+    title: "Network Defense Essentials (NDE)",
+    issuer: "EC-Council",
+    date: "2024",
+    link: "https://codered.eccouncil.org/certificate/00f76bdc-b630-42c7-b3d2-34f91b3e17e9?logged=false",
+    status: "completed"
+  },
+  {
+    title: "Ethical Hacking Essentials (EHE)",
+    issuer: "EC-Council",
+    date: "2024",
+    link: "https://codered.eccouncil.org/certificate/8c3c96d3-de68-416c-a049-4108b2755c02?logged=false",
+    status: "completed"
+  },
+  {
+    title: "Maltego for Cybercrime Investigations",
+    issuer: "Maltego",
+    date: "2024",
+    link: "https://mycourse.app/WkHvqGrW1LM5kxUM9",
+    status: "completed"
+  },
+  {
+    title: "Android Bug Bounty Hunting: Hunt Like a Rat",
+    issuer: "EC-Council",
+    date: "2024",
+    link: "https://codered.eccouncil.org/certificate/9f551a8f-a8ca-4926-ae7e-0baaa556be5d?logged=true",
+    status: "completed"
+  },
+  {
+    title: "Cybersecurity for Businesses",
+    issuer: "EC-Council",
+    date: "2024",
+    link: "https://codered.eccouncil.org/certificate/578e8617-694a-48ef-ba24-50f38f2c6b62?logged=true",
+    status: "completed"
   }
 ];
 
@@ -29,45 +85,37 @@ export const Certifications = () => {
           transition={{ duration: 0.8 }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl font-bold text-white mb-4">Certification Journey</h2>
-          <p className="text-cyber-light/60">Currently pursuing advanced certifications in cybersecurity</p>
+          <h2 className="text-3xl font-bold text-white mb-4">Certifications & Achievements</h2>
+          <p className="text-cyber-light/60">Showcasing my commitment to cybersecurity excellence</p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-1 gap-6 max-w-2xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl mx-auto">
           {certifications.map((cert, index) => (
-            <motion.div
+            <motion.a
+              href={cert.link}
+              target="_blank"
+              rel="noopener noreferrer"
               key={cert.title}
-              className="glass-card p-6 rounded-lg group cursor-pointer relative overflow-hidden"
+              className="glass-card p-6 rounded-lg group cursor-pointer relative overflow-hidden hover:scale-[1.02] transition-transform duration-300"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              whileHover={{ scale: 1.02 }}
             >
               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue" />
-              <div className="flex items-center gap-4 mb-4">
-                <Award className="h-8 w-8 text-cyber-accent group-hover:text-cyber-gold transition-colors duration-300" />
+              <div className="flex items-start gap-4">
+                <Award className="h-8 w-8 text-cyber-accent group-hover:text-cyber-gold transition-colors duration-300 mt-1 flex-shrink-0" />
                 <div className="flex-1">
-                  <h3 className="text-xl font-semibold text-white group-hover:text-cyber-accent transition-colors duration-300">
-                    {cert.title}
-                  </h3>
-                  <p className="text-sm text-cyber-light/60">{cert.issuer}</p>
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-lg font-semibold text-white group-hover:text-cyber-accent transition-colors duration-300">
+                      {cert.title}
+                    </h3>
+                    <ExternalLink className="h-4 w-4 text-cyber-light/40 group-hover:text-cyber-accent transition-colors duration-300" />
+                  </div>
+                  <p className="text-sm text-cyber-light/60 mt-1">{cert.issuer}</p>
+                  <p className="text-cyber-light/40 text-sm mt-2">{cert.date}</p>
                 </div>
-                <motion.div
-                  animate={{
-                    y: [0, -5, 0],
-                    rotateY: [0, 180, 360]
-                  }}
-                  transition={{
-                    duration: 2,
-                    repeat: Infinity,
-                    ease: "easeInOut"
-                  }}
-                >
-                  <Timer className="h-5 w-5 text-cyber-gold" />
-                </motion.div>
               </div>
-              <p className="text-cyber-light/60 text-right text-sm">{cert.date}</p>
-            </motion.div>
+            </motion.a>
           ))}
         </div>
       </div>
