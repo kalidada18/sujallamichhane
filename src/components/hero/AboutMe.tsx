@@ -15,7 +15,7 @@ export const AboutMe = () => {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.5, type: "spring", stiffness: 100 }}
       >
-        About Me
+        Hi, I am Sujal
       </motion.h3>
       <motion.div 
         className="relative max-w-3xl mx-auto rounded-xl overflow-hidden"

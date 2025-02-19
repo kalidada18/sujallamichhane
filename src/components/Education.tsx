@@ -1,6 +1,6 @@
 
 import { motion } from "framer-motion";
-import { GraduationCap, Calendar, Timer } from "lucide-react";
+import { GraduationCap, Calendar, Clock } from "lucide-react";
 
 const education = [
   {
@@ -82,17 +82,16 @@ export const Education = () => {
                         <div className="flex items-center text-cyber-gold">
                           <motion.div
                             animate={{
-                              y: [0, -5, 0],
-                              rotateY: [0, 180, 360]
+                              rotateZ: [0, 360]
                             }}
                             transition={{
                               duration: 2,
                               repeat: Infinity,
-                              ease: "easeInOut"
+                              ease: "linear"
                             }}
                             className="mr-2"
                           >
-                            <Timer className="h-4 w-4" />
+                            <Clock className="h-4 w-4" />
                           </motion.div>
                           <span className="text-sm">In Progress</span>
                         </div>
