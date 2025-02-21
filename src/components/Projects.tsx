@@ -21,6 +21,12 @@ const projects = [
     description: "A DNS spoofing tool implemented in Python that demonstrates DNS security vulnerabilities. This tool is designed for educational purposes and security testing in controlled environments.",
     github: "https://github.com/sujallamichhane18/dns-spoofing-tool",
     techStack: ["Python", "DNS Security", "Network Analysis"]
+  },
+  {
+    title: "Disk Filler - System Resource Exploiter",
+    description: "A sophisticated Java-based program demonstrating system resource exploitation techniques. This educational tool illustrates how malicious software can impact system storage and performance, highlighting the importance of system security measures.",
+    github: "https://github.com/sujallamichhane18/DiskFiller-malicious-java-program",
+    techStack: ["Java", "System Security", "Malware Analysis", "Resource Management"]
   }
 ];
 
@@ -42,15 +48,16 @@ export const Projects = () => {
           Projects & Tools
         </motion.h2>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
           {projects.map((project, index) => (
             <motion.div
               key={index}
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.2 * (index + 1) }}
+              whileHover={{ y: -5 }}
             >
-              <Card className="glass-card group hover:transform hover:scale-105 transition-all duration-300 bg-cyber-dark/50">
+              <Card className="glass-card group hover:transform hover:scale-105 transition-all duration-300 bg-cyber-dark/50 border border-cyber-accent/20 h-full">
                 <CardHeader>
                   <CardTitle className="text-xl sm:text-2xl text-white group-hover:text-cyber-accent transition-colors">
                     {project.title}
@@ -64,7 +71,7 @@ export const Projects = () => {
                     {project.techStack.map((tech, techIndex) => (
                       <span
                         key={techIndex}
-                        className="px-3 py-1 rounded-full text-xs bg-cyber-accent/20 text-cyber-accent"
+                        className="px-3 py-1 rounded-full text-xs bg-cyber-accent/20 text-cyber-accent hover:bg-cyber-accent/30 transition-colors"
                       >
                         {tech}
                       </span>
@@ -74,9 +81,9 @@ export const Projects = () => {
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-white hover:text-cyber-accent transition-colors"
+                    className="inline-flex items-center gap-2 text-white hover:text-cyber-accent transition-colors group"
                   >
-                    <Github size={20} />
+                    <Github className="group-hover:rotate-12 transition-transform" size={20} />
                     <span>View on GitHub</span>
                   </a>
                 </CardContent>
