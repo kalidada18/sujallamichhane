@@ -34,7 +34,7 @@ export const AboutMe = () => {
         {/* Content */}
         <div className="relative z-10 p-6 sm:p-8">
           <p className="text-sm sm:text-base md:text-lg font-sans text-cyber-light/90 leading-relaxed">
-            A dedicated cybersecurity professional with a passion for protecting digital assets and securing information systems. Specializing in ethical hacking, penetration testing, and vulnerability assessments, I leverage my expertise in Kali Linux and advanced security frameworks to stay ahead of evolving cyber threats. My methodical approach ensures robust security implementations, risk mitigation, and effective incident response. With hands-on experience in cutting-edge security tools, I translate complex technical concepts into actionable solutions. Continuously learning and adapting, I strive to strengthen cybersecurity defenses and contribute to a safer digital landscape.
+            Hi, I'm Sujal, and I'm absolutely passionate about ethical hacking and cybersecurity. With a solid background in digital forensics, incident response, and network security, I thrive on the challenge of protecting digital spaces. My journey has taken me through exciting areas like malware traffic analysis and testing network vulnerabilities, and I'm constantly pushing myself to learn and grow. My ambition is to make a lasting impact on Nepal's cybersecurity industry through hands on projects, expanding my expertise, and empowering others to stay safe in the digital world. I'm just getting started, and the best is yet to come.
           </p>
         </div>
       </motion.div>

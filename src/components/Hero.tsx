@@ -27,7 +27,7 @@ export const Hero = () => {
             transition={{ delay: 0.3, duration: 0.6 }}
           >
             <h2 className="text-xl sm:text-2xl md:text-5xl font-bold text-cyber-accent">
-              Ethical Hacker & Cybersecurity Expert
+              Ethical Hacker & Cyber Security Enthusiast
             </h2>
             <motion.div 
               className="relative max-w-2xl mx-auto"
