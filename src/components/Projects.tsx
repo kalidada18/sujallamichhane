@@ -52,8 +52,8 @@ export const Projects = () => {
           {projects.map((project, index) => (
             <motion.div
               key={index}
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 * (index + 1) }}
               whileHover={{ y: -5 }}
             >
