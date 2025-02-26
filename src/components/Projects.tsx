@@ -11,6 +11,12 @@ import {
 
 const projects = [
   {
+    title: "Secta Browser Extension",
+    description: "A comprehensive security browser extension featuring phishing protection, HTTPS enforcement, IP analysis, and real-time security alerts. Built to enhance user security while browsing the internet.",
+    github: "https://github.com/sujallamichhane18/Secta-Browerextension",
+    techStack: ["JavaScript", "Browser Security", "Network Security", "Real-time Monitoring"]
+  },
+  {
     title: "DOS Attack Tool",
     description: "A powerful DOS (Denial of Service) attack simulation tool developed in Python. This tool demonstrates various DOS attack vectors and can be used for security testing and educational purposes.",
     github: "https://github.com/sujallamichhane18/dos-attack",
@@ -24,7 +30,7 @@ const projects = [
   },
   {
     title: "Disk Filler - System Resource Exploiter",
-    description: "A sophisticated Java-based program demonstrating system resource exploitation techniques. This educational tool illustrates how malicious software can impact system storage and performance, highlighting the importance of system security measures.",
+    description: "A sophisticated Java-based program demonstrating system resource exploitation techniques. This educational tool illustrates how malicious software can impact system storage and performance.",
     github: "https://github.com/sujallamichhane18/DiskFiller-malicious-java-program",
     techStack: ["Java", "System Security", "Malware Analysis", "Resource Management"]
   }

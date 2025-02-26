@@ -2,40 +2,50 @@
 import { motion } from "framer-motion";
 import { 
   Network, Bug, Database, Shield, Cpu, 
-  Wifi, Lock, Bot, Terminal, Binary, Webhook
+  Wifi, Lock, Bot, Terminal, Binary, Webhook, Globe
 } from "lucide-react";
 
 const tools = [
   {
-    category: "Network Analysis",
-    items: ["Wireshark", "Ethercap", "Nmap", "Tcpdump", "Hping3"],
-    icon: Network,
-  },
-  {
     category: "Web Security",
-    items: ["Burp Suite", "SQLMap", "Maltego", "Netcat"],
+    items: ["Burp Suite Pro", "OWASP ZAP", "Nikto", "SQLMap", "Acunetix"],
     icon: Bug,
   },
   {
+    category: "Network Analysis",
+    items: ["Wireshark", "Nmap", "Metasploit", "Hping3", "NetworkMiner"],
+    icon: Network,
+  },
+  {
+    category: "Malware Analysis",
+    items: ["IDA Pro", "Ghidra", "x64dbg", "Process Monitor", "VirusTotal API"],
+    icon: Binary,
+  },
+  {
     category: "Password & Access",
-    items: ["Hydra", "John the Ripper", "Crunch", "Create Backdoor"],
+    items: ["Hashcat", "John the Ripper", "Hydra", "CeWL", "Custom Scripts"],
     icon: Lock,
   },
   {
     category: "Wireless Security",
-    items: ["Wifite", "Aircrack", "Mobile Development Kit"],
+    items: ["Aircrack-ng", "Kismet", "Wifite", "WiFi Pineapple", "Airgeddon"],
     icon: Wifi,
   },
   {
     category: "Infrastructure",
-    items: ["Honeypot", "PRTG Monitoring", "Metasploit"],
+    items: ["Docker Security", "Kubernetes Security", "AWS Security Hub", "Azure Sentinel"],
     icon: Shield,
   },
   {
-    category: "Advanced Tools",
-    items: ["AI for Hacking", "Custom Security Scripts"],
-    icon: Binary,
+    category: "Web Proxies",
+    items: ["Burp Collaborator", "ModSecurity", "Charles Proxy", "Fiddler"],
+    icon: Globe,
   },
+  {
+    category: "Automation",
+    items: ["Custom Security Scripts", "AI-Enhanced Tools", "Automated Scanners"],
+    icon: Bot,
+  }
 ];
 
 export const Tools = () => {
@@ -49,17 +59,17 @@ export const Tools = () => {
           className="text-center mb-12"
         >
           <h2 className="text-3xl font-bold text-white mb-4">Security Tools & Arsenal</h2>
-          <p className="text-cyber-light/60">Professional security tools and technologies</p>
+          <p className="text-cyber-light/60 text-lg">Advanced security tools and technologies for comprehensive protection</p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {tools.map((category, index) => (
             <motion.div
               key={category.category}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="glass-card p-6 rounded-lg"
+              className="glass-card p-6 rounded-lg hover:bg-cyber-accent/5 transition-all duration-300"
             >
               <div className="flex items-center gap-4 mb-4">
                 <category.icon className="h-8 w-8 text-cyber-accent" />
@@ -68,7 +78,7 @@ export const Tools = () => {
               <ul className="space-y-2">
                 {category.items.map((tool) => (
                   <li key={tool} className="text-cyber-light/60 flex items-center gap-2">
-                    <span className="w-2 h-2 bg-cyber-accent rounded-full" />
+                    <span className="w-1.5 h-1.5 bg-cyber-accent rounded-full" />
                     {tool}
                   </li>
                 ))}
