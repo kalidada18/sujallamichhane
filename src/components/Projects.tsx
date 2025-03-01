@@ -1,6 +1,6 @@
 
 import { motion } from "framer-motion";
-import { Github } from "lucide-react";
+import { Github, Shield, Link } from "lucide-react";
 import {
   Card,
   CardContent,
@@ -15,6 +15,12 @@ const projects = [
     description: "A comprehensive security browser extension featuring phishing protection, HTTPS enforcement, IP analysis, and real-time security alerts. Built to enhance user security while browsing the internet.",
     github: "https://github.com/sujallamichhane18/Secta-Browerextension",
     techStack: ["JavaScript", "Browser Security", "Network Security", "Real-time Monitoring"]
+  },
+  {
+    title: "Ransomware Simulation",
+    description: "An educational tool that simulates ransomware behavior to demonstrate encryption techniques and security vulnerabilities. Designed for cybersecurity training and awareness in controlled environments.",
+    github: "https://github.com/sujallamichhane18/Ransomware-Simulation",
+    techStack: ["Python", "Cryptography", "System Security", "Education"]
   },
   {
     title: "DOS Attack Tool",
@@ -38,37 +44,48 @@ const projects = [
 
 export const Projects = () => {
   return (
-    <section className="py-16 sm:py-20">
+    <section className="py-16 sm:py-20 bg-gradient-to-b from-[#080810] to-[#0A1020]">
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.5 }}
         className="container mx-auto px-4"
       >
-        <motion.h2 
+        <motion.div
           initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.2 }}
-          className="text-3xl sm:text-4xl font-bold text-white font-playfair text-center mb-12"
+          whileInView={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.5 }}
+          className="text-center max-w-3xl mx-auto mb-12"
         >
-          Projects & Tools
-        </motion.h2>
+          <h2 className="text-3xl sm:text-4xl font-bold text-white font-playfair mb-4">
+            Security Projects
+          </h2>
+          <p className="text-cyber-light/70 text-lg">
+            Practical applications of cybersecurity principles showcasing my expertise and technical capabilities
+          </p>
+        </motion.div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
           {projects.map((project, index) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 * (index + 1) }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1 * (index + 1) }}
               whileHover={{ y: -5 }}
             >
-              <Card className="glass-card group hover:transform hover:scale-105 transition-all duration-300 bg-cyber-dark/50 border border-cyber-accent/20 h-full">
+              <Card className="glass-card group transition-all duration-300 bg-cyber-dark/50 border border-cyber-accent/20 h-full hover:border-cyber-accent/40 hover:bg-cyber-dark/70">
                 <CardHeader>
+                  <div className="flex items-center justify-between mb-2">
+                    <Shield className="h-6 w-6 text-cyber-accent/80 group-hover:text-cyber-accent" />
+                    <span className="px-2 py-1 bg-cyber-accent/10 text-cyber-accent text-xs rounded-full">
+                      Security Tool
+                    </span>
+                  </div>
                   <CardTitle className="text-xl sm:text-2xl text-white group-hover:text-cyber-accent transition-colors">
                     {project.title}
                   </CardTitle>
-                  <CardDescription className="text-cyber-light/70">
+                  <CardDescription className="text-cyber-light/70 group-hover:text-cyber-light/90">
                     {project.description}
                   </CardDescription>
                 </CardHeader>
