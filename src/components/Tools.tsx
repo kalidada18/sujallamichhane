@@ -2,49 +2,49 @@
 import { motion } from "framer-motion";
 import { 
   Network, Bug, Database, Shield, Cpu, 
-  Wifi, Lock, Bot, Terminal, Binary, Webhook, Globe, FileSearch, Scan
+  Wifi, Lock, Bot, Terminal, Binary, Webhook, Globe
 } from "lucide-react";
 
 const tools = [
   {
-    category: "Reconnaissance",
-    items: ["Nmap", "Recon-ng", "theHarvester", "Maltego", "SpiderFoot"],
-    icon: Scan,
-  },
-  {
-    category: "Web Application Analysis",
-    items: ["Burp Suite", "OWASP ZAP", "Nikto", "Sqlmap", "WPScan"],
+    category: "Web Security",
+    items: ["Burp Suite Pro", "OWASP ZAP", "Nikto", "SQLMap", "Acunetix"],
     icon: Bug,
   },
   {
     category: "Network Analysis",
-    items: ["Wireshark", "tcpdump", "Netcat", "Snort", "Ettercap"],
+    items: ["Wireshark", "Nmap", "Metasploit", "Hping3", "NetworkMiner"],
     icon: Network,
   },
   {
-    category: "Exploitation Tools",
-    items: ["Metasploit", "Searchsploit", "BeEF", "Social Engineering Toolkit", "Aircrack-ng"],
-    icon: Shield,
+    category: "Malware Analysis",
+    items: ["IDA Pro", "Ghidra", "x64dbg", "Process Monitor", "VirusTotal API"],
+    icon: Binary,
   },
   {
-    category: "Password Attacks",
-    items: ["Hydra", "John the Ripper", "Hashcat", "CeWL", "Crunch"],
+    category: "Password & Access",
+    items: ["Hashcat", "John the Ripper", "Hydra", "CeWL", "Custom Scripts"],
     icon: Lock,
   },
   {
-    category: "Wireless Analysis",
-    items: ["Aircrack-ng", "Kismet", "Wifite", "WiFi Pineapple", "Reaver"],
+    category: "Wireless Security",
+    items: ["Aircrack-ng", "Kismet", "Wifite", "WiFi Pineapple", "Airgeddon"],
     icon: Wifi,
   },
   {
-    category: "Forensics & Reverse Engineering",
-    items: ["Autopsy", "Foremost", "Binwalk", "Ghidra", "Volatility"],
-    icon: FileSearch,
+    category: "Infrastructure",
+    items: ["Docker Security", "Kubernetes Security", "AWS Security Hub", "Azure Sentinel"],
+    icon: Shield,
   },
   {
-    category: "Reporting Tools",
-    items: ["Dradis", "Faraday", "MagicTree", "Cutycapt", "OWASP ZAP Report"],
-    icon: Terminal,
+    category: "Web Proxies",
+    items: ["Burp Collaborator", "ModSecurity", "Charles Proxy", "Fiddler"],
+    icon: Globe,
+  },
+  {
+    category: "Automation",
+    items: ["Custom Security Scripts", "AI-Enhanced Tools", "Automated Scanners"],
+    icon: Bot,
   }
 ];
 
@@ -58,8 +58,8 @@ export const Tools = () => {
           transition={{ duration: 0.8 }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl font-bold text-white mb-4">Kali Linux Tools & Arsenal</h2>
-          <p className="text-cyber-light/60 text-lg">Comprehensive suite of pre-installed Kali Linux security tools for penetration testing</p>
+          <h2 className="text-3xl font-bold text-white mb-4">Security Tools & Arsenal</h2>
+          <p className="text-cyber-light/60 text-lg">Advanced security tools and technologies for comprehensive protection</p>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
