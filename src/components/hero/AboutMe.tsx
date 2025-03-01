@@ -23,18 +23,16 @@ export const AboutMe = () => {
         className="relative max-w-3xl mx-auto rounded-xl overflow-hidden"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2, duration: 0.6 }}
+        transition={{ delay: 0.2, duration: 0.5 }}
       >
-        {/* Gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-cyber-purple/10 via-cyber-accent/10 to-cyber-blue/10 backdrop-blur-xl rounded-xl" />
-        
-        {/* Border gradient */}
-        <div className="absolute inset-0 rounded-xl border border-white/10 bg-gradient-to-r from-cyber-purple/20 via-cyber-accent/20 to-cyber-blue/20 opacity-50" />
+        {/* Optimized background elements */}
+        <div className="absolute inset-0 bg-gradient-to-r from-cyber-purple/10 via-cyber-accent/10 to-cyber-blue/10 backdrop-blur-md rounded-xl" />
+        <div className="absolute inset-0 rounded-xl border border-white/10 bg-gradient-to-r from-cyber-purple/20 via-cyber-accent/20 to-cyber-blue/20 opacity-60" />
         
         {/* Content */}
         <div className="relative z-10 p-6 sm:p-8">
           <p className="text-sm sm:text-base md:text-lg font-sans text-cyber-light/90 leading-relaxed">
-            Driven by a profound interest in safeguarding digital ecosystems, I'm Sujal Lamichhane, a dedicated cybersecurity professional with expertise in ethical hacking and digital forensics. Throughout my career, I've developed a comprehensive skill set in incident response, network security, and vulnerability assessment. My work focuses on proactively identifying security weaknesses through methodical analysis of malware traffic patterns and rigorous penetration testing protocols. As I continue to expand my knowledge in this rapidly evolving field, I remain committed to elevating Nepal's cybersecurity standards through practical implementations and sharing critical insights with the wider community. My professional journey is guided by the belief that robust security measures are essential foundations for technological advancement.
+            As a dedicated cybersecurity professional, I specialize in ethical hacking and digital forensics, driven by my commitment to protect digital ecosystems. My expertise includes incident response, network security, and vulnerability assessment, allowing me to identify security weaknesses through methodical analysis and rigorous testing. Based in Nepal, I'm working to advance local cybersecurity standards by implementing practical solutions and sharing knowledge with the community. I believe strong security measures are the foundation of technological progress in our increasingly connected world.
           </p>
         </div>
       </motion.div>
