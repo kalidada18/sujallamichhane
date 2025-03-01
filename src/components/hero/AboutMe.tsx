@@ -34,7 +34,7 @@ export const AboutMe = () => {
         {/* Content */}
         <div className="relative z-10 p-6 sm:p-8">
           <p className="text-sm sm:text-base md:text-lg font-sans text-cyber-light/90 leading-relaxed">
-            Hi, I'm Sujal, and I'm absolutely passionate about ethical hacking and cybersecurity. With a solid background in digital forensics, incident response, and network security, I thrive on the challenge of protecting digital spaces. My journey has taken me through exciting areas like malware traffic analysis and testing network vulnerabilities, and I'm constantly pushing myself to learn and grow. My ambition is to make a lasting impact on Nepal's cybersecurity industry through hands on projects, expanding my expertise, and empowering others to stay safe in the digital world. I'm just getting started, and the best is yet to come.
+            Driven by a profound interest in safeguarding digital ecosystems, I'm Sujal Lamichhane, a dedicated cybersecurity professional with expertise in ethical hacking and digital forensics. Throughout my career, I've developed a comprehensive skill set in incident response, network security, and vulnerability assessment. My work focuses on proactively identifying security weaknesses through methodical analysis of malware traffic patterns and rigorous penetration testing protocols. As I continue to expand my knowledge in this rapidly evolving field, I remain committed to elevating Nepal's cybersecurity standards through practical implementations and sharing critical insights with the wider community. My professional journey is guided by the belief that robust security measures are essential foundations for technological advancement.
           </p>
         </div>
       </motion.div>
