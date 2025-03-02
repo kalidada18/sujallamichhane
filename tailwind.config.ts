@@ -1,4 +1,3 @@
-
 import type { Config } from "tailwindcss";
 
 export default {
@@ -106,10 +105,6 @@ export default {
           "0%, 100%": { opacity: "1" },
           "50%": { opacity: "0.8" },
         },
-        "theme-toggle": {
-          "0%": { transform: "rotate(0deg)" },
-          "100%": { transform: "rotate(360deg)" },
-        }
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -118,7 +113,6 @@ export default {
         glow: "glow 2s ease-in-out infinite",
         "matrix-fade": "matrix-fade 0.5s ease-out forwards",
         "soft-pulse": "soft-pulse 3s ease-in-out infinite",
-        "theme-toggle": "theme-toggle 0.5s ease-in-out",
       },
     },
   },
