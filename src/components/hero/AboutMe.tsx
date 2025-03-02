@@ -32,7 +32,7 @@ export const AboutMe = () => {
         {/* Content */}
         <div className="relative z-10 p-6 sm:p-8">
           <p className="text-sm sm:text-base md:text-lg font-sans text-cyber-light/90 leading-relaxed">
-            As a Cybersecurity Researcher at Hacker's Gurucul and pursuing my Bachelor's in Computer Science & Information Technology, I specialize in penetration testing and vulnerability assessment. I'm certified in ethical hacking and CompTIA Security+, and have a proven track record identifying critical security flaws in international organizations. Based in Nepal, I'm passionate about building secure digital infrastructures and sharing knowledge through my work as a professional speaker on cybersecurity topics. My mission is to strengthen digital defenses through practical, innovative security solutions.
+            As a dedicated cybersecurity professional, I specialize in ethical hacking and digital forensics, driven by my commitment to protect digital ecosystems. My expertise includes incident response, network security, and vulnerability assessment, allowing me to identify security weaknesses through methodical analysis and rigorous testing. Based in Nepal, I'm working to advance local cybersecurity standards by implementing practical solutions and sharing knowledge with the community. I believe strong security measures are the foundation of technological progress in our increasingly connected world.
           </p>
         </div>
       </motion.div>

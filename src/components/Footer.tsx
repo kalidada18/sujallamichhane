@@ -1,5 +1,5 @@
 
-import { Instagram, Facebook, Twitter, Linkedin } from "lucide-react";
+import { Instagram, Facebook, Twitter } from "lucide-react";
 import { motion } from "framer-motion";
 
 export const Footer = () => {
@@ -18,11 +18,6 @@ export const Footer = () => {
       icon: <Twitter className="h-5 w-5" />,
       url: "https://x.com/sujalsixnine?t=t69Ej7IpxLdprMIg4_scNw&s=09",
       label: "X (Twitter)"
-    },
-    {
-      icon: <Linkedin className="h-5 w-5" />,
-      url: "https://www.linkedin.com/in/sujal-lamichhane/",
-      label: "LinkedIn"
     }
   ];
 
