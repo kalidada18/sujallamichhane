@@ -28,12 +28,42 @@
     --ring: 224.3 76.3% 48%;
   }
 
+  .light {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+  }
+
   * {
     @apply scroll-smooth;
   }
 
   body {
-    @apply bg-cyber-dark text-cyber-light font-sans antialiased;
+    @apply bg-cyber-dark text-cyber-light font-sans antialiased transition-colors duration-300;
+  }
+
+  .light body {
+    @apply bg-white text-[#0A1020];
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+  }
+
+  .dark body {
     background: linear-gradient(135deg, #0A1020 0%, #1a1034 100%);
   }
 
@@ -49,10 +79,19 @@
          hover:shadow-neon-soft transform hover:-translate-y-0.5;
 }
 
+.light .cyber-button {
+  @apply border-cyber-accent text-cyber-accent hover:shadow-neon-soft;
+}
+
 .glass-card {
   @apply bg-white/5 backdrop-blur-lg border border-white/10 rounded-lg
          transition-all duration-300 hover:bg-white/10
          hover:border-cyber-accent/30 hover:shadow-neon-soft;
+}
+
+.light .glass-card {
+  @apply bg-white/80 border border-gray-200
+         hover:bg-white hover:border-cyber-accent/30;
 }
 
 @keyframes glow {
@@ -66,6 +105,11 @@
 
 .animate-glow {
   animation: glow 2s ease-in-out infinite;
+}
+
+.light .animate-glow {
+  animation: none;
+  text-shadow: none;
 }
 
 /* Smooth Scrolling */
@@ -104,3 +148,7 @@ html {
   }
 }
 
+/* Theme Transition */
+.theme-transition {
+  @apply transition-all duration-300 ease-in-out;
+}
