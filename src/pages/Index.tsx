@@ -12,12 +12,13 @@ import { Footer } from "@/components/Footer";
 
 const Index = () => {
   useEffect(() => {
-    document.title = "Sujal Lamichhane | Cybersecurity Expert";
+    document.title = "Sujal Lamichhane | Cybersecurity Researcher";
     
     // Optimize initial load
     const prefetchImages = () => {
       const urls = [
-        "/lovable-uploads/100dea00-2a24-40d2-b9ef-a3afe770222d.png"
+        "/lovable-uploads/100dea00-2a24-40d2-b9ef-a3afe770222d.png",
+        "/lovable-uploads/79c2853c-f2db-47f3-9c44-742f4994a626.png"
       ];
       urls.forEach(url => {
         const img = new Image();
