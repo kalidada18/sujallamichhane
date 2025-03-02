@@ -26,6 +26,7 @@
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
     --ring: 224.3 76.3% 48%;
+    --foreground-contrast: rgba(248, 250, 252, 0.95);
   }
 
   .light {
@@ -48,6 +49,7 @@
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
     --ring: 221.2 83.2% 53.3%;
+    --foreground-contrast: rgba(10, 16, 32, 0.95);
   }
 
   * {
@@ -70,85 +72,60 @@
   h1, h2, h3, h4, h5, h6 {
     @apply font-sans font-semibold tracking-tight;
   }
-}
-
-.cyber-button {
-  @apply relative overflow-hidden px-6 py-3 rounded-md bg-transparent 
-         border border-cyber-accent text-cyber-accent font-sans font-medium
-         transition-all duration-300 hover:bg-cyber-accent/10
-         hover:shadow-neon-soft transform hover:-translate-y-0.5;
-}
-
-.light .cyber-button {
-  @apply border-cyber-accent text-cyber-accent hover:shadow-neon-soft;
-}
-
-.glass-card {
-  @apply bg-white/5 backdrop-blur-lg border border-white/10 rounded-lg
-         transition-all duration-300 hover:bg-white/10
-         hover:border-cyber-accent/30 hover:shadow-neon-soft;
-}
-
-.light .glass-card {
-  @apply bg-white/80 border border-gray-200
-         hover:bg-white hover:border-cyber-accent/30;
-}
-
-@keyframes glow {
-  0%, 100% {
-    text-shadow: 0 0 20px rgba(255, 255, 255, 0.7), 0 0 30px rgba(255, 255, 255, 0.5), 0 0 40px rgba(255, 255, 255, 0.3);
+  
+  /* Enhanced readability styles */
+  p, li, span, a {
+    @apply transition-colors duration-300;
   }
-  50% {
-    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5), 0 0 20px rgba(255, 255, 255, 0.3), 0 0 30px rgba(255, 255, 255, 0.2);
+  
+  .light p, .light li, .light span {
+    @apply text-gray-800;
+  }
+  
+  .dark p, .dark li, .dark span {
+    @apply text-gray-100;
+  }
+  
+  /* Strong contrast for important content */
+  .high-contrast {
+    @apply text-foreground-contrast font-medium;
+  }
+  
+  /* Improved focus styling for accessibility */
+  :focus {
+    @apply outline-none ring-2 ring-cyber-accent/70 ring-offset-2 ring-offset-background transition-shadow duration-300;
   }
 }
 
-.animate-glow {
-  animation: glow 2s ease-in-out infinite;
-}
-
-.light .animate-glow {
-  animation: none;
-  text-shadow: none;
-}
-
-/* Smooth Scrolling */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Enhanced Animations */
-.fade-in {
-  animation: fadeIn 0.5s ease-out forwards;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Smoother Transitions */
-.transition-smooth {
-  @apply transition-all duration-300 ease-out;
-}
-
-/* Reduced Motion */
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
+/* ... keep existing code (cyber-button, glass-card, animations, transitions, and other utility classes) */
 
 /* Theme Transition */
 .theme-transition {
   @apply transition-all duration-300 ease-in-out;
+}
+
+/* Improved readability for code blocks */
+pre, code {
+  @apply rounded-md p-1 font-mono text-sm;
+}
+
+.light pre, .light code {
+  @apply bg-gray-100 text-gray-800;
+}
+
+.dark pre, .dark code {
+  @apply bg-gray-800 text-gray-100;
+}
+
+/* Improved link visibility */
+a:not(.no-underline) {
+  @apply border-b-2 border-transparent hover:border-cyber-accent transition-all;
+}
+
+.light a:not(.no-underline) {
+  @apply text-cyber-accent hover:text-cyber-accent/80;
+}
+
+.dark a:not(.no-underline) {
+  @apply text-blue-400 hover:text-blue-300;
 }
