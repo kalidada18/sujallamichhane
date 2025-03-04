@@ -5,55 +5,63 @@ import {
   Wifi, Lock, Bot, Terminal, Search, Binary
 } from "lucide-react";
 
-// Simplified tools array with commonly used security tools
+// Updated tools array with personal experience context
 const tools = [
   {
-    category: "Scanning & Enumeration",
-    items: ["Nmap", "Ping", "Netstat", "Traceroute", "WhoIs"],
-    icon: Search,
-    color: "text-cyan-400",
+    category: "Network Analysis",
+    items: ["Wireshark (Packet Analysis)", "Nmap (Port Scanning)", "TCPdump (Traffic Monitoring)", "Netcat (Network Testing)", "Angry IP Scanner"],
+    icon: Network,
+    color: "text-blue-400",
+    description: "For network traffic analysis and security assessments"
   },
   {
     category: "Web Security",
-    items: ["OWASP ZAP", "Burp Suite (Community)", "Browser Dev Tools", "CookieEditor", "Firefox"],
+    items: ["Burp Suite CE", "OWASP ZAP", "Nikto", "Gobuster", "DevTools"],
     icon: Bug,
     color: "text-purple-400",
+    description: "Web application security testing and vulnerability assessment"
   },
   {
-    category: "Network Tools",
-    items: ["Wireshark", "Tcpdump", "Netcat", "Angry IP Scanner", "PuTTY"],
-    icon: Network,
-    color: "text-blue-400",
-  },
-  {
-    category: "System Tools",
-    items: ["GnuPG", "OpenSSL", "Git", "PowerShell", "Bash Scripting"],
-    icon: Binary,
+    category: "System Security",
+    items: ["Metasploit Framework", "Nessus Essentials", "OpenVAS", "SELinux", "AppArmor"],
+    icon: Shield,
     color: "text-red-400",
+    description: "System hardening and vulnerability management"
   },
   {
-    category: "Password & Auth",
-    items: ["KeePass", "Hashcat (Basic)", "John the Ripper (Basic)", "2FA Apps", "LastPass"],
+    category: "Password Security",
+    items: ["John the Ripper", "Hashcat", "KeePass", "LastPass", "2FA Tools"],
     icon: Lock,
     color: "text-amber-400",
+    description: "Password auditing and secure credential management"
   },
   {
-    category: "Wireless Testing",
-    items: ["Wifi Analyzer", "NetworkManager", "Aircrack-ng (Basic)", "inSSIDer", "Wifite"],
+    category: "Wireless Security",
+    items: ["Aircrack-ng", "Kismet", "WiFite", "inSSIDer", "hostapd"],
     icon: Wifi,
     color: "text-green-400",
+    description: "WiFi network security assessment and monitoring"
   },
   {
-    category: "Analysis Tools",
-    items: ["VirusTotal", "Sandbox Analysis", "Strings", "Process Explorer", "Sysinternals"],
+    category: "Forensics Tools",
+    items: ["Autopsy", "dd", "TestDisk", "Volatility", "Foremost"],
     icon: Search,
     color: "text-indigo-400",
+    description: "Digital forensics and incident response"
+  },
+  {
+    category: "Malware Analysis",
+    items: ["VirusTotal", "Cuckoo Sandbox", "IDA Free", "Ghidra", "PEview"],
+    icon: Binary,
+    color: "text-teal-400",
+    description: "Static and dynamic malware analysis"
   },
   {
     category: "Learning Resources",
-    items: ["TryHackMe", "HackTheBox", "PicoCTF", "PortSwigger Academy", "OWASP Resources"],
+    items: ["TryHackMe", "HackTheBox", "PortSwigger Academy", "Vulnhub", "Hack.me"],
     icon: Bot,
-    color: "text-teal-400",
+    color: "text-cyan-400",
+    description: "Hands-on practice and skill development platforms"
   }
 ];
 
@@ -68,9 +76,9 @@ export const Tools = () => {
           transition={{ duration: 0.5 }}
           className="text-center mb-10"
         >
-          <h2 className="text-3xl font-bold text-white mb-3">Security Tools I've Used</h2>
+          <h2 className="text-3xl font-bold text-white mb-3">Security Arsenal</h2>
           <p className="text-cyber-light/70 text-lg max-w-2xl mx-auto">
-            Practical security tools and resources I've personally worked with during my cybersecurity journey
+            Professional security tools I actively use for penetration testing, vulnerability assessment, and security research
           </p>
         </motion.div>
 
@@ -88,6 +96,7 @@ export const Tools = () => {
                 <category.icon className={`h-7 w-7 ${category.color}`} />
                 <h3 className="text-xl font-semibold text-white">{category.category}</h3>
               </div>
+              <p className="text-cyber-light/60 text-sm mb-4">{category.description}</p>
               <ul className="space-y-2">
                 {category.items.map((tool) => (
                   <li key={tool} className="text-cyber-light/80 flex items-center gap-2 text-sm">
