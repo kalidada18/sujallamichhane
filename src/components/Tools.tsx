@@ -58,7 +58,7 @@ const tools = [
   },
   {
     category: "Learning Resources",
-    items: ["TryHackMe", "HackTheBox", "PortSwigger Academy", "Vulnhub"],
+    items: ["TryHackMe", "HackTheBox", "PortSwigger Academy", "Vulnweb"],
     icon: Bot,
     color: "text-cyan-400",
     description: "Hands-on practice and skill development platforms"
