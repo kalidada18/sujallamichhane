@@ -65,7 +65,7 @@ const tools = [
   },
   {
     category: "Miscellaneous Tools",
-    items: ["Tor Browser", "ProxyChains", "Dark Web Analysis Tools", "I2P", "Tails OS"],
+    items: ["Tor Browser", "ProxyChains", "Dark Web Analysis Tools", "AutoIpchanger", "Tails OS"],
     icon: Globe,
     color: "text-orange-400",
     description: "Anonymous browsing and dark web research tools"
