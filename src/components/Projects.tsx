@@ -17,6 +17,12 @@ const projects = [
     techStack: ["JavaScript", "Browser Security", "Network Security", "Real-time Monitoring"]
   },
   {
+    title: "Honeypot",
+    description: "A Java-based honeypot system designed to detect and track potential security threats by creating decoy systems that appear vulnerable to attackers. This tool helps in understanding attack patterns and improving security defenses.",
+    github: "https://github.com/sujallamichhane18/honeypot-java",
+    techStack: ["Java", "Network Security", "Threat Detection", "Security Monitoring"]
+  },
+  {
     title: "Ransomware Simulation",
     description: "An educational tool that simulates ransomware behavior to demonstrate encryption techniques and security vulnerabilities. Designed for cybersecurity training and awareness in controlled environments.",
     github: "https://github.com/sujallamichhane18/Ransomware-Simulation",
