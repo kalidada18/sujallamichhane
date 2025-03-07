@@ -2,7 +2,7 @@
 import { motion } from "framer-motion";
 import { 
   Network, Bug, Database, Shield, 
-  Wifi, Lock, Bot, Terminal, Search, Binary
+  Wifi, Lock, Bot, Terminal, Search, Binary, Globe
 } from "lucide-react";
 
 // Updated tools array with personal experience context
@@ -62,6 +62,13 @@ const tools = [
     icon: Bot,
     color: "text-cyan-400",
     description: "Hands-on practice and skill development platforms"
+  },
+  {
+    category: "Miscellaneous Tools",
+    items: ["Tor Browser", "ProxyChains", "Dark Web Analysis Tools", "I2P", "Tails OS"],
+    icon: Globe,
+    color: "text-orange-400",
+    description: "Anonymous browsing and dark web research tools"
   }
 ];
 
