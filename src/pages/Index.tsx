@@ -3,6 +3,8 @@ import { useEffect, lazy, Suspense } from "react";
 import { Hero } from "@/components/Hero";
 import { WorkWithMe } from "@/components/WorkWithMe";
 import { Footer } from "@/components/Footer";
+import { LinkedInFeed } from "@/components/LinkedInFeed";
+import { CompanyInfo } from "@/components/CompanyInfo";
 
 // Lazy load components
 const Skills = lazy(() => import("@/components/Skills"));
@@ -91,6 +93,8 @@ const Index = () => {
         <Certifications />
       </Suspense>
       
+      <CompanyInfo />
+      <LinkedInFeed />
       <WorkWithMe />
       <Footer />
     </div>
