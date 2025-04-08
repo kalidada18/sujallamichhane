@@ -1,6 +1,6 @@
 
 import { Link, useLocation } from "react-router-dom";
-import { Home, Briefcase, Shield, GraduationCap, Award } from "lucide-react";
+import { Home, Briefcase, Shield, GraduationCap, Award, Navigation2 } from "lucide-react";
 import { motion } from "framer-motion";
 
 export const Navigation = () => {
@@ -13,6 +13,7 @@ export const Navigation = () => {
     { path: "/tools", icon: Shield, label: "Arsenal" },
     { path: "/education", icon: GraduationCap, label: "Education" },
     { path: "/certifications", icon: Award, label: "Certifications" },
+    { path: "/floating-nav", icon: Navigation2, label: "FloatingNav" },
   ];
 
   return (

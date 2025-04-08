@@ -12,6 +12,7 @@ import EducationPage from "./pages/EducationPage";
 import CertificationsPage from "./pages/CertificationsPage";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
+import FloatingNavPage from "./pages/FloatingNavPage";
 
 const queryClient = new QueryClient();
 
@@ -29,6 +30,7 @@ const App = () => (
           <Route path="/education" element={<EducationPage />} />
           <Route path="/certifications" element={<CertificationsPage />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/floating-nav" element={<FloatingNavPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

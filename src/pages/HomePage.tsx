@@ -4,6 +4,7 @@ import { Hero } from "@/components/Hero";
 import { HireMe } from "@/components/HireMe";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
+import { FloatingNavDemo } from "@/components/FloatingNavDemo";
 
 const HomePage = () => {
   return (
@@ -15,6 +16,7 @@ const HomePage = () => {
         transition={{ duration: 0.5 }}
       >
         <Hero />
+        <FloatingNavDemo />
         <HireMe />
         <Footer />
       </motion.div>
