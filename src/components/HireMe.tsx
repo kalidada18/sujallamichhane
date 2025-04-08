@@ -2,7 +2,7 @@
 import { motion } from "framer-motion";
 import { Sparkles, Shield, Target, Zap, Flame, CheckCircle } from "lucide-react";
 
-export const HireMe = () => {
+const HireMe = () => {
   const features = [
     {
       id: 1,
@@ -107,3 +107,5 @@ export const HireMe = () => {
     </section>
   );
 };
+
+export default HireMe;

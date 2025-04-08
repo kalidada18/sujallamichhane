@@ -27,7 +27,7 @@ const education = [
   }
 ];
 
-export const Education = () => {
+const Education = () => {
   return (
     <section className="py-20 bg-gradient-to-b from-[#0c1428] to-[#0A1020]">
       <div className="container mx-auto px-4">
@@ -107,3 +107,5 @@ export const Education = () => {
     </section>
   );
 };
+
+export default Education;
