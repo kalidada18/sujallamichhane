@@ -1,0 +1,29 @@
+
+/* Performance optimizations */
+img {
+  content-visibility: auto;
+}
+
+/* Reduce animation work for better performance */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Add will-change hints for the browser to optimize */
+.glass-card {
+  will-change: transform, opacity;
+}
+
+.animate-glow {
+  will-change: filter, opacity;
+}
+
+/* Optimize paint operations */
+.hardware-accelerated {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
