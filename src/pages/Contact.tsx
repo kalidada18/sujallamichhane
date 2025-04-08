@@ -7,12 +7,12 @@ import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/components/ui/use-toast";
-import HCaptcha from "@hcaptcha/react-hcaptcha";
+import { Checkbox } from "@/components/ui/checkbox";
 
 const Contact = () => {
   const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [isHuman, setIsHuman] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -55,8 +55,8 @@ const Contact = () => {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleCaptchaVerify = (token: string) => {
-    setCaptchaToken(token);
+  const handleHumanVerification = (checked: boolean) => {
+    setIsHuman(checked);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -83,11 +83,11 @@ const Contact = () => {
       return;
     }
 
-    // Validate CAPTCHA
-    if (!captchaToken) {
+    // Validate human verification
+    if (!isHuman) {
       toast({
         title: "Error",
-        description: "Please complete the CAPTCHA verification",
+        description: "Please confirm you are human",
         variant: "destructive",
       });
       return;
@@ -97,8 +97,7 @@ const Contact = () => {
 
     try {
       // In a real application, this would be an API call to your server
-      // with server-side validation of the CAPTCHA token
-      console.log("Form submitted:", { ...formData, captchaToken });
+      console.log("Form submitted:", { ...formData });
       
       // Simulate API call
       await new Promise(resolve => setTimeout(resolve, 1500));
@@ -111,7 +110,7 @@ const Contact = () => {
       
       // Reset form
       setFormData({ name: "", email: "", message: "" });
-      setCaptchaToken(null);
+      setIsHuman(false);
       
     } catch (error) {
       toast({
@@ -194,11 +193,19 @@ const Contact = () => {
                 />
               </div>
               
-              <div className="mt-4">
-                <HCaptcha
-                  sitekey="10000000-ffff-ffff-ffff-000000000001" // This is a test sitekey
-                  onVerify={handleCaptchaVerify}
+              <div className="mt-4 flex items-center space-x-2">
+                <Checkbox 
+                  id="human-verification" 
+                  checked={isHuman}
+                  onCheckedChange={handleHumanVerification}
+                  className="data-[state=checked]:bg-cyber-accent data-[state=checked]:border-cyber-accent"
                 />
+                <label
+                  htmlFor="human-verification"
+                  className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer"
+                >
+                  I confirm I am human and not a robot
+                </label>
               </div>
               
               <Button 
