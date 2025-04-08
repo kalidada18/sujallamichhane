@@ -4,13 +4,13 @@ import { Hero } from "@/components/Hero";
 import { WorkWithMe } from "@/components/WorkWithMe";
 import { Footer } from "@/components/Footer";
 
-// Lazy load components - Make sure these are properly exported as default exports
-const Skills = lazy(() => import("@/components/Skills").then(module => ({ default: module.Skills })));
-const Tools = lazy(() => import("@/components/Tools").then(module => ({ default: module.Tools })));
-const Education = lazy(() => import("@/components/Education").then(module => ({ default: module.Education })));
-const Certifications = lazy(() => import("@/components/Certifications").then(module => ({ default: module.Certifications })));
-const Projects = lazy(() => import("@/components/Projects").then(module => ({ default: module.Projects })));
-const HireMe = lazy(() => import("@/components/HireMe").then(module => ({ default: module.HireMe })));
+// Lazy load components
+const Skills = lazy(() => import("@/components/Skills"));
+const Tools = lazy(() => import("@/components/Tools"));
+const Education = lazy(() => import("@/components/Education"));
+const Certifications = lazy(() => import("@/components/Certifications"));
+const Projects = lazy(() => import("@/components/Projects"));
+const HireMe = lazy(() => import("@/components/HireMe"));
 
 // Loading fallback component
 const SectionLoader = () => (
