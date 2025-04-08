@@ -1,5 +1,5 @@
 
-import { useEffect } from "react";
+import { useEffect, Suspense, lazy } from "react";
 import { Hero } from "@/components/Hero";
 import { Skills } from "@/components/Skills";
 import { Tools } from "@/components/Tools";
@@ -9,7 +9,6 @@ import { Projects } from "@/components/Projects";
 import { WorkWithMe } from "@/components/WorkWithMe";
 import { HireMe } from "@/components/HireMe";
 import { Footer } from "@/components/Footer";
-import { Navigation } from "@/components/Navigation";
 
 const Index = () => {
   useEffect(() => {
@@ -36,7 +35,6 @@ const Index = () => {
 
   return (
     <div className="bg-[#0A1020] min-h-screen">
-      <Navigation />
       <Hero />
       <HireMe />
       <Skills />
