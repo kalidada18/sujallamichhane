@@ -10,8 +10,8 @@ export const HeroAvatar = () => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
     >
-      <div className="size-28 sm:size-32 md:size-40 rounded-full overflow-hidden">
-        <Avatar className="h-full w-full">
+      <div className="size-28 sm:size-32 md:size-44 rounded-full overflow-hidden">
+        <Avatar className="h-full w-full border-none">
           <AvatarImage 
             src="/lovable-uploads/79c2853c-f2db-47f3-9c44-742f4994a626.png" 
             alt="Sujal Lamichhane"

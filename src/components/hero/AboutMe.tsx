@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 export const AboutMe = () => {
   return (
     <motion.div 
-      className="mt-6 sm:mt-8 mb-12 sm:mb-16"
+      className="mt-8 sm:mt-10 mb-12 sm:mb-16"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ delay: 0.3, duration: 0.6 }}
@@ -15,21 +15,21 @@ export const AboutMe = () => {
         animate={{ opacity: 1 }}
         transition={{ duration: 0.4 }}
       >
-        <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white font-playfair tracking-wide">
+        <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white font-playfair tracking-wide mb-6">
           About Me
         </h3>
       </motion.div>
       <motion.div 
-        className="relative max-w-2xl mx-auto rounded-lg overflow-hidden"
+        className="relative max-w-3xl mx-auto rounded-lg overflow-hidden"
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1, duration: 0.4 }}
       >
-        {/* Simplified background for better performance */}
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-600/5 via-blue-500/10 to-blue-400/5 backdrop-blur-sm rounded-lg" />
+        {/* Dark glass background */}
+        <div className="absolute inset-0 bg-[#141b3d]/80 backdrop-blur-sm rounded-lg" />
         
         {/* Content */}
-        <div className="relative z-10 p-5 sm:p-6">
+        <div className="relative z-10 p-5 sm:p-8">
           <p className="text-sm sm:text-base text-blue-50/90 leading-relaxed">
             As a dedicated cybersecurity professional, I specialize in ethical hacking and digital forensics, 
             driven by my commitment to protect digital ecosystems. My expertise includes incident response, 
