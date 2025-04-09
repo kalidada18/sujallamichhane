@@ -1,3 +1,4 @@
+
 import type { Config } from "tailwindcss";
 
 export default {
@@ -25,14 +26,14 @@ export default {
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         cyber: {
-          dark: "#0A1020",
-          darker: "#050A15",
-          accent: "#4F46E5", // More professional indigo
+          dark: "#0C4A6E", // Changed to blue-900
+          darker: "#082F49", // Changed to blue-950
+          accent: "#0EA5E9", // More professional sky blue
           purple: "#6366F1",
           gold: "#FFD700",
           blue: "#3B82F6",
           green: "#10B981",
-          light: "#F8FAFC",
+          light: "#F0F9FF", // Changed to blue-50
           muted: "#64748B",
         },
         primary: {
@@ -72,7 +73,7 @@ export default {
       boxShadow: {
         neon: "0 0 5px theme('colors.cyber.accent'), 0 0 20px theme('colors.cyber.accent')",
         'neon-gold': "0 0 5px theme('colors.cyber.gold'), 0 0 20px theme('colors.cyber.gold')",
-        'neon-soft': "0 0 10px rgba(79, 70, 229, 0.2)",
+        'neon-soft': "0 0 10px rgba(14, 165, 233, 0.2)",
       },
       keyframes: {
         "accordion-down": {

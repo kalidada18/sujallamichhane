@@ -1,3 +1,4 @@
+
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { motion } from 'framer-motion';
 
@@ -9,8 +10,8 @@ export const HeroAvatar = () => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
     >
-      <div className="size-28 sm:size-32 md:size-40 rounded-full p-1 bg-white/5 glass-card hardware-accelerated">
-        <Avatar className="h-full w-full border-2 border-white/5">
+      <div className="size-28 sm:size-32 md:size-40 rounded-full overflow-hidden">
+        <Avatar className="h-full w-full">
           <AvatarImage 
             src="/lovable-uploads/79c2853c-f2db-47f3-9c44-742f4994a626.png" 
             alt="Sujal Lamichhane"

@@ -26,12 +26,11 @@ export const AboutMe = () => {
         transition={{ delay: 0.1, duration: 0.4 }}
       >
         {/* Simplified background for better performance */}
-        <div className="absolute inset-0 bg-gradient-to-r from-cyber-purple/5 via-cyber-accent/10 to-cyber-blue/5 backdrop-blur-sm rounded-lg" />
-        <div className="absolute inset-0 rounded-lg border border-white/10" />
+        <div className="absolute inset-0 bg-gradient-to-r from-blue-600/5 via-blue-500/10 to-blue-400/5 backdrop-blur-sm rounded-lg" />
         
         {/* Content */}
         <div className="relative z-10 p-5 sm:p-6">
-          <p className="text-sm sm:text-base text-cyber-light/90 leading-relaxed">
+          <p className="text-sm sm:text-base text-blue-50/90 leading-relaxed">
             As a dedicated cybersecurity professional, I specialize in ethical hacking and digital forensics, 
             driven by my commitment to protect digital ecosystems. My expertise includes incident response, 
             network security, and vulnerability assessment. Based in Nepal, I'm working to advance local 

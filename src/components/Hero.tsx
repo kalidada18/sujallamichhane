@@ -7,7 +7,7 @@ import { AboutMe } from "./hero/AboutMe";
 
 export const Hero = () => {
   return (
-    <section className="min-h-screen relative overflow-hidden bg-[#0A1020] px-4 sm:px-6">
+    <section className="min-h-screen relative overflow-hidden bg-blue-950 px-4 sm:px-6">
       <HeroBackground />
       
       <div className="container mx-auto relative z-10">
@@ -35,8 +35,8 @@ export const Hero = () => {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.3, duration: 0.5 }}
             >
-              <div className="absolute inset-0 bg-white/5 backdrop-blur-sm rounded-lg" />
-              <p className="relative z-10 text-sm sm:text-base md:text-lg text-cyber-light/90 py-2 px-4 italic font-light">
+              <div className="absolute inset-0 bg-blue-400/5 backdrop-blur-sm rounded-lg" />
+              <p className="relative z-10 text-sm sm:text-base md:text-lg text-blue-100/90 py-2 px-4 italic font-light">
                 "Constantly exploring new ways to protect digital space."
               </p>
             </motion.div>
