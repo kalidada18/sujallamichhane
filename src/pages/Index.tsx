@@ -32,12 +32,13 @@ const Index = () => {
       imagesToPrefetch.forEach(url => {
         const img = new Image();
         img.src = url;
-        img.importance = "high"; // Hint to browser about importance
+        // Use setAttribute for non-standard attributes
+        img.setAttribute('importance', 'high'); // Hint to browser about importance
       });
     };
     
     // Use requestIdleCallback for non-critical operations
-    if (window.requestIdleCallback) {
+    if ('requestIdleCallback' in window) {
       window.requestIdleCallback(prefetchResources);
     } else {
       setTimeout(prefetchResources, 100);
@@ -47,7 +48,9 @@ const Index = () => {
     if ('loading' in HTMLImageElement.prototype) {
       const images = document.querySelectorAll('img[loading="lazy"]');
       images.forEach(img => {
-        img.src = img.dataset.src || img.src;
+        if (img instanceof HTMLImageElement) {
+          img.src = img.dataset.src || img.src;
+        }
       });
     }
   }, []);
