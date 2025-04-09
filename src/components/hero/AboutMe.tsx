@@ -15,7 +15,7 @@ export const AboutMe = () => {
         animate={{ opacity: 1 }}
         transition={{ duration: 0.4 }}
       >
-        <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white font-playfair tracking-wide mb-6">
+        <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white font-playfair tracking-wide mb-6 animate-glow">
           About Me
         </h3>
       </motion.div>
@@ -26,7 +26,7 @@ export const AboutMe = () => {
         transition={{ delay: 0.1, duration: 0.4 }}
       >
         {/* Dark glass background */}
-        <div className="absolute inset-0 bg-[#141b3d]/80 backdrop-blur-sm rounded-lg" />
+        <div className="absolute inset-0 bg-[#111536]/70 backdrop-blur-sm rounded-lg" />
         
         {/* Content */}
         <div className="relative z-10 p-5 sm:p-8">

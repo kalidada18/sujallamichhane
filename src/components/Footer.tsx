@@ -1,5 +1,5 @@
 
-import { Instagram, Facebook, Twitter } from "lucide-react";
+import { Instagram, Facebook, Twitter, Github, Linkedin } from "lucide-react";
 import { motion } from "framer-motion";
 
 export const Footer = () => {
@@ -18,16 +18,26 @@ export const Footer = () => {
       icon: <Twitter className="h-5 w-5" />,
       url: "https://x.com/sujalsixnine?t=t69Ej7IpxLdprMIg4_scNw&s=09",
       label: "X (Twitter)"
+    },
+    {
+      icon: <Github className="h-5 w-5" />,
+      url: "https://github.com/sujallamichhane",
+      label: "GitHub"
+    },
+    {
+      icon: <Linkedin className="h-5 w-5" />,
+      url: "https://linkedin.com/in/sujal-lamichhane",
+      label: "LinkedIn"
     }
   ];
 
   return (
-    <footer className="bg-[#060810] text-white py-8 mt-16">
+    <footer className="bg-[#060810] text-white py-8">
       <div className="container mx-auto px-4">
         <div className="flex flex-col items-center space-y-6">
           <div className="text-center">
-            <h3 className="text-xl font-semibold mb-4 text-cyber-accent">Location</h3>
-            <p className="text-cyber-light/60">Bharatpur, Nepal</p>
+            <h3 className="text-xl font-semibold mb-4 text-[#8e7bef]">Location</h3>
+            <p className="text-blue-200/60">Bharatpur, Nepal</p>
           </div>
           
           <div className="flex justify-center space-x-6">
@@ -38,7 +48,7 @@ export const Footer = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 whileHover={{ scale: 1.2 }}
-                className="text-cyber-light/60 hover:text-cyber-accent transition-colors duration-300"
+                className="text-blue-200/60 hover:text-[#8e7bef] transition-colors duration-300"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
@@ -49,7 +59,7 @@ export const Footer = () => {
           </div>
         </div>
         
-        <div className="border-t border-cyber-accent/20 mt-8 pt-8 text-center text-cyber-light/40">
+        <div className="border-t border-[#8e7bef]/20 mt-8 pt-8 text-center text-blue-200/40">
           <p>&copy; {new Date().getFullYear()} Sujal Lamichhane. All rights reserved.</p>
         </div>
       </div>

@@ -8,24 +8,24 @@
 
 @layer base {
   :root {
-    --background: 232 71% 5%;
+    --background: 225 30% 8%;
     --foreground: 210 40% 98%;
-    --card: 232 60% 10%;
+    --card: 225 30% 12%;
     --card-foreground: 210 40% 98%;
-    --popover: 232 60% 10%;
+    --popover: 225 30% 12%;
     --popover-foreground: 210 40% 98%;
     --primary: 252 80% 70%;
     --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 232 32.6% 17.5%;
+    --secondary: 225 25% 16%;
     --secondary-foreground: 210 40% 98%;
-    --muted: 232 32.6% 17.5%;
+    --muted: 225 25% 16%;
     --muted-foreground: 215 20.2% 65.1%;
     --accent: 252 80% 70%;
     --accent-foreground: 210 40% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
-    --border: 232 32.6% 17.5%;
-    --input: 232 32.6% 17.5%;
+    --border: 225 25% 16%;
+    --input: 225 25% 16%;
     --ring: 252 80% 70%;
   }
 
@@ -34,7 +34,7 @@
   }
 
   body {
-    @apply bg-[#0c0e1c] text-blue-50 font-sans antialiased;
+    @apply bg-[#0a1021] text-blue-50 font-sans antialiased;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -50,9 +50,21 @@
 }
 
 .glass-card {
-  @apply bg-[#1a1f4b]/40 backdrop-blur-sm border border-[#8e7bef]/10 rounded-lg
-         transition-all duration-300 hover:bg-[#1a1f4b]/60
+  @apply bg-[#111536]/70 backdrop-blur-sm border border-[#8e7bef]/10 rounded-lg
+         transition-all duration-300 hover:bg-[#111536]/90
          hover:border-[#8e7bef]/20;
+}
+
+.timeline-item {
+  @apply relative pl-8 pb-12 border-l border-[#8e7bef]/40;
+}
+
+.timeline-dot {
+  @apply absolute left-[-8px] w-4 h-4 rounded-full bg-[#8e7bef] shadow-[0_0_12px_rgba(142,123,239,0.8)];
+}
+
+.timeline-content {
+  @apply glass-card p-6 ml-6;
 }
 
 /* Enhanced animation definitions */

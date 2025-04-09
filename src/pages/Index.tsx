@@ -1,10 +1,9 @@
 
 import { useEffect, lazy, Suspense } from "react";
 import { Hero } from "@/components/Hero";
-import { WorkWithMe } from "@/components/WorkWithMe";
 import { Footer } from "@/components/Footer";
-import { LinkedInFeed } from "@/components/LinkedInFeed";
-import { CompanyInfo } from "@/components/CompanyInfo";
+import { Timeline } from "@/components/Timeline";
+import { WorkWithMe } from "@/components/WorkWithMe";
 
 // Lazy load components
 const Skills = lazy(() => import("@/components/Skills"));
@@ -17,7 +16,7 @@ const HireMe = lazy(() => import("@/components/HireMe"));
 // Loading fallback component
 const SectionLoader = () => (
   <div className="w-full py-16 flex justify-center items-center">
-    <div className="h-8 w-8 rounded-full border-4 border-cyber-accent/30 border-t-cyber-accent animate-spin"></div>
+    <div className="h-8 w-8 rounded-full border-4 border-[#8e7bef]/30 border-t-[#8e7bef] animate-spin"></div>
   </div>
 );
 
@@ -64,15 +63,14 @@ const Index = () => {
   }, []);
 
   return (
-    <div className="bg-[#0A1020] min-h-screen">
+    <div className="bg-[#0a1021] min-h-screen">
       {/* Critical render path - load immediately */}
       <Hero />
       
-      {/* Lazy load components below the fold */}
-      <Suspense fallback={<SectionLoader />}>
-        <HireMe />
-      </Suspense>
+      {/* Timeline section */}
+      <Timeline />
       
+      {/* Lazy load components below the fold */}
       <Suspense fallback={<SectionLoader />}>
         <Skills />
       </Suspense>
@@ -86,15 +84,9 @@ const Index = () => {
       </Suspense>
       
       <Suspense fallback={<SectionLoader />}>
-        <Education />
+        <HireMe />
       </Suspense>
       
-      <Suspense fallback={<SectionLoader />}>
-        <Certifications />
-      </Suspense>
-      
-      <CompanyInfo />
-      <LinkedInFeed />
       <WorkWithMe />
       <Footer />
     </div>
