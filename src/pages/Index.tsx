@@ -25,7 +25,7 @@ const Index = () => {
     const prefetchResources = () => {
       const imagesToPrefetch = [
         "/lovable-uploads/100dea00-2a24-40d2-b9ef-a3afe770222d.png",
-        "/lovable-uploads/02d4400f-a72e-48f0-8855-4a3b534e0e54.png",
+        "/lovable-uploads/2655478e-d8cc-48a0-9a70-168f7d5c4ba4.png",
         "/lovable-uploads/79c2853c-f2db-47f3-9c44-742f4994a626.png"
       ];
       
