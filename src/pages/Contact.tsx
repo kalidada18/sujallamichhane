@@ -7,12 +7,12 @@ import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/components/ui/use-toast";
-import HCaptcha from "@hcaptcha/react-hcaptcha";
+import { Checkbox } from "@/components/ui/checkbox";
 
 const Contact = () => {
   const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [captchaVerified, setCaptchaVerified] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -55,10 +55,6 @@ const Contact = () => {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleCaptchaVerify = (token: string) => {
-    setCaptchaToken(token);
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -84,10 +80,10 @@ const Contact = () => {
     }
 
     // Validate CAPTCHA
-    if (!captchaToken) {
+    if (!captchaVerified) {
       toast({
         title: "Error",
-        description: "Please complete the CAPTCHA verification",
+        description: "Please verify you are not a robot",
         variant: "destructive",
       });
       return;
@@ -97,8 +93,7 @@ const Contact = () => {
 
     try {
       // In a real application, this would be an API call to your server
-      // with server-side validation of the CAPTCHA token
-      console.log("Form submitted:", { ...formData, captchaToken });
+      console.log("Form submitted:", { ...formData });
       
       // Simulate API call
       await new Promise(resolve => setTimeout(resolve, 1500));
@@ -111,7 +106,7 @@ const Contact = () => {
       
       // Reset form
       setFormData({ name: "", email: "", message: "" });
-      setCaptchaToken(null);
+      setCaptchaVerified(false);
       
     } catch (error) {
       toast({
@@ -194,11 +189,19 @@ const Contact = () => {
                 />
               </div>
               
-              <div className="mt-4">
-                <HCaptcha
-                  sitekey="10000000-ffff-ffff-ffff-000000000001" // This is a test sitekey
-                  onVerify={handleCaptchaVerify}
+              <div className="mt-4 flex items-center space-x-2">
+                <Checkbox 
+                  id="captcha"
+                  checked={captchaVerified}
+                  onCheckedChange={() => setCaptchaVerified(prev => !prev)}
+                  className="data-[state=checked]:bg-cyber-accent data-[state=checked]:border-cyber-accent"
                 />
+                <label
+                  htmlFor="captcha"
+                  className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer"
+                >
+                  I'm not a robot
+                </label>
               </div>
               
               <Button 
