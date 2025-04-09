@@ -1,5 +1,5 @@
 
-import { useEffect, Suspense, lazy } from "react";
+import { useEffect, lazy, Suspense } from "react";
 import { Hero } from "@/components/Hero";
 import { Skills } from "@/components/Skills";
 import { Tools } from "@/components/Tools";
@@ -10,40 +10,64 @@ import { WorkWithMe } from "@/components/WorkWithMe";
 import { HireMe } from "@/components/HireMe";
 import { Footer } from "@/components/Footer";
 
+// Loading component for suspense fallbacks
+const LoadingFallback = () => (
+  <div className="w-full py-20 flex items-center justify-center">
+    <div className="h-10 w-10 border-t-2 border-cyber-accent rounded-full animate-spin"></div>
+  </div>
+);
+
 const Index = () => {
   useEffect(() => {
     document.title = "Sujal Lamichhane | Cybersecurity Expert";
     
-    // Optimize initial load
-    const prefetchImages = () => {
-      const urls = [
-        "/lovable-uploads/100dea00-2a24-40d2-b9ef-a3afe770222d.png"
+    // Prefetch critical resources
+    const prefetchResources = () => {
+      const imagesToPrefetch = [
+        "/lovable-uploads/100dea00-2a24-40d2-b9ef-a3afe770222d.png",
+        "/lovable-uploads/02d4400f-a72e-48f0-8855-4a3b534e0e54.png",
+        "/lovable-uploads/79c2853c-f2db-47f3-9c44-742f4994a626.png"
       ];
-      urls.forEach(url => {
+      
+      imagesToPrefetch.forEach(url => {
         const img = new Image();
         img.src = url;
+        img.importance = "high"; // Hint to browser about importance
       });
     };
     
-    // Defer non-critical operations
+    // Use requestIdleCallback for non-critical operations
     if (window.requestIdleCallback) {
-      window.requestIdleCallback(prefetchImages);
+      window.requestIdleCallback(prefetchResources);
     } else {
-      setTimeout(prefetchImages, 200);
+      setTimeout(prefetchResources, 100);
+    }
+    
+    // Add image loading optimization
+    if ('loading' in HTMLImageElement.prototype) {
+      const images = document.querySelectorAll('img[loading="lazy"]');
+      images.forEach(img => {
+        img.src = img.dataset.src || img.src;
+      });
     }
   }, []);
 
   return (
     <div className="bg-[#0A1020] min-h-screen">
+      {/* Critical path components loaded immediately */}
       <Hero />
       <HireMe />
-      <Skills />
-      <Projects />
-      <Tools />
-      <Education />
-      <Certifications />
-      <WorkWithMe />
-      <Footer />
+      
+      {/* Non-critical components */}
+      <Suspense fallback={<LoadingFallback />}>
+        <Skills />
+        <Projects />
+        <Tools />
+        <Education />
+        <Certifications />
+        <WorkWithMe />
+        <Footer />
+      </Suspense>
     </div>
   );
 };
