@@ -1,0 +1,33 @@
+
+import { useEffect } from "react";
+import { motion } from "framer-motion";
+import { Tools } from "@/components/Tools";
+import { Navigation } from "@/components/Navigation";
+import { Footer } from "@/components/Footer";
+
+const ToolsPage = () => {
+  useEffect(() => {
+    document.title = "Tools | Sujal Lamichhane";
+    window.scrollTo(0, 0);
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-[#0A1020]">
+      <Navigation />
+      <motion.div 
+        className="container mx-auto px-4 pt-28 pb-16"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.5 }}
+      >
+        <h1 className="text-4xl md:text-5xl font-bold text-center mb-12 bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue bg-clip-text text-transparent">
+          Tools I Use
+        </h1>
+        <Tools />
+      </motion.div>
+      <Footer />
+    </div>
+  );
+};
+
+export default ToolsPage;

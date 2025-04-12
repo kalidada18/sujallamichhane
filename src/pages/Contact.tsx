@@ -1,10 +1,19 @@
+
+import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { Instagram, Facebook, Twitter, Mail, ArrowLeft, Linkedin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
+import { Navigation } from "@/components/Navigation";
+import { Footer } from "@/components/Footer";
 
 const Contact = () => {
   const navigate = useNavigate();
+  
+  useEffect(() => {
+    document.title = "Contact | Sujal Lamichhane";
+    window.scrollTo(0, 0);
+  }, []);
   
   const socialLinks = [
     {
@@ -38,8 +47,10 @@ const Contact = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#0A1020] text-white py-20 px-4">
-      <div className="container mx-auto max-w-4xl">
+    <div className="min-h-screen bg-[#0A1020] text-white">
+      <Navigation />
+      
+      <div className="container mx-auto px-4 pt-28 pb-16">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -63,38 +74,42 @@ const Contact = () => {
           Let's Connect
         </motion.h1>
 
-        <div className="grid gap-6">
-          {socialLinks.map((link, index) => (
-            <motion.a
-              key={link.label}
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: index * 0.1 }}
-              className={`p-6 rounded-lg bg-[#0c1428] hover:bg-[#0c1428]/80 transition-all duration-300 group ${link.color}`}
-            >
-              <div className="flex items-center gap-4">
-                <div className="p-3 rounded-full bg-cyber-accent/10">
-                  {link.icon}
+        <div className="max-w-4xl mx-auto">
+          <div className="grid gap-6">
+            {socialLinks.map((link, index) => (
+              <motion.a
+                key={link.label}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: index * 0.1 }}
+                className={`p-6 rounded-lg bg-[#0c1428] hover:bg-[#0c1428]/80 transition-all duration-300 group ${link.color}`}
+              >
+                <div className="flex items-center gap-4">
+                  <div className="p-3 rounded-full bg-cyber-accent/10">
+                    {link.icon}
+                  </div>
+                  <div className="flex-1">
+                    <h2 className="text-xl font-semibold mb-1">{link.label}</h2>
+                    <p className="text-cyber-light/60">{link.username}</p>
+                  </div>
+                  <motion.div
+                    initial={{ x: 0 }}
+                    whileHover={{ x: 5 }}
+                    className="text-cyber-accent"
+                  >
+                    →
+                  </motion.div>
                 </div>
-                <div className="flex-1">
-                  <h2 className="text-xl font-semibold mb-1">{link.label}</h2>
-                  <p className="text-cyber-light/60">{link.username}</p>
-                </div>
-                <motion.div
-                  initial={{ x: 0 }}
-                  whileHover={{ x: 5 }}
-                  className="text-cyber-accent"
-                >
-                  →
-                </motion.div>
-              </div>
-            </motion.a>
-          ))}
+              </motion.a>
+            ))}
+          </div>
         </div>
       </div>
+      
+      <Footer />
     </div>
   );
 };
