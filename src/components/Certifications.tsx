@@ -60,7 +60,7 @@ const certifications = [
   }
 ];
 
-const Certifications = () => {
+export const Certifications = () => {
   return (
     <motion.section 
       className="py-20 bg-gradient-to-b from-[#0A1020] to-[#0c1428]"
@@ -177,5 +177,3 @@ const Certifications = () => {
     </motion.section>
   );
 };
-
-export default Certifications;
