@@ -12,7 +12,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 const Contact = () => {
   const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [captchaVerified, setCaptchaVerified] = useState(false);
+  const [isHuman, setIsHuman] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -55,6 +55,10 @@ const Contact = () => {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
+  const handleHumanVerification = (checked: boolean) => {
+    setIsHuman(checked);
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -79,11 +83,11 @@ const Contact = () => {
       return;
     }
 
-    // Validate CAPTCHA
-    if (!captchaVerified) {
+    // Validate human verification
+    if (!isHuman) {
       toast({
         title: "Error",
-        description: "Please verify you are not a robot",
+        description: "Please confirm you are human",
         variant: "destructive",
       });
       return;
@@ -106,7 +110,7 @@ const Contact = () => {
       
       // Reset form
       setFormData({ name: "", email: "", message: "" });
-      setCaptchaVerified(false);
+      setIsHuman(false);
       
     } catch (error) {
       toast({
@@ -191,16 +195,16 @@ const Contact = () => {
               
               <div className="mt-4 flex items-center space-x-2">
                 <Checkbox 
-                  id="captcha"
-                  checked={captchaVerified}
-                  onCheckedChange={() => setCaptchaVerified(prev => !prev)}
+                  id="human-verification" 
+                  checked={isHuman}
+                  onCheckedChange={handleHumanVerification}
                   className="data-[state=checked]:bg-cyber-accent data-[state=checked]:border-cyber-accent"
                 />
                 <label
-                  htmlFor="captcha"
+                  htmlFor="human-verification"
                   className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer"
                 >
-                  I'm not a robot
+                  I confirm I am human and not a robot
                 </label>
               </div>
               

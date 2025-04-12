@@ -1,11 +1,9 @@
-
 import { motion } from "framer-motion";
 import { 
   Network, Bug, Database, Shield, 
   Wifi, Lock, Bot, Terminal, Search, Binary, Globe
 } from "lucide-react";
 
-// Updated tools array with personal experience context
 const tools = [
   {
     category: "Network Analysis",
@@ -72,7 +70,7 @@ const tools = [
   }
 ];
 
-export const Tools = () => {
+const Tools = () => {
   return (
     <section className="py-16 sm:py-20 bg-gradient-to-b from-cyber-dark to-black">
       <div className="container mx-auto px-4">
@@ -81,23 +79,23 @@ export const Tools = () => {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-10"
+          className="text-center mb-8"
         >
-          <h2 className="text-3xl font-bold text-white mb-3">Security Arsenal</h2>
-          <p className="text-cyber-light/70 text-lg max-w-2xl mx-auto">
-            Professional security tools I actively use for penetration testing, vulnerability assessment, and security research
+          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-3">Security Arsenal</h2>
+          <p className="text-cyber-light/70 text-base max-w-2xl mx-auto">
+            Professional security tools I use for penetration testing and vulnerability assessment
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           {tools.map((category, index) => (
             <motion.div
               key={category.category}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.3, delay: index * 0.05 }}
-              className="glass-card p-5 rounded-lg border border-white/5 hover:border-cyber-accent/30 shadow-md hover:shadow-lg transition-all duration-200"
+              className="glass-card p-4 rounded-lg border border-white/5 hover:border-cyber-accent/30 transition-all duration-200"
             >
               <div className="flex items-center gap-3 mb-3">
                 <category.icon className={`h-7 w-7 ${category.color}`} />
@@ -119,3 +117,5 @@ export const Tools = () => {
     </section>
   );
 };
+
+export default Tools;
