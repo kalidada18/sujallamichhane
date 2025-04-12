@@ -7,7 +7,7 @@ import { Footer } from "@/components/Footer";
 
 const SkillsPage = () => {
   useEffect(() => {
-    document.title = "Skills | Sujal Lamichhane";
+    document.title = "Skills | Kali Dada";
     window.scrollTo(0, 0);
   }, []);
 
@@ -21,7 +21,7 @@ const SkillsPage = () => {
         transition={{ duration: 0.5 }}
       >
         <h1 className="text-4xl md:text-5xl font-bold text-center mb-12 bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue bg-clip-text text-transparent">
-          My Skills
+          Cybersecurity Expertise
         </h1>
         <Skills />
       </motion.div>
