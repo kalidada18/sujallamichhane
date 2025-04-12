@@ -1,5 +1,5 @@
 
-import { useEffect, Suspense, lazy } from "react";
+import { useEffect } from "react";
 import { Hero } from "@/components/Hero";
 import { Skills } from "@/components/Skills";
 import { Tools } from "@/components/Tools";
@@ -17,11 +17,19 @@ const Index = () => {
     // Optimize initial load
     const prefetchImages = () => {
       const urls = [
-        "/lovable-uploads/100dea00-2a24-40d2-b9ef-a3afe770222d.png"
+        "/lovable-uploads/100dea00-2a24-40d2-b9ef-a3afe770222d.png", 
+        "/lovable-uploads/79c2853c-f2db-47f3-9c44-742f4994a626.png"
       ];
       urls.forEach(url => {
         const img = new Image();
         img.src = url;
+        if ('importance' in img) {
+          // Using type assertion to handle the TS error
+          (img as any).importance = "high";
+        } else {
+          // Fallback for browsers that don't support the importance attribute
+          img.setAttribute('importance', 'high');
+        }
       });
     };
     
@@ -34,7 +42,7 @@ const Index = () => {
   }, []);
 
   return (
-    <div className="bg-[#0A1020] min-h-screen">
+    <div className="min-h-screen">
       <Hero />
       <HireMe />
       <Skills />
