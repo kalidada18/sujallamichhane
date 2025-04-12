@@ -48,7 +48,7 @@ const projects = [
   }
 ];
 
-export const Projects = () => {
+const Projects = () => {
   return (
     <section className="py-16 sm:py-20 bg-gradient-to-b from-[#080810] to-[#0A1020]">
       <motion.div
@@ -124,3 +124,5 @@ export const Projects = () => {
     </section>
   );
 };
+
+export default Projects;

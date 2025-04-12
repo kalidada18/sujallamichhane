@@ -35,7 +35,7 @@
 
   body {
     @apply bg-cyber-dark text-cyber-light font-sans antialiased;
-    background: linear-gradient(135deg, #0A1020 0%, #1a1034 100%);
+    background: linear-gradient(135deg, #0A1020 0%, #0A1020 100%);
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -45,21 +45,21 @@
 
 .cyber-button {
   @apply relative overflow-hidden px-6 py-3 rounded-md bg-transparent 
-         border border-cyber-accent text-cyber-accent font-sans font-medium
-         transition-all duration-300 hover:bg-cyber-accent/10
-         hover:shadow-neon-soft transform hover:-translate-y-0.5;
+         border border-white/30 text-white font-sans font-medium
+         transition-all duration-300 hover:bg-white/10
+         transform hover:-translate-y-0.5;
 }
 
 .glass-card {
   @apply bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg
          transition-all duration-300 hover:bg-white/10
-         hover:border-cyber-accent/30 hover:shadow-neon-soft;
+         hover:border-white/20;
 }
 
-/* Simplified animation definitions */
+/* Enhanced animation definitions */
 @keyframes glow {
   0%, 100% {
-    text-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
   }
   50% {
     text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
@@ -68,6 +68,19 @@
 
 .animate-glow {
   animation: glow 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
 }
 
 /* Smooth Scrolling */

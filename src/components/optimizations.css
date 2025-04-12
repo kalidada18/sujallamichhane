@@ -15,15 +15,27 @@ img {
 
 /* Add will-change hints for the browser to optimize */
 .glass-card {
-  will-change: transform, opacity;
-}
-
-.animate-glow {
-  will-change: filter, opacity;
+  will-change: transform;
 }
 
 /* Optimize paint operations */
 .hardware-accelerated {
   transform: translateZ(0);
   backface-visibility: hidden;
+}
+
+/* Reduce layout shifts */
+.content-box {
+  box-sizing: content-box;
+}
+
+/* Optimize image loading */
+.img-optimize {
+  content-visibility: auto;
+  contain-intrinsic-size: 400px;
+}
+
+/* Optimize animations */
+.optimize-animation {
+  will-change: opacity, transform;
 }
