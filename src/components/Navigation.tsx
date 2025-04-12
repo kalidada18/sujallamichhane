@@ -28,14 +28,6 @@ export const Navigation = () => {
       <div className="container mx-auto px-4 py-4">
         <div className="flex justify-between items-center">
           <Link to="/" className="flex items-center gap-2 group">
-            <div className="relative overflow-hidden rounded-full border-2 border-cyber-accent transition-all duration-300 group-hover:border-cyber-purple">
-              <img 
-                src="/lovable-uploads/79c2853c-f2db-47f3-9c44-742f4994a626.png" 
-                alt="Kali Dada" 
-                className="h-10 w-10 object-cover transform transition-all duration-500 group-hover:scale-110"
-              />
-              <div className="absolute inset-0 bg-gradient-to-tr from-cyber-accent/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            </div>
             <span className="text-cyber-accent font-bold text-lg group-hover:text-cyber-purple transition-colors duration-300">Kali Dada</span>
           </Link>
 

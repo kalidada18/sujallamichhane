@@ -19,7 +19,7 @@ export const HeroName = () => {
         }}
         transition={{ duration: 3, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" }}
       >
-        Kali Dada
+        Sujal Lamichhane
       </motion.div>
     </motion.h1>
   );
