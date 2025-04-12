@@ -1,25 +1,20 @@
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { motion } from 'framer-motion';
+
+import { motion } from "framer-motion";
+import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 
 export const HeroAvatar = () => {
   return (
-    <motion.div
-      className="mx-auto mb-8 relative z-10 flex justify-center"
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-    >
-      <div className="size-28 sm:size-32 md:size-40 rounded-full p-1 bg-white/5 glass-card hardware-accelerated">
-        <Avatar className="h-full w-full border-2 border-white/5">
-          <AvatarImage 
-            src="/lovable-uploads/79c2853c-f2db-47f3-9c44-742f4994a626.png" 
-            alt="Sujal Lamichhane"
-            loading="eager"
-            fetchPriority="high"
-          />
+    <div className="flex justify-center">
+      <motion.div
+        initial={{ scale: 0 }}
+        animate={{ scale: 1 }}
+        transition={{ duration: 0.5, type: "spring", stiffness: 100 }}
+      >
+        <Avatar className="w-32 h-32 sm:w-40 sm:h-40 border-4 border-cyber-accent/20">
+          <AvatarImage src="/lovable-uploads/79c2853c-f2db-47f3-9c44-742f4994a626.png" alt="Sujal Lamichhane" />
           <AvatarFallback>SL</AvatarFallback>
         </Avatar>
-      </div>
-    </motion.div>
+      </motion.div>
+    </div>
   );
 };

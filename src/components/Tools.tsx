@@ -1,76 +1,63 @@
+
 import { motion } from "framer-motion";
 import { 
   Network, Bug, Database, Shield, 
-  Wifi, Lock, Bot, Terminal, Search, Binary, Globe
+  Wifi, Lock, Bot, Terminal, Search, Binary
 } from "lucide-react";
 
+// Simplified tools array with commonly used security tools
 const tools = [
   {
-    category: "Network Analysis",
-    items: ["Wireshark (Packet Analysis)", "Nmap (Port Scanning)", "TCPdump (Traffic Monitoring)", "Netcat (Network Testing)", "Angry IP Scanner"],
-    icon: Network,
-    color: "text-blue-400",
-    description: "For network traffic analysis and security assessments"
+    category: "Scanning & Enumeration",
+    items: ["Nmap", "Ping", "Netstat", "Traceroute", "WhoIs"],
+    icon: Search,
+    color: "text-cyan-400",
   },
   {
     category: "Web Security",
-    items: ["Burp Suite CE", "OWASP ZAP", "Nikto", "Gobuster", "DevTools"],
+    items: ["OWASP ZAP", "Burp Suite (Community)", "Browser Dev Tools", "CookieEditor", "Firefox"],
     icon: Bug,
     color: "text-purple-400",
-    description: "Web application security testing and vulnerability assessment"
   },
   {
-    category: "System Security",
-    items: ["Metasploit Framework", "Nessus Essentials", "OpenVAS", "SELinux", "AppArmor"],
-    icon: Shield,
+    category: "Network Tools",
+    items: ["Wireshark", "Tcpdump", "Netcat", "Angry IP Scanner", "PuTTY"],
+    icon: Network,
+    color: "text-blue-400",
+  },
+  {
+    category: "System Tools",
+    items: ["GnuPG", "OpenSSL", "Git", "PowerShell", "Bash Scripting"],
+    icon: Binary,
     color: "text-red-400",
-    description: "System hardening and vulnerability management"
   },
   {
-    category: "Password Security",
-    items: ["John the Ripper", "Hashcat", "KeePass", "LastPass", "2FA Tools"],
+    category: "Password & Auth",
+    items: ["KeePass", "Hashcat (Basic)", "John the Ripper (Basic)", "2FA Apps", "LastPass"],
     icon: Lock,
     color: "text-amber-400",
-    description: "Password auditing and secure credential management"
   },
   {
-    category: "Wireless Security",
-    items: ["Aircrack-ng", "Kismet", "WiFite", "inSSIDer", "hostapd"],
+    category: "Wireless Testing",
+    items: ["Wifi Analyzer", "NetworkManager", "Aircrack-ng (Basic)", "inSSIDer", "Wifite"],
     icon: Wifi,
     color: "text-green-400",
-    description: "WiFi network security assessment and monitoring"
   },
   {
-    category: "Forensics Tools",
-    items: ["Autopsy", "dd", "TestDisk", "Volatility", "Foremost"],
+    category: "Analysis Tools",
+    items: ["VirusTotal", "Sandbox Analysis", "Strings", "Process Explorer", "Sysinternals"],
     icon: Search,
     color: "text-indigo-400",
-    description: "Digital forensics and incident response"
-  },
-  {
-    category: "Malware Analysis",
-    items: ["VirusTotal", "Cuckoo Sandbox", "IDA Free", "Ghidra", "PEview"],
-    icon: Binary,
-    color: "text-teal-400",
-    description: "Static and dynamic malware analysis"
   },
   {
     category: "Learning Resources",
-    items: ["TryHackMe", "HackTheBox", "PortSwigger Academy", "Vulnweb"],
+    items: ["TryHackMe", "HackTheBox", "PicoCTF", "PortSwigger Academy", "OWASP Resources"],
     icon: Bot,
-    color: "text-cyan-400",
-    description: "Hands-on practice and skill development platforms"
-  },
-  {
-    category: "Miscellaneous Tools",
-    items: ["Tor Browser", "ProxyChains", "Dark Web Analysis Tools", "AutoIpchanger", "Tails OS"],
-    icon: Globe,
-    color: "text-orange-400",
-    description: "Anonymous browsing and dark web research tools"
+    color: "text-teal-400",
   }
 ];
 
-const Tools = () => {
+export const Tools = () => {
   return (
     <section className="py-16 sm:py-20 bg-gradient-to-b from-cyber-dark to-black">
       <div className="container mx-auto px-4">
@@ -79,29 +66,28 @@ const Tools = () => {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-8"
+          className="text-center mb-10"
         >
-          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-3">Security Arsenal</h2>
-          <p className="text-cyber-light/70 text-base max-w-2xl mx-auto">
-            Professional security tools I use for penetration testing and vulnerability assessment
+          <h2 className="text-3xl font-bold text-white mb-3">Security Tools I've Used</h2>
+          <p className="text-cyber-light/70 text-lg max-w-2xl mx-auto">
+            Practical security tools and resources I've personally worked with during my cybersecurity journey
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {tools.map((category, index) => (
             <motion.div
               key={category.category}
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.3, delay: index * 0.05 }}
-              className="glass-card p-4 rounded-lg border border-white/5 hover:border-cyber-accent/30 transition-all duration-200"
+              className="glass-card p-5 rounded-lg border border-white/5 hover:border-cyber-accent/30 shadow-md hover:shadow-lg transition-all duration-200"
             >
               <div className="flex items-center gap-3 mb-3">
                 <category.icon className={`h-7 w-7 ${category.color}`} />
                 <h3 className="text-xl font-semibold text-white">{category.category}</h3>
               </div>
-              <p className="text-cyber-light/60 text-sm mb-4">{category.description}</p>
               <ul className="space-y-2">
                 {category.items.map((tool) => (
                   <li key={tool} className="text-cyber-light/80 flex items-center gap-2 text-sm">
@@ -117,5 +103,3 @@ const Tools = () => {
     </section>
   );
 };
-
-export default Tools;

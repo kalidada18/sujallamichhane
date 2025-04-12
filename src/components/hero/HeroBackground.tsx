@@ -1,46 +1,12 @@
 
-import { motion } from "framer-motion";
-
 export const HeroBackground = () => {
   return (
-    <div className="absolute inset-0 overflow-hidden">
+    <div className="absolute inset-0">
       <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/90" />
       <div className="absolute top-0 left-0 w-full h-full">
-        {/* Simplified background elements for better performance */}
-        <motion.div 
-          className="absolute top-1/4 left-1/3 w-64 h-64 
-                   bg-white/10 rounded-full blur-[100px]" 
-          animate={{
-            opacity: [0.2, 0.3, 0.2]
-          }}
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            ease: "easeInOut"
-          }}
-        />
-        
-        <motion.div 
-          className="absolute bottom-1/4 right-1/3 w-64 h-64 
-                   bg-white/10 rounded-full blur-[100px]" 
-          animate={{
-            opacity: [0.2, 0.3, 0.2]
-          }}
-          transition={{
-            duration: 10,
-            repeat: Infinity,
-            ease: "easeInOut"
-          }}
-        />
-        
-        {/* Simplified grid lines with reduced opacity */}
-        <div className="absolute inset-0 opacity-5">
-          <div className="h-full w-full" style={{
-            backgroundImage: `linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px), 
-                              linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px)`,
-            backgroundSize: '50px 50px'
-          }}></div>
-        </div>
+        <div className="absolute top-1/4 left-1/4 w-48 sm:w-64 h-48 sm:h-64 bg-cyber-accent/20 rounded-full blur-[100px] animate-pulse" />
+        <div className="absolute bottom-1/4 right-1/4 w-48 sm:w-64 h-48 sm:h-64 bg-cyber-purple/20 rounded-full blur-[100px] animate-pulse" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 sm:w-96 h-72 sm:h-96 bg-cyber-blue/10 rounded-full blur-[120px] animate-pulse" />
       </div>
     </div>
   );

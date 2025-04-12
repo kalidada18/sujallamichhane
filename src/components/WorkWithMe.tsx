@@ -4,7 +4,6 @@ import { ArrowRight, Download } from "lucide-react";
 import { Button } from "./ui/button";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { toast } from "@/components/ui/use-toast";
 
 export const WorkWithMe = () => {
   const navigate = useNavigate();
@@ -29,11 +28,6 @@ export const WorkWithMe = () => {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    
-    toast({
-      title: "Resume Downloaded",
-      description: "Thank you for your interest in my work!",
-    });
     
     setTimeout(() => setIsDownloading(false), 1000);
   };
