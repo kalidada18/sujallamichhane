@@ -1,4 +1,3 @@
-
 import React, { useState, useRef, useEffect, lazy, Suspense } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
@@ -34,6 +33,7 @@ export const TerminalInterface = () => {
   const [ctfActive, setCtfActive] = useState(false);
   const [flagInput, setFlagInput] = useState("");
   const [flagSubmitted, setFlagSubmitted] = useState(false);
+  const [isTracing, setIsTracing] = useState(false);
   
   const terminalRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -95,22 +95,22 @@ export const TerminalInterface = () => {
     "payloads", "trace", "exploit me", "reboot", "sysinfo", "fingerprint", 
     "rm -rf /", "code red", "inject", "nuke", "phish", "uptime", "cd projects",
     "cd skills", "cd tools", "cd education", "cd terminal", "cd contact", "cd home",
-    "sudo apt update"
+    "sudo apt update", "quote"
   ];
   
   // Generate cybersecurity quotes
   const getCyberQuote = () => {
     const quotes = [
-      "Security is a process, not a product. - Bruce Schneier",
-      "The only truly secure system is one that is powered off, cast in a block of concrete and sealed in a lead-lined room with armed guards. - Gene Spafford",
-      "If you think technology can solve your security problems, then you don't understand the problems and you don't understand the technology. - Bruce Schneier",
-      "The best way to find a vulnerability is to think like a hacker. - Kevin Mitnick",
-      "The human factor is the weakest link in cybersecurity. - Unknown",
-      "Privacy is not an option, and it shouldn't be the price we accept for just getting on the Internet. - Gary Kovacs",
-      "Amateurs hack systems, professionals hack people. - Bruce Schneier",
-      "The more systems we have, the more vulnerabilities we have. - Wolf Richter",
-      "The goal of security is not to build a system that is theoretically secure, but to build one that is practically secure. - James Gosling",
-      "If you spend more on coffee than on IT security, you will be hacked. What's more, you deserve to be hacked. - Richard Clarke"
+      ""Hacking is not about breaking things. It's about understanding them." – Unknown",
+      ""Security is not a product, but a process." – Bruce Schneier",
+      ""The quieter you become, the more you are able to hear." – Kali Linux slogan",
+      ""If you spend more on coffee than on IT security, you will be hacked." – Richard Clarke",
+      ""Only amateurs attack machines; professionals target people." – Bruce Schneier",
+      ""There is no patch for human stupidity." – Kevin Mitnick",
+      ""Hackers don't break systems. They break assumptions." – Mudge",
+      ""The best defense is a good offense." – Sun Tzu, used by Red Teamers everywhere",
+      ""Think like a hacker to secure like a pro." – Anonymous",
+      ""Information is the oxygen of the modern age." – Ronald Reagan"
     ];
     return quotes[Math.floor(Math.random() * quotes.length)];
   };
@@ -210,7 +210,6 @@ export const TerminalInterface = () => {
       
       const destination = args.toLowerCase().trim();
       
-      // Handle navigation to website pages
       const pageMap: Record<string, string> = {
         "home": "/",
         "projects": "/projects",
@@ -250,7 +249,6 @@ export const TerminalInterface = () => {
     ),
     
     clear: () => {
-      // This function should be empty as it's handled directly in handleSubmit
       return null;
     },
     
@@ -333,7 +331,6 @@ export const TerminalInterface = () => {
         { text: "System ready!", delay: 400 }
       ];
       
-      // Add simulated boot sequence messages with delays
       setCommandHistory([]);
       let totalDelay = 0;
       
@@ -347,7 +344,6 @@ export const TerminalInterface = () => {
         }, totalDelay);
       });
       
-      // Reset terminal after boot sequence
       setTimeout(() => {
         setCommandHistory(prev => [...prev, { 
           command: "",
@@ -378,7 +374,6 @@ export const TerminalInterface = () => {
     
     selfdestruct: () => {
       playClickSound();
-      // Simulate self-destruct with countdown
       const countdownMessages = [
         { text: "⚠️ SELF-DESTRUCT SEQUENCE INITIATED ⚠️", delay: 500 },
         { text: "Countdown: 5...", delay: 1000 },
@@ -389,7 +384,6 @@ export const TerminalInterface = () => {
         { text: "🔥 BOOM! 🔥", delay: 500 }
       ];
       
-      // Add simulated countdown messages with delays
       let totalDelay = 0;
       
       countdownMessages.forEach((item, index) => {
@@ -400,7 +394,6 @@ export const TerminalInterface = () => {
             output: <p className="text-red-500 font-bold">{item.text}</p> 
           }]);
           
-          // Shake effect
           if (terminalRef.current) {
             terminalRef.current.style.transform = `translate(${Math.random() * 10 - 5}px, ${Math.random() * 10 - 5}px)`;
             setTimeout(() => {
@@ -412,7 +405,6 @@ export const TerminalInterface = () => {
         }, totalDelay);
       });
       
-      // Reset after sequence
       setTimeout(() => {
         window.location.reload();
       }, totalDelay + 1000);
@@ -520,7 +512,6 @@ export const TerminalInterface = () => {
         "Reconnaissance complete!"
       ];
       
-      // Add simulated recon messages with delays
       let totalDelay = 0;
       
       reconSteps.forEach((step, index) => {
@@ -537,7 +528,6 @@ export const TerminalInterface = () => {
     },
     
     decrypt: () => {
-      // Toggle matrix mode
       playClickSound();
       setTerminalTheme(terminalTheme === "cyber" ? "matrix" : "cyber");
       return <p>Terminal decryption {terminalTheme === "cyber" ? "enabled" : "disabled"}</p>;
@@ -550,7 +540,6 @@ export const TerminalInterface = () => {
         <div className="space-y-2 my-2">
           <p className="text-yellow-400 text-lg">🚩 CTF Challenge Initiated</p>
           <p>Find the hidden flag in this website. Hint: Check the source.</p>
-          {/* Hidden flag in comment: kali_dada_c7f_m4573r_2025 */}
           <div className="mt-3">
             {!flagSubmitted ? (
               <div className="flex flex-col space-y-2">
@@ -628,16 +617,68 @@ export const TerminalInterface = () => {
     ),
     
     trace: () => {
-      // Simulate tracing output
+      if (isTracing) return <p className="text-yellow-400">Trace already in progress...</p>;
+      
+      setIsTracing(true);
       playClickSound();
-      return (
-        <div className="space-y-1 my-1 font-mono">
-          <p>Tracing route to localhost [127.0.0.1]</p>
-          <p>over a maximum of 30 hops:</p>
-          <p>  1     1 ms     1 ms     1 ms  localhost [127.0.0.1]</p>
-          <p className="text-green-500">Trace complete.</p>
-        </div>
-      );
+      
+      const traceSteps = [
+        { text: "Initializing IP trace...", delay: 800 },
+        { text: "Connecting to geolocation database...", delay: 1200 },
+        { text: "Scanning network packets...", delay: 1000 },
+        { text: "Bypassing firewall...", delay: 1500 },
+        { text: "Fetching geolocation data...", delay: 1800 }
+      ];
+      
+      let totalDelay = 0;
+      
+      traceSteps.forEach((step, index) => {
+        totalDelay += step.delay;
+        setTimeout(() => {
+          setCommandHistory(prev => [...prev, { 
+            command: "", 
+            output: <p className="text-cyan-300 font-mono">{step.text}</p> 
+          }]);
+        }, totalDelay);
+      });
+      
+      fetch('https://ipapi.co/json/')
+        .then(response => response.json())
+        .then(data => {
+          const ipResults = [
+            { text: `IP Address: ${data.ip}`, delay: 1000 },
+            { text: `Location: ${data.city}, ${data.region}, ${data.country_name}`, delay: 1200 },
+            { text: `ISP: ${data.org || "Unknown"}`, delay: 1000 },
+            { text: "Target located. Just kidding! 😎", delay: 800 }
+          ];
+          
+          let resultDelay = 0;
+          ipResults.forEach((result, idx) => {
+            resultDelay += result.delay;
+            setTimeout(() => {
+              setCommandHistory(prev => [...prev, { 
+                command: "", 
+                output: <p className={idx === ipResults.length - 1 ? "text-green-400 font-bold" : "text-green-300 font-mono"}>{result.text}</p> 
+              }]);
+              
+              if (idx === ipResults.length - 1) {
+                setIsTracing(false);
+              }
+            }, totalDelay + resultDelay);
+          });
+        })
+        .catch(error => {
+          console.error('Error fetching IP data:', error);
+          setTimeout(() => {
+            setCommandHistory(prev => [...prev, { 
+              command: "", 
+              output: <p className="text-red-400">Error tracing IP. Maybe you're using a VPN or connection is limited.</p> 
+            }]);
+            setIsTracing(false);
+          }, totalDelay + 1000);
+        });
+      
+      return <p className="text-cyan-400">Initiating IP trace sequence...</p>;
     },
     
     "exploit me": () => (
@@ -646,7 +687,6 @@ export const TerminalInterface = () => {
     
     reboot: () => {
       playClickSound();
-      // Simulate reboot with countdown
       setCommandHistory(prev => [...prev, { 
         command: "",
         output: <p className="text-yellow-400">System rebooting in 3 seconds...</p>
@@ -703,7 +743,6 @@ export const TerminalInterface = () => {
     
     "rm -rf /": () => {
       playClickSound();
-      // Redirect to 404 page to simulate system destruction
       setTimeout(() => {
         navigate("/*");
       }, 2000);
@@ -722,7 +761,6 @@ export const TerminalInterface = () => {
       setTerminalTheme("alert");
       setAlertMode(true);
       
-      // Auto-disable after 5 seconds
       setTimeout(() => {
         setTerminalTheme("cyber");
         setAlertMode(false);
@@ -776,7 +814,7 @@ export const TerminalInterface = () => {
     
     uptime: () => {
       const now = new Date();
-      const hours = Math.floor(Math.random() * 720); // Up to 30 days
+      const hours = Math.floor(Math.random() * 720);
       const minutes = Math.floor(Math.random() * 60);
       const seconds = Math.floor(Math.random() * 60);
       const load = [(Math.random() * 2).toFixed(2), (Math.random() * 1.5).toFixed(2), (Math.random() * 1).toFixed(2)];
@@ -805,7 +843,6 @@ export const TerminalInterface = () => {
         { text: "All packages are up to date.", delay: 400 }
       ];
       
-      // Simulate update sequence with delays
       let totalDelay = 0;
       
       updateSequence.forEach((item, index) => {
@@ -822,11 +859,9 @@ export const TerminalInterface = () => {
     }
   };
 
-  // Handle input change
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setInput(e.target.value);
     
-    // Handle autocomplete suggestions
     if (e.target.value.trim() !== "") {
       const filtered = availableCommands.filter(cmd => 
         cmd.startsWith(e.target.value.toLowerCase().trim())
@@ -843,12 +878,10 @@ export const TerminalInterface = () => {
     }
   };
   
-  // Handle command submission
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (input.trim() === "") return;
     
-    // Handle 'clear' command specially for immediate feedback
     if (input.trim().toLowerCase() === "clear") {
       setCommandHistory([]);
       setInput("");
@@ -857,48 +890,39 @@ export const TerminalInterface = () => {
       return;
     }
     
-    // Add to command history UI
     setCommandHistory(prev => [...prev, { command: input, output: null }]);
     
-    // Add to commands history for up/down navigation
     setCommandsHistory(prev => [...prev, input]);
     setHistoryIndex(-1);
     
-    // Process the command
     const [cmd, ...args] = input.trim().split(" ");
     const commandArgs = args.join(" ");
     
-    // Find the command handler
     const commandFn = (commands as any)[cmd.toLowerCase()] || 
                      (commands as any)[input.trim().toLowerCase()];
     
     let output: React.ReactNode;
     
     if (commandFn) {
-      // Execute the command with args if it accepts them
       if (args.length > 0 && typeof commandFn === "function") {
         output = commandFn(commandArgs);
       } else {
         output = commandFn();
       }
     } else {
-      // Command not found
       output = <p className="text-red-400">Command not found: {cmd}</p>;
     }
     
-    // Update the command history with output
     setCommandHistory(prev => {
       const newHistory = [...prev];
       newHistory[newHistory.length - 1].output = output;
       return newHistory;
     });
     
-    // Clear input field and suggestions
     setInput("");
     setSuggestions([]);
     setShowSuggestions(false);
     
-    // Scroll to bottom
     setTimeout(() => {
       if (terminalRef.current) {
         terminalRef.current.scrollTop = terminalRef.current.scrollHeight;
@@ -906,9 +930,7 @@ export const TerminalInterface = () => {
     }, 10);
   };
   
-  // Handle Tab key for autocomplete
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    // Tab for autocomplete
     if (e.key === "Tab") {
       e.preventDefault();
       
@@ -919,12 +941,10 @@ export const TerminalInterface = () => {
       }
     }
     
-    // Up/Down arrow for command history
     if (e.key === "ArrowUp") {
       e.preventDefault();
       
       if (commandsHistory.length > 0) {
-        // Calculate next history index (with wrap-around)
         const nextIndex = historyIndex < commandsHistory.length - 1 
           ? historyIndex + 1 
           : commandsHistory.length - 1;
@@ -942,21 +962,18 @@ export const TerminalInterface = () => {
         setHistoryIndex(nextIndex);
         setInput(commandsHistory[commandsHistory.length - 1 - nextIndex]);
       } else if (historyIndex === 0) {
-        // Clear input when reaching the bottom
         setHistoryIndex(-1);
         setInput("");
       }
     }
   };
   
-  // Focus input on terminal click
   const focusInput = () => {
     if (inputRef.current) {
       inputRef.current.focus();
     }
   };
   
-  // Set default welcome message on mount
   useEffect(() => {
     setCommandHistory([{
       command: "",
@@ -968,7 +985,6 @@ export const TerminalInterface = () => {
     }]);
   }, []);
   
-  // Set cursor blink interval
   useEffect(() => {
     const interval = setInterval(() => {
       setCursorBlink(prev => !prev);
@@ -977,7 +993,6 @@ export const TerminalInterface = () => {
     return () => clearInterval(interval);
   }, []);
   
-  // Reset flag input when CTF is deactivated
   useEffect(() => {
     if (!ctfActive) {
       setFlagInput("");
@@ -996,7 +1011,6 @@ export const TerminalInterface = () => {
       } rounded-lg overflow-hidden relative`}
       onClick={focusInput}
     >
-      {/* Terminal Header */}
       <div className={`flex justify-between items-center px-4 py-2 ${
         terminalTheme === "cyber" 
           ? "bg-gradient-to-r from-cyber-purple/20 via-cyber-accent/10 to-cyber-blue/20 border-b border-cyber-accent/20" 
@@ -1027,12 +1041,10 @@ export const TerminalInterface = () => {
         </div>
       </div>
       
-      {/* Terminal Content */}
       <div 
         ref={terminalRef}
         className="p-4 h-[350px] overflow-y-auto text-sm font-mono text-cyber-light scrollbar-thin scrollbar-thumb-cyber-accent/20 scrollbar-track-transparent"
       >
-        {/* Command History */}
         {commandHistory.map((item, index) => (
           <div key={index} className="mb-2">
             {item.command && (
@@ -1055,7 +1067,6 @@ export const TerminalInterface = () => {
           </div>
         ))}
         
-        {/* Input Line */}
         <form onSubmit={handleSubmit} className="flex items-center gap-2">
           <span className={`${
             terminalTheme === "cyber" 
@@ -1074,7 +1085,6 @@ export const TerminalInterface = () => {
               className="w-full bg-transparent outline-none text-cyber-light caret-transparent"
               autoFocus
             />
-            {/* Blinking cursor */}
             {cursorBlink && (
               <span className={`absolute top-0 left-[${input.length * 0.6}em] h-full w-2 ${
                 terminalTheme === "cyber" 
@@ -1085,7 +1095,6 @@ export const TerminalInterface = () => {
               }`}></span>
             )}
             
-            {/* Autocomplete suggestions */}
             {showSuggestions && (
               <div className="absolute top-full left-0 mt-1 bg-black/90 border border-cyber-accent/20 rounded p-2 z-10">
                 <ul>
@@ -1111,7 +1120,6 @@ export const TerminalInterface = () => {
         </form>
       </div>
       
-      {/* Matrix Canvas (Conditionally rendered) */}
       {matrixMode && (
         <canvas 
           ref={canvasRef}

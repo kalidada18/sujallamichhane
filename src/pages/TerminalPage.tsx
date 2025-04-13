@@ -51,6 +51,16 @@ const TerminalPage = () => {
                 <span>-</span> 
                 <span>Start a CTF challenge</span>
               </li>
+              <li className="flex items-center gap-2">
+                <span className="text-cyber-purple font-mono text-sm">trace</span> 
+                <span>-</span> 
+                <span>Trace IP location</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <span className="text-cyber-purple font-mono text-sm">fortune</span> 
+                <span>-</span> 
+                <span>Display hacker wisdom</span>
+              </li>
             </ul>
           </div>
         </div>
