@@ -1,6 +1,11 @@
+
 import React, { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Terminal as TerminalIcon, Wifi, Shield, Zap, HelpCircle, User, Braces } from "lucide-react";
+import { 
+  Terminal as TerminalIcon, Wifi, Shield, Zap, HelpCircle, 
+  User, Braces, List, Flame, Database, Server, Code, 
+  Network, Lock, Search, GitBranch, Box, Cpu
+} from "lucide-react";
 
 type CommandHistory = {
   command: string;
@@ -15,6 +20,11 @@ export const TerminalInterface = () => {
   const [cursorBlink, setCursorBlink] = useState(true);
   const [matrixMode, setMatrixMode] = useState(false);
   const [alertMode, setAlertMode] = useState(false);
+  const [commandsHistory, setCommandsHistory] = useState<string[]>([]);
+  const [historyIndex, setHistoryIndex] = useState(-1);
+  const [suggestions, setSuggestions] = useState<string[]>([]);
+  const [showSuggestions, setShowSuggestions] = useState(false);
+  
   const terminalRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -65,6 +75,16 @@ export const TerminalInterface = () => {
     };
   }, [matrixMode]);
   
+  // List of available commands for autocomplete
+  const availableCommands = [
+    "help", "whoami", "ls skills", "pwd", "cd", "cat flag.txt", "sudo", "echo", 
+    "clear", "history", "nmap", "ping", "man", "boot", "osint", "selfdestruct",
+    "scanme", "matrix", "quiz", "levelup", "haxor", "fortune", "recon", "banner", 
+    "nmap me", "decrypt", "ctf", "sudo hack", "sudo make me a sandwich", "motd", 
+    "payloads", "trace", "exploit me", "reboot", "sysinfo", "fingerprint", 
+    "rm -rf /", "code red", "inject", "nuke", "phish", "uptime"
+  ];
+  
   // Generate cybersecurity quotes
   const getCyberQuote = () => {
     const quotes = [
@@ -82,36 +102,63 @@ export const TerminalInterface = () => {
     return quotes[Math.floor(Math.random() * quotes.length)];
   };
 
+  // Skills and tools for ls skills command
+  const skills = [
+    {
+      category: "Network Security",
+      tools: ["Wireshark", "Nmap", "Burp Suite", "Metasploit", "Snort"]
+    },
+    {
+      category: "Web Application Security",
+      tools: ["OWASP ZAP", "SQLmap", "Nikto", "Dirb", "WebGoat"]
+    },
+    {
+      category: "System Security",
+      tools: ["OpenVAS", "Lynis", "ClamAV", "Nessus", "OSSEC"]
+    },
+    {
+      category: "Cryptography",
+      tools: ["OpenSSL", "GPG", "HashCat", "John the Ripper", "TrueCrypt"]
+    },
+    {
+      category: "OSINT",
+      tools: ["Maltego", "Shodan", "theHarvester", "Recon-ng", "SpiderFoot"]
+    }
+  ];
+
   // Available commands and their handlers
   const commands = {
     help: () => (
       <div className="space-y-1 my-1">
         <p className="text-cyber-accent">Available commands:</p>
-        <p><span className="text-cyber-purple font-mono">whoami</span> - Display user identity</p>
-        <p><span className="text-cyber-purple font-mono">nmap me</span> - Run a port scan on the site</p>
-        <p><span className="text-cyber-purple font-mono">decrypt</span> - Toggle matrix mode</p>
-        <p><span className="text-cyber-purple font-mono">ctf</span> - Start a capture the flag challenge</p>
-        <p><span className="text-cyber-purple font-mono">clear</span> - Clear the terminal</p>
-        <p><span className="text-cyber-purple font-mono">ls</span> - List directory contents</p>
-        <p><span className="text-cyber-purple font-mono">banner</span> - Display the terminal banner</p>
-        <p><span className="text-cyber-purple font-mono">sudo hack</span> - Attempt to hack with sudo</p>
-        <p><span className="text-cyber-purple font-mono">sudo make me a sandwich</span> - Request food</p>
-        <p><span className="text-cyber-purple font-mono">matrix</span> - Activate matrix animation</p>
-        <p><span className="text-cyber-purple font-mono">motd</span> - Display message of the day</p>
-        <p><span className="text-cyber-purple font-mono">fortune</span> - Get cybersecurity wisdom</p>
-        <p><span className="text-cyber-purple font-mono">payloads</span> - Show payload types</p>
-        <p><span className="text-cyber-purple font-mono">trace</span> - Simulate a traceroute</p>
-        <p><span className="text-cyber-purple font-mono">man [command]</span> - Display command manual</p>
-        <p><span className="text-cyber-purple font-mono">exploit me</span> - Try to exploit the system</p>
-        <p><span className="text-cyber-purple font-mono">reboot</span> - Reboot the terminal</p>
-        <p><span className="text-cyber-purple font-mono">sysinfo</span> - Show system information</p>
-        <p><span className="text-cyber-purple font-mono">fingerprint</span> - Scan fingerprint</p>
-        <p><span className="text-cyber-purple font-mono">rm -rf /</span> - Delete system (attempt)</p>
-        <p><span className="text-cyber-purple font-mono">code red</span> - Activate alert mode</p>
-        <p><span className="text-cyber-purple font-mono">inject</span> - Attempt JS injection</p>
-        <p><span className="text-cyber-purple font-mono">nuke</span> - Launch nuclear option</p>
-        <p><span className="text-cyber-purple font-mono">phish</span> - Attempt phishing</p>
-        <p><span className="text-cyber-purple font-mono">uptime</span> - Show server uptime</p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-1">
+          <p><span className="text-cyber-purple font-mono">whoami</span> - Display user identity</p>
+          <p><span className="text-cyber-purple font-mono">ls skills</span> - List skill categories and tools</p>
+          <p><span className="text-cyber-purple font-mono">pwd</span> - Show current directory</p>
+          <p><span className="text-cyber-purple font-mono">cd [dir]</span> - Change directory (simulated)</p>
+          <p><span className="text-cyber-purple font-mono">cat flag.txt</span> - Display secret flag</p>
+          <p><span className="text-cyber-purple font-mono">sudo</span> - Attempt to use sudo</p>
+          <p><span className="text-cyber-purple font-mono">echo [text]</span> - Display text</p>
+          <p><span className="text-cyber-purple font-mono">clear</span> - Clear the terminal</p>
+          <p><span className="text-cyber-purple font-mono">history</span> - Show command history</p>
+          <p><span className="text-cyber-purple font-mono">nmap [target]</span> - Network scan</p>
+          <p><span className="text-cyber-purple font-mono">ping [target]</span> - Ping simulation</p>
+          <p><span className="text-cyber-purple font-mono">man [command]</span> - Show manual page</p>
+          <p><span className="text-cyber-purple font-mono">boot</span> - Simulate system boot</p>
+          <p><span className="text-cyber-purple font-mono">osint</span> - List OSINT tools</p>
+          <p><span className="text-cyber-purple font-mono">selfdestruct</span> - Fun countdown</p>
+          <p><span className="text-cyber-purple font-mono">scanme</span> - Secret scan</p>
+          <p><span className="text-cyber-purple font-mono">matrix</span> - Matrix animation</p>
+          <p><span className="text-cyber-purple font-mono">quiz</span> - Cybersecurity quiz</p>
+          <p><span className="text-cyber-purple font-mono">levelup</span> - Boost skills</p>
+          <p><span className="text-cyber-purple font-mono">haxor</span> - Hack attempt</p>
+          <p><span className="text-cyber-purple font-mono">fortune</span> - Random fortune</p>
+          <p><span className="text-cyber-purple font-mono">recon</span> - Run recon operation</p>
+          <p><span className="text-cyber-purple font-mono">banner</span> - Show ASCII banner</p>
+          <p><span className="text-cyber-purple font-mono">decrypt</span> - Toggle theme</p>
+          <p><span className="text-cyber-purple font-mono">ctf</span> - Start a CTF challenge</p>
+        </div>
+        <p className="text-gray-400 text-sm mt-2">Press Tab for autocomplete, use Up/Down arrow keys for history.</p>
       </div>
     ),
     
@@ -123,20 +170,332 @@ export const TerminalInterface = () => {
       </div>
     ),
     
-    "nmap me": () => {
-      // Add scanning animation
+    "ls skills": () => (
+      <div className="space-y-3 my-2">
+        {skills.map((skill, index) => (
+          <div key={index} className="space-y-1">
+            <p className="text-cyber-accent font-semibold">{skill.category}/</p>
+            <div className="pl-4 grid grid-cols-2 gap-x-4">
+              {skill.tools.map((tool, idx) => (
+                <p key={idx} className="text-cyber-light">└─ {tool}</p>
+              ))}
+            </div>
+          </div>
+        ))}
+        <p className="text-gray-400 text-sm mt-1">Total: {skills.length} categories, {skills.reduce((acc, skill) => acc + skill.tools.length, 0)} tools</p>
+      </div>
+    ),
+    
+    pwd: () => (
+      <p className="text-cyber-light">/home/guest_hax0r/portfolio</p>
+    ),
+    
+    cd: (args: string) => (
+      <p className="text-red-400">Access denied: Cannot change to directory '{args || ""}'</p>
+    ),
+    
+    "cat flag.txt": () => (
+      <div className="space-y-1 my-1">
+        <p className="text-yellow-300 font-mono">----------- CTF FLAG -----------</p>
+        <p className="text-green-400 font-mono">FLAG{h4ck3r_w12ard_2025}</p>
+        <p className="text-yellow-300 font-mono">--------------------------------</p>
+        <p className="text-gray-400 text-xs mt-1">Congratulations! You found the hidden flag.</p>
+      </div>
+    ),
+    
+    sudo: () => (
+      <p className="text-red-400">You are not in the sudoers file. This incident will be reported.</p>
+    ),
+    
+    echo: (args: string) => (
+      <p>{args || ""}</p>
+    ),
+    
+    clear: () => {
+      setCommandHistory([]);
+      return null;
+    },
+    
+    history: () => {
+      return (
+        <div className="space-y-1 my-1">
+          <p className="text-cyber-accent">Command History:</p>
+          {commandsHistory.length === 0 ? (
+            <p className="text-gray-400">No commands in history yet.</p>
+          ) : (
+            <div className="space-y-0.5">
+              {commandsHistory.map((cmd, index) => (
+                <p key={index}>
+                  <span className="text-cyber-purple mr-2">{index + 1}</span> {cmd}
+                </p>
+              ))}
+            </div>
+          )}
+        </div>
+      );
+    },
+    
+    nmap: (args: string) => {
+      const target = args || "localhost";
       playClickSound();
       return (
         <div className="space-y-1 my-1 font-mono">
           <p className="text-cyber-green">Starting Nmap 7.93 at {new Date().toLocaleTimeString()}</p>
-          <p>Scanning target IP 192.168.1.{Math.floor(Math.random() * 255)} [3 ports]</p>
+          <p>Scanning target {target} [3 ports]</p>
           <p className="text-green-500 my-1">PORT     STATE    SERVICE</p>
-          <p>22/tcp   closed   ssh</p>
+          <p>22/tcp   {Math.random() > 0.5 ? "open" : "closed"}   ssh</p>
           <p>80/tcp   open     http</p>
           <p>443/tcp  open     https</p>
           <p className="mt-1 text-cyber-blue">Nmap scan completed in {(Math.random() * 2).toFixed(2)} seconds</p>
         </div>
       );
+    },
+    
+    "nmap me": () => commands.nmap("me"),
+    
+    ping: (args: string) => {
+      const target = args || "localhost";
+      const pingTimes = [
+        (Math.random() * 10 + 20).toFixed(2),
+        (Math.random() * 10 + 18).toFixed(2),
+        (Math.random() * 10 + 22).toFixed(2),
+        (Math.random() * 10 + 19).toFixed(2)
+      ];
+      
+      return (
+        <div className="space-y-1 my-1 font-mono">
+          <p>PING {target} ({target === "localhost" ? "127.0.0.1" : "192.168.1." + Math.floor(Math.random() * 255)}) 56(84) bytes of data.</p>
+          <p>64 bytes from {target}: icmp_seq=1 ttl=64 time={pingTimes[0]} ms</p>
+          <p>64 bytes from {target}: icmp_seq=2 ttl=64 time={pingTimes[1]} ms</p>
+          <p>64 bytes from {target}: icmp_seq=3 ttl=64 time={pingTimes[2]} ms</p>
+          <p>64 bytes from {target}: icmp_seq=4 ttl=64 time={pingTimes[3]} ms</p>
+          <p className="mt-1">
+            --- {target} ping statistics ---<br />
+            4 packets transmitted, 4 received, 0% packet loss, time 3005ms<br />
+            rtt min/avg/max/mdev = {Math.min(...pingTimes.map(Number))}/{
+              (pingTimes.reduce((a, b) => Number(a) + Number(b), 0) / 4).toFixed(2)
+            }/{Math.max(...pingTimes.map(Number))}/1.45 ms
+          </p>
+        </div>
+      );
+    },
+    
+    boot: () => {
+      playClickSound();
+      const bootSequence = [
+        { text: "Initializing system...", delay: 500 },
+        { text: "BIOS Version 2.5.3 detected", delay: 400 },
+        { text: "CPU: AMD Ryzen 7 5800X @ 3.8GHz", delay: 300 },
+        { text: "Memory check: 16384MB OK", delay: 400 },
+        { text: "Loading kernel...", delay: 600 },
+        { text: "Starting services...", delay: 500 },
+        { text: "Network interfaces... OK", delay: 300 },
+        { text: "Security modules... OK", delay: 300 },
+        { text: "Login services... OK", delay: 300 },
+        { text: "System ready!", delay: 400 }
+      ];
+      
+      // Add simulated boot sequence messages with delays
+      setCommandHistory([]);
+      let totalDelay = 0;
+      
+      bootSequence.forEach((item, index) => {
+        totalDelay += item.delay;
+        setTimeout(() => {
+          setCommandHistory(prev => [...prev, { 
+            command: "", 
+            output: <p className="text-green-400">{item.text}</p> 
+          }]);
+        }, totalDelay);
+      });
+      
+      // Reset terminal after boot sequence
+      setTimeout(() => {
+        setCommandHistory(prev => [...prev, { 
+          command: "",
+          output: (
+            <>
+              <p className="text-cyber-accent mb-2">Welcome to the Terminal. Type <span className="text-cyber-gold font-mono">help</span> to see available commands.</p>
+            </>
+          )
+        }]);
+      }, totalDelay + 800);
+      
+      return <p className="blinking text-green-500">SYSTEM BOOTING...</p>;
+    },
+    
+    osint: () => (
+      <div className="space-y-2 my-2">
+        <p className="text-yellow-400 text-lg">🔍 OSINT Toolkit</p>
+        <div className="space-y-1 pl-4">
+          <p><span className="text-cyber-purple">•</span> <span className="text-cyber-accent">Maltego</span> - Interactive data mining</p>
+          <p><span className="text-cyber-purple">•</span> <span className="text-cyber-accent">Shodan</span> - Search engine for Internet-connected devices</p>
+          <p><span className="text-cyber-purple">•</span> <span className="text-cyber-accent">theHarvester</span> - Email, subdomain and name harvester</p>
+          <p><span className="text-cyber-purple">•</span> <span className="text-cyber-accent">Recon-ng</span> - Web reconnaissance framework</p>
+          <p><span className="text-cyber-purple">•</span> <span className="text-cyber-accent">SpiderFoot</span> - Automation tool for OSINT</p>
+        </div>
+        <p className="text-sm opacity-70 mt-1">These tools should only be used ethically and legally.</p>
+      </div>
+    ),
+    
+    selfdestruct: () => {
+      playClickSound();
+      // Simulate self-destruct with countdown
+      const countdownMessages = [
+        { text: "⚠️ SELF-DESTRUCT SEQUENCE INITIATED ⚠️", delay: 500 },
+        { text: "Countdown: 5...", delay: 1000 },
+        { text: "Countdown: 4...", delay: 1000 },
+        { text: "Countdown: 3...", delay: 1000 },
+        { text: "Countdown: 2...", delay: 1000 },
+        { text: "Countdown: 1...", delay: 1000 },
+        { text: "🔥 BOOM! 🔥", delay: 500 }
+      ];
+      
+      // Add simulated countdown messages with delays
+      let totalDelay = 0;
+      
+      countdownMessages.forEach((item, index) => {
+        totalDelay += item.delay;
+        setTimeout(() => {
+          setCommandHistory(prev => [...prev, { 
+            command: "", 
+            output: <p className="text-red-500 font-bold">{item.text}</p> 
+          }]);
+          
+          // Shake effect
+          if (terminalRef.current) {
+            terminalRef.current.style.transform = `translate(${Math.random() * 10 - 5}px, ${Math.random() * 10 - 5}px)`;
+            setTimeout(() => {
+              if (terminalRef.current) {
+                terminalRef.current.style.transform = 'none';
+              }
+            }, 100);
+          }
+        }, totalDelay);
+      });
+      
+      // Reset after sequence
+      setTimeout(() => {
+        window.location.reload();
+      }, totalDelay + 1000);
+      
+      return <p className="blinking text-red-500 font-bold">⚠️ WARNING: SELF-DESTRUCT INITIATED ⚠️</p>;
+    },
+    
+    scanme: () => {
+      playClickSound();
+      return (
+        <div className="space-y-2 my-2">
+          <p className="text-cyber-blue">Scanning website vulnerabilities...</p>
+          <p className="text-green-400 mt-1">Scan complete! Results:</p>
+          <ul className="space-y-1 pl-4">
+            <li>- Open ports: 80 (HTTP), 443 (HTTPS)</li>
+            <li>- Server: Nginx/1.18.0</li>
+            <li>- Hidden endpoint: <span className="text-yellow-300">/secret-page</span></li>
+            <li>- XSS vulnerabilities: 0</li>
+            <li>- SQLi vulnerabilities: 0</li>
+          </ul>
+        </div>
+      );
+    },
+    
+    matrix: () => {
+      playClickSound();
+      setMatrixMode(!matrixMode);
+      return <p className="text-green-400">Matrix mode {matrixMode ? "deactivated" : "activated"}</p>;
+    },
+    
+    quiz: () => {
+      return (
+        <div className="space-y-2 my-2">
+          <p className="text-cyber-accent text-lg">🧩 Cybersecurity Quiz</p>
+          <p className="my-1">Question: What type of attack uses social engineering techniques to trick users into revealing sensitive information?</p>
+          <div className="space-y-1 pl-4 mt-2">
+            <p>A) <span className="text-cyber-purple cursor-pointer hover:text-cyber-accent" onClick={() => 
+              setCommandHistory(prev => [...prev, { 
+                command: "", 
+                output: <p className="text-red-400">Incorrect! Try again.</p> 
+              }])
+            }>DDoS Attack</span></p>
+            <p>B) <span className="text-cyber-purple cursor-pointer hover:text-cyber-accent" onClick={() => 
+              setCommandHistory(prev => [...prev, { 
+                command: "", 
+                output: <p className="text-green-400">Correct! Phishing is a type of social engineering attack.</p> 
+              }])
+            }>Phishing</span></p>
+            <p>C) <span className="text-cyber-purple cursor-pointer hover:text-cyber-accent" onClick={() => 
+              setCommandHistory(prev => [...prev, { 
+                command: "", 
+                output: <p className="text-red-400">Incorrect! Try again.</p> 
+              }])
+            }>SQL Injection</span></p>
+            <p>D) <span className="text-cyber-purple cursor-pointer hover:text-cyber-accent" onClick={() => 
+              setCommandHistory(prev => [...prev, { 
+                command: "", 
+                output: <p className="text-red-400">Incorrect! Try again.</p> 
+              }])
+            }>Buffer Overflow</span></p>
+          </div>
+          <p className="text-sm text-gray-400 mt-2">(Click on an answer option to submit)</p>
+        </div>
+      );
+    },
+    
+    levelup: () => {
+      return (
+        <div className="space-y-1 my-2">
+          <p className="text-cyber-gold text-lg">🚀 LEVEL UP!</p>
+          <p className="text-cyber-light">Hacking skills increased!</p>
+          <div className="w-full bg-white/10 rounded-full h-2.5 my-2">
+            <div 
+              className="bg-gradient-to-r from-cyber-purple to-cyber-accent h-2.5 rounded-full"
+              style={{ 
+                width: '70%',
+                animation: 'progressAnimation 1s ease-out' 
+              }}
+            ></div>
+          </div>
+          <p className="text-cyber-light">Terminal mastery: <span className="text-cyber-gold">EXPERT</span></p>
+        </div>
+      );
+    },
+    
+    haxor: () => (
+      <div className="space-y-1 my-1">
+        <p className="text-green-400 font-mono">[+] Access attempt detected...</p>
+        <p className="text-green-400 font-mono">[+] Bypassing security protocols...</p>
+        <p className="text-green-400 font-mono">[+] Root access granted. Just kidding 😎</p>
+      </div>
+    ),
+    
+    fortune: () => (
+      <p className="italic text-cyan-300 p-2 border border-dashed border-cyan-800 my-2">{getCyberQuote()}</p>
+    ),
+    
+    recon: () => {
+      playClickSound();
+      const reconSteps = [
+        "Gathering information...",
+        "Analyzing network topology...",
+        "Identifying potential attack vectors...",
+        "Mapping system vulnerabilities...",
+        "Reconnaissance complete!"
+      ];
+      
+      // Add simulated recon messages with delays
+      let totalDelay = 0;
+      
+      reconSteps.forEach((step, index) => {
+        setTimeout(() => {
+          setCommandHistory(prev => [...prev, { 
+            command: "", 
+            output: <p className={index === reconSteps.length - 1 ? "text-green-400" : "text-cyber-light"}>{step}</p> 
+          }]);
+        }, totalDelay);
+        totalDelay += 500;
+      });
+      
+      return <p className="text-cyber-blue">Starting reconnaissance operation...</p>;
     },
     
     decrypt: () => {
@@ -156,22 +515,6 @@ export const TerminalInterface = () => {
         </div>
       );
     },
-    
-    clear: () => {
-      setCommandHistory([]);
-      return null;
-    },
-    
-    ls: () => (
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-2 my-1">
-        <span className="text-blue-400">projects/</span>
-        <span className="text-blue-400">tools/</span>
-        <span className="text-blue-400">skills/</span>
-        <span className="text-green-400">resume.pdf</span>
-        <span className="text-green-400">contact.txt</span>
-        <span className="text-yellow-400">.hidden</span>
-      </div>
-    ),
     
     banner: () => (
       <pre className="text-cyber-accent text-xs sm:text-sm leading-tight my-2 font-mono">
@@ -197,25 +540,8 @@ export const TerminalInterface = () => {
       <p className="text-green-400">Okay. 🥪 Done. You're welcome, hacker.</p>
     ),
     
-    matrix: () => {
-      playClickSound();
-      setMatrixMode(!matrixMode);
-      return <p className="text-green-400">Matrix mode {matrixMode ? "deactivated" : "activated"}</p>;
-    },
-    
     motd: () => (
       <p className="text-cyber-accent font-bold my-2">Welcome to HackerVerse - Knowledge is your greatest exploit.</p>
-    ),
-    
-    fortune: () => (
-      <p className="italic text-cyan-300 p-2 border border-dashed border-cyan-800 my-2">{getCyberQuote()}</p>
-    ),
-    
-    osint: () => (
-      <div className="my-2">
-        <p className="text-yellow-400">Redirecting to OSINT resources...</p>
-        <p className="text-sm opacity-70">(This is a simulated redirect in a real terminal)</p>
-      </div>
     ),
     
     payloads: () => (
@@ -257,7 +583,7 @@ export const TerminalInterface = () => {
             <>
               <p className="text-cyber-accent mb-2">System rebooted successfully!</p>
               <p className="text-cyber-accent mb-2">
-                Welcome to the Kali Dada Terminal. Type <span className="text-cyber-gold font-mono">help</span> to see available commands.
+                Welcome to the Terminal. Type <span className="text-cyber-gold font-mono">help</span> to see available commands.
               </p>
             </>
           )
@@ -382,14 +708,24 @@ export const TerminalInterface = () => {
     const manPages: Record<string, string> = {
       whoami: "Prints current hacker ID and session information.",
       ls: "Lists files and directories in the current location.",
-      clear: "Clears the terminal screen.",
-      nmap: "Network exploration and security auditing utility.",
-      ctf: "Initiates a Capture The Flag challenge.",
-      banner: "Displays the terminal's ASCII art banner.",
-      help: "Displays a list of available commands.",
-      matrix: "Toggles the Matrix-style animation in the background.",
+      pwd: "Prints the current working directory.",
+      cd: "Changes the current directory (simulated).",
+      cat: "Concatenate and display file contents.",
       sudo: "Execute a command as the superuser.",
+      echo: "Display a line of text.",
+      clear: "Clears the terminal screen.",
+      history: "Shows previously executed commands.",
+      nmap: "Network exploration and security auditing utility.",
+      ping: "Send ICMP ECHO_REQUEST to network hosts.",
+      help: "Displays a list of available commands.",
+      boot: "Simulates a system boot sequence.",
+      osint: "Lists Open Source Intelligence tools.",
+      matrix: "Toggles the Matrix-style animation in the background.",
+      quiz: "Starts an interactive cybersecurity quiz.",
       fortune: "Displays a random cybersecurity quote.",
+      recon: "Simulates a reconnaissance operation.",
+      banner: "Displays the ASCII art banner.",
+      ctf: "Initiates a Capture The Flag challenge.",
       trace: "Traces the route packets take to a network host.",
       reboot: "Restarts the terminal session.",
       sysinfo: "Displays system information.",
@@ -440,7 +776,7 @@ export const TerminalInterface = () => {
         command: "", 
         output: (
           <p className="text-cyber-accent mb-2">
-            Welcome to the Kali Dada Terminal. Type <span className="text-cyber-gold font-mono">help</span> to see available commands.
+            Welcome to the Terminal. Type <span className="text-cyber-gold font-mono">help</span> to see available commands.
           </p>
         ) 
       }
@@ -452,6 +788,59 @@ export const TerminalInterface = () => {
       }
     };
   }, []);
+
+  // Handle key press for tab completion and history navigation
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    // Tab key for autocomplete
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      
+      // Find matching commands
+      const matchingCommands = availableCommands.filter(cmd => 
+        cmd.startsWith(input.toLowerCase())
+      );
+      
+      if (matchingCommands.length === 1) {
+        // If there's exactly one match, autocomplete it
+        setInput(matchingCommands[0]);
+        setSuggestions([]);
+        setShowSuggestions(false);
+      } else if (matchingCommands.length > 1) {
+        // If there are multiple matches, show suggestions
+        setSuggestions(matchingCommands);
+        setShowSuggestions(true);
+      }
+    }
+    
+    // Up arrow for previous command
+    else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (commandsHistory.length > 0 && historyIndex < commandsHistory.length - 1) {
+        const newIndex = historyIndex + 1;
+        setHistoryIndex(newIndex);
+        setInput(commandsHistory[commandsHistory.length - 1 - newIndex]);
+      }
+    }
+    
+    // Down arrow for next command
+    else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (historyIndex > 0) {
+        const newIndex = historyIndex - 1;
+        setHistoryIndex(newIndex);
+        setInput(commandsHistory[commandsHistory.length - 1 - newIndex]);
+      } else if (historyIndex === 0) {
+        setHistoryIndex(-1);
+        setInput('');
+      }
+    }
+    
+    // Escape key to hide suggestions
+    else if (e.key === 'Escape') {
+      setSuggestions([]);
+      setShowSuggestions(false);
+    }
+  };
 
   const playClickSound = () => {
     const audio = new Audio();
@@ -467,13 +856,38 @@ export const TerminalInterface = () => {
     const trimmedInput = input.trim().toLowerCase();
     playClickSound();
     
+    // Save command to history
+    setCommandsHistory(prev => [...prev, trimmedInput]);
+    setHistoryIndex(-1);
+    
     // Process the command
     if (trimmedInput.startsWith('man ')) {
       // Handle man command separately
       const commandArg = trimmedInput.substring(4);
       const output = handleManCommand(commandArg);
       setCommandHistory([...commandHistory, { command: input, output }]);
+    } else if (trimmedInput.startsWith('cd ')) {
+      // Handle cd command with arguments
+      const args = trimmedInput.substring(3);
+      const output = commands.cd(args);
+      setCommandHistory([...commandHistory, { command: input, output }]);
+    } else if (trimmedInput.startsWith('echo ')) {
+      // Handle echo command with arguments
+      const args = input.substring(5); // Use non-trimmed/lowercased input to preserve case
+      const output = commands.echo(args);
+      setCommandHistory([...commandHistory, { command: input, output }]);
+    } else if (trimmedInput.startsWith('nmap ') && !trimmedInput.startsWith('nmap me')) {
+      // Handle nmap command with arguments
+      const args = trimmedInput.substring(5);
+      const output = commands.nmap(args);
+      setCommandHistory([...commandHistory, { command: input, output }]);
+    } else if (trimmedInput.startsWith('ping ')) {
+      // Handle ping command with arguments
+      const args = trimmedInput.substring(5);
+      const output = commands.ping(args);
+      setCommandHistory([...commandHistory, { command: input, output }]);
     } else {
+      // Handle standard commands
       const commandFn = Object.entries(commands).find(([cmd]) => 
         trimmedInput === cmd || (cmd.includes(' ') && trimmedInput.startsWith(cmd))
       );
@@ -492,6 +906,8 @@ export const TerminalInterface = () => {
     }
     
     setInput("");
+    setSuggestions([]);
+    setShowSuggestions(false);
   };
 
   return (
@@ -598,6 +1014,7 @@ export const TerminalInterface = () => {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
+              onKeyDown={handleKeyDown}
               onFocus={() => setCursorBlink(true)}
               onBlur={() => setCursorBlink(false)}
               className={`w-full bg-transparent outline-none ${
@@ -622,11 +1039,30 @@ export const TerminalInterface = () => {
                 transition={{ duration: 1, repeat: Infinity }}
               />
             )}
+            
+            {/* Autocomplete suggestions */}
+            {showSuggestions && suggestions.length > 0 && (
+              <div className="absolute left-0 top-full mt-1 bg-gray-900 border border-gray-700 rounded-md overflow-hidden z-50">
+                {suggestions.map((suggestion, idx) => (
+                  <div 
+                    key={idx}
+                    className="px-3 py-1 hover:bg-gray-800 cursor-pointer"
+                    onClick={() => {
+                      setInput(suggestion);
+                      setSuggestions([]);
+                      setShowSuggestions(false);
+                      inputRef.current?.focus();
+                    }}
+                  >
+                    {suggestion}
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </form>
       </div>
       
-      {/* Fix: Remove the jsx property which is causing the TypeScript error */}
       <style>
         {`
         .blinking {
@@ -636,6 +1072,10 @@ export const TerminalInterface = () => {
           0% { opacity: 1; }
           50% { opacity: 0.3; }
           100% { opacity: 1; }
+        }
+        @keyframes progressAnimation {
+          0% { width: 20%; }
+          100% { width: 70%; }
         }
         `}
       </style>

@@ -20,9 +20,7 @@ const ToolsPage = () => {
         animate={{ opacity: 1 }}
         transition={{ duration: 0.5 }}
       >
-        <h1 className="text-4xl md:text-5xl font-bold text-center mb-12 bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue bg-clip-text text-transparent">
-          Hacking & Security Tools
-        </h1>
+        {/* Removed the duplicate heading as Tools component already has one */}
         <Tools />
       </motion.div>
       <Footer />

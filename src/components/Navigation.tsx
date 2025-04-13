@@ -28,7 +28,7 @@ export const Navigation = () => {
       <div className="container mx-auto px-4 py-4">
         <div className="flex justify-between items-center">
           <Link to="/" className="flex items-center gap-2 group">
-            <span className="text-cyber-accent font-bold text-lg group-hover:text-cyber-purple transition-colors duration-300">Kali Dada</span>
+            {/* Removed "Kali Dada" text as requested */}
           </Link>
 
           {/* Desktop Navigation */}
