@@ -218,6 +218,7 @@ export const TerminalInterface = () => {
     ),
     
     clear: () => {
+      // Immediately clear the command history for instant feedback
       setCommandHistory([]);
       return null;
     },
@@ -741,6 +742,13 @@ export const TerminalInterface = () => {
     e.preventDefault();
     if (input.trim() === "") return;
     
+    // Handle 'clear' command specially for immediate feedback
+    if (input.trim().toLowerCase() === "clear") {
+      setCommandHistory([]);
+      setInput("");
+      return;
+    }
+    
     // Add to command history UI
     setCommandHistory(prev => [...prev, { command: input, output: null }]);
     
@@ -894,7 +902,7 @@ export const TerminalInterface = () => {
               : terminalTheme === "matrix" 
                 ? "text-green-400" 
                 : "text-red-400"
-          }`}>hax0r@localhost:~</span>
+          }`}>terminal@localhost:~</span>
         </div>
         <div className="flex gap-1.5">
           <div className="w-3 h-3 rounded-full bg-red-500/80" />
@@ -906,7 +914,7 @@ export const TerminalInterface = () => {
       {/* Terminal Content */}
       <div 
         ref={terminalRef}
-        className="p-4 h-[350px] overflow-y-auto text-sm font-mono text-cyber-light"
+        className="p-4 h-[350px] overflow-y-auto text-sm font-mono text-cyber-light scrollbar-thin scrollbar-thumb-cyber-accent/20 scrollbar-track-transparent"
       >
         {/* Command History */}
         {commandHistory.map((item, index) => (

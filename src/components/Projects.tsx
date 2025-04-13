@@ -42,9 +42,58 @@ const projects = [
   }
 ];
 
+// Memoize project cards for better performance
+const ProjectCard = React.memo(({ project, index }: { project: typeof projects[0], index: number }) => (
+  <motion.div
+    key={index}
+    initial={{ opacity: 0, y: 20 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    transition={{ delay: 0.1 * (index + 1) }}
+    whileHover={{ y: -5 }}
+  >
+    <Card className="glass-card group transition-all duration-300 bg-cyber-dark/50 border border-cyber-accent/20 h-full hover:border-cyber-accent/40 hover:bg-cyber-dark/70">
+      <CardHeader>
+        <div className="flex items-center justify-between mb-2">
+          <Shield className="h-6 w-6 text-cyber-accent/80 group-hover:text-cyber-accent" />
+          <span className="px-2 py-1 bg-cyber-accent/10 text-cyber-accent text-xs rounded-full">
+            Security Tool
+          </span>
+        </div>
+        <CardTitle className="text-xl sm:text-2xl text-white group-hover:text-cyber-accent transition-colors">
+          {project.title}
+        </CardTitle>
+        <CardDescription className="text-cyber-light/70 group-hover:text-cyber-light/90">
+          {project.description}
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div className="flex flex-wrap gap-2 mb-4">
+          {project.techStack.map((tech, techIndex) => (
+            <span
+              key={techIndex}
+              className="px-3 py-1 rounded-full text-xs bg-cyber-accent/20 text-cyber-accent hover:bg-cyber-accent/30 transition-colors"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+        <a
+          href={project.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 text-white hover:text-cyber-accent transition-colors group"
+        >
+          <Github className="group-hover:rotate-12 transition-transform" size={20} />
+          <span>View on GitHub</span>
+        </a>
+      </CardContent>
+    </Card>
+  </motion.div>
+));
+
 export const Projects = () => {
   return (
-    <section className="py-16 sm:py-20 bg-gradient-to-b from-[#080810] to-[#0A1020]">
+    <section className="py-16 sm:py-20 bg-gradient-to-b from-[#0c1428] to-[#1a2a4a]">
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -67,51 +116,7 @@ export const Projects = () => {
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
           {projects.map((project, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 * (index + 1) }}
-              whileHover={{ y: -5 }}
-            >
-              <Card className="glass-card group transition-all duration-300 bg-cyber-dark/50 border border-cyber-accent/20 h-full hover:border-cyber-accent/40 hover:bg-cyber-dark/70">
-                <CardHeader>
-                  <div className="flex items-center justify-between mb-2">
-                    <Shield className="h-6 w-6 text-cyber-accent/80 group-hover:text-cyber-accent" />
-                    <span className="px-2 py-1 bg-cyber-accent/10 text-cyber-accent text-xs rounded-full">
-                      Security Tool
-                    </span>
-                  </div>
-                  <CardTitle className="text-xl sm:text-2xl text-white group-hover:text-cyber-accent transition-colors">
-                    {project.title}
-                  </CardTitle>
-                  <CardDescription className="text-cyber-light/70 group-hover:text-cyber-light/90">
-                    {project.description}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {project.techStack.map((tech, techIndex) => (
-                      <span
-                        key={techIndex}
-                        className="px-3 py-1 rounded-full text-xs bg-cyber-accent/20 text-cyber-accent hover:bg-cyber-accent/30 transition-colors"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-white hover:text-cyber-accent transition-colors group"
-                  >
-                    <Github className="group-hover:rotate-12 transition-transform" size={20} />
-                    <span>View on GitHub</span>
-                  </a>
-                </CardContent>
-              </Card>
-            </motion.div>
+            <ProjectCard key={project.title} project={project} index={index} />
           ))}
         </div>
       </motion.div>
