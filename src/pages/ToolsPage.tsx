@@ -20,7 +20,6 @@ const ToolsPage = () => {
         animate={{ opacity: 1 }}
         transition={{ duration: 0.5 }}
       >
-        {/* Removed the duplicate heading as Tools component already has one */}
         <Tools />
       </motion.div>
       <Footer />

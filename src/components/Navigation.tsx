@@ -6,12 +6,40 @@ import { motion, AnimatePresence } from "framer-motion";
 
 export const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [prevScrollPos, setPrevScrollPos] = useState(0);
+  const [visible, setVisible] = useState(true);
   const location = useLocation();
   
   // Close mobile menu when route changes
   useEffect(() => {
     setIsMenuOpen(false);
   }, [location.pathname]);
+
+  // Handle scroll behavior
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollPos = window.scrollY;
+      const isScrollingDown = prevScrollPos < currentScrollPos;
+      const isScrollingUp = prevScrollPos > currentScrollPos;
+      const isScrollingMinimal = currentScrollPos < 10;
+
+      // Always show navbar when at the top
+      if (isScrollingMinimal) {
+        setVisible(true);
+      } 
+      // Hide when scrolling down, show when scrolling up
+      else if (isScrollingDown && !isMenuOpen) {
+        setVisible(false);
+      } else if (isScrollingUp) {
+        setVisible(true);
+      }
+
+      setPrevScrollPos(currentScrollPos);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [prevScrollPos, isMenuOpen]);
 
   const navItems = [
     { name: "Home", path: "/" },
@@ -23,8 +51,16 @@ export const Navigation = () => {
     { name: "Terminal", path: "/terminal", icon: Terminal }
   ];
 
+  const navStyles = {
+    top: visible ? '0' : '-80px',
+    boxShadow: prevScrollPos > 50 && visible ? '0 4px 20px rgba(0, 0, 0, 0.2)' : 'none'
+  };
+
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0A1020]/90 backdrop-blur-lg border-b border-cyber-accent/20">
+    <nav 
+      className="fixed top-0 left-0 right-0 z-50 bg-[#0A1020]/90 backdrop-blur-lg border-b border-cyber-accent/20 transition-all duration-300"
+      style={navStyles}
+    >
       <div className="container mx-auto px-4 py-4">
         <div className="flex justify-between items-center">
           <Link to="/" className="flex items-center gap-2 group">

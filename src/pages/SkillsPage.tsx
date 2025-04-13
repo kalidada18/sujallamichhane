@@ -20,7 +20,6 @@ const SkillsPage = () => {
         animate={{ opacity: 1 }}
         transition={{ duration: 0.5 }}
       >
-        {/* Removed the duplicate heading as Skills component already has one */}
         <Skills />
       </motion.div>
       <Footer />

@@ -25,18 +25,8 @@ const EducationPage = () => {
           Education & Certifications
         </h1>
         <div className="space-y-20">
-          <div>
-            <h2 className="text-3xl font-bold text-center mb-8 text-cyber-accent">
-              Education
-            </h2>
-            <Education />
-          </div>
-          <div>
-            <h2 className="text-3xl font-bold text-center mb-8 text-cyber-accent">
-              Certifications
-            </h2>
-            <Certifications />
-          </div>
+          <Education />
+          <Certifications />
         </div>
       </motion.div>
       <Footer />
