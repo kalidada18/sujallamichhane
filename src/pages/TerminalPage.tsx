@@ -20,10 +20,6 @@ const TerminalPage = () => {
         animate={{ opacity: 1 }}
         transition={{ duration: 0.5 }}
       >
-        <h1 className="text-4xl md:text-5xl font-bold text-center mb-6 bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue bg-clip-text text-transparent">
-          Hacker Terminal
-        </h1>
-        
         <p className="text-cyber-light/80 text-center max-w-2xl mx-auto mb-8">
           Access the command line interface to interact with the system. Type commands to explore
           security features and discover hidden functionality.

@@ -1,6 +1,7 @@
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, lazy, Suspense } from "react";
 import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 import { 
   Terminal as TerminalIcon, Wifi, Shield, Zap, HelpCircle, 
   User, Braces, List, Flame, Database, Server, Code, 
@@ -30,10 +31,14 @@ export const TerminalInterface = () => {
   const [historyIndex, setHistoryIndex] = useState(-1);
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
+  const [ctfActive, setCtfActive] = useState(false);
+  const [flagInput, setFlagInput] = useState("");
+  const [flagSubmitted, setFlagSubmitted] = useState(false);
   
   const terminalRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const navigate = useNavigate();
   
   // Matrix effect
   useEffect(() => {
@@ -88,7 +93,9 @@ export const TerminalInterface = () => {
     "scanme", "matrix", "quiz", "levelup", "haxor", "fortune", "recon", "banner", 
     "nmap me", "decrypt", "ctf", "sudo hack", "sudo make me a sandwich", "motd", 
     "payloads", "trace", "exploit me", "reboot", "sysinfo", "fingerprint", 
-    "rm -rf /", "code red", "inject", "nuke", "phish", "uptime"
+    "rm -rf /", "code red", "inject", "nuke", "phish", "uptime", "cd projects",
+    "cd skills", "cd tools", "cd education", "cd terminal", "cd contact", "cd home",
+    "sudo apt update"
   ];
   
   // Generate cybersecurity quotes
@@ -141,7 +148,7 @@ export const TerminalInterface = () => {
           <p><span className="text-cyber-purple font-mono">whoami</span> - Display user identity</p>
           <p><span className="text-cyber-purple font-mono">ls skills</span> - List skill categories and tools</p>
           <p><span className="text-cyber-purple font-mono">pwd</span> - Show current directory</p>
-          <p><span className="text-cyber-purple font-mono">cd [dir]</span> - Change directory (simulated)</p>
+          <p><span className="text-cyber-purple font-mono">cd [dir]</span> - Change directory (use page names)</p>
           <p><span className="text-cyber-purple font-mono">cat flag.txt</span> - Display secret flag</p>
           <p><span className="text-cyber-purple font-mono">sudo</span> - Attempt to use sudo</p>
           <p><span className="text-cyber-purple font-mono">echo [text]</span> - Display text</p>
@@ -163,6 +170,8 @@ export const TerminalInterface = () => {
           <p><span className="text-cyber-purple font-mono">banner</span> - Show ASCII banner</p>
           <p><span className="text-cyber-purple font-mono">decrypt</span> - Toggle theme</p>
           <p><span className="text-cyber-purple font-mono">ctf</span> - Start a CTF challenge</p>
+          <p><span className="text-cyber-purple font-mono">sudo apt update</span> - Update system packages</p>
+          <p><span className="text-cyber-purple font-mono">rm -rf /</span> - !!! Caution !!!</p>
         </div>
         <p className="text-gray-400 text-sm mt-2">Press Tab for autocomplete, use Up/Down arrow keys for history.</p>
       </div>
@@ -196,9 +205,32 @@ export const TerminalInterface = () => {
       <p className="text-cyber-light">/home/guest_hax0r/portfolio</p>
     ),
     
-    cd: (args: string) => (
-      <p className="text-red-400">Access denied: Cannot change to directory '{args || ""}'</p>
-    ),
+    cd: (args: string) => {
+      if (!args) return <p className="text-red-400">Please specify a directory.</p>;
+      
+      const destination = args.toLowerCase().trim();
+      
+      // Handle navigation to website pages
+      const pageMap: Record<string, string> = {
+        "home": "/",
+        "projects": "/projects",
+        "skills": "/skills",
+        "tools": "/tools",
+        "education": "/education",
+        "terminal": "/terminal",
+        "contact": "/contact"
+      };
+      
+      if (pageMap[destination]) {
+        setTimeout(() => {
+          navigate(pageMap[destination]);
+        }, 800);
+        
+        return <p className="text-green-400">Changing directory to {destination}...</p>;
+      }
+      
+      return <p className="text-red-400">Directory not found: '{destination}'</p>;
+    },
     
     "cat flag.txt": () => (
       <div className="space-y-1 my-1">
@@ -218,8 +250,7 @@ export const TerminalInterface = () => {
     ),
     
     clear: () => {
-      // Immediately clear the command history for instant feedback
-      setCommandHistory([]);
+      // This function should be empty as it's handled directly in handleSubmit
       return null;
     },
     
@@ -514,11 +545,49 @@ export const TerminalInterface = () => {
     
     ctf: () => {
       playClickSound();
+      setCtfActive(true);
       return (
         <div className="space-y-2 my-2">
           <p className="text-yellow-400 text-lg">🚩 CTF Challenge Initiated</p>
           <p>Find the hidden flag in this website. Hint: Check the source.</p>
-          <p className="text-xs opacity-70 hidden">FLAG: kali_dada_c7f_m4573r_2025</p>
+          {/* Hidden flag in comment: kali_dada_c7f_m4573r_2025 */}
+          <div className="mt-3">
+            {!flagSubmitted ? (
+              <div className="flex flex-col space-y-2">
+                <p className="text-cyber-light">Enter the flag when you find it:</p>
+                <div className="flex">
+                  <input 
+                    type="text" 
+                    value={flagInput} 
+                    onChange={(e) => setFlagInput(e.target.value)}
+                    className="flex-1 bg-black/40 border border-cyber-accent/30 rounded-l px-3 py-1 text-white"
+                    placeholder="FLAG{...}"
+                  />
+                  <button 
+                    className="bg-cyber-accent/70 hover:bg-cyber-accent text-white px-3 py-1 rounded-r"
+                    onClick={() => {
+                      if (flagInput.toLowerCase() === "flag{kali_dada_c7f_m4573r_2025}") {
+                        setCommandHistory(prev => [...prev, { 
+                          command: "", 
+                          output: <p className="text-green-400 font-bold">🎉 Congratulations! You found the correct flag!</p> 
+                        }]);
+                        setFlagSubmitted(true);
+                      } else {
+                        setCommandHistory(prev => [...prev, { 
+                          command: "", 
+                          output: <p className="text-red-400">Incorrect flag. Try again!</p> 
+                        }]);
+                      }
+                    }}
+                  >
+                    Submit
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <p className="text-green-400">Challenge completed!</p>
+            )}
+          </div>
         </div>
       );
     },
@@ -634,12 +703,16 @@ export const TerminalInterface = () => {
     
     "rm -rf /": () => {
       playClickSound();
-      // Simulate system self-destruct
+      // Redirect to 404 page to simulate system destruction
+      setTimeout(() => {
+        navigate("/*");
+      }, 2000);
+      
       return (
         <div>
           <p className="text-red-500 font-bold">DANGER: System self-destruct initiated!</p>
-          <p className="text-red-300">Just kidding, this would be highly illegal in a real system 😂</p>
-          <p className="text-yellow-400 mt-2">Aborting dangerous command...</p>
+          <p className="text-red-300">Deleting system files...</p>
+          <p className="text-red-300 blinking">Critical error! System destabilizing...</p>
         </div>
       );
     },
@@ -713,6 +786,39 @@ export const TerminalInterface = () => {
           <p>{now.toLocaleTimeString()} up {hours}:{minutes.toString().padStart(2, '0')}:{seconds.toString().padStart(2, '0')}, 1 user, load average: {load.join(', ')}</p>
         </div>
       );
+    },
+    
+    "sudo apt update": () => {
+      playClickSound();
+      
+      const updateSequence = [
+        { text: "Reading package lists... Done", delay: 500 },
+        { text: "Building dependency tree... Done", delay: 400 },
+        { text: "Reading state information... Done", delay: 300 },
+        { text: "Hit:1 http://kali.mirror.cyber.test/kali kali-rolling InRelease", delay: 200 },
+        { text: "Get:2 http://security.kali.org/kali-security kali-security InRelease [30.6 kB]", delay: 300 },
+        { text: "Get:3 http://packages.kali.org/kali main Release [35.4 kB]", delay: 200 },
+        { text: "Fetched 66.0 kB in 2s (33.0 kB/s)", delay: 300 },
+        { text: "Reading package lists... Done", delay: 200 },
+        { text: "Building dependency tree... Done", delay: 300 },
+        { text: "Reading state information... Done", delay: 200 },
+        { text: "All packages are up to date.", delay: 400 }
+      ];
+      
+      // Simulate update sequence with delays
+      let totalDelay = 0;
+      
+      updateSequence.forEach((item, index) => {
+        totalDelay += item.delay;
+        setTimeout(() => {
+          setCommandHistory(prev => [...prev, { 
+            command: "", 
+            output: <p className="text-cyber-light font-mono">{item.text}</p> 
+          }]);
+        }, totalDelay);
+      });
+      
+      return <p className="text-cyber-accent">Starting package updates...</p>;
     }
   };
 
@@ -746,6 +852,8 @@ export const TerminalInterface = () => {
     if (input.trim().toLowerCase() === "clear") {
       setCommandHistory([]);
       setInput("");
+      setCommandsHistory(prev => [...prev, input]);
+      setHistoryIndex(-1);
       return;
     }
     
@@ -868,6 +976,14 @@ export const TerminalInterface = () => {
     
     return () => clearInterval(interval);
   }, []);
+  
+  // Reset flag input when CTF is deactivated
+  useEffect(() => {
+    if (!ctfActive) {
+      setFlagInput("");
+      setFlagSubmitted(false);
+    }
+  }, [ctfActive]);
   
   return (
     <div 
