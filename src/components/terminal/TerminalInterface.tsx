@@ -1,4 +1,3 @@
-
 import React, { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Terminal as TerminalIcon, Wifi, Shield, Zap, HelpCircle, User, Braces } from "lucide-react";
@@ -627,7 +626,9 @@ export const TerminalInterface = () => {
         </form>
       </div>
       
-      <style jsx>{`
+      {/* Fix: Remove the jsx property which is causing the TypeScript error */}
+      <style>
+        {`
         .blinking {
           animation: blink 0.8s linear infinite;
         }
@@ -636,7 +637,8 @@ export const TerminalInterface = () => {
           50% { opacity: 0.3; }
           100% { opacity: 1; }
         }
-      `}</style>
+        `}
+      </style>
     </motion.div>
   );
 };
