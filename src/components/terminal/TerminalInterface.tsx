@@ -1,3 +1,4 @@
+
 import React, { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { 
@@ -10,6 +11,12 @@ type CommandHistory = {
   command: string;
   output: React.ReactNode;
   isError?: boolean;
+};
+
+// Function to simulate a click sound (placeholder - no actual sound implemented)
+const playClickSound = () => {
+  // This would play a sound in a real implementation
+  console.log("Click sound effect would play here");
 };
 
 export const TerminalInterface = () => {
@@ -393,7 +400,7 @@ export const TerminalInterface = () => {
             <li>- Hidden endpoint: <span className="text-yellow-300">/secret-page</span></li>
             <li>- XSS vulnerabilities: 0</li>
             <li>- SQLi vulnerabilities: 0</li>
-            </ul>
+          </ul>
         </div>
       );
     },
@@ -658,4 +665,335 @@ export const TerminalInterface = () => {
     
     inject: () => (
       <div className="my-2">
-        <p
+        <p className="text-yellow-500">Code injection attempted...</p>
+        <p className="text-green-400">Firewall blocked malicious payload.</p>
+        <p className="text-xs text-gray-400 mt-1">Nice try! This system is protected against injection attacks.</p>
+      </div>
+    ),
+    
+    man: (args: string) => (
+      <div className="my-2">
+        <p className="text-cyber-light">MANUAL: {args || "unknown"}</p>
+        <p className="text-red-400 mt-1">No manual entry for {args || "unknown"}</p>
+        <p className="text-xs text-gray-400 mt-2">This is just a simulation. Real manuals are not available.</p>
+      </div>
+    ),
+    
+    nuke: () => (
+      <div className="my-2">
+        <p className="text-red-500 font-bold">⚠️ NUCLEAR LAUNCH DETECTED ⚠️</p>
+        <p className="text-yellow-400">Just kidding! That would be very bad...</p>
+        <p className="text-gray-400 text-sm mt-1">Command aborted for obvious reasons.</p>
+      </div>
+    ),
+    
+    phish: () => (
+      <div className="my-2">
+        <p className="text-cyber-accent">Anti-Phishing Resources:</p>
+        <ul className="space-y-1 pl-4 mt-2">
+          <li>- Always verify the sender's email address</li>
+          <li>- Check URLs before clicking links</li>
+          <li>- Don't share sensitive information via email</li>
+          <li>- Enable 2FA whenever possible</li>
+          <li>- Use a password manager for strong, unique passwords</li>
+        </ul>
+      </div>
+    ),
+    
+    uptime: () => {
+      const now = new Date();
+      const hours = Math.floor(Math.random() * 720); // Up to 30 days
+      const minutes = Math.floor(Math.random() * 60);
+      const seconds = Math.floor(Math.random() * 60);
+      const load = [(Math.random() * 2).toFixed(2), (Math.random() * 1.5).toFixed(2), (Math.random() * 1).toFixed(2)];
+      
+      return (
+        <div className="my-2 font-mono">
+          <p>{now.toLocaleTimeString()} up {hours}:{minutes.toString().padStart(2, '0')}:{seconds.toString().padStart(2, '0')}, 1 user, load average: {load.join(', ')}</p>
+        </div>
+      );
+    }
+  };
+
+  // Handle input change
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setInput(e.target.value);
+    
+    // Handle autocomplete suggestions
+    if (e.target.value.trim() !== "") {
+      const filtered = availableCommands.filter(cmd => 
+        cmd.startsWith(e.target.value.toLowerCase().trim())
+      );
+      
+      if (filtered.length > 0 && filtered[0] !== e.target.value) {
+        setSuggestions(filtered);
+        setShowSuggestions(true);
+      } else {
+        setShowSuggestions(false);
+      }
+    } else {
+      setShowSuggestions(false);
+    }
+  };
+  
+  // Handle command submission
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (input.trim() === "") return;
+    
+    // Add to command history UI
+    setCommandHistory(prev => [...prev, { command: input, output: null }]);
+    
+    // Add to commands history for up/down navigation
+    setCommandsHistory(prev => [...prev, input]);
+    setHistoryIndex(-1);
+    
+    // Process the command
+    const [cmd, ...args] = input.trim().split(" ");
+    const commandArgs = args.join(" ");
+    
+    // Find the command handler
+    const commandFn = (commands as any)[cmd.toLowerCase()] || 
+                     (commands as any)[input.trim().toLowerCase()];
+    
+    let output: React.ReactNode;
+    
+    if (commandFn) {
+      // Execute the command with args if it accepts them
+      if (args.length > 0 && typeof commandFn === "function") {
+        output = commandFn(commandArgs);
+      } else {
+        output = commandFn();
+      }
+    } else {
+      // Command not found
+      output = <p className="text-red-400">Command not found: {cmd}</p>;
+    }
+    
+    // Update the command history with output
+    setCommandHistory(prev => {
+      const newHistory = [...prev];
+      newHistory[newHistory.length - 1].output = output;
+      return newHistory;
+    });
+    
+    // Clear input field and suggestions
+    setInput("");
+    setSuggestions([]);
+    setShowSuggestions(false);
+    
+    // Scroll to bottom
+    setTimeout(() => {
+      if (terminalRef.current) {
+        terminalRef.current.scrollTop = terminalRef.current.scrollHeight;
+      }
+    }, 10);
+  };
+  
+  // Handle Tab key for autocomplete
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    // Tab for autocomplete
+    if (e.key === "Tab") {
+      e.preventDefault();
+      
+      if (suggestions.length > 0) {
+        setInput(suggestions[0]);
+        setSuggestions([]);
+        setShowSuggestions(false);
+      }
+    }
+    
+    // Up/Down arrow for command history
+    if (e.key === "ArrowUp") {
+      e.preventDefault();
+      
+      if (commandsHistory.length > 0) {
+        // Calculate next history index (with wrap-around)
+        const nextIndex = historyIndex < commandsHistory.length - 1 
+          ? historyIndex + 1 
+          : commandsHistory.length - 1;
+        
+        setHistoryIndex(nextIndex);
+        setInput(commandsHistory[commandsHistory.length - 1 - nextIndex]);
+      }
+    }
+    
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      
+      if (historyIndex > 0) {
+        const nextIndex = historyIndex - 1;
+        setHistoryIndex(nextIndex);
+        setInput(commandsHistory[commandsHistory.length - 1 - nextIndex]);
+      } else if (historyIndex === 0) {
+        // Clear input when reaching the bottom
+        setHistoryIndex(-1);
+        setInput("");
+      }
+    }
+  };
+  
+  // Focus input on terminal click
+  const focusInput = () => {
+    if (inputRef.current) {
+      inputRef.current.focus();
+    }
+  };
+  
+  // Set default welcome message on mount
+  useEffect(() => {
+    setCommandHistory([{
+      command: "",
+      output: (
+        <>
+          <p className="text-cyber-accent mb-2">Welcome to the Terminal. Type <span className="text-cyber-gold font-mono">help</span> to see available commands.</p>
+        </>
+      )
+    }]);
+  }, []);
+  
+  // Set cursor blink interval
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCursorBlink(prev => !prev);
+    }, 500);
+    
+    return () => clearInterval(interval);
+  }, []);
+  
+  return (
+    <div 
+      className={`border-2 ${
+        terminalTheme === "cyber" 
+          ? "border-cyber-accent/30 bg-black/80" 
+          : terminalTheme === "matrix" 
+            ? "border-green-500/30 bg-black/80" 
+            : "border-red-500/40 bg-black/80"
+      } rounded-lg overflow-hidden relative`}
+      onClick={focusInput}
+    >
+      {/* Terminal Header */}
+      <div className={`flex justify-between items-center px-4 py-2 ${
+        terminalTheme === "cyber" 
+          ? "bg-gradient-to-r from-cyber-purple/20 via-cyber-accent/10 to-cyber-blue/20 border-b border-cyber-accent/20" 
+          : terminalTheme === "matrix" 
+            ? "bg-gradient-to-r from-green-900/30 to-green-500/20 border-b border-green-500/30" 
+            : "bg-gradient-to-r from-red-900/30 to-red-500/20 border-b border-red-500/30"
+      }`}>
+        <div className="flex items-center gap-2">
+          <TerminalIcon className={`w-4 h-4 ${
+            terminalTheme === "cyber" 
+              ? "text-cyber-accent" 
+              : terminalTheme === "matrix" 
+                ? "text-green-400" 
+                : "text-red-400"
+          }`} />
+          <span className={`text-sm font-mono ${
+            terminalTheme === "cyber" 
+              ? "text-cyber-accent" 
+              : terminalTheme === "matrix" 
+                ? "text-green-400" 
+                : "text-red-400"
+          }`}>hax0r@localhost:~</span>
+        </div>
+        <div className="flex gap-1.5">
+          <div className="w-3 h-3 rounded-full bg-red-500/80" />
+          <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
+          <div className="w-3 h-3 rounded-full bg-green-500/80" />
+        </div>
+      </div>
+      
+      {/* Terminal Content */}
+      <div 
+        ref={terminalRef}
+        className="p-4 h-[350px] overflow-y-auto text-sm font-mono text-cyber-light"
+      >
+        {/* Command History */}
+        {commandHistory.map((item, index) => (
+          <div key={index} className="mb-2">
+            {item.command && (
+              <div className="flex items-center gap-2 text-cyber-light">
+                <span className={`${
+                  terminalTheme === "cyber" 
+                    ? "text-cyber-accent" 
+                    : terminalTheme === "matrix" 
+                      ? "text-green-400" 
+                      : "text-red-400"
+                }`}>$</span>
+                <span>{item.command}</span>
+              </div>
+            )}
+            {item.output && (
+              <div className={`mt-1 ${item.isError ? "text-red-400" : ""}`}>
+                {item.output}
+              </div>
+            )}
+          </div>
+        ))}
+        
+        {/* Input Line */}
+        <form onSubmit={handleSubmit} className="flex items-center gap-2">
+          <span className={`${
+            terminalTheme === "cyber" 
+              ? "text-cyber-accent" 
+              : terminalTheme === "matrix" 
+                ? "text-green-400" 
+                : "text-red-400"
+          }`}>$</span>
+          <div className="relative flex-1">
+            <input
+              ref={inputRef}
+              type="text"
+              value={input}
+              onChange={handleInputChange}
+              onKeyDown={handleKeyDown}
+              className="w-full bg-transparent outline-none text-cyber-light caret-transparent"
+              autoFocus
+            />
+            {/* Blinking cursor */}
+            {cursorBlink && (
+              <span className={`absolute top-0 left-[${input.length * 0.6}em] h-full w-2 ${
+                terminalTheme === "cyber" 
+                  ? "bg-cyber-accent/70" 
+                  : terminalTheme === "matrix" 
+                    ? "bg-green-500/70" 
+                    : "bg-red-500/70"
+              }`}></span>
+            )}
+            
+            {/* Autocomplete suggestions */}
+            {showSuggestions && (
+              <div className="absolute top-full left-0 mt-1 bg-black/90 border border-cyber-accent/20 rounded p-2 z-10">
+                <ul>
+                  {suggestions.slice(0, 5).map((suggestion, i) => (
+                    <li 
+                      key={i} 
+                      className={`cursor-pointer px-2 py-1 rounded hover:bg-cyber-accent/10 ${
+                        i === 0 ? "text-cyber-accent" : "text-cyber-light"
+                      }`}
+                      onClick={() => {
+                        setInput(suggestion);
+                        setShowSuggestions(false);
+                        inputRef.current?.focus();
+                      }}
+                    >
+                      {suggestion}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </form>
+      </div>
+      
+      {/* Matrix Canvas (Conditionally rendered) */}
+      {matrixMode && (
+        <canvas 
+          ref={canvasRef}
+          className="absolute top-0 left-0 w-full h-full pointer-events-none opacity-30 z-0"
+        />
+      )}
+    </div>
+  );
+};
