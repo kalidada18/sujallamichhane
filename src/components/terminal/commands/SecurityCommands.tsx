@@ -445,37 +445,39 @@ export const createSecurityCommands = (
         <div className="space-y-1 my-2">
           <p className="text-cyber-blue font-mono flicker-text">kali@kali:~$ Initializing system fingerprint scan...</p>
           <div className="flicker-element h-6 w-full opacity-0">
-            <style jsx>{`
-              @keyframes flicker {
-                0% { opacity: 0.1; }
-                5% { opacity: 0.8; }
-                10% { opacity: 0.3; }
-                15% { opacity: 0.9; }
-                20% { opacity: 0.2; }
-                25% { opacity: 0.7; }
-                30% { opacity: 0.6; }
-                35% { opacity: 0.3; }
-                40% { opacity: 0.8; }
-                45% { opacity: 0.4; }
-                50% { opacity: 0.9; }
-                55% { opacity: 0.5; }
-                60% { opacity: 0.7; }
-                65% { opacity: 0.3; }
-                70% { opacity: 0.8; }
-                75% { opacity: 0.2; }
-                80% { opacity: 0.9; }
-                85% { opacity: 0.4; }
-                90% { opacity: 0.8; }
-                95% { opacity: 0.3; }
-                100% { opacity: 0.5; }
-              }
-              .flicker-element {
-                animation: flicker 1s infinite;
-              }
-              .flicker-text {
-                animation: flicker 2s infinite;
-              }
-            `}</style>
+            <style>
+              {`
+                @keyframes flicker {
+                  0% { opacity: 0.1; }
+                  5% { opacity: 0.8; }
+                  10% { opacity: 0.3; }
+                  15% { opacity: 0.9; }
+                  20% { opacity: 0.2; }
+                  25% { opacity: 0.7; }
+                  30% { opacity: 0.6; }
+                  35% { opacity: 0.3; }
+                  40% { opacity: 0.8; }
+                  45% { opacity: 0.4; }
+                  50% { opacity: 0.9; }
+                  55% { opacity: 0.5; }
+                  60% { opacity: 0.7; }
+                  65% { opacity: 0.3; }
+                  70% { opacity: 0.8; }
+                  75% { opacity: 0.2; }
+                  80% { opacity: 0.9; }
+                  85% { opacity: 0.4; }
+                  90% { opacity: 0.8; }
+                  95% { opacity: 0.3; }
+                  100% { opacity: 0.5; }
+                }
+                .flicker-element {
+                  animation: flicker 1s infinite;
+                }
+                .flicker-text {
+                  animation: flicker 2s infinite;
+                }
+              `}
+            </style>
           </div>
         </div>
       );
