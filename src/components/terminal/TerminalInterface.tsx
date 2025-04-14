@@ -101,16 +101,16 @@ export const TerminalInterface = () => {
   // Generate cybersecurity quotes
   const getCyberQuote = () => {
     const quotes = [
-      ""Hacking is not about breaking things. It's about understanding them." – Unknown",
-      ""Security is not a product, but a process." – Bruce Schneier",
-      ""The quieter you become, the more you are able to hear." – Kali Linux slogan",
-      ""If you spend more on coffee than on IT security, you will be hacked." – Richard Clarke",
-      ""Only amateurs attack machines; professionals target people." – Bruce Schneier",
-      ""There is no patch for human stupidity." – Kevin Mitnick",
-      ""Hackers don't break systems. They break assumptions." – Mudge",
-      ""The best defense is a good offense." – Sun Tzu, used by Red Teamers everywhere",
-      ""Think like a hacker to secure like a pro." – Anonymous",
-      ""Information is the oxygen of the modern age." – Ronald Reagan"
+      "Hacking is not about breaking things. It's about understanding them." – Unknown",
+      "Security is not a product, but a process." – Bruce Schneier",
+      "The quieter you become, the more you are able to hear." – Kali Linux slogan",
+      "If you spend more on coffee than on IT security, you will be hacked." – Richard Clarke",
+      "Only amateurs attack machines; professionals target people." – Bruce Schneier",
+      "There is no patch for human stupidity." – Kevin Mitnick",
+      "Hackers don't break systems. They break assumptions." – Mudge",
+      "The best defense is a good offense." – Sun Tzu, used by Red Teamers everywhere",
+      "Think like a hacker to secure like a pro." – Anonymous",
+      "Information is the oxygen of the modern age." – Ronald Reagan"
     ];
     return quotes[Math.floor(Math.random() * quotes.length)];
   };
