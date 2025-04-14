@@ -19,7 +19,24 @@ export type BrowserFingerprint = {
   userAgent: string;
   ip?: string;
   location?: string;
+  ipInfo?: {
+    ip: string;
+    city?: string;
+    region?: string;
+    country?: string;
+    loc?: string;
+    org?: string;
+    postal?: string;
+    timezone?: string;
+  };
+  dorks?: string[];
 };
 
 export type TerminalState = "closed" | "booting" | "open";
 
+export type DorkResult = {
+  platform: string;
+  url: string;
+  username: string;
+  description?: string;
+};

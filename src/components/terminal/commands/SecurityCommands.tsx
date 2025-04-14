@@ -1,10 +1,14 @@
-import React from "react";
-import { CommandHistory, BrowserFingerprint } from "../types";
+
+import React, { useState } from "react";
+import { CommandHistory, BrowserFingerprint, DorkResult } from "../types";
 import { CommandHandler, playClickSound, getCyberQuote } from "../utils/terminalCommands";
 import { motion } from "framer-motion";
+import { simulateGoogleDorks, simulateDorkResults, getIpInfo } from "../utils/webScraper";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Sheet, SheetContent } from "@/components/ui/sheet";
 
 // Helper to get browser fingerprint information
-const getBrowserFingerprint = (): BrowserFingerprint => {
+const getBrowserFingerprint = async (): Promise<BrowserFingerprint> => {
   const userAgent = navigator.userAgent;
   
   // OS detection
@@ -13,7 +17,7 @@ const getBrowserFingerprint = (): BrowserFingerprint => {
   else if (userAgent.indexOf("Mac") !== -1) os = "macOS";
   else if (userAgent.indexOf("Linux") !== -1) os = "Linux";
   else if (userAgent.indexOf("Android") !== -1) os = "Android";
-  else if (userAgent.indexOf("iOS") !== -1) os = "iOS";
+  else if (userAgent.indexOf("iOS") !== -1 || userAgent.indexOf("iPhone") !== -1 || userAgent.indexOf("iPad") !== -1) os = "iOS";
   
   // More detailed OS version detection
   let osVersion = "";
@@ -21,7 +25,7 @@ const getBrowserFingerprint = (): BrowserFingerprint => {
     const winMatch = userAgent.match(/Windows NT (\d+\.\d+)/);
     if (winMatch) {
       const ntVersion = parseFloat(winMatch[1]);
-      if (ntVersion === 10.0) osVersion = "10";
+      if (ntVersion === 10.0) osVersion = "10/11";
       else if (ntVersion === 6.3) osVersion = "8.1";
       else if (ntVersion === 6.2) osVersion = "8";
       else if (ntVersion === 6.1) osVersion = "7";
@@ -31,6 +35,16 @@ const getBrowserFingerprint = (): BrowserFingerprint => {
     const macMatch = userAgent.match(/Mac OS X (\d+[._]\d+)/);
     if (macMatch) {
       osVersion = macMatch[1].replace("_", ".");
+    }
+  } else if (os === "Android") {
+    const androidMatch = userAgent.match(/Android (\d+(\.\d+)+)/);
+    if (androidMatch) {
+      osVersion = androidMatch[1];
+    }
+  } else if (os === "iOS") {
+    const iosMatch = userAgent.match(/OS (\d+[._]\d+)/);
+    if (iosMatch) {
+      osVersion = iosMatch[1].replace("_", ".");
     }
   }
   
@@ -52,7 +66,7 @@ const getBrowserFingerprint = (): BrowserFingerprint => {
     if (match) browserVersion = match[1];
   } else if (userAgent.indexOf("Safari") !== -1) {
     browser = "Safari";
-    const match = userAgent.match(/Safari\/([\d.]+)/);
+    const match = userAgent.match(/Version\/([\d.]+)/);
     if (match) browserVersion = match[1];
   } else if (userAgent.indexOf("Opera") !== -1 || userAgent.indexOf("OPR") !== -1) {
     browser = "Opera";
@@ -72,49 +86,55 @@ const getBrowserFingerprint = (): BrowserFingerprint => {
   // Device Type
   let deviceType = "Desktop";
   if (/Mobi|Android|iPhone|iPad|iPod/i.test(userAgent)) {
-    deviceType = "Mobile";
-  } else if (/Tablet|iPad/i.test(userAgent)) {
-    deviceType = "Tablet";
+    deviceType = /iPad/i.test(userAgent) ? "Tablet" : "Mobile";
   }
   
-  return {
-    os: osVersion ? `${os} ${osVersion}` : os,
-    browser: `${browser}/${browserVersion}`,
-    screenSize,
-    timezone,
-    language,
-    deviceType,
-    colorDepth: window.screen.colorDepth,
-    pixelRatio: window.devicePixelRatio || 1,
-    userAgent: navigator.userAgent
-  };
+  // Get Google Dork search terms
+  const dorks = simulateGoogleDorks("admin");
+
+  try {
+    // Try to get IP information
+    const ipInfo = await getIpInfo();
+    
+    return {
+      os: osVersion ? `${os} ${osVersion}` : os,
+      browser: `${browser}/${browserVersion}`,
+      screenSize,
+      timezone,
+      language,
+      deviceType,
+      colorDepth: window.screen.colorDepth,
+      pixelRatio: window.devicePixelRatio || 1,
+      userAgent: navigator.userAgent,
+      ipInfo,
+      dorks
+    };
+  } catch (error) {
+    console.error("Error getting IP info:", error);
+    
+    return {
+      os: osVersion ? `${os} ${osVersion}` : os,
+      browser: `${browser}/${browserVersion}`,
+      screenSize,
+      timezone,
+      language,
+      deviceType,
+      colorDepth: window.screen.colorDepth,
+      pixelRatio: window.devicePixelRatio || 1,
+      userAgent: navigator.userAgent,
+      dorks
+    };
+  }
 };
 
-// Random OSINT data generator
-const generateOsintData = (target: string) => {
-  const socialPlatforms = [
-    { name: "Instagram", handle: `@${target}_photos`, status: "active" },
-    { name: "Twitter", handle: `@${target}99`, status: Math.random() > 0.5 ? "active" : "suspended" },
-    { name: "LinkedIn", handle: `linkedin.com/in/${target}`, status: "active" },
-    { name: "GitHub", handle: `github.com/${target}dev`, status: Math.random() > 0.5 ? "active" : "inactive" },
-    { name: "TikTok", handle: `@${target}_tiktok`, status: Math.random() > 0.7 ? "active" : "inactive" }
-  ];
-
-  // Select 2-4 random social platforms
-  const selectedPlatforms = [];
-  const numPlatforms = Math.floor(Math.random() * 3) + 2; // 2-4 platforms
+// Random OSINT data generator - now enhanced with more realistic data
+const generateOsintData = async (target: string) => {
+  // Generate simulated OSINT results
+  const socialResults = simulateDorkResults(target);
   
-  for (let i = 0; i < numPlatforms; i++) {
-    const randomIndex = Math.floor(Math.random() * socialPlatforms.length);
-    selectedPlatforms.push(socialPlatforms[randomIndex]);
-    socialPlatforms.splice(randomIndex, 1);
-  }
-
-  // Generate random email variants
-  const emailDomains = ["gmail.com", "yahoo.com", "hotmail.com", "outlook.com", "mail.com", "protonmail.com"];
-  const randomDomain = emailDomains[Math.floor(Math.random() * emailDomains.length)];
-  const email = `${target}@${randomDomain}`;
-
+  // Get browser fingerprint
+  const fingerprint = await getBrowserFingerprint();
+  
   // Random breaches
   const breaches = [
     "HaveIBeenPwned", "Collection1", "Exploit.in", "LinkedIn2021", 
@@ -130,21 +150,27 @@ const generateOsintData = (target: string) => {
     breaches.splice(randomIndex, 1);
   }
 
-  // Locations (randomized)
-  const locations = [
-    "New York, USA", "London, UK", "Tokyo, Japan", "Kathmandu, Nepal", 
-    "Sydney, Australia", "Berlin, Germany", "San Francisco, USA", 
-    "Toronto, Canada", "Mumbai, India", "Singapore"
-  ];
-  const location = locations[Math.floor(Math.random() * locations.length)];
+  // Locations (randomized or use real if available)
+  let location = "Unknown";
+  
+  if (fingerprint.ipInfo?.city && fingerprint.ipInfo?.country) {
+    location = `${fingerprint.ipInfo.city}, ${fingerprint.ipInfo.country}`;
+  } else {
+    const locations = [
+      "New York, USA", "London, UK", "Tokyo, Japan", "Kathmandu, Nepal", 
+      "Sydney, Australia", "Berlin, Germany", "San Francisco, USA", 
+      "Toronto, Canada", "Mumbai, India", "Singapore"
+    ];
+    location = locations[Math.floor(Math.random() * locations.length)];
+  }
 
   return {
     target,
-    socials: selectedPlatforms,
-    email,
+    socials: socialResults,
+    email: `${target}@example.com`,
     breaches: selectedBreaches,
     location,
-    fingerprint: getBrowserFingerprint()
+    fingerprint
   };
 };
 
@@ -221,39 +247,41 @@ export const createSecurityCommands = (
       );
     },
 
-    trace: () => {
+    trace: async () => {
       if (isTracing) return <p className="text-yellow-400">Trace already in progress...</p>;
       
       setIsTracing(true);
       playClickSound();
       
-      const traceSteps = [
-        { text: "Initializing IP trace...", delay: 800 },
-        { text: "Connecting to geolocation database...", delay: 1200 },
-        { text: "Scanning network packets...", delay: 1000 },
-        { text: "Bypassing firewall...", delay: 1500 },
-        { text: "Fetching geolocation data...", delay: 1800 }
-      ];
-      
-      let totalDelay = 0;
-      
-      traceSteps.forEach((step, index) => {
-        totalDelay += step.delay;
-        setTimeout(() => {
-          setCommandHistory(prev => [...prev, { 
-            command: "", 
-            output: <p className="text-cyan-300 font-mono">{step.text}</p> 
-          }]);
-        }, totalDelay);
-      });
-      
-      fetch('https://ipapi.co/json/')
-        .then(response => response.json())
-        .then(data => {
+      try {
+        const ipInfo = await getIpInfo();
+        
+        const traceSteps = [
+          { text: "Initializing IP trace...", delay: 800 },
+          { text: "Connecting to geolocation database...", delay: 1200 },
+          { text: "Scanning network packets...", delay: 1000 },
+          { text: "Bypassing firewall...", delay: 1500 },
+          { text: "Fetching geolocation data...", delay: 1800 }
+        ];
+        
+        let totalDelay = 0;
+        
+        traceSteps.forEach((step, index) => {
+          totalDelay += step.delay;
+          setTimeout(() => {
+            setCommandHistory(prev => [...prev, { 
+              command: "", 
+              output: <p className="text-cyan-300 font-mono">{step.text}</p> 
+            }]);
+          }, totalDelay);
+        });
+        
+        if (ipInfo) {
           const ipResults = [
-            { text: `IP Address: ${data.ip}`, delay: 1000 },
-            { text: `Location: ${data.city}, ${data.region}, ${data.country_name}`, delay: 1200 },
-            { text: `ISP: ${data.org || "Unknown"}`, delay: 1000 },
+            { text: `IP Address: ${ipInfo.ip}`, delay: 1000 },
+            { text: `Location: ${ipInfo.city || "Unknown"}, ${ipInfo.region || "Unknown"}, ${ipInfo.country || "Unknown"}`, delay: 1200 },
+            { text: `ISP: ${ipInfo.org || "Unknown"}`, delay: 1000 },
+            { text: `Timezone: ${ipInfo.timezone || "Unknown"}`, delay: 1000 },
             { text: "Target located. Just kidding! 😎", delay: 800 }
           ];
           
@@ -271,9 +299,7 @@ export const createSecurityCommands = (
               }
             }, totalDelay + resultDelay);
           });
-        })
-        .catch(error => {
-          console.error('Error fetching IP data:', error);
+        } else {
           setTimeout(() => {
             setCommandHistory(prev => [...prev, { 
               command: "", 
@@ -281,7 +307,16 @@ export const createSecurityCommands = (
             }]);
             setIsTracing(false);
           }, totalDelay + 1000);
-        });
+        }
+      } catch (error) {
+        setTimeout(() => {
+          setCommandHistory(prev => [...prev, { 
+            command: "", 
+            output: <p className="text-red-400">Error tracing IP: {String(error)}</p> 
+          }]);
+          setIsTracing(false);
+        }, 2000);
+      }
       
       return <p className="text-cyan-400">Initiating IP trace sequence...</p>;
     },
@@ -334,7 +369,7 @@ export const createSecurityCommands = (
       );
     },
 
-    fingerprint: () => {
+    fingerprint: async () => {
       playClickSound();
       
       // Return the initial message immediately
@@ -345,100 +380,122 @@ export const createSecurityCommands = (
         }]);
       }, 0);
       
-      const fingerprint = getBrowserFingerprint();
-      
-      // Define scan steps with delays
-      const scanSteps = [
-        { 
-          text: <div className="flex items-center space-x-2">
-            <motion.div 
-              className="h-4 w-4 bg-cyber-accent rounded-sm opacity-70"
-              animate={{ 
-                opacity: [0.2, 1, 0.2],
-                scale: [0.95, 1.05, 0.95]
-              }}
-              transition={{ duration: 1, repeat: 2 }}
-            />
-            <p className="text-sm text-cyan-400 font-mono">Initializing scan...</p>
-          </div>,
-          delay: 500 
-        },
-        { 
-          text: <div className="flex items-center space-x-2">
-            <motion.div 
-              className="h-4 w-4 bg-cyber-accent rounded-sm opacity-70"
-              animate={{ 
-                opacity: [0.2, 1, 0.2],
-                scale: [0.95, 1.05, 0.95]
-              }}
-              transition={{ duration: 0.8, repeat: 2 }}
-            />
-            <p className="text-sm text-cyan-400 font-mono">Collecting browser data...</p>
-          </div>,
-          delay: 700 
-        },
-        { 
-          text: <div className="flex items-center space-x-2">
-            <motion.div 
-              className="h-4 w-4 bg-cyber-accent rounded-sm opacity-70"
-              animate={{ 
-                opacity: [0.2, 1, 0.2],
-                scale: [0.95, 1.05, 0.95]
-              }}
-              transition={{ duration: 0.8, repeat: 2 }}
-            />
-            <p className="text-sm text-cyan-400 font-mono">Running hardware enumeration...</p>
-          </div>,
-          delay: 600 
-        },
-        { 
-          text: <div className="flex items-center space-x-2">
-            <motion.div 
-              className="h-4 w-4 bg-green-400 rounded-sm"
-              animate={{ 
-                opacity: [0.5, 1, 0.5],
-              }}
-              transition={{ duration: 0.5, repeat: 3 }}
-            />
-            <p className="text-sm text-green-400 font-mono">Scan complete!</p>
-          </div>,
-          delay: 500 
-        },
-        { 
-          text: <div className="mt-3 p-3 bg-black/30 border border-cyber-accent/20 rounded-md font-mono text-sm">
-            <p className="text-cyber-accent text-base border-b border-cyber-accent/30 pb-1 mb-2">System Fingerprint Report</p>
-            <div className="space-y-1.5">
-              <p><span className="text-green-400">[+]</span> <span className="text-blue-400">OS:</span> {fingerprint.os}</p>
-              <p><span className="text-green-400">[+]</span> <span className="text-blue-400">Browser:</span> {fingerprint.browser}</p>
-              <p><span className="text-green-400">[+]</span> <span className="text-blue-400">Screen:</span> {fingerprint.screenSize} ({fingerprint.pixelRatio}x ratio)</p>
-              <p><span className="text-green-400">[+]</span> <span className="text-blue-400">Color depth:</span> {fingerprint.colorDepth} bit</p>
-              <p><span className="text-green-400">[+]</span> <span className="text-blue-400">Timezone:</span> {fingerprint.timezone}</p>
-              <p><span className="text-green-400">[+]</span> <span className="text-blue-400">Language:</span> {fingerprint.language}</p>
-              <p><span className="text-green-400">[+]</span> <span className="text-blue-400">Device type:</span> {fingerprint.deviceType}</p>
-              <div className="mt-2 pt-2 border-t border-cyber-accent/30">
-                <p className="text-xs text-gray-500 break-all">User agent: {fingerprint.userAgent}</p>
+      try {
+        const fingerprint = await getBrowserFingerprint();
+        
+        // Define scan steps with delays
+        const scanSteps = [
+          { 
+            text: <div className="flex items-center space-x-2">
+              <motion.div 
+                className="h-4 w-4 bg-cyber-accent rounded-sm opacity-70"
+                animate={{ 
+                  opacity: [0.2, 1, 0.2],
+                  scale: [0.95, 1.05, 0.95]
+                }}
+                transition={{ duration: 1, repeat: 2 }}
+              />
+              <p className="text-sm text-cyan-400 font-mono">Initializing scan...</p>
+            </div>,
+            delay: 500 
+          },
+          { 
+            text: <div className="flex items-center space-x-2">
+              <motion.div 
+                className="h-4 w-4 bg-cyber-accent rounded-sm opacity-70"
+                animate={{ 
+                  opacity: [0.2, 1, 0.2],
+                  scale: [0.95, 1.05, 0.95]
+                }}
+                transition={{ duration: 0.8, repeat: 2 }}
+              />
+              <p className="text-sm text-cyan-400 font-mono">Collecting browser data...</p>
+            </div>,
+            delay: 700 
+          },
+          { 
+            text: <div className="flex items-center space-x-2">
+              <motion.div 
+                className="h-4 w-4 bg-cyber-accent rounded-sm opacity-70"
+                animate={{ 
+                  opacity: [0.2, 1, 0.2],
+                  scale: [0.95, 1.05, 0.95]
+                }}
+                transition={{ duration: 0.8, repeat: 2 }}
+              />
+              <p className="text-sm text-cyan-400 font-mono">Running hardware enumeration...</p>
+            </div>,
+            delay: 600 
+          },
+          { 
+            text: <div className="flex items-center space-x-2">
+              <motion.div 
+                className="h-4 w-4 bg-green-400 rounded-sm"
+                animate={{ 
+                  opacity: [0.5, 1, 0.5],
+                }}
+                transition={{ duration: 0.5, repeat: 3 }}
+              />
+              <p className="text-sm text-green-400 font-mono">Scan complete!</p>
+            </div>,
+            delay: 500 
+          },
+          { 
+            text: <div className="mt-3 p-3 bg-black/30 border border-cyber-accent/20 rounded-md font-mono text-sm">
+              <p className="text-cyber-accent text-base border-b border-cyber-accent/30 pb-1 mb-2">System Fingerprint Report</p>
+              <div className="space-y-1.5">
+                <p><span className="text-green-400">[+]</span> <span className="text-blue-400">OS:</span> {fingerprint.os}</p>
+                <p><span className="text-green-400">[+]</span> <span className="text-blue-400">Browser:</span> {fingerprint.browser}</p>
+                <p><span className="text-green-400">[+]</span> <span className="text-blue-400">Screen:</span> {fingerprint.screenSize} ({fingerprint.pixelRatio}x ratio)</p>
+                <p><span className="text-green-400">[+]</span> <span className="text-blue-400">Color depth:</span> {fingerprint.colorDepth} bit</p>
+                <p><span className="text-green-400">[+]</span> <span className="text-blue-400">Timezone:</span> {fingerprint.timezone}</p>
+                <p><span className="text-green-400">[+]</span> <span className="text-blue-400">Language:</span> {fingerprint.language}</p>
+                <p><span className="text-green-400">[+]</span> <span className="text-blue-400">Device type:</span> {fingerprint.deviceType}</p>
+                {fingerprint.ipInfo && (
+                  <>
+                    <p><span className="text-green-400">[+]</span> <span className="text-blue-400">IP Address:</span> {fingerprint.ipInfo.ip}</p>
+                    {fingerprint.ipInfo.city && fingerprint.ipInfo.country && (
+                      <p><span className="text-green-400">[+]</span> <span className="text-blue-400">Location:</span> {fingerprint.ipInfo.city}, {fingerprint.ipInfo.country}</p>
+                    )}
+                    {fingerprint.ipInfo.org && (
+                      <p><span className="text-green-400">[+]</span> <span className="text-blue-400">ISP:</span> {fingerprint.ipInfo.org}</p>
+                    )}
+                  </>
+                )}
+                <div className="mt-2 pt-2 border-t border-cyber-accent/30">
+                  <p className="text-xs text-gray-500 break-all">User agent: {fingerprint.userAgent}</p>
+                </div>
               </div>
-            </div>
-          </div>,
-          delay: 800 
-        },
-        { 
-          text: <p className="text-green-400 text-sm mt-2">Fingerprint analysis complete. Access granted for user: guest-hacker</p>,
-          delay: 600 
-        },
-      ];
-      
-      // Process each step with appropriate delay
-      let totalDelay = 0;
-      scanSteps.forEach((step, index) => {
-        totalDelay += step.delay;
+            </div>,
+            delay: 800 
+          },
+          { 
+            text: <p className="text-green-400 text-sm mt-2">Fingerprint analysis complete. Access granted for user: guest-hacker</p>,
+            delay: 600 
+          },
+        ];
+        
+        // Process each step with appropriate delay
+        let totalDelay = 0;
+        scanSteps.forEach((step, index) => {
+          totalDelay += step.delay;
+          setTimeout(() => {
+            setCommandHistory(prev => [...prev, { 
+              command: "", 
+              output: step.text
+            }]);
+          }, totalDelay);
+        });
+      } catch (error) {
+        console.error("Error during fingerprint scan:", error);
+        
         setTimeout(() => {
           setCommandHistory(prev => [...prev, { 
             command: "", 
-            output: step.text
+            output: <p className="text-red-400">Error during scan: {String(error)}</p>
           }]);
-        }, totalDelay);
-      });
+        }, 2000);
+      }
       
       // Return initial "scanning" message
       return (
@@ -483,7 +540,7 @@ export const createSecurityCommands = (
       );
     },
 
-    osint: (args: string) => {
+    osint: async (args: string) => {
       if (!args || args.trim() === "") {
         return <p className="text-yellow-400">Error: Please specify a target. Usage: osint &lt;target&gt;</p>;
       }
@@ -491,60 +548,85 @@ export const createSecurityCommands = (
       const target = args.trim().toLowerCase();
       playClickSound();
       
-      const osintData = generateOsintData(target);
-      const fingerprint = getBrowserFingerprint();
-      
-      // Simulate the scanning process with delays
-      const scanSteps = [
-        { text: `kali@kali:~$ Gathering intel on target: ${target}`, delay: 800 },
-        { text: "Enumerating usernames across known platforms...", delay: 1500 },
-        { 
-          text: (
-            <div className="pl-2 space-y-1 mb-2">
-              {osintData.socials.map((social, idx) => (
-                <p key={idx}>
-                  <span className="text-cyber-purple">{social.name.padEnd(12, ' ')}</span>: 
-                  <span className="text-cyber-accent ml-2">{social.handle}</span>
-                  <span className="text-xs ml-2">({social.status})</span>
-                </p>
-              ))}
-            </div>
-          ), 
-          delay: 2000 
-        },
-        { text: `Email found: ${osintData.email}`, delay: 1200 },
-        { text: `Breach alert: ${osintData.breaches.length} known breaches [${osintData.breaches.join(', ')}]`, delay: 1500 },
-        { text: `Location trace: ${osintData.location} (via browser)`, delay: 1800 },
-        { 
-          text: `Device fingerprint: ${fingerprint.os}, ${fingerprint.browser}, ${fingerprint.screenSize}`, 
-          delay: 1500 
-        },
-        { text: `Recon complete. Report saved to /tmp/osint-${target}.log`, delay: 1000 }
-      ];
-      
-      let totalDelay = 0;
-      
-      scanSteps.forEach((step, index) => {
-        totalDelay += step.delay;
+      try {
+        // Generate data about the target
+        const osintData = await generateOsintData(target);
+        
+        // Simulate the scanning process with delays
+        const scanSteps = [
+          { text: `kali@kali:~$ Gathering intel on target: ${target}`, delay: 800 },
+          { text: "Running Google dork queries...", delay: 1200 },
+          { text: "Enumerating social profiles...", delay: 1500 },
+          { 
+            text: (
+              <div className="pl-2 space-y-1 mb-2">
+                {osintData.socials.map((social, idx) => (
+                  <p key={idx}>
+                    <span className="text-cyber-purple">{social.platform.padEnd(12, ' ')}</span>: 
+                    <span className="text-cyber-accent ml-2">{social.url}</span>
+                    <span className="text-xs ml-2 text-gray-400">({social.description || 'Found profile'})</span>
+                  </p>
+                ))}
+              </div>
+            ), 
+            delay: 2000 
+          },
+          { text: `Email found: ${osintData.email}`, delay: 1200 },
+          { text: `Breach alert: ${osintData.breaches.length} known breaches [${osintData.breaches.join(', ')}]`, delay: 1500 },
+          { text: `Location info: ${osintData.location}`, delay: 1800 },
+          { 
+            text: `Device fingerprint: ${osintData.fingerprint.os}, ${osintData.fingerprint.browser}, ${osintData.fingerprint.screenSize}`, 
+            delay: 1500 
+          },
+          { 
+            text: (
+              <div className="mt-2 border border-cyber-accent/20 rounded p-2 bg-black/30">
+                <p className="text-cyber-accent mb-1">Google Dork Queries Used:</p>
+                <div className="text-xs text-gray-400 space-y-1">
+                  {osintData.fingerprint.dorks?.slice(0, 5).map((dork, idx) => (
+                    <p key={idx}>{dork}</p>
+                  ))}
+                </div>
+              </div>
+            ),
+            delay: 2000
+          },
+          { text: `Recon complete. Report saved to /tmp/osint-${target}.log`, delay: 1000 }
+        ];
+        
+        let totalDelay = 0;
+        
+        scanSteps.forEach((step, index) => {
+          totalDelay += step.delay;
+          setTimeout(() => {
+            setCommandHistory(prev => [...prev, { 
+              command: "", 
+              output: (
+                <div className="text-cyber-light">
+                  {index === 0 ? (
+                    <p className="text-green-400">{step.text}</p>
+                  ) : typeof step.text === 'string' ? (
+                    <p>
+                      <span className="text-green-400">[+]</span> {step.text}
+                    </p>
+                  ) : (
+                    step.text
+                  )}
+                </div>
+              )
+            }]);
+          }, totalDelay);
+        });
+      } catch (error) {
+        console.error("Error during OSINT scan:", error);
+        
         setTimeout(() => {
           setCommandHistory(prev => [...prev, { 
             command: "", 
-            output: (
-              <div className="text-cyber-light">
-                {index === 0 ? (
-                  <p className="text-green-400">{step.text}</p>
-                ) : typeof step.text === 'string' ? (
-                  <p>
-                    <span className="text-green-400">[+]</span> {step.text}
-                  </p>
-                ) : (
-                  step.text
-                )}
-              </div>
-            )
+            output: <p className="text-red-400">Error during scan: {String(error)}</p>
           }]);
-        }, totalDelay);
-      });
+        }, 2000);
+      }
       
       return (
         <p className="text-green-400">kali@kali:~$ Starting OSINT reconnaissance on target: {target}...</p>

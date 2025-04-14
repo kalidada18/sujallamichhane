@@ -19,14 +19,18 @@ export const BootSequence = ({ onComplete }: BootSequenceProps) => {
     return () => clearInterval(interval);
   }, []);
 
-  // Boot sequence messages
+  // Boot sequence messages - more realistic Kali Linux boot messages
   const bootMessages = [
-    "Initializing system...",
-    "Loading kernel modules...",
+    "Initializing system kernel...",
+    "Loading core modules: network, crypto, filesystem...",
     "Checking system integrity...",
-    "Establishing secure connection...",
-    "Connection established.",
-    "Loading terminal interface..."
+    "Establishing secure connection via SSH...",
+    "Connection established to remote server.",
+    "Loading Kali Linux 2025.1 terminal interface...",
+    "Starting network services...",
+    "Mounting encrypted volumes...",
+    "Loading network interceptors...",
+    "System ready. Access granted."
   ];
 
   // Simulate typing effect for each line
@@ -44,7 +48,7 @@ export const BootSequence = ({ onComplete }: BootSequenceProps) => {
         setCurrentLine("");
         callback();
       }
-    }, 30); // Typing speed
+    }, 20); // Faster typing speed
   };
 
   // Process boot sequence
@@ -53,7 +57,7 @@ export const BootSequence = ({ onComplete }: BootSequenceProps) => {
     
     const processNextLine = () => {
       if (currentIndex < bootMessages.length) {
-        const delay = Math.random() * 300 + 700; // Random delay between 700-1000ms
+        const delay = Math.random() * 250 + 500; // Random delay between 500-750ms
         
         setTimeout(() => {
           typeLine(bootMessages[currentIndex], () => {
@@ -63,7 +67,7 @@ export const BootSequence = ({ onComplete }: BootSequenceProps) => {
         }, delay);
       } else {
         // Boot sequence complete
-        setTimeout(onComplete, 1000);
+        setTimeout(onComplete, 800);
       }
     };
     

@@ -99,7 +99,7 @@ const TerminalPage = () => {
                 >
                   <X className="h-5 w-5" />
                 </button>
-                <TerminalInterface />
+                <TerminalInterface showCloseButton={false} />
               </motion.div>
             )}
           </AnimatePresence>
@@ -140,9 +140,14 @@ const TerminalPage = () => {
                   <span>Trace IP location</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="text-cyber-purple font-mono text-sm">fortune</span> 
+                  <span className="text-cyber-purple font-mono text-sm">osint &lt;target&gt;</span> 
                   <span>-</span> 
-                  <span>Display hacker wisdom</span>
+                  <span>Search target online footprint</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="text-cyber-purple font-mono text-sm">fingerprint</span> 
+                  <span>-</span> 
+                  <span>Analyze browser data</span>
                 </li>
               </ul>
             </div>

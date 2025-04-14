@@ -13,7 +13,11 @@ import { createSystemCommands } from "./commands/SystemCommands";
 import { createSecurityCommands } from "./commands/SecurityCommands";
 import { createContentCommands } from "./commands/ContentCommands";
 
-export const TerminalInterface = () => {
+interface TerminalInterfaceProps {
+  showCloseButton?: boolean;
+}
+
+export const TerminalInterface: React.FC<TerminalInterfaceProps> = ({ showCloseButton = true }) => {
   // State variables
   const [commandHistory, setCommandHistory] = useState<CommandHistory[]>([]);
   const [terminalTheme, setTerminalTheme] = useState<"cyber" | "matrix" | "alert">("cyber");
