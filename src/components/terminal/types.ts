@@ -12,6 +12,11 @@ export type BrowserFingerprint = {
   browser: string;
   screenSize: string;
   timezone: string;
+  language: string;
+  deviceType: string;
+  colorDepth: number;
+  pixelRatio: number;
+  userAgent: string;
   ip?: string;
   location?: string;
 };

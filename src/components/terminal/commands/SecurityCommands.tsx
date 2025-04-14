@@ -15,12 +15,50 @@ const getBrowserFingerprint = (): BrowserFingerprint => {
   else if (userAgent.indexOf("Android") !== -1) os = "Android";
   else if (userAgent.indexOf("iOS") !== -1) os = "iOS";
   
-  // Browser detection
+  // More detailed OS version detection
+  let osVersion = "";
+  if (os === "Windows") {
+    const winMatch = userAgent.match(/Windows NT (\d+\.\d+)/);
+    if (winMatch) {
+      const ntVersion = parseFloat(winMatch[1]);
+      if (ntVersion === 10.0) osVersion = "10";
+      else if (ntVersion === 6.3) osVersion = "8.1";
+      else if (ntVersion === 6.2) osVersion = "8";
+      else if (ntVersion === 6.1) osVersion = "7";
+      else osVersion = winMatch[1];
+    }
+  } else if (os === "macOS") {
+    const macMatch = userAgent.match(/Mac OS X (\d+[._]\d+)/);
+    if (macMatch) {
+      osVersion = macMatch[1].replace("_", ".");
+    }
+  }
+  
+  // Browser detection with more precise versioning
   let browser = "Unknown Browser";
-  if (userAgent.indexOf("Chrome") !== -1) browser = `Chrome/${userAgent.match(/Chrome\/([\d.]+)/)?.[1] || ""}`;
-  else if (userAgent.indexOf("Firefox") !== -1) browser = `Firefox/${userAgent.match(/Firefox\/([\d.]+)/)?.[1] || ""}`;
-  else if (userAgent.indexOf("Safari") !== -1) browser = `Safari/${userAgent.match(/Safari\/([\d.]+)/)?.[1] || ""}`;
-  else if (userAgent.indexOf("Edge") !== -1) browser = `Edge/${userAgent.match(/Edge\/([\d.]+)/)?.[1] || ""}`;
+  let browserVersion = "";
+  
+  if (userAgent.indexOf("Firefox") !== -1) {
+    browser = "Firefox";
+    const match = userAgent.match(/Firefox\/([\d.]+)/);
+    if (match) browserVersion = match[1];
+  } else if (userAgent.indexOf("Edge") !== -1 || userAgent.indexOf("Edg") !== -1) {
+    browser = "Edge";
+    const match = userAgent.match(/Edge\/([\d.]+)/) || userAgent.match(/Edg\/([\d.]+)/);
+    if (match) browserVersion = match[1];
+  } else if (userAgent.indexOf("Chrome") !== -1) {
+    browser = "Chrome";
+    const match = userAgent.match(/Chrome\/([\d.]+)/);
+    if (match) browserVersion = match[1];
+  } else if (userAgent.indexOf("Safari") !== -1) {
+    browser = "Safari";
+    const match = userAgent.match(/Safari\/([\d.]+)/);
+    if (match) browserVersion = match[1];
+  } else if (userAgent.indexOf("Opera") !== -1 || userAgent.indexOf("OPR") !== -1) {
+    browser = "Opera";
+    const match = userAgent.match(/OPR\/([\d.]+)/) || userAgent.match(/Opera\/([\d.]+)/);
+    if (match) browserVersion = match[1];
+  }
   
   // Screen size
   const screenSize = `${window.screen.width}x${window.screen.height}`;
@@ -28,11 +66,27 @@ const getBrowserFingerprint = (): BrowserFingerprint => {
   // Timezone
   const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   
+  // Language
+  const language = navigator.language || "en-US";
+  
+  // Device Type
+  let deviceType = "Desktop";
+  if (/Mobi|Android|iPhone|iPad|iPod/i.test(userAgent)) {
+    deviceType = "Mobile";
+  } else if (/Tablet|iPad/i.test(userAgent)) {
+    deviceType = "Tablet";
+  }
+  
   return {
-    os,
-    browser,
+    os: osVersion ? `${os} ${osVersion}` : os,
+    browser: `${browser}/${browserVersion}`,
     screenSize,
-    timezone
+    timezone,
+    language,
+    deviceType,
+    colorDepth: window.screen.colorDepth,
+    pixelRatio: window.devicePixelRatio || 1,
+    userAgent: navigator.userAgent
   };
 };
 
@@ -282,29 +336,147 @@ export const createSecurityCommands = (
 
     fingerprint: () => {
       playClickSound();
+      
+      // Return the initial message immediately
+      setTimeout(() => {
+        setCommandHistory(prev => [...prev, { 
+          command: "", 
+          output: <p className="text-cyber-blue font-mono">kali@kali:~$ Running system fingerprint scan...</p> 
+        }]);
+      }, 0);
+      
       const fingerprint = getBrowserFingerprint();
       
-      return (
-        <div className="space-y-1 my-2">
-          <p className="text-cyber-blue">kali@kali:~$ Scanning system fingerprint...</p>
-          <div className="flex items-center space-x-2 my-2">
+      // Define scan steps with delays
+      const scanSteps = [
+        { 
+          text: <div className="flex items-center space-x-2">
             <motion.div 
-              className="h-8 w-8 bg-cyber-accent rounded-md"
+              className="h-4 w-4 bg-cyber-accent rounded-sm opacity-70"
               animate={{ 
                 opacity: [0.2, 1, 0.2],
                 scale: [0.95, 1.05, 0.95]
               }}
-              transition={{ duration: 2, repeat: 1 }}
+              transition={{ duration: 1, repeat: 2 }}
             />
-            <p className="text-sm text-cyber-light/70">Collecting browser data...</p>
+            <p className="text-sm text-cyan-400 font-mono">Initializing scan...</p>
+          </div>,
+          delay: 500 
+        },
+        { 
+          text: <div className="flex items-center space-x-2">
+            <motion.div 
+              className="h-4 w-4 bg-cyber-accent rounded-sm opacity-70"
+              animate={{ 
+                opacity: [0.2, 1, 0.2],
+                scale: [0.95, 1.05, 0.95]
+              }}
+              transition={{ duration: 0.8, repeat: 2 }}
+            />
+            <p className="text-sm text-cyan-400 font-mono">Collecting browser data...</p>
+          </div>,
+          delay: 700 
+        },
+        { 
+          text: <div className="flex items-center space-x-2">
+            <motion.div 
+              className="h-4 w-4 bg-cyber-accent rounded-sm opacity-70"
+              animate={{ 
+                opacity: [0.2, 1, 0.2],
+                scale: [0.95, 1.05, 0.95]
+              }}
+              transition={{ duration: 0.8, repeat: 2 }}
+            />
+            <p className="text-sm text-cyan-400 font-mono">Running hardware enumeration...</p>
+          </div>,
+          delay: 600 
+        },
+        { 
+          text: <div className="flex items-center space-x-2">
+            <motion.div 
+              className="h-4 w-4 bg-green-400 rounded-sm"
+              animate={{ 
+                opacity: [0.5, 1, 0.5],
+              }}
+              transition={{ duration: 0.5, repeat: 3 }}
+            />
+            <p className="text-sm text-green-400 font-mono">Scan complete!</p>
+          </div>,
+          delay: 500 
+        },
+        { 
+          text: <div className="mt-3 p-3 bg-black/30 border border-cyber-accent/20 rounded-md font-mono text-sm">
+            <p className="text-cyber-accent text-base border-b border-cyber-accent/30 pb-1 mb-2">System Fingerprint Report</p>
+            <div className="space-y-1.5">
+              <p><span className="text-green-400">[+]</span> <span className="text-blue-400">OS:</span> {fingerprint.os}</p>
+              <p><span className="text-green-400">[+]</span> <span className="text-blue-400">Browser:</span> {fingerprint.browser}</p>
+              <p><span className="text-green-400">[+]</span> <span className="text-blue-400">Screen:</span> {fingerprint.screenSize} ({fingerprint.pixelRatio}x ratio)</p>
+              <p><span className="text-green-400">[+]</span> <span className="text-blue-400">Color depth:</span> {fingerprint.colorDepth} bit</p>
+              <p><span className="text-green-400">[+]</span> <span className="text-blue-400">Timezone:</span> {fingerprint.timezone}</p>
+              <p><span className="text-green-400">[+]</span> <span className="text-blue-400">Language:</span> {fingerprint.language}</p>
+              <p><span className="text-green-400">[+]</span> <span className="text-blue-400">Device type:</span> {fingerprint.deviceType}</p>
+              <div className="mt-2 pt-2 border-t border-cyber-accent/30">
+                <p className="text-xs text-gray-500 break-all">User agent: {fingerprint.userAgent}</p>
+              </div>
+            </div>
+          </div>,
+          delay: 800 
+        },
+        { 
+          text: <p className="text-green-400 text-sm mt-2">Fingerprint analysis complete. Access granted for user: guest-hacker</p>,
+          delay: 600 
+        },
+      ];
+      
+      // Process each step with appropriate delay
+      let totalDelay = 0;
+      scanSteps.forEach((step, index) => {
+        totalDelay += step.delay;
+        setTimeout(() => {
+          setCommandHistory(prev => [...prev, { 
+            command: "", 
+            output: step.text
+          }]);
+        }, totalDelay);
+      });
+      
+      // Return initial "scanning" message
+      return (
+        <div className="space-y-1 my-2">
+          <p className="text-cyber-blue font-mono flicker-text">kali@kali:~$ Initializing system fingerprint scan...</p>
+          <div className="flicker-element h-6 w-full opacity-0">
+            <style jsx>{`
+              @keyframes flicker {
+                0% { opacity: 0.1; }
+                5% { opacity: 0.8; }
+                10% { opacity: 0.3; }
+                15% { opacity: 0.9; }
+                20% { opacity: 0.2; }
+                25% { opacity: 0.7; }
+                30% { opacity: 0.6; }
+                35% { opacity: 0.3; }
+                40% { opacity: 0.8; }
+                45% { opacity: 0.4; }
+                50% { opacity: 0.9; }
+                55% { opacity: 0.5; }
+                60% { opacity: 0.7; }
+                65% { opacity: 0.3; }
+                70% { opacity: 0.8; }
+                75% { opacity: 0.2; }
+                80% { opacity: 0.9; }
+                85% { opacity: 0.4; }
+                90% { opacity: 0.8; }
+                95% { opacity: 0.3; }
+                100% { opacity: 0.5; }
+              }
+              .flicker-element {
+                animation: flicker 1s infinite;
+              }
+              .flicker-text {
+                animation: flicker 2s infinite;
+              }
+            `}</style>
           </div>
-          <div className="mt-3 font-mono text-sm border-l-2 border-cyber-accent/50 pl-3 py-1">
-            <p><span className="text-green-400">[+]</span> <span className="text-cyber-accent">OS:</span> {fingerprint.os}</p>
-            <p><span className="text-green-400">[+]</span> <span className="text-cyber-accent">Browser:</span> {fingerprint.browser}</p>
-            <p><span className="text-green-400">[+]</span> <span className="text-cyber-accent">Screen:</span> {fingerprint.screenSize}</p>
-            <p><span className="text-green-400">[+]</span> <span className="text-cyber-accent">Timezone:</span> {fingerprint.timezone}</p>
-          </div>
-          <p className="text-green-400 mt-2">Fingerprint analysis complete. Access granted for user: guest-hacker</p>
         </div>
       );
     },
