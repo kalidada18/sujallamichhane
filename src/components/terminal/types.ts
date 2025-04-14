@@ -20,3 +20,6 @@ export type BrowserFingerprint = {
   ip?: string;
   location?: string;
 };
+
+export type TerminalState = "closed" | "booting" | "open";
+
