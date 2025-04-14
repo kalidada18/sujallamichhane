@@ -36,7 +36,7 @@ export const TerminalInput: React.FC<TerminalInputProps> = ({
           : terminalTheme === "matrix" 
             ? "text-green-400" 
             : "text-red-400"
-      }`}>$</span>
+      }`}>kali@kali:~$</span>
       <div className="relative flex-1">
         <input
           ref={inputRef}

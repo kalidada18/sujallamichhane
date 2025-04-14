@@ -1,4 +1,3 @@
-
 import React from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
@@ -60,7 +59,7 @@ export const availableCommands = [
   "payloads", "trace", "exploit me", "reboot", "sysinfo", "fingerprint", 
   "rm -rf /", "code red", "inject", "nuke", "phish", "uptime", "cd projects",
   "cd skills", "cd tools", "cd education", "cd terminal", "cd contact", "cd home",
-  "sudo apt update", "quote"
+  "sudo apt update", "quote", "osint johndoe", "osint target"
 ];
 
 // Type for command handlers
@@ -90,7 +89,7 @@ export const createTerminalCommands = (
   const commands: CommandHandlers = {
     help: () => (
       <div className="space-y-1 my-1">
-        <p className="text-cyber-accent">Available commands:</p>
+        <p className="text-cyber-accent">kali@kali:~$ Available commands:</p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-1">
           <p><span className="text-cyber-purple font-mono">whoami</span> - Display user identity</p>
           <p><span className="text-cyber-purple font-mono">ls skills</span> - List skill categories and tools</p>
@@ -105,13 +104,13 @@ export const createTerminalCommands = (
           <p><span className="text-cyber-purple font-mono">ping [target]</span> - Ping simulation</p>
           <p><span className="text-cyber-purple font-mono">man [command]</span> - Show manual page</p>
           <p><span className="text-cyber-purple font-mono">boot</span> - Simulate system boot</p>
-          <p><span className="text-cyber-purple font-mono">osint</span> - List OSINT tools</p>
+          <p><span className="text-cyber-purple font-mono">osint [target]</span> - Perform OSINT scan</p>
           <p><span className="text-cyber-purple font-mono">selfdestruct</span> - Fun countdown</p>
           <p><span className="text-cyber-purple font-mono">scanme</span> - Secret scan</p>
           <p><span className="text-cyber-purple font-mono">matrix</span> - Matrix animation</p>
           <p><span className="text-cyber-purple font-mono">quiz</span> - Cybersecurity quiz</p>
           <p><span className="text-cyber-purple font-mono">levelup</span> - Boost skills</p>
-          <p><span className="text-cyber-purple font-mono">haxor</span> - Hack attempt</p>
+          <p><span className="text-cyber-purple font-mono">fingerprint</span> - System fingerprint</p>
           <p><span className="text-cyber-purple font-mono">fortune</span> - Random fortune</p>
           <p><span className="text-cyber-purple font-mono">recon</span> - Run recon operation</p>
           <p><span className="text-cyber-purple font-mono">banner</span> - Show ASCII banner</p>

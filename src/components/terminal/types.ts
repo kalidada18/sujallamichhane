@@ -6,3 +6,12 @@ export type CommandHistory = {
   output: React.ReactNode;
   isError?: boolean;
 };
+
+export type BrowserFingerprint = {
+  os: string;
+  browser: string;
+  screenSize: string;
+  timezone: string;
+  ip?: string;
+  location?: string;
+};

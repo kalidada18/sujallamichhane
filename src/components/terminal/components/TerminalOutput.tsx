@@ -20,7 +20,7 @@ export const TerminalOutput: React.FC<TerminalOutputProps> = ({ commandHistory, 
                   : terminalTheme === "matrix" 
                     ? "text-green-400" 
                     : "text-red-400"
-              }`}>$</span>
+              }`}>kali@kali:~$</span>
               <span>{item.command}</span>
             </div>
           )}

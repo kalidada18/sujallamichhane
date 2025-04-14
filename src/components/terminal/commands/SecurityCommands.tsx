@@ -1,8 +1,98 @@
-
 import React from "react";
-import { CommandHistory } from "../types";
+import { CommandHistory, BrowserFingerprint } from "../types";
 import { CommandHandler, playClickSound, getCyberQuote } from "../utils/terminalCommands";
 import { motion } from "framer-motion";
+
+// Helper to get browser fingerprint information
+const getBrowserFingerprint = (): BrowserFingerprint => {
+  const userAgent = navigator.userAgent;
+  
+  // OS detection
+  let os = "Unknown OS";
+  if (userAgent.indexOf("Windows") !== -1) os = "Windows";
+  else if (userAgent.indexOf("Mac") !== -1) os = "macOS";
+  else if (userAgent.indexOf("Linux") !== -1) os = "Linux";
+  else if (userAgent.indexOf("Android") !== -1) os = "Android";
+  else if (userAgent.indexOf("iOS") !== -1) os = "iOS";
+  
+  // Browser detection
+  let browser = "Unknown Browser";
+  if (userAgent.indexOf("Chrome") !== -1) browser = `Chrome/${userAgent.match(/Chrome\/([\d.]+)/)?.[1] || ""}`;
+  else if (userAgent.indexOf("Firefox") !== -1) browser = `Firefox/${userAgent.match(/Firefox\/([\d.]+)/)?.[1] || ""}`;
+  else if (userAgent.indexOf("Safari") !== -1) browser = `Safari/${userAgent.match(/Safari\/([\d.]+)/)?.[1] || ""}`;
+  else if (userAgent.indexOf("Edge") !== -1) browser = `Edge/${userAgent.match(/Edge\/([\d.]+)/)?.[1] || ""}`;
+  
+  // Screen size
+  const screenSize = `${window.screen.width}x${window.screen.height}`;
+  
+  // Timezone
+  const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  
+  return {
+    os,
+    browser,
+    screenSize,
+    timezone
+  };
+};
+
+// Random OSINT data generator
+const generateOsintData = (target: string) => {
+  const socialPlatforms = [
+    { name: "Instagram", handle: `@${target}_photos`, status: "active" },
+    { name: "Twitter", handle: `@${target}99`, status: Math.random() > 0.5 ? "active" : "suspended" },
+    { name: "LinkedIn", handle: `linkedin.com/in/${target}`, status: "active" },
+    { name: "GitHub", handle: `github.com/${target}dev`, status: Math.random() > 0.5 ? "active" : "inactive" },
+    { name: "TikTok", handle: `@${target}_tiktok`, status: Math.random() > 0.7 ? "active" : "inactive" }
+  ];
+
+  // Select 2-4 random social platforms
+  const selectedPlatforms = [];
+  const numPlatforms = Math.floor(Math.random() * 3) + 2; // 2-4 platforms
+  
+  for (let i = 0; i < numPlatforms; i++) {
+    const randomIndex = Math.floor(Math.random() * socialPlatforms.length);
+    selectedPlatforms.push(socialPlatforms[randomIndex]);
+    socialPlatforms.splice(randomIndex, 1);
+  }
+
+  // Generate random email variants
+  const emailDomains = ["gmail.com", "yahoo.com", "hotmail.com", "outlook.com", "mail.com", "protonmail.com"];
+  const randomDomain = emailDomains[Math.floor(Math.random() * emailDomains.length)];
+  const email = `${target}@${randomDomain}`;
+
+  // Random breaches
+  const breaches = [
+    "HaveIBeenPwned", "Collection1", "Exploit.in", "LinkedIn2021", 
+    "Adobe", "Dropbox", "Yahoo", "MyFitnessPal", "Canva"
+  ];
+  
+  const numBreaches = Math.floor(Math.random() * 3) + 1; // 1-3 breaches
+  const selectedBreaches = [];
+  
+  for (let i = 0; i < numBreaches; i++) {
+    const randomIndex = Math.floor(Math.random() * breaches.length);
+    selectedBreaches.push(breaches[randomIndex]);
+    breaches.splice(randomIndex, 1);
+  }
+
+  // Locations (randomized)
+  const locations = [
+    "New York, USA", "London, UK", "Tokyo, Japan", "Kathmandu, Nepal", 
+    "Sydney, Australia", "Berlin, Germany", "San Francisco, USA", 
+    "Toronto, Canada", "Mumbai, India", "Singapore"
+  ];
+  const location = locations[Math.floor(Math.random() * locations.length)];
+
+  return {
+    target,
+    socials: selectedPlatforms,
+    email,
+    breaches: selectedBreaches,
+    location,
+    fingerprint: getBrowserFingerprint()
+  };
+};
 
 export const createSecurityCommands = (
   setCommandHistory: React.Dispatch<React.SetStateAction<CommandHistory[]>>,
@@ -192,9 +282,11 @@ export const createSecurityCommands = (
 
     fingerprint: () => {
       playClickSound();
+      const fingerprint = getBrowserFingerprint();
+      
       return (
         <div className="space-y-1 my-2">
-          <p className="text-cyber-blue">Scanning fingerprint...</p>
+          <p className="text-cyber-blue">kali@kali:~$ Scanning system fingerprint...</p>
           <div className="flex items-center space-x-2 my-2">
             <motion.div 
               className="h-8 w-8 bg-cyber-accent rounded-md"
@@ -204,10 +296,84 @@ export const createSecurityCommands = (
               }}
               transition={{ duration: 2, repeat: 1 }}
             />
-            <p className="text-sm text-cyber-light/70">Place finger on scanner</p>
+            <p className="text-sm text-cyber-light/70">Collecting browser data...</p>
           </div>
-          <p className="text-green-400">Access granted for user: guest-hacker</p>
+          <div className="mt-3 font-mono text-sm border-l-2 border-cyber-accent/50 pl-3 py-1">
+            <p><span className="text-green-400">[+]</span> <span className="text-cyber-accent">OS:</span> {fingerprint.os}</p>
+            <p><span className="text-green-400">[+]</span> <span className="text-cyber-accent">Browser:</span> {fingerprint.browser}</p>
+            <p><span className="text-green-400">[+]</span> <span className="text-cyber-accent">Screen:</span> {fingerprint.screenSize}</p>
+            <p><span className="text-green-400">[+]</span> <span className="text-cyber-accent">Timezone:</span> {fingerprint.timezone}</p>
+          </div>
+          <p className="text-green-400 mt-2">Fingerprint analysis complete. Access granted for user: guest-hacker</p>
         </div>
+      );
+    },
+
+    osint: (args: string) => {
+      if (!args || args.trim() === "") {
+        return <p className="text-yellow-400">Error: Please specify a target. Usage: osint &lt;target&gt;</p>;
+      }
+      
+      const target = args.trim().toLowerCase();
+      playClickSound();
+      
+      const osintData = generateOsintData(target);
+      const fingerprint = getBrowserFingerprint();
+      
+      // Simulate the scanning process with delays
+      const scanSteps = [
+        { text: `kali@kali:~$ Gathering intel on target: ${target}`, delay: 800 },
+        { text: "Enumerating usernames across known platforms...", delay: 1500 },
+        { 
+          text: (
+            <div className="pl-2 space-y-1 mb-2">
+              {osintData.socials.map((social, idx) => (
+                <p key={idx}>
+                  <span className="text-cyber-purple">{social.name.padEnd(12, ' ')}</span>: 
+                  <span className="text-cyber-accent ml-2">{social.handle}</span>
+                  <span className="text-xs ml-2">({social.status})</span>
+                </p>
+              ))}
+            </div>
+          ), 
+          delay: 2000 
+        },
+        { text: `Email found: ${osintData.email}`, delay: 1200 },
+        { text: `Breach alert: ${osintData.breaches.length} known breaches [${osintData.breaches.join(', ')}]`, delay: 1500 },
+        { text: `Location trace: ${osintData.location} (via browser)`, delay: 1800 },
+        { 
+          text: `Device fingerprint: ${fingerprint.os}, ${fingerprint.browser}, ${fingerprint.screenSize}`, 
+          delay: 1500 
+        },
+        { text: `Recon complete. Report saved to /tmp/osint-${target}.log`, delay: 1000 }
+      ];
+      
+      let totalDelay = 0;
+      
+      scanSteps.forEach((step, index) => {
+        totalDelay += step.delay;
+        setTimeout(() => {
+          setCommandHistory(prev => [...prev, { 
+            command: "", 
+            output: (
+              <div className="text-cyber-light">
+                {index === 0 ? (
+                  <p className="text-green-400">{step.text}</p>
+                ) : typeof step.text === 'string' ? (
+                  <p>
+                    <span className="text-green-400">[+]</span> {step.text}
+                  </p>
+                ) : (
+                  step.text
+                )}
+              </div>
+            )
+          }]);
+        }, totalDelay);
+      });
+      
+      return (
+        <p className="text-green-400">kali@kali:~$ Starting OSINT reconnaissance on target: {target}...</p>
       );
     },
 
@@ -221,20 +387,6 @@ export const createSecurityCommands = (
           <li>- Enable 2FA whenever possible</li>
           <li>- Use a password manager for strong, unique passwords</li>
         </ul>
-      </div>
-    ),
-
-    osint: () => (
-      <div className="space-y-2 my-2">
-        <p className="text-yellow-400 text-lg">🔍 OSINT Toolkit</p>
-        <div className="space-y-1 pl-4">
-          <p><span className="text-cyber-purple">•</span> <span className="text-cyber-accent">Maltego</span> - Interactive data mining</p>
-          <p><span className="text-cyber-purple">•</span> <span className="text-cyber-accent">Shodan</span> - Search engine for Internet-connected devices</p>
-          <p><span className="text-cyber-purple">•</span> <span className="text-cyber-accent">theHarvester</span> - Email, subdomain and name harvester</p>
-          <p><span className="text-cyber-purple">•</span> <span className="text-cyber-accent">Recon-ng</span> - Web reconnaissance framework</p>
-          <p><span className="text-cyber-purple">•</span> <span className="text-cyber-accent">SpiderFoot</span> - Automation tool for OSINT</p>
-        </div>
-        <p className="text-sm opacity-70 mt-1">These tools should only be used ethically and legally.</p>
       </div>
     ),
 
