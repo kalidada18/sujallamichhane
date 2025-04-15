@@ -30,6 +30,10 @@ export const TerminalInterface: React.FC<TerminalInterfaceProps> = ({ showCloseB
   const [flagInput, setFlagInput] = useState("");
   const [flagSubmitted, setFlagSubmitted] = useState(false);
   const [isTracing, setIsTracing] = useState(false);
+  // New state for root user functionality
+  const [isRoot, setIsRoot] = useState(false);
+  const [authRequired, setAuthRequired] = useState(false);
+  const [authPassword, setAuthPassword] = useState("");
   
   // Refs
   const terminalRef = useRef<HTMLDivElement>(null);
@@ -46,7 +50,8 @@ export const TerminalInterface: React.FC<TerminalInterfaceProps> = ({ showCloseB
   
   const systemCommands = createSystemCommands(
     setCommandHistory, setMatrixMode, matrixMode, terminalRef,
-    setTerminalTheme, terminalTheme, setAlertMode, navigate
+    setTerminalTheme, terminalTheme, setAlertMode, navigate,
+    setIsRoot, isRoot
   );
   
   const securityCommands = createSecurityCommands(
@@ -55,7 +60,7 @@ export const TerminalInterface: React.FC<TerminalInterfaceProps> = ({ showCloseB
   );
   
   const contentCommands = createContentCommands();
-  const networkCommands = createNetworkSecurityCommands(setCommandHistory);
+  const networkCommands = createNetworkSecurityCommands();
   
   // Combine all command handlers
   const allCommands = {
@@ -78,9 +83,41 @@ export const TerminalInterface: React.FC<TerminalInterfaceProps> = ({ showCloseB
     handleKeyDown
   } = useCommandHandler(allCommands, setCommandHistory, terminalRef);
 
+  // Handle authentication
+  const handleAuth = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (authPassword === "admin") {
+      setIsRoot(true);
+      setAuthRequired(false);
+      setAuthPassword("");
+      setCommandHistory(prev => [...prev, {
+        command: "",
+        output: <p className="text-green-500">Password accepted. Root access granted.</p>
+      }]);
+    } else {
+      setAuthRequired(false);
+      setAuthPassword("");
+      setCommandHistory(prev => [...prev, {
+        command: "",
+        output: <p className="text-red-500">Authentication failed: Incorrect password</p>
+      }]);
+    }
+  };
+
   // Update commandsHistory when commands are executed
   const handleCommandSubmit = (command: string) => {
+    // Process special commands
+    if (command.trim().toLowerCase() === "sudo su" && !isRoot) {
+      setAuthRequired(true);
+      return;
+    }
+    
     setCommandsHistory(prev => [...prev, command]);
+    
+    // Normal command handling
+    if (!authRequired) {
+      handleSubmit(e as any);
+    }
   };
   
   // Focus input when clicking the terminal
@@ -130,26 +167,43 @@ export const TerminalInterface: React.FC<TerminalInterfaceProps> = ({ showCloseB
         <TerminalOutput 
           commandHistory={commandHistory} 
           terminalTheme={terminalTheme}
+          isRoot={isRoot}
         />
         
-        <TerminalInput 
-          input={input}
-          onInputChange={handleInputChange}
-          onKeyDown={handleKeyDown}
-          terminalTheme={terminalTheme}
-          cursorBlink={cursorBlink}
-          inputRef={inputRef}
-          showSuggestions={showSuggestions}
-          suggestions={suggestions}
-          setInput={setInput}
-          setShowSuggestions={setShowSuggestions}
-          onSubmit={(e) => {
-            handleSubmit(e);
-            if (input.trim()) {
-              handleCommandSubmit(input);
-            }
-          }}
-        />
+        {authRequired ? (
+          <form onSubmit={handleAuth} className="flex items-center gap-2">
+            <span className="text-cyber-accent">[sudo] password for kali:</span>
+            <div className="relative flex-1">
+              <input
+                type="password"
+                value={authPassword}
+                onChange={(e) => setAuthPassword(e.target.value)}
+                className="w-full bg-transparent outline-none text-cyber-light"
+                autoFocus
+              />
+            </div>
+          </form>
+        ) : (
+          <TerminalInput 
+            input={input}
+            onInputChange={handleInputChange}
+            onKeyDown={handleKeyDown}
+            terminalTheme={terminalTheme}
+            cursorBlink={cursorBlink}
+            inputRef={inputRef}
+            showSuggestions={showSuggestions}
+            suggestions={suggestions}
+            setInput={setInput}
+            setShowSuggestions={setShowSuggestions}
+            onSubmit={(e) => {
+              handleSubmit(e);
+              if (input.trim()) {
+                handleCommandSubmit(input);
+              }
+            }}
+            isRoot={isRoot}
+          />
+        )}
       </div>
       
       {matrixMode && (

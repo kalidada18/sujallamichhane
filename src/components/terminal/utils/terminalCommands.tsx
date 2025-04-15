@@ -58,7 +58,10 @@ export const availableCommands = [
   "payloads", "trace", "exploit me", "reboot", "sysinfo", "fingerprint", 
   "rm -rf /", "code red", "inject", "nuke", "phish", "uptime", "cd projects",
   "cd skills", "cd tools", "cd education", "cd terminal", "cd contact", "cd home",
-  "sudo apt update", "quote", "osint johndoe", "osint target"
+  "sudo apt update", "quote", "osint johndoe", "osint target", "sudo su", "ls -la",
+  "cat /etc/passwd", "cat /etc/hosts", "cat README.md", "ps aux", "uname -a",
+  "df -h", "date", "cal", "cowsay", "figlet", "neofetch", "exit", "passwd",
+  "touch", "mkdir", "sudo -i"
 ];
 
 // Create terminal command factory function for basic commands

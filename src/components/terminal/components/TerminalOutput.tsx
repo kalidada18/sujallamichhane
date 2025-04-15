@@ -5,9 +5,14 @@ import { CommandHistory } from "../types";
 interface TerminalOutputProps {
   commandHistory: CommandHistory[];
   terminalTheme: "cyber" | "matrix" | "alert";
+  isRoot?: boolean;
 }
 
-export const TerminalOutput: React.FC<TerminalOutputProps> = ({ commandHistory, terminalTheme }) => {
+export const TerminalOutput: React.FC<TerminalOutputProps> = ({ 
+  commandHistory, 
+  terminalTheme,
+  isRoot = false
+}) => {
   return (
     <>
       {commandHistory.map((item, index) => (
@@ -20,7 +25,7 @@ export const TerminalOutput: React.FC<TerminalOutputProps> = ({ commandHistory, 
                   : terminalTheme === "matrix" 
                     ? "text-green-400" 
                     : "text-red-400"
-              }`}>kali@kali:~$</span>
+              }`}>{isRoot ? "root@portfolio:~#" : "kali@portfolio:~$"}</span>
               <span>{item.command}</span>
             </div>
           )}

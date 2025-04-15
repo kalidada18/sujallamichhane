@@ -13,6 +13,7 @@ interface TerminalInputProps {
   setInput: React.Dispatch<React.SetStateAction<string>>;
   setShowSuggestions: React.Dispatch<React.SetStateAction<boolean>>;
   onSubmit: (e: React.FormEvent) => void;
+  isRoot?: boolean;
 }
 
 export const TerminalInput: React.FC<TerminalInputProps> = ({
@@ -26,7 +27,8 @@ export const TerminalInput: React.FC<TerminalInputProps> = ({
   suggestions,
   setInput,
   setShowSuggestions,
-  onSubmit
+  onSubmit,
+  isRoot = false
 }) => {
   return (
     <form onSubmit={onSubmit} className="flex items-center gap-2">
@@ -36,7 +38,7 @@ export const TerminalInput: React.FC<TerminalInputProps> = ({
           : terminalTheme === "matrix" 
             ? "text-green-400" 
             : "text-red-400"
-      }`}>kali@kali:~$</span>
+      }`}>{isRoot ? "root@portfolio:~#" : "kali@portfolio:~$"}</span>
       <div className="relative flex-1">
         <input
           ref={inputRef}
