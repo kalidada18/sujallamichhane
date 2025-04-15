@@ -10,10 +10,10 @@ export const TerminalHeader: React.FC<TerminalHeaderProps> = ({ terminalTheme })
   return (
     <div className={`flex justify-between items-center px-4 py-2 ${
       terminalTheme === "cyber" 
-        ? "bg-gradient-to-r from-cyber-purple/20 via-cyber-accent/10 to-cyber-blue/20 border-b border-cyber-accent/20" 
+        ? "bg-gradient-to-r from-[#1A1F2C]/90 to-[#152238]/90 border-b border-cyber-accent/30" 
         : terminalTheme === "matrix" 
-          ? "bg-gradient-to-r from-green-900/30 to-green-500/20 border-b border-green-500/30" 
-          : "bg-gradient-to-r from-red-900/30 to-red-500/20 border-b border-red-500/30"
+          ? "bg-gradient-to-r from-green-900/80 to-black/80 border-b border-green-500/30" 
+          : "bg-gradient-to-r from-red-900/80 to-black/80 border-b border-red-500/30"
     }`}>
       <div className="flex items-center gap-2">
         <TerminalIcon className={`w-4 h-4 ${
@@ -32,9 +32,9 @@ export const TerminalHeader: React.FC<TerminalHeaderProps> = ({ terminalTheme })
         }`}>terminal@localhost:~</span>
       </div>
       <div className="flex gap-1.5">
-        <div className="w-3 h-3 rounded-full bg-red-500/80" />
-        <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
-        <div className="w-3 h-3 rounded-full bg-green-500/80" />
+        <div className="w-3 h-3 rounded-full bg-red-500/90 hover:bg-red-500 transition-colors cursor-pointer" />
+        <div className="w-3 h-3 rounded-full bg-yellow-500/90 hover:bg-yellow-500 transition-colors cursor-pointer" />
+        <div className="w-3 h-3 rounded-full bg-green-500/90 hover:bg-green-500 transition-colors cursor-pointer" />
       </div>
     </div>
   );

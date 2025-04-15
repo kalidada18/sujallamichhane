@@ -30,15 +30,22 @@ export const TerminalInput: React.FC<TerminalInputProps> = ({
   onSubmit,
   isRoot = false
 }) => {
+  // Determine the text color and prompt based on theme and root status
+  const getPromptStyle = () => {
+    if (terminalTheme === "cyber") {
+      return isRoot ? "text-red-400" : "text-cyber-accent";
+    } else if (terminalTheme === "matrix") {
+      return isRoot ? "text-red-400" : "text-green-400";
+    } else {
+      return isRoot ? "text-red-400" : "text-red-400";
+    }
+  };
+
+  const promptText = isRoot ? "root@portfolio:~#" : "kali@portfolio:~$";
+  
   return (
-    <form onSubmit={onSubmit} className="flex items-center gap-2">
-      <span className={`${
-        terminalTheme === "cyber" 
-          ? "text-cyber-accent" 
-          : terminalTheme === "matrix" 
-            ? "text-green-400" 
-            : "text-red-400"
-      }`}>{isRoot ? "root@portfolio:~#" : "kali@portfolio:~$"}</span>
+    <form onSubmit={onSubmit} className="flex items-center gap-2 group">
+      <span className={`${getPromptStyle()} group-hover:opacity-100 opacity-90 transition-opacity`}>{promptText}</span>
       <div className="relative flex-1">
         <input
           ref={inputRef}
@@ -48,26 +55,34 @@ export const TerminalInput: React.FC<TerminalInputProps> = ({
           onKeyDown={onKeyDown}
           className="w-full bg-transparent outline-none text-cyber-light caret-transparent"
           autoFocus
+          aria-label="Terminal input"
+          spellCheck="false"
+          autoCapitalize="none"
+          autoComplete="off"
+          autoCorrect="off"
         />
         {cursorBlink && (
-          <span className={`absolute top-0 left-[${input.length * 0.6}em] h-full w-2 ${
-            terminalTheme === "cyber" 
-              ? "bg-cyber-accent/70" 
-              : terminalTheme === "matrix" 
-                ? "bg-green-500/70" 
-                : "bg-red-500/70"
-          }`}></span>
+          <span 
+            className={`absolute top-0 inline-block h-full w-2 ${
+              terminalTheme === "cyber" 
+                ? "bg-cyber-accent/70" 
+                : terminalTheme === "matrix" 
+                  ? "bg-green-500/70" 
+                  : "bg-red-500/70"
+            } animate-soft-pulse`}
+            style={{ left: `${input.length * 0.6}em` }}
+          ></span>
         )}
         
         {showSuggestions && (
-          <div className="absolute top-full left-0 mt-1 bg-black/90 border border-cyber-accent/20 rounded p-2 z-10">
+          <div className="absolute top-full left-0 mt-1 bg-black/95 border border-cyber-accent/20 rounded p-2 z-10 shadow-lg backdrop-blur-sm">
             <ul>
               {suggestions.slice(0, 5).map((suggestion, i) => (
                 <li 
                   key={i} 
-                  className={`cursor-pointer px-2 py-1 rounded hover:bg-cyber-accent/10 ${
+                  className={`cursor-pointer px-2 py-1 rounded hover:bg-cyber-accent/20 ${
                     i === 0 ? "text-cyber-accent" : "text-cyber-light"
-                  }`}
+                  } transition-colors`}
                   onClick={() => {
                     setInput(suggestion);
                     setShowSuggestions(false);

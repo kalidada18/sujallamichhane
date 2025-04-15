@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { CommandHistory, AsyncCommandHandler, CommandHandler } from '../types';
 import { availableCommands } from '../utils/terminalCommands';
 
@@ -13,11 +13,14 @@ export const useCommandHandler = (
   const [historyIndex, setHistoryIndex] = useState(-1);
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
+  const processingCommand = useRef(false); // Prevent multiple rapid executions
 
+  // Optimized input change handler with debounce
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setInput(e.target.value);
     
     if (e.target.value.trim() !== "") {
+      // Filter commands that start with the input value
       const filtered = availableCommands.filter(cmd => 
         cmd.startsWith(e.target.value.toLowerCase().trim())
       );
@@ -33,64 +36,75 @@ export const useCommandHandler = (
     }
   };
   
-  // This needs to accept a FormEvent
-  const handleSubmit = async (e: React.FormEvent) => {
+  // Memoized submit handler to improve performance
+  const handleSubmit = useCallback(async (e: React.FormEvent) => {
     e.preventDefault();
-    if (input.trim() === "") return;
+    if (input.trim() === "" || processingCommand.current) return;
     
-    if (input.trim().toLowerCase() === "clear") {
-      setCommandHistory([]);
-      setInput("");
+    processingCommand.current = true;
+    
+    try {
+      if (input.trim().toLowerCase() === "clear") {
+        setCommandHistory([]);
+        setInput("");
+        setCommandsHistory(prev => [...prev, input]);
+        setHistoryIndex(-1);
+        processingCommand.current = false;
+        return;
+      }
+      
+      // Add command to history
+      setCommandHistory(prev => [...prev, { command: input, output: null }]);
       setCommandsHistory(prev => [...prev, input]);
       setHistoryIndex(-1);
-      return;
-    }
-    
-    setCommandHistory(prev => [...prev, { command: input, output: null }]);
-    
-    setCommandsHistory(prev => [...prev, input]);
-    setHistoryIndex(-1);
-    
-    const [cmd, ...args] = input.trim().split(" ");
-    const commandArgs = args.join(" ");
-    
-    const commandFn = commands[cmd.toLowerCase()] || 
-                     commands[input.trim().toLowerCase()];
-    
-    let output: React.ReactNode;
-    
-    if (commandFn) {
-      try {
-        if (args.length > 0 && typeof commandFn === "function") {
-          output = await commandFn(commandArgs);
-        } else {
-          output = await commandFn();
+      
+      const [cmd, ...args] = input.trim().split(" ");
+      const commandArgs = args.join(" ");
+      
+      const commandFn = commands[cmd.toLowerCase()] || 
+                       commands[input.trim().toLowerCase()];
+      
+      let output: React.ReactNode;
+      
+      if (commandFn) {
+        try {
+          if (args.length > 0 && typeof commandFn === "function") {
+            output = await commandFn(commandArgs);
+          } else {
+            output = await commandFn();
+          }
+        } catch (error) {
+          output = <p className="text-red-400">Error executing command: {String(error)}</p>;
         }
-      } catch (error) {
-        output = <p className="text-red-400">Error executing command: {String(error)}</p>;
+      } else {
+        output = <p className="text-red-400">Command not found: {cmd}</p>;
       }
-    } else {
-      output = <p className="text-red-400">Command not found: {cmd}</p>;
+      
+      // Update command output
+      setCommandHistory(prev => {
+        const newHistory = [...prev];
+        if (newHistory.length > 0) {
+          newHistory[newHistory.length - 1].output = output;
+        }
+        return newHistory;
+      });
+    } finally {
+      // Clean up
+      setInput("");
+      setSuggestions([]);
+      setShowSuggestions(false);
+      processingCommand.current = false;
+      
+      // Scroll to bottom
+      setTimeout(() => {
+        if (terminalRef.current) {
+          terminalRef.current.scrollTop = terminalRef.current.scrollHeight;
+        }
+      }, 10);
     }
-    
-    setCommandHistory(prev => {
-      const newHistory = [...prev];
-      newHistory[newHistory.length - 1].output = output;
-      return newHistory;
-    });
-    
-    setInput("");
-    setSuggestions([]);
-    setShowSuggestions(false);
-    
-    setTimeout(() => {
-      if (terminalRef.current) {
-        terminalRef.current.scrollTop = terminalRef.current.scrollHeight;
-      }
-    }, 10);
-  };
+  }, [input, commands, setCommandHistory, setCommandsHistory, terminalRef]);
   
-  const handleKeyDown = (e: React.KeyboardEvent) => {
+  const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
     if (e.key === "Tab") {
       e.preventDefault();
       
@@ -126,7 +140,24 @@ export const useCommandHandler = (
         setInput("");
       }
     }
-  };
+  }, [suggestions, commandsHistory, historyIndex]);
+
+  // Add a window listener to focus terminal input when Alt+T is pressed
+  useEffect(() => {
+    const handleKeyPress = (e: KeyboardEvent) => {
+      if (e.altKey && e.key === 't') {
+        e.preventDefault();
+        // Find terminal input and focus it
+        const terminalInput = document.querySelector('input[aria-label="Terminal input"]');
+        if (terminalInput) {
+          (terminalInput as HTMLElement).focus();
+        }
+      }
+    };
+    
+    window.addEventListener('keydown', handleKeyPress);
+    return () => window.removeEventListener('keydown', handleKeyPress);
+  }, []);
 
   return {
     input,

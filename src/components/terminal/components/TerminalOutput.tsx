@@ -13,24 +13,32 @@ export const TerminalOutput: React.FC<TerminalOutputProps> = ({
   terminalTheme,
   isRoot = false
 }) => {
+  const getPromptStyle = () => {
+    if (terminalTheme === "cyber") {
+      return isRoot ? "text-red-400" : "text-cyber-accent";
+    } else if (terminalTheme === "matrix") {
+      return isRoot ? "text-red-400" : "text-green-400";
+    } else {
+      return isRoot ? "text-red-400" : "text-red-400";
+    }
+  };
+
+  const promptText = isRoot ? "root@portfolio:~#" : "kali@portfolio:~$";
+
   return (
     <>
       {commandHistory.map((item, index) => (
-        <div key={index} className="mb-2">
+        <div key={index} className="mb-2 leading-relaxed">
           {item.command && (
-            <div className="flex items-center gap-2 text-cyber-light">
-              <span className={`${
-                terminalTheme === "cyber" 
-                  ? "text-cyber-accent" 
-                  : terminalTheme === "matrix" 
-                    ? "text-green-400" 
-                    : "text-red-400"
-              }`}>{isRoot ? "root@portfolio:~#" : "kali@portfolio:~$"}</span>
-              <span>{item.command}</span>
+            <div className="flex items-center gap-2 text-cyber-light font-mono">
+              <span className={getPromptStyle()}>{promptText}</span>
+              <span className="opacity-90 hover:opacity-100 transition-opacity whitespace-pre-wrap break-words">
+                {item.command}
+              </span>
             </div>
           )}
           {item.output && (
-            <div className={`mt-1 ${item.isError ? "text-red-400" : ""}`}>
+            <div className={`mt-1 ${item.isError ? "text-red-400" : ""} whitespace-pre-wrap break-words`}>
               {item.output}
             </div>
           )}
