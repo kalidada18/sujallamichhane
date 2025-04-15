@@ -1,4 +1,3 @@
-
 import React from "react";
 import { CommandHistory, CommandHandler } from "../types";
 import { playClickSound } from "../utils/terminalCommands";
@@ -320,7 +319,7 @@ export const createSystemCommands = (
       const files: Record<string, React.ReactNode> = {
         "flag.txt": (
           <p className="text-cyber-gold">
-            Congratulations! You found the flag: KALI_CTF{h4ck3r_pr0}
+            Congratulations! You found the flag: KALI_CTF{h4ck3r_pr0f3ss10n4l}
           </p>
         ),
         "/etc/passwd": (

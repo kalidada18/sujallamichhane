@@ -1,4 +1,3 @@
-
 import React, { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { TerminalHeader } from "./components/TerminalHeader";
@@ -116,7 +115,7 @@ export const TerminalInterface: React.FC<TerminalInterfaceProps> = ({ showCloseB
     
     // Normal command handling
     if (!authRequired) {
-      handleSubmit(e as any);
+      handleSubmit(command);
     }
   };
   
@@ -196,7 +195,8 @@ export const TerminalInterface: React.FC<TerminalInterfaceProps> = ({ showCloseB
             setInput={setInput}
             setShowSuggestions={setShowSuggestions}
             onSubmit={(e) => {
-              handleSubmit(e);
+              e.preventDefault();
+              handleSubmit(input);
               if (input.trim()) {
                 handleCommandSubmit(input);
               }
