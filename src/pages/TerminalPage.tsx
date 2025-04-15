@@ -1,4 +1,3 @@
-
 import { useEffect, useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Navigation } from "@/components/Navigation";
@@ -6,20 +5,20 @@ import { Footer } from "@/components/Footer";
 import { TerminalInterface } from "@/components/terminal/TerminalInterface";
 import { BootSequence } from "@/components/terminal/components/BootSequence";
 import { Button } from "@/components/ui/button";
-import { Terminal, X } from "lucide-react";
+import { Terminal } from "lucide-react";
 import { TerminalState } from "@/components/terminal/types";
 
 const TerminalPage = () => {
-  const [terminalState, setTerminalState] = useState<TerminalState>("closed");
+  const [terminalState, setTerminalState] = useState<TerminalState>("open");
 
   useEffect(() => {
     document.title = "Terminal | Kali Dada";
     window.scrollTo(0, 0);
     
-    // Handle ESC key to close terminal
+    // Handle ESC key to close terminal - disabled, now only for information
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && (terminalState === "open" || terminalState === "booting")) {
-        setTerminalState("closed");
+      if (e.key === "Escape" && terminalState === "booting") {
+        setTerminalState("open");
       }
     };
     
@@ -33,10 +32,6 @@ const TerminalPage = () => {
 
   const completeBootSequence = useCallback(() => {
     setTerminalState("open");
-  }, []);
-
-  const closeTerminal = useCallback(() => {
-    setTerminalState("closed");
   }, []);
 
   return (
@@ -92,23 +87,10 @@ const TerminalPage = () => {
                 transition={{ duration: 0.3 }}
                 className="relative"
               >
-                <button
-                  onClick={closeTerminal}
-                  className="absolute -top-3 -right-3 bg-red-500 text-white rounded-full p-1 z-10 hover:bg-red-600 transition-colors shadow-md"
-                  aria-label="Close Terminal"
-                >
-                  <X className="h-5 w-5" />
-                </button>
                 <TerminalInterface showCloseButton={false} />
               </motion.div>
             )}
           </AnimatePresence>
-          
-          {terminalState !== "closed" && (
-            <p className="text-cyber-light/50 text-xs text-center mt-3">
-              Press ESC key to close the terminal
-            </p>
-          )}
           
           {terminalState === "open" && (
             <div className="mt-6 bg-black/20 p-4 rounded-lg border border-cyber-accent/20">

@@ -79,8 +79,8 @@ export const TerminalInterface: React.FC<TerminalInterfaceProps> = ({ showCloseB
     showSuggestions,
     setShowSuggestions,
     handleInputChange,
-    handleSubmit,
-    handleKeyDown
+    handleKeyDown,
+    handleSubmit
   } = useCommandHandler(allCommands, setCommandHistory, terminalRef);
 
   // Handle authentication
@@ -113,16 +113,6 @@ export const TerminalInterface: React.FC<TerminalInterfaceProps> = ({ showCloseB
     }
     
     setCommandsHistory(prev => [...prev, command]);
-    
-    // Normal command handling
-    if (!authRequired) {
-      // FIX: Need to use a FormEvent, so create a synthetic event
-      const syntheticEvent = {
-        preventDefault: () => {},
-      } as React.FormEvent;
-      
-      handleSubmit(syntheticEvent);
-    }
   };
   
   // Focus input when clicking the terminal
@@ -202,9 +192,9 @@ export const TerminalInterface: React.FC<TerminalInterfaceProps> = ({ showCloseB
             setShowSuggestions={setShowSuggestions}
             onSubmit={(e) => {
               e.preventDefault();
-              // This is what processes the command and updates the display
               handleSubmit(e);
               
+              // Only call handleCommandSubmit if the input has content
               if (input.trim()) {
                 handleCommandSubmit(input);
               }

@@ -19,6 +19,7 @@ export const createTraceCommand = (
       try {
         const ipInfo = await getIpInfo();
         
+        // Define a single trace sequence with no duplicates
         const traceSteps = [
           { text: "Initializing IP trace...", delay: 800 },
           { text: "Connecting to geolocation database...", delay: 1200 },
@@ -29,13 +30,22 @@ export const createTraceCommand = (
         
         let totalDelay = 0;
         
+        // Process trace steps one by one with delays
         traceSteps.forEach((step, index) => {
           totalDelay += step.delay;
           setTimeout(() => {
-            setCommandHistory(prev => [...prev, { 
-              command: "", 
-              output: <p className="text-cyan-300 font-mono">{step.text}</p> 
-            }]);
+            // Use a function to update state to ensure we're working with the most current state
+            setCommandHistory(prev => {
+              // Check if this message was already added to prevent duplicates
+              const lastMessage = prev[prev.length - 1]?.output?.props?.children;
+              if (lastMessage === step.text) {
+                return prev;
+              }
+              return [...prev, { 
+                command: "", 
+                output: <p className="text-cyan-300 font-mono">{step.text}</p> 
+              }];
+            });
           }, totalDelay);
         });
         
@@ -52,10 +62,17 @@ export const createTraceCommand = (
           ipResults.forEach((result, idx) => {
             resultDelay += result.delay;
             setTimeout(() => {
-              setCommandHistory(prev => [...prev, { 
-                command: "", 
-                output: <p className={idx === ipResults.length - 1 ? "text-green-400 font-bold" : "text-green-300 font-mono"}>{result.text}</p> 
-              }]);
+              setCommandHistory(prev => {
+                // Check if this message was already added to prevent duplicates
+                const lastMessage = prev[prev.length - 1]?.output?.props?.children;
+                if (lastMessage === result.text) {
+                  return prev;
+                }
+                return [...prev, { 
+                  command: "", 
+                  output: <p className={idx === ipResults.length - 1 ? "text-green-400 font-bold" : "text-green-300 font-mono"}>{result.text}</p> 
+                }];
+              });
               
               if (idx === ipResults.length - 1) {
                 setIsTracing(false);
