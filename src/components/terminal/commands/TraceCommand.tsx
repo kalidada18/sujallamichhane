@@ -1,5 +1,5 @@
 
-import React from "react";
+import React, { ReactElement } from "react";
 import { CommandHistory, AsyncCommandHandler } from "../types";
 import { getIpInfo } from "../utils/fingerprintUtils";
 import { playClickSound } from "../utils/terminalCommands";
@@ -37,8 +37,11 @@ export const createTraceCommand = (
             // Use a function to update state to ensure we're working with the most current state
             setCommandHistory(prev => {
               // Check if this message was already added to prevent duplicates
-              const lastMessage = prev[prev.length - 1]?.output?.props?.children;
-              if (lastMessage === step.text) {
+              const lastMessage = prev[prev.length - 1]?.output;
+              // Safely check if the output is a React element with text content that matches
+              const isTextMatching = isReactElementWithText(lastMessage, step.text);
+              
+              if (isTextMatching) {
                 return prev;
               }
               return [...prev, { 
@@ -64,8 +67,11 @@ export const createTraceCommand = (
             setTimeout(() => {
               setCommandHistory(prev => {
                 // Check if this message was already added to prevent duplicates
-                const lastMessage = prev[prev.length - 1]?.output?.props?.children;
-                if (lastMessage === result.text) {
+                const lastMessage = prev[prev.length - 1]?.output;
+                // Safely check if the output is a React element with text content that matches
+                const isTextMatching = isReactElementWithText(lastMessage, result.text);
+                
+                if (isTextMatching) {
                   return prev;
                 }
                 return [...prev, { 
@@ -102,3 +108,24 @@ export const createTraceCommand = (
     }
   };
 };
+
+// Helper function to safely check if a ReactNode is a React element with specific text content
+function isReactElementWithText(node: React.ReactNode, text: string): boolean {
+  // Check if the node is a React element
+  if (React.isValidElement(node)) {
+    // Access its props and children safely
+    const element = node as ReactElement;
+    // If it has children as a string, compare with the text
+    if (typeof element.props.children === 'string') {
+      return element.props.children === text;
+    }
+    
+    // If children is an array, check if any element matches the text
+    if (Array.isArray(element.props.children)) {
+      return element.props.children.some(child => 
+        typeof child === 'string' && child === text
+      );
+    }
+  }
+  return false;
+}
