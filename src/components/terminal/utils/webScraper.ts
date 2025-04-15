@@ -99,21 +99,3 @@ export const simulateDorkResults = (username: string): DorkResult[] => {
     };
   });
 };
-
-// Get IP information using ipify and ipinfo.io APIs
-export const getIpInfo = async () => {
-  try {
-    // First get the IP
-    const ipResponse = await fetch('https://api.ipify.org?format=json');
-    const ipData = await ipResponse.json();
-    
-    // Then get detailed info about the IP
-    const infoResponse = await fetch(`https://ipinfo.io/${ipData.ip}/json`);
-    const ipInfo = await infoResponse.json();
-    
-    return ipInfo;
-  } catch (error) {
-    console.error('Error fetching IP data:', error);
-    return null;
-  }
-};

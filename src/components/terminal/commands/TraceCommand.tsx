@@ -1,0 +1,87 @@
+
+import React from "react";
+import { CommandHistory, AsyncCommandHandler } from "../types";
+import { getIpInfo } from "../utils/fingerprintUtils";
+import { playClickSound } from "../utils/terminalCommands";
+
+export const createTraceCommand = (
+  setCommandHistory: React.Dispatch<React.SetStateAction<CommandHistory[]>>,
+  setIsTracing: React.Dispatch<React.SetStateAction<boolean>>,
+  isTracing: boolean
+): Record<string, AsyncCommandHandler> => {
+  return {
+    trace: async () => {
+      if (isTracing) return <p className="text-yellow-400">Trace already in progress...</p>;
+      
+      setIsTracing(true);
+      playClickSound();
+      
+      try {
+        const ipInfo = await getIpInfo();
+        
+        const traceSteps = [
+          { text: "Initializing IP trace...", delay: 800 },
+          { text: "Connecting to geolocation database...", delay: 1200 },
+          { text: "Scanning network packets...", delay: 1000 },
+          { text: "Bypassing firewall...", delay: 1500 },
+          { text: "Fetching geolocation data...", delay: 1800 }
+        ];
+        
+        let totalDelay = 0;
+        
+        traceSteps.forEach((step, index) => {
+          totalDelay += step.delay;
+          setTimeout(() => {
+            setCommandHistory(prev => [...prev, { 
+              command: "", 
+              output: <p className="text-cyan-300 font-mono">{step.text}</p> 
+            }]);
+          }, totalDelay);
+        });
+        
+        if (ipInfo) {
+          const ipResults = [
+            { text: `IP Address: ${ipInfo.ip}`, delay: 1000 },
+            { text: `Location: ${ipInfo.city || "Unknown"}, ${ipInfo.region || "Unknown"}, ${ipInfo.country || "Unknown"}`, delay: 1200 },
+            { text: `ISP: ${ipInfo.org || "Unknown"}`, delay: 1000 },
+            { text: `Timezone: ${ipInfo.timezone || "Unknown"}`, delay: 1000 },
+            { text: "Target located. Just kidding! 😎", delay: 800 }
+          ];
+          
+          let resultDelay = 0;
+          ipResults.forEach((result, idx) => {
+            resultDelay += result.delay;
+            setTimeout(() => {
+              setCommandHistory(prev => [...prev, { 
+                command: "", 
+                output: <p className={idx === ipResults.length - 1 ? "text-green-400 font-bold" : "text-green-300 font-mono"}>{result.text}</p> 
+              }]);
+              
+              if (idx === ipResults.length - 1) {
+                setIsTracing(false);
+              }
+            }, totalDelay + resultDelay);
+          });
+        } else {
+          setTimeout(() => {
+            setCommandHistory(prev => [...prev, { 
+              command: "", 
+              output: <p className="text-red-400">Error tracing IP. Maybe you're using a VPN or connection is limited.</p> 
+            }]);
+            setIsTracing(false);
+          }, totalDelay + 1000);
+        }
+      } catch (error) {
+        setTimeout(() => {
+          setCommandHistory(prev => [...prev, { 
+            command: "", 
+            output: <p className="text-red-400">Error tracing IP: {String(error)}</p> 
+          }]);
+          setIsTracing(false);
+        }, 2000);
+      }
+      
+      return <p className="text-cyan-400">Initiating IP trace sequence...</p>;
+    }
+  };
+};
