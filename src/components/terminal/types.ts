@@ -40,3 +40,6 @@ export type DorkResult = {
   username: string;
   description?: string;
 };
+
+// Add this type definition to accept async command handlers too
+export type AsyncCommandHandler = (args?: string) => Promise<React.ReactNode>;

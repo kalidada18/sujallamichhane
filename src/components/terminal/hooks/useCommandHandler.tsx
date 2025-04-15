@@ -1,6 +1,6 @@
 
 import { useState, useEffect } from 'react';
-import { CommandHistory } from '../types';
+import { CommandHistory, AsyncCommandHandler } from '../types';
 import { availableCommands, CommandHandlers } from '../utils/terminalCommands';
 
 export const useCommandHandler = (
@@ -33,7 +33,7 @@ export const useCommandHandler = (
     }
   };
   
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (input.trim() === "") return;
     
@@ -59,10 +59,14 @@ export const useCommandHandler = (
     let output: React.ReactNode;
     
     if (commandFn) {
-      if (args.length > 0 && typeof commandFn === "function") {
-        output = commandFn(commandArgs);
-      } else {
-        output = commandFn();
+      try {
+        if (args.length > 0 && typeof commandFn === "function") {
+          output = await commandFn(commandArgs);
+        } else {
+          output = await commandFn();
+        }
+      } catch (error) {
+        output = <p className="text-red-400">Error executing command: {String(error)}</p>;
       }
     } else {
       output = <p className="text-red-400">Command not found: {cmd}</p>;

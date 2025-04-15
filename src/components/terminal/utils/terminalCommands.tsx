@@ -1,7 +1,8 @@
+
 import React from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { CommandHistory } from "../types";
+import { CommandHistory, AsyncCommandHandler } from "../types";
 
 // Function to simulate a click sound (placeholder - no actual sound implemented)
 export const playClickSound = () => {
@@ -64,7 +65,7 @@ export const availableCommands = [
 
 // Type for command handlers
 export type CommandHandler = (args?: string) => React.ReactNode;
-export type CommandHandlers = Record<string, CommandHandler>;
+export type CommandHandlers = Record<string, CommandHandler | AsyncCommandHandler>;
 
 // Create individual terminal commands
 export const createTerminalCommands = (

@@ -1,6 +1,5 @@
-
 import React, { useState } from "react";
-import { CommandHistory, BrowserFingerprint, DorkResult } from "../types";
+import { CommandHistory, BrowserFingerprint, DorkResult, AsyncCommandHandler } from "../types";
 import { CommandHandler, playClickSound, getCyberQuote } from "../utils/terminalCommands";
 import { motion } from "framer-motion";
 import { simulateGoogleDorks, simulateDorkResults, getIpInfo } from "../utils/webScraper";
@@ -183,8 +182,8 @@ export const createSecurityCommands = (
   setFlagSubmitted: React.Dispatch<React.SetStateAction<boolean>>,
   flagSubmitted: boolean,
   setCtfActive: React.Dispatch<React.SetStateAction<boolean>>
-): Record<string, CommandHandler> => {
-  const commands: Record<string, CommandHandler> = {
+): Record<string, CommandHandler | AsyncCommandHandler> => {
+  const commands: Record<string, CommandHandler | AsyncCommandHandler> = {
     nmap: (args: string) => {
       const target = args || "localhost";
       playClickSound();
@@ -247,7 +246,7 @@ export const createSecurityCommands = (
       );
     },
 
-    trace: async () => {
+    trace: async (args?: string) => {
       if (isTracing) return <p className="text-yellow-400">Trace already in progress...</p>;
       
       setIsTracing(true);
@@ -369,7 +368,7 @@ export const createSecurityCommands = (
       );
     },
 
-    fingerprint: async () => {
+    fingerprint: async (args?: string) => {
       playClickSound();
       
       // Return the initial message immediately
