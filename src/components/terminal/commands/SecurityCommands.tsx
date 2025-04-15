@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import { CommandHistory, BrowserFingerprint, DorkResult, AsyncCommandHandler } from "../types";
 import { CommandHandler, playClickSound, getCyberQuote } from "../utils/terminalCommands";
@@ -659,7 +660,7 @@ export const createSecurityCommands = (
     
     quote: () => commands.fortune(),
 
-    recon: () => {
+    recon: async () => {
       playClickSound();
       const reconSteps = [
         "Gathering information...",
