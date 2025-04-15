@@ -1,10 +1,12 @@
 
 import React from "react";
-import { CommandHandler, AsyncCommandHandler } from "../types";
+import { CommandHistory, CommandHandler, AsyncCommandHandler } from "../types";
 import { playClickSound } from "../utils/terminalCommands";
 
 // Basic network security commands
-export const createNetworkSecurityCommands = (): Record<string, CommandHandler | AsyncCommandHandler> => {
+export const createNetworkSecurityCommands = (
+  setCommandHistory?: React.Dispatch<React.SetStateAction<CommandHistory[]>>
+): Record<string, CommandHandler | AsyncCommandHandler> => {
   const commands: Record<string, CommandHandler | AsyncCommandHandler> = {
     nmap: (args: string) => {
       const target = args || "localhost";
@@ -90,6 +92,10 @@ export const createNetworkSecurityCommands = (): Record<string, CommandHandler |
     ),
 
     recon: async () => {
+      if (!setCommandHistory) {
+        return <p className="text-cyan-400">Initiating IP trace sequence...</p>;
+      }
+      
       playClickSound();
       const reconSteps = [
         "Gathering information...",

@@ -8,10 +8,12 @@ import { useMatrixEffect } from "./hooks/useMatrixEffect";
 import { useCursorBlink } from "./hooks/useCursorBlink";
 import { useCommandHandler } from "./hooks/useCommandHandler";
 import { CommandHistory } from "./types";
-import { createTerminalCommands } from "./utils/terminalCommands";
+import { availableCommands } from "./utils/terminalCommands";
+import { createBasicCommands } from "./commands/BasicCommands";
 import { createSystemCommands } from "./commands/SystemCommands";
 import { createSecurityCommands } from "./commands/SecurityCommands";
 import { createContentCommands } from "./commands/ContentCommands";
+import { createNetworkSecurityCommands } from "./commands/NetworkSecurityCommands";
 
 interface TerminalInterfaceProps {
   showCloseButton?: boolean;
@@ -20,6 +22,7 @@ interface TerminalInterfaceProps {
 export const TerminalInterface: React.FC<TerminalInterfaceProps> = ({ showCloseButton = true }) => {
   // State variables
   const [commandHistory, setCommandHistory] = useState<CommandHistory[]>([]);
+  const [commandsHistory, setCommandsHistory] = useState<string[]>([]);
   const [terminalTheme, setTerminalTheme] = useState<"cyber" | "matrix" | "alert">("cyber");
   const [matrixMode, setMatrixMode] = useState(false);
   const [alertMode, setAlertMode] = useState(false);
@@ -39,12 +42,7 @@ export const TerminalInterface: React.FC<TerminalInterfaceProps> = ({ showCloseB
   useMatrixEffect(canvasRef, matrixMode);
   
   // Create combined commands
-  const basicCommands = createTerminalCommands(
-    setCommandHistory, setMatrixMode, matrixMode, terminalRef, 
-    setTerminalTheme, terminalTheme, setAlertMode, 
-    [], setCtfActive, setFlagInput, flagInput, 
-    setFlagSubmitted, flagSubmitted, setIsTracing, isTracing
-  );
+  const basicCommands = createBasicCommands(setCommandHistory, commandsHistory, navigate);
   
   const systemCommands = createSystemCommands(
     setCommandHistory, setMatrixMode, matrixMode, terminalRef,
@@ -57,13 +55,15 @@ export const TerminalInterface: React.FC<TerminalInterfaceProps> = ({ showCloseB
   );
   
   const contentCommands = createContentCommands();
+  const networkCommands = createNetworkSecurityCommands(setCommandHistory);
   
   // Combine all command handlers
   const allCommands = {
     ...basicCommands,
     ...systemCommands,
     ...securityCommands,
-    ...contentCommands
+    ...contentCommands,
+    ...networkCommands
   };
   
   // Command handling
@@ -77,6 +77,11 @@ export const TerminalInterface: React.FC<TerminalInterfaceProps> = ({ showCloseB
     handleSubmit,
     handleKeyDown
   } = useCommandHandler(allCommands, setCommandHistory, terminalRef);
+
+  // Update commandsHistory when commands are executed
+  const handleCommandSubmit = (command: string) => {
+    setCommandsHistory(prev => [...prev, command]);
+  };
   
   // Focus input when clicking the terminal
   const focusInput = () => {
@@ -138,7 +143,12 @@ export const TerminalInterface: React.FC<TerminalInterfaceProps> = ({ showCloseB
           suggestions={suggestions}
           setInput={setInput}
           setShowSuggestions={setShowSuggestions}
-          onSubmit={handleSubmit}
+          onSubmit={(e) => {
+            handleSubmit(e);
+            if (input.trim()) {
+              handleCommandSubmit(input);
+            }
+          }}
         />
       </div>
       

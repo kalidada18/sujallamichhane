@@ -1,6 +1,6 @@
 
 import React from "react";
-import { CommandHandler } from "../utils/terminalCommands";
+import { CommandHandler } from "../types";
 
 export const createContentCommands = (): Record<string, CommandHandler> => {
   const commands: Record<string, CommandHandler> = {

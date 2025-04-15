@@ -1,7 +1,7 @@
 
 import React from "react";
-import { CommandHistory } from "../types";
-import { CommandHandler, playClickSound } from "../utils/terminalCommands";
+import { CommandHistory, CommandHandler } from "../types";
+import { playClickSound } from "../utils/terminalCommands";
 
 export const createSystemCommands = (
   setCommandHistory: React.Dispatch<React.SetStateAction<CommandHistory[]>>,
