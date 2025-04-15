@@ -1,3 +1,4 @@
+
 import React, { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { TerminalHeader } from "./components/TerminalHeader";
@@ -115,7 +116,12 @@ export const TerminalInterface: React.FC<TerminalInterfaceProps> = ({ showCloseB
     
     // Normal command handling
     if (!authRequired) {
-      handleSubmit(command);
+      // FIX: Need to use a FormEvent, so create a synthetic event
+      const syntheticEvent = {
+        preventDefault: () => {},
+      } as React.FormEvent;
+      
+      handleSubmit(syntheticEvent);
     }
   };
   
@@ -196,7 +202,9 @@ export const TerminalInterface: React.FC<TerminalInterfaceProps> = ({ showCloseB
             setShowSuggestions={setShowSuggestions}
             onSubmit={(e) => {
               e.preventDefault();
-              handleSubmit(input);
+              // This is what processes the command and updates the display
+              handleSubmit(e);
+              
               if (input.trim()) {
                 handleCommandSubmit(input);
               }

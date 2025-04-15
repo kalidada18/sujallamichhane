@@ -33,6 +33,7 @@ export const useCommandHandler = (
     }
   };
   
+  // This needs to accept a FormEvent
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (input.trim() === "") return;
