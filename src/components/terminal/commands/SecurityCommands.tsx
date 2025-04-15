@@ -1,7 +1,7 @@
 
 import React, { useState } from "react";
-import { CommandHistory, BrowserFingerprint, DorkResult, AsyncCommandHandler } from "../types";
-import { CommandHandler, playClickSound, getCyberQuote } from "../utils/terminalCommands";
+import { CommandHistory, BrowserFingerprint, DorkResult, AsyncCommandHandler, CommandHandler } from "../types";
+import { playClickSound, getCyberQuote } from "../utils/terminalCommands";
 import { motion } from "framer-motion";
 import { simulateGoogleDorks, simulateDorkResults, getIpInfo } from "../utils/webScraper";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";

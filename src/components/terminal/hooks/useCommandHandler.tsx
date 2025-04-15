@@ -1,10 +1,10 @@
 
 import { useState, useEffect } from 'react';
-import { CommandHistory, AsyncCommandHandler } from '../types';
-import { availableCommands, CommandHandlers } from '../utils/terminalCommands';
+import { CommandHistory, AsyncCommandHandler, CommandHandler } from '../types';
+import { availableCommands } from '../utils/terminalCommands';
 
 export const useCommandHandler = (
-  commands: CommandHandlers,
+  commands: Record<string, CommandHandler | AsyncCommandHandler>,
   setCommandHistory: React.Dispatch<React.SetStateAction<CommandHistory[]>>,
   terminalRef: React.RefObject<HTMLDivElement>
 ) => {

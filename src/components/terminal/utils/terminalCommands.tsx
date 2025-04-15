@@ -1,8 +1,7 @@
-
 import React from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { CommandHistory, AsyncCommandHandler } from "../types";
+import { CommandHistory, CommandHandler, AsyncCommandHandler } from "../types";
 
 // Function to simulate a click sound (placeholder - no actual sound implemented)
 export const playClickSound = () => {
@@ -63,10 +62,6 @@ export const availableCommands = [
   "sudo apt update", "quote", "osint johndoe", "osint target"
 ];
 
-// Type for command handlers
-export type CommandHandler = (args?: string) => React.ReactNode;
-export type CommandHandlers = Record<string, CommandHandler | AsyncCommandHandler>;
-
 // Create individual terminal commands
 export const createTerminalCommands = (
   setCommandHistory: React.Dispatch<React.SetStateAction<CommandHistory[]>>,
@@ -84,10 +79,10 @@ export const createTerminalCommands = (
   flagSubmitted: boolean,
   setIsTracing: React.Dispatch<React.SetStateAction<boolean>>,
   isTracing: boolean
-): CommandHandlers => {
+): Record<string, CommandHandler | AsyncCommandHandler> => {
   const navigate = useNavigate();
 
-  const commands: CommandHandlers = {
+  const commands: Record<string, CommandHandler | AsyncCommandHandler> = {
     help: () => (
       <div className="space-y-1 my-1">
         <p className="text-cyber-accent">kali@kali:~$ Available commands:</p>
