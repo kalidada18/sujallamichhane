@@ -1,7 +1,6 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
 import { TerminalHeader } from "./components/TerminalHeader";
 import { TerminalContent } from "./components/TerminalContent";
 import { MatrixEffect } from "./components/MatrixEffect";
@@ -30,8 +29,7 @@ export const TerminalInterface: React.FC<TerminalInterfaceProps> = ({ showCloseB
   const { 
     terminalTheme, setTerminalTheme, 
     matrixMode, setMatrixMode, 
-    alertMode, setAlertMode,
-    toggleTheme 
+    alertMode, setAlertMode 
   } = useTerminalTheme();
   
   // CTF related states
@@ -145,23 +143,17 @@ export const TerminalInterface: React.FC<TerminalInterfaceProps> = ({ showCloseB
   }, []);
   
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
+    <div 
       className={`border-2 ${
         terminalTheme === "cyber" 
-          ? "border-cyber-accent/30 bg-black/95" 
+          ? "border-cyber-accent/30 bg-black/90" 
           : terminalTheme === "matrix" 
-            ? "border-green-500/30 bg-black/95" 
-            : "border-red-500/40 bg-black/95"
+            ? "border-green-500/30 bg-black/90" 
+            : "border-red-500/40 bg-black/90"
       } rounded-lg overflow-hidden relative shadow-lg transition-all duration-300`}
       onClick={focusInput}
     >
-      <TerminalHeader 
-        terminalTheme={terminalTheme} 
-        onThemeToggle={toggleTheme}  
-      />
+      <TerminalHeader terminalTheme={terminalTheme} />
       
       <TerminalContent
         terminalRef={terminalRef}
@@ -193,6 +185,6 @@ export const TerminalInterface: React.FC<TerminalInterfaceProps> = ({ showCloseB
       />
       
       <MatrixEffect matrixMode={matrixMode} />
-    </motion.div>
+    </div>
   );
 };

@@ -1,3 +1,4 @@
+
 import type { Config } from "tailwindcss";
 
 export default {
@@ -25,9 +26,9 @@ export default {
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         cyber: {
-          dark: "#0A1931", // Updated to navy blue
-          darker: "#061224", // Darker navy blue
-          accent: "#4285F4", // Updated to blue accent
+          dark: "#0A1020",
+          darker: "#050A15",
+          accent: "#4F46E5", // More professional indigo
           purple: "#6366F1",
           gold: "#FFD700",
           blue: "#3B82F6",
@@ -65,14 +66,14 @@ export default {
         },
       },
       fontFamily: {
-        sans: ["Poppins", "system-ui", "sans-serif"],
+        sans: ["Inter", "system-ui", "sans-serif"],
         mono: ["Roboto Mono", "monospace"],
         playfair: ["Playfair Display", "serif"],
       },
       boxShadow: {
         neon: "0 0 5px theme('colors.cyber.accent'), 0 0 20px theme('colors.cyber.accent')",
         'neon-gold': "0 0 5px theme('colors.cyber.gold'), 0 0 20px theme('colors.cyber.gold')",
-        'neon-soft': "0 0 10px rgba(66, 133, 244, 0.3)",
+        'neon-soft': "0 0 10px rgba(79, 70, 229, 0.2)",
       },
       keyframes: {
         "accordion-down": {
@@ -108,14 +109,6 @@ export default {
         "theme-toggle": {
           "0%": { transform: "rotate(0deg)" },
           "100%": { transform: "rotate(360deg)" },
-        },
-        "fade-in-up": {
-          "0%": { opacity: "0", transform: "translateY(20px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
-        "fade-in": {
-          "0%": { opacity: "0" },
-          "100%": { opacity: "1" },
         }
       },
       animation: {
@@ -126,8 +119,6 @@ export default {
         "matrix-fade": "matrix-fade 0.5s ease-out forwards",
         "soft-pulse": "soft-pulse 3s ease-in-out infinite",
         "theme-toggle": "theme-toggle 0.5s ease-in-out",
-        "fade-in-up": "fade-in-up 0.6s ease-out forwards",
-        "fade-in": "fade-in 0.5s ease-out forwards",
       },
     },
   },

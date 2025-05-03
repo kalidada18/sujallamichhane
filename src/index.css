@@ -1,5 +1,5 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -12,7 +12,7 @@
 
   body {
     @apply bg-cyber-dark text-cyber-light font-sans antialiased transition-colors duration-300;
-    background: linear-gradient(135deg, #0A1931 0%, #0F2446 100%);
+    background: linear-gradient(135deg, #0A1020 0%, #1a1034 100%);
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -44,10 +44,10 @@
 
 @keyframes glow {
   0%, 100% {
-    text-shadow: 0 0 20px rgba(66, 133, 244, 0.7), 0 0 30px rgba(66, 133, 244, 0.5), 0 0 40px rgba(66, 133, 244, 0.3);
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.7), 0 0 30px rgba(255, 255, 255, 0.5), 0 0 40px rgba(255, 255, 255, 0.3);
   }
   50% {
-    text-shadow: 0 0 10px rgba(66, 133, 244, 0.5), 0 0 20px rgba(66, 133, 244, 0.3), 0 0 30px rgba(66, 133, 244, 0.2);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5), 0 0 20px rgba(255, 255, 255, 0.3), 0 0 30px rgba(255, 255, 255, 0.2);
   }
 }
 
@@ -184,8 +184,8 @@ html {
   background: radial-gradient(
     ellipse at center,
     transparent 0%,
-    rgba(5, 10, 18, 0.2) 90%,
-    rgba(5, 10, 18, 0.4) 100%
+    rgba(10, 16, 32, 0.2) 90%,
+    rgba(10, 16, 32, 0.4) 100%
   );
   pointer-events: none;
   z-index: 2;
@@ -221,50 +221,10 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(20, 184, 166, 0.3);
+  background: rgba(79, 70, 229, 0.3);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(20, 184, 166, 0.5);
-}
-
-/* Hover effect for cards */
-.hover-lift {
-  @apply transition-all duration-300 ease-out;
-}
-
-.hover-lift:hover {
-  @apply transform -translate-y-1 shadow-lg;
-}
-
-/* Button press effect */
-.btn-press {
-  @apply active:scale-95 transition-transform duration-150;
-}
-
-/* Image optimization */
-.img-optimize {
-  @apply w-full h-auto object-cover;
-}
-
-/* Shimmer loading effect */
-.shimmer {
-  background-image: linear-gradient(
-    90deg, 
-    rgba(255,255,255,0.05) 0%, 
-    rgba(255,255,255,0.1) 50%, 
-    rgba(255,255,255,0.05) 100%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 1.5s infinite;
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
+  background: rgba(79, 70, 229, 0.5);
 }

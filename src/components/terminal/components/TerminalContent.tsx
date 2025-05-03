@@ -1,6 +1,5 @@
 
 import React, { useRef, useEffect } from "react";
-import { motion } from "framer-motion";
 import { TerminalOutput } from "./TerminalOutput";
 import { TerminalInput } from "./TerminalInput";
 import { AuthForm } from "./AuthForm";
@@ -55,19 +54,15 @@ export const TerminalContent: React.FC<TerminalContentProps> = ({
   }, [commandHistory]);
 
   return (
-    <motion.div 
+    <div 
       ref={terminalRef}
-      className="p-4 h-[400px] md:h-[450px] overflow-y-auto text-sm font-mono text-cyber-light scrollbar-thin scrollbar-thumb-cyber-accent/20 scrollbar-track-transparent crt-effect"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.5 }}
+      className="p-4 h-[400px] md:h-[450px] overflow-y-auto text-sm font-mono text-cyber-light scrollbar-thin scrollbar-thumb-cyber-accent/20 scrollbar-track-transparent"
       style={{ 
         backgroundImage: "linear-gradient(rgba(18, 16, 16, 0.09) 50%, rgba(0, 0, 0, 0) 50%)",
         backgroundSize: "100% 4px",
         backgroundRepeat: "repeat"
       }}
     >
-      <div className="scan-line"></div>
       <TerminalOutput 
         commandHistory={commandHistory} 
         terminalTheme={terminalTheme}
@@ -96,6 +91,6 @@ export const TerminalContent: React.FC<TerminalContentProps> = ({
           isRoot={isRoot}
         />
       )}
-    </motion.div>
+    </div>
   );
 };

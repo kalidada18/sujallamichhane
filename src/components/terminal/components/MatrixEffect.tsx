@@ -9,7 +9,7 @@ interface MatrixEffectProps {
 export const MatrixEffect: React.FC<MatrixEffectProps> = ({ matrixMode }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   
-  // Use the existing matrix effect hook with optimized rendering
+  // Use the existing matrix effect hook
   useMatrixEffect(canvasRef, matrixMode);
   
   if (!matrixMode) return null;
@@ -18,10 +18,6 @@ export const MatrixEffect: React.FC<MatrixEffectProps> = ({ matrixMode }) => {
     <canvas 
       ref={canvasRef}
       className="absolute top-0 left-0 w-full h-full pointer-events-none opacity-30 z-0"
-      style={{
-        willChange: 'transform',
-        backfaceVisibility: 'hidden'
-      }}
     />
   );
 };

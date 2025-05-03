@@ -5,30 +5,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="/lovable-uploads/100dea00-2a24-40d2-b9ef-a3afe770222d.png" />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <title>Sujal Lamichhane | Cybersecurity Expert</title>
-    <meta name="description" content="Sujal Lamichhane - Cybersecurity Expert specializing in ethical hacking, penetration testing, and network security." />
+    <meta name="description" content="Sujal Lamichhane - Cybersecurity Expert" />
     <meta name="author" content="Sujal Lamichhane" />
     <meta property="og:image" content="/lovable-uploads/100dea00-2a24-40d2-b9ef-a3afe770222d.png" />
-    <meta property="og:title" content="Sujal Lamichhane | Cybersecurity Expert" />
-    <meta property="og:description" content="Portfolio of Sujal Lamichhane, an expert in cybersecurity, ethical hacking, and digital forensics." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
     <style>
       link[rel="icon"] {
         border-radius: 50%;
         overflow: hidden;
-      }
-      
-      /* Optimize page load */
-      body {
-        opacity: 0;
-        transition: opacity 0.3s ease;
-        background-color: #050A12;
-      }
-      
-      body.loaded {
-        opacity: 1;
       }
     </style>
   </head>
@@ -36,28 +21,5 @@
     <div id="root"></div>
     <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
     <script type="module" src="/src/main.tsx"></script>
-    <script>
-      // Optimize page load
-      document.addEventListener('DOMContentLoaded', () => {
-        document.body.classList.add('loaded');
-      });
-      
-      // Preload critical images
-      const preloadImages = () => {
-        const criticalImages = [
-          '/lovable-uploads/100dea00-2a24-40d2-b9ef-a3afe770222d.png',
-          '/lovable-uploads/79c2853c-f2db-47f3-9c44-742f4994a626.png'
-        ];
-        
-        criticalImages.forEach(src => {
-          const img = new Image();
-          img.src = src;
-          img.fetchPriority = 'high';
-        });
-      };
-      
-      // Execute preload
-      preloadImages();
-    </script>
   </body>
 </html>

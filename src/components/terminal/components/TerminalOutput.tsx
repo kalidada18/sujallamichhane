@@ -1,6 +1,5 @@
 
 import React from "react";
-import { motion } from "framer-motion";
 import { CommandHistory } from "../types";
 
 interface TerminalOutputProps {
@@ -29,13 +28,7 @@ export const TerminalOutput: React.FC<TerminalOutputProps> = ({
   return (
     <>
       {commandHistory.map((item, index) => (
-        <motion.div 
-          key={index} 
-          className="mb-2 leading-relaxed"
-          initial={{ opacity: 0, y: 5 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3, delay: index * 0.05 }}
-        >
+        <div key={index} className="mb-2 leading-relaxed">
           {item.command && (
             <div className="flex items-center gap-2 text-cyber-light font-mono">
               <span className={getPromptStyle()}>{promptText}</span>
@@ -45,16 +38,11 @@ export const TerminalOutput: React.FC<TerminalOutputProps> = ({
             </div>
           )}
           {item.output && (
-            <motion.div 
-              className={`mt-1 ${item.isError ? "text-red-400" : ""} whitespace-pre-wrap break-words`}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.3, delay: 0.1 }}
-            >
+            <div className={`mt-1 ${item.isError ? "text-red-400" : ""} whitespace-pre-wrap break-words`}>
               {item.output}
-            </motion.div>
+            </div>
           )}
-        </motion.div>
+        </div>
       ))}
     </>
   );
