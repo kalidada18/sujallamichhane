@@ -12,7 +12,7 @@
 
   body {
     @apply bg-cyber-dark text-cyber-light font-sans antialiased transition-colors duration-300;
-    background: linear-gradient(135deg, #050A12 0%, #0A1822 100%);
+    background: linear-gradient(135deg, #0A1931 0%, #0F2446 100%);
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -44,10 +44,10 @@
 
 @keyframes glow {
   0%, 100% {
-    text-shadow: 0 0 20px rgba(20, 184, 166, 0.7), 0 0 30px rgba(20, 184, 166, 0.5), 0 0 40px rgba(20, 184, 166, 0.3);
+    text-shadow: 0 0 20px rgba(66, 133, 244, 0.7), 0 0 30px rgba(66, 133, 244, 0.5), 0 0 40px rgba(66, 133, 244, 0.3);
   }
   50% {
-    text-shadow: 0 0 10px rgba(20, 184, 166, 0.5), 0 0 20px rgba(20, 184, 166, 0.3), 0 0 30px rgba(20, 184, 166, 0.2);
+    text-shadow: 0 0 10px rgba(66, 133, 244, 0.5), 0 0 20px rgba(66, 133, 244, 0.3), 0 0 30px rgba(66, 133, 244, 0.2);
   }
 }
 

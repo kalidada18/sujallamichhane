@@ -13,9 +13,9 @@ export const HeroName = () => {
         className="inline-block"
         animate={{
           background: [
-            "linear-gradient(45deg, #14B8A6, #0D9488)", 
-            "linear-gradient(45deg, #0891B2, #14B8A6)", 
-            "linear-gradient(45deg, #0D9488, #14B8A6)"
+            "linear-gradient(45deg, #4285F4, #0F2446)", 
+            "linear-gradient(45deg, #5E97F6, #4285F4)", 
+            "linear-gradient(45deg, #0F2446, #4285F4)"
           ],
           backgroundClip: "text",
           WebkitBackgroundClip: "text",
