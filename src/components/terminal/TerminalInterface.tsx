@@ -2,13 +2,14 @@
 import React, { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { TerminalHeader } from "./components/TerminalHeader";
-import { TerminalOutput } from "./components/TerminalOutput";
-import { TerminalInput } from "./components/TerminalInput";
-import { useMatrixEffect } from "./hooks/useMatrixEffect";
+import { TerminalContent } from "./components/TerminalContent";
+import { MatrixEffect } from "./components/MatrixEffect";
 import { useCursorBlink } from "./hooks/useCursorBlink";
 import { useCommandHandler } from "./hooks/useCommandHandler";
+import { useCtfState } from "./hooks/useCtfState";
+import { useTerminalTheme } from "./hooks/useTerminalTheme";
+import { useTerminalAuth } from "./hooks/useTerminalAuth";
 import { CommandHistory } from "./types";
-import { availableCommands } from "./utils/terminalCommands";
 import { createBasicCommands } from "./commands/BasicCommands";
 import { createSystemCommands } from "./commands/SystemCommands";
 import { createSecurityCommands } from "./commands/SecurityCommands";
@@ -20,30 +21,40 @@ interface TerminalInterfaceProps {
 }
 
 export const TerminalInterface: React.FC<TerminalInterfaceProps> = ({ showCloseButton = true }) => {
-  // State variables
+  // Command history state
   const [commandHistory, setCommandHistory] = useState<CommandHistory[]>([]);
   const [commandsHistory, setCommandsHistory] = useState<string[]>([]);
-  const [terminalTheme, setTerminalTheme] = useState<"cyber" | "matrix" | "alert">("cyber");
-  const [matrixMode, setMatrixMode] = useState(false);
-  const [alertMode, setAlertMode] = useState(false);
-  const [ctfActive, setCtfActive] = useState(false);
-  const [flagInput, setFlagInput] = useState("");
-  const [flagSubmitted, setFlagSubmitted] = useState(false);
-  const [isTracing, setIsTracing] = useState(false);
-  // New state for root user functionality
-  const [isRoot, setIsRoot] = useState(false);
-  const [authRequired, setAuthRequired] = useState(false);
-  const [authPassword, setAuthPassword] = useState("");
+  
+  // Terminal theme hooks
+  const { 
+    terminalTheme, setTerminalTheme, 
+    matrixMode, setMatrixMode, 
+    alertMode, setAlertMode 
+  } = useTerminalTheme();
+  
+  // CTF related states
+  const {
+    ctfActive, setCtfActive,
+    flagInput, setFlagInput,
+    flagSubmitted, setFlagSubmitted,
+    isTracing, setIsTracing
+  } = useCtfState();
+  
+  // Authentication hook
+  const { 
+    isRoot, setIsRoot, 
+    authRequired, setAuthRequired,
+    authPassword, setAuthPassword,
+    handleAuth 
+  } = useTerminalAuth(setCommandHistory);
   
   // Refs
   const terminalRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
   
-  // Hooks
+  // Navigation and effects
   const navigate = useNavigate();
   const cursorBlink = useCursorBlink();
-  useMatrixEffect(canvasRef, matrixMode);
   
   // Create combined commands
   const basicCommands = createBasicCommands(setCommandHistory, commandsHistory, navigate);
@@ -83,28 +94,7 @@ export const TerminalInterface: React.FC<TerminalInterfaceProps> = ({ showCloseB
     handleSubmit
   } = useCommandHandler(allCommands, setCommandHistory, terminalRef);
 
-  // Handle authentication
-  const handleAuth = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (authPassword === "admin") {
-      setIsRoot(true);
-      setAuthRequired(false);
-      setAuthPassword("");
-      setCommandHistory(prev => [...prev, {
-        command: "",
-        output: <p className="text-green-500">Password accepted. Root access granted.</p>
-      }]);
-    } else {
-      setAuthRequired(false);
-      setAuthPassword("");
-      setCommandHistory(prev => [...prev, {
-        command: "",
-        output: <p className="text-red-500">Authentication failed: Incorrect password</p>
-      }]);
-    }
-  };
-
-  // Update commandsHistory when commands are executed
+  // Handle command submit function
   const handleCommandSubmit = (command: string) => {
     // Process special commands
     if (command.trim().toLowerCase() === "sudo su" && !isRoot) {
@@ -137,20 +127,20 @@ export const TerminalInterface: React.FC<TerminalInterfaceProps> = ({ showCloseB
     }]);
   }, []);
   
-  // Clear the CTF state when inactive
+  // Add a window listener to focus terminal input when Alt+T is pressed
   useEffect(() => {
-    if (!ctfActive) {
-      setFlagInput("");
-      setFlagSubmitted(false);
-    }
-  }, [ctfActive]);
-
-  // Auto-scroll to bottom when new commands are added
-  useEffect(() => {
-    if (terminalRef.current) {
-      terminalRef.current.scrollTop = terminalRef.current.scrollHeight;
-    }
-  }, [commandHistory]);
+    const handleKeyPress = (e: KeyboardEvent) => {
+      if (e.altKey && e.key === 't') {
+        e.preventDefault();
+        if (inputRef.current) {
+          inputRef.current.focus();
+        }
+      }
+    };
+    
+    window.addEventListener('keydown', handleKeyPress);
+    return () => window.removeEventListener('keydown', handleKeyPress);
+  }, []);
   
   return (
     <div 
@@ -165,66 +155,36 @@ export const TerminalInterface: React.FC<TerminalInterfaceProps> = ({ showCloseB
     >
       <TerminalHeader terminalTheme={terminalTheme} />
       
-      <div 
-        ref={terminalRef}
-        className="p-4 h-[400px] md:h-[450px] overflow-y-auto text-sm font-mono text-cyber-light scrollbar-thin scrollbar-thumb-cyber-accent/20 scrollbar-track-transparent"
-        style={{ 
-          backgroundImage: "linear-gradient(rgba(18, 16, 16, 0.09) 50%, rgba(0, 0, 0, 0) 50%)",
-          backgroundSize: "100% 4px",
-          backgroundRepeat: "repeat"
+      <TerminalContent
+        terminalRef={terminalRef}
+        commandHistory={commandHistory}
+        terminalTheme={terminalTheme}
+        isRoot={isRoot}
+        authRequired={authRequired}
+        authPassword={authPassword}
+        setAuthPassword={setAuthPassword}
+        handleAuth={handleAuth}
+        input={input}
+        onInputChange={handleInputChange}
+        onKeyDown={handleKeyDown}
+        cursorBlink={cursorBlink}
+        inputRef={inputRef}
+        showSuggestions={showSuggestions}
+        suggestions={suggestions}
+        setInput={setInput}
+        setShowSuggestions={setShowSuggestions}
+        onSubmit={(e) => {
+          e.preventDefault();
+          handleSubmit(e);
+          
+          // Only call handleCommandSubmit if the input has content
+          if (input.trim()) {
+            handleCommandSubmit(input);
+          }
         }}
-      >
-        <TerminalOutput 
-          commandHistory={commandHistory} 
-          terminalTheme={terminalTheme}
-          isRoot={isRoot}
-        />
-        
-        {authRequired ? (
-          <form onSubmit={handleAuth} className="flex items-center gap-2">
-            <span className="text-cyber-accent">[sudo] password for kali:</span>
-            <div className="relative flex-1">
-              <input
-                type="password"
-                value={authPassword}
-                onChange={(e) => setAuthPassword(e.target.value)}
-                className="w-full bg-transparent outline-none text-cyber-light"
-                autoFocus
-              />
-            </div>
-          </form>
-        ) : (
-          <TerminalInput 
-            input={input}
-            onInputChange={handleInputChange}
-            onKeyDown={handleKeyDown}
-            terminalTheme={terminalTheme}
-            cursorBlink={cursorBlink}
-            inputRef={inputRef}
-            showSuggestions={showSuggestions}
-            suggestions={suggestions}
-            setInput={setInput}
-            setShowSuggestions={setShowSuggestions}
-            onSubmit={(e) => {
-              e.preventDefault();
-              handleSubmit(e);
-              
-              // Only call handleCommandSubmit if the input has content
-              if (input.trim()) {
-                handleCommandSubmit(input);
-              }
-            }}
-            isRoot={isRoot}
-          />
-        )}
-      </div>
+      />
       
-      {matrixMode && (
-        <canvas 
-          ref={canvasRef}
-          className="absolute top-0 left-0 w-full h-full pointer-events-none opacity-30 z-0"
-        />
-      )}
+      <MatrixEffect matrixMode={matrixMode} />
     </div>
   );
 };
