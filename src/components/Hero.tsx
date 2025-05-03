@@ -7,28 +7,39 @@ import { AboutMe } from "./hero/AboutMe";
 
 export const Hero = () => {
   return (
-    <section className="min-h-screen relative overflow-hidden bg-[#0A1020] px-4 sm:px-6">
+    <section className="min-h-screen relative overflow-hidden bg-[#050A12] px-4 sm:px-6">
       <HeroBackground />
       
       <div className="container mx-auto relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="text-center space-y-4 sm:space-y-6 pt-16 sm:pt-24"
+          className="text-center space-y-5 sm:space-y-7 pt-16 sm:pt-24"
         >
           <HeroAvatar />
           <HeroName />
           
           <motion.div
-            className="space-y-4"
+            className="space-y-5"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.6 }}
           >
-            <h2 className="text-xl sm:text-2xl md:text-5xl font-bold text-cyber-accent">
+            <motion.h2 
+              className="text-xl sm:text-2xl md:text-5xl font-bold text-cyber-accent"
+              animate={{
+                textShadow: [
+                  "0 0 8px rgba(20, 184, 166, 0.3)",
+                  "0 0 12px rgba(20, 184, 166, 0.5)",
+                  "0 0 8px rgba(20, 184, 166, 0.3)"
+                ]
+              }}
+              transition={{ duration: 2.5, repeat: Infinity }}
+            >
               Ethical Hacker & Cyber Security Enthusiast
-            </h2>
+            </motion.h2>
+            
             <motion.div 
               className="relative max-w-2xl mx-auto"
               initial={{ opacity: 0 }}

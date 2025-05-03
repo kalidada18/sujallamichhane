@@ -12,7 +12,11 @@ export const HeroName = () => {
       <motion.div
         className="inline-block"
         animate={{
-          background: ["linear-gradient(45deg, #9b87f5, #7E69AB)", "linear-gradient(45deg, #8B5CF6, #D946EF)", "linear-gradient(45deg, #6E59A5, #9b87f5)"],
+          background: [
+            "linear-gradient(45deg, #14B8A6, #0D9488)", 
+            "linear-gradient(45deg, #0891B2, #14B8A6)", 
+            "linear-gradient(45deg, #0D9488, #14B8A6)"
+          ],
           backgroundClip: "text",
           WebkitBackgroundClip: "text",
           color: "transparent"
