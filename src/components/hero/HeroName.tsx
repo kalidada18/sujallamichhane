@@ -2,6 +2,22 @@
 import { motion } from "framer-motion";
 
 export const HeroName = () => {
+  const nameArray = "Sujal Lamichhane".split("");
+  
+  // Animation variants for text characters
+  const letterVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: (i: number) => ({
+      opacity: 1,
+      y: 0,
+      transition: {
+        delay: 0.3 + i * 0.05,
+        duration: 0.4,
+        ease: "easeOut"
+      }
+    })
+  };
+
   return (
     <motion.h1 
       className="text-3xl sm:text-4xl md:text-6xl font-bold relative mt-6 sm:mt-8"
@@ -9,18 +25,22 @@ export const HeroName = () => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.2, duration: 0.5, ease: "easeOut" }}
     >
-      <motion.div
-        className="inline-block"
-        animate={{
-          background: ["linear-gradient(45deg, #1a365d, #2c5282)", "linear-gradient(45deg, #2a4365, #3182ce)", "linear-gradient(45deg, #1a365d, #2c5282)"],
-          backgroundClip: "text",
-          WebkitBackgroundClip: "text",
-          color: "transparent"
-        }}
-        transition={{ duration: 3, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" }}
-      >
-        Sujal Lamichhane
-      </motion.div>
+      {nameArray.map((char, index) => (
+        <motion.span
+          key={`${char}-${index}`}
+          className={`inline-block ${char === " " ? "mr-2" : ""}`}
+          custom={index}
+          initial="hidden"
+          animate="visible"
+          variants={letterVariants}
+          style={{ 
+            color: "#0A1F44", // Dark navy blue color
+            textShadow: "0 0 5px rgba(10, 31, 68, 0.3)"
+          }}
+        >
+          {char}
+        </motion.span>
+      ))}
     </motion.h1>
   );
 };

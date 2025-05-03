@@ -2,6 +2,7 @@
 import { useState, useCallback } from "react";
 
 export const useTerminalTheme = () => {
+  // Default to the dark navy blue theme
   const [terminalTheme, setTerminalTheme] = useState<"cyber" | "matrix" | "alert">("cyber");
   const [matrixMode, setMatrixMode] = useState(false);
   const [alertMode, setAlertMode] = useState(false);
