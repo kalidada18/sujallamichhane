@@ -1,7 +1,7 @@
 
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Shield, Code } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export const Navigation = () => {
@@ -63,7 +63,6 @@ export const Navigation = () => {
       <div className="container mx-auto px-4 py-4">
         <div className="flex justify-between items-center">
           <Link to="/" className="flex items-center gap-2 group">
-            <Shield className="h-6 w-6 text-indigo-500 group-hover:text-indigo-400 transition-colors" />
             <span className="text-indigo-500 font-medium group-hover:text-indigo-400 transition-colors">Sujal Lamichhane</span>
           </Link>
 
@@ -79,7 +78,6 @@ export const Navigation = () => {
                     : "text-white/80 hover:text-indigo-400 hover:bg-white/5"
                 }`}
               >
-                {item.icon && <item.icon size={16} />}
                 {item.name}
               </Link>
             ))}
@@ -118,7 +116,6 @@ export const Navigation = () => {
                         : "text-white/80 hover:text-indigo-400 hover:bg-white/5"
                     }`}
                   >
-                    {item.icon && <item.icon size={18} />}
                     {item.name}
                   </Link>
                 ))}
