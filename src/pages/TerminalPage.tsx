@@ -1,4 +1,3 @@
-
 import { useEffect, useState, useCallback, Suspense } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Navigation } from "@/components/Navigation";
@@ -122,7 +121,7 @@ const TerminalPage = () => {
                 className="relative"
               >
                 <Suspense fallback={<div className="w-full h-64 bg-black/50 rounded-lg animate-pulse"></div>}>
-                  <TerminalInterface showCloseButton={false} />
+                  <TerminalInterface />
                 </Suspense>
               </motion.div>
             )}
