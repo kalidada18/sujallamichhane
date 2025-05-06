@@ -34,8 +34,8 @@ export const HeroName = () => {
           animate="visible"
           variants={letterVariants}
           style={{ 
-            color: "#0A1F44", // Dark navy blue color
-            textShadow: "0 0 5px rgba(10, 31, 68, 0.3)"
+            color: "#4F46E5", // Changed to match the Ethical Hacker text color
+            textShadow: "0 0 5px rgba(79, 70, 229, 0.3)"
           }}
         >
           {char}
