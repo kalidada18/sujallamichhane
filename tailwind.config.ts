@@ -1,4 +1,3 @@
-
 import type { Config } from "tailwindcss";
 
 export default {
@@ -28,7 +27,9 @@ export default {
         cyber: {
           dark: "#0A1020",
           darker: "#050A15",
-          accent: "#4F46E5", // More professional indigo
+          deepnavy: "#09142a",
+          navy: "#0f1e3c",
+          accent: "#4F46E5",
           purple: "#6366F1",
           gold: "#FFD700",
           blue: "#3B82F6",
@@ -76,6 +77,7 @@ export default {
         'neon-soft': "0 0 10px rgba(79, 70, 229, 0.2)",
         'professional': "0 10px 30px -5px rgba(0, 0, 0, 0.3)",
         'card': "0 4px 20px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.05)",
+        'navy': "0 4px 20px rgba(5, 10, 25, 0.4)",
       },
       keyframes: {
         "accordion-down": {
@@ -130,6 +132,7 @@ export default {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
         'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
         'noise': "url('/noise.png')",
+        'navy-gradient': 'linear-gradient(135deg, #0A1020 0%, #0f1e3c 100%)',
       },
     },
   },

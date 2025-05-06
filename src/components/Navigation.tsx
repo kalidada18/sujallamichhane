@@ -6,8 +6,8 @@ import { motion, AnimatePresence } from "framer-motion";
 
 export const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [prevScrollPos, setPrevScrollPos] = useState(0);
-  const [visible, setVisible] = useState(true);
+  const [visible, setVisible] = useState(false);
+  const [isHovering, setIsHovering] = useState(false);
   const location = useLocation();
   
   // Close mobile menu when route changes
@@ -15,31 +15,53 @@ export const Navigation = () => {
     setIsMenuOpen(false);
   }, [location.pathname]);
 
-  // Handle scroll behavior
+  // Handle hover behavior
   useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollPos = window.scrollY;
-      const isScrollingDown = prevScrollPos < currentScrollPos;
-      const isScrollingUp = prevScrollPos > currentScrollPos;
-      const isScrollingMinimal = currentScrollPos < 10;
-
-      // Always show navbar when at the top
-      if (isScrollingMinimal) {
-        setVisible(true);
-      } 
-      // Hide when scrolling down, show when scrolling up
-      else if (isScrollingDown && !isMenuOpen) {
-        setVisible(false);
-      } else if (isScrollingUp) {
-        setVisible(true);
+    // Show navbar at the very top of the page or when hovering
+    const handleMouseMove = (e: MouseEvent) => {
+      if (e.clientY < 80) {
+        setIsHovering(true);
+      } else {
+        setIsHovering(false);
       }
-
-      setPrevScrollPos(currentScrollPos);
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [prevScrollPos, isMenuOpen]);
+    // Hide after delay when mouse moves away
+    const handleVisibility = () => {
+      if (isHovering) {
+        setVisible(true);
+      } else if (!isHovering && window.scrollY > 10) {
+        // Add delay before hiding
+        const timer = setTimeout(() => {
+          setVisible(false);
+        }, 1000);
+        return () => clearTimeout(timer);
+      } else if (window.scrollY <= 10) {
+        // Always show at top of page
+        setVisible(true);
+      }
+    };
+
+    // Initial visibility setup
+    if (window.scrollY <= 10) {
+      setVisible(true);
+    }
+
+    window.addEventListener('mousemove', handleMouseMove);
+    
+    // Effect for handling visibility changes based on hover state
+    const visibilityEffect = () => {
+      handleVisibility();
+    };
+    
+    visibilityEffect();
+    const interval = setInterval(visibilityEffect, 200);
+    
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+      clearInterval(interval);
+    };
+  }, [isHovering]);
 
   const navItems = [
     { name: "Home", path: "/" },
@@ -52,18 +74,18 @@ export const Navigation = () => {
 
   const navStyles = {
     top: visible ? '0' : '-80px',
-    boxShadow: prevScrollPos > 50 && visible ? '0 4px 20px rgba(0, 0, 0, 0.1)' : 'none'
+    transition: 'top 0.3s ease-in-out'
   };
 
   return (
     <nav 
-      className="fixed top-0 left-0 right-0 z-50 bg-[#0A1020]/95 backdrop-blur-lg border-b border-indigo-500/10 transition-all duration-300"
+      className="fixed top-0 left-0 right-0 z-50 bg-[#0A1020]/95 backdrop-blur-lg border-b border-indigo-500/10"
       style={navStyles}
     >
       <div className="container mx-auto px-4 py-4">
         <div className="flex justify-between items-center">
           <Link to="/" className="flex items-center gap-2 group">
-            <span className="text-indigo-500 font-medium group-hover:text-indigo-400 transition-colors">Sujal Lamichhane</span>
+            <span className="text-indigo-500 font-medium group-hover:text-indigo-400 transition-colors">CyberSecurity</span>
           </Link>
 
           {/* Desktop Navigation */}
