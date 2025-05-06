@@ -9,9 +9,11 @@ export const HeroAvatar = () => {
         initial={{ scale: 0.8, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 0.4, type: "spring", stiffness: 100 }}
+        className="relative"
       >
-        <Avatar className="w-32 h-32 sm:w-40 sm:h-40 border-4 border-[#4F46E5]/20 shadow-lg">
-          <AvatarFallback className="bg-[#4F46E5]/20 text-[#4F46E5]">SL</AvatarFallback>
+        <div className="absolute inset-0 rounded-full bg-indigo-500/20 blur-xl animate-pulse"></div>
+        <Avatar className="w-32 h-32 sm:w-40 sm:h-40 border-4 border-indigo-500/20 shadow-lg">
+          <AvatarFallback className="bg-indigo-500/20 text-indigo-500">SL</AvatarFallback>
           <AvatarImage 
             src="/lovable-uploads/7aea702d-3f2b-469a-bb3e-6253e18d01d7.png" 
             alt="Sujal Lamichhane" 

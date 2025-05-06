@@ -1,7 +1,7 @@
 
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Terminal, Shield, Code } from "lucide-react";
+import { Menu, X, Shield, Code } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 export const Navigation = () => {
@@ -47,24 +47,24 @@ export const Navigation = () => {
     { name: "Projects", path: "/projects" },
     { name: "Tools", path: "/tools" },
     { name: "Education", path: "/education" },
-    { name: "Contact", path: "/contact" },
-    { name: "Terminal", path: "/terminal", icon: Terminal }
+    { name: "Contact", path: "/contact" }
   ];
 
   const navStyles = {
     top: visible ? '0' : '-80px',
-    boxShadow: prevScrollPos > 50 && visible ? '0 4px 20px rgba(0, 0, 0, 0.2)' : 'none'
+    boxShadow: prevScrollPos > 50 && visible ? '0 4px 20px rgba(0, 0, 0, 0.1)' : 'none'
   };
 
   return (
     <nav 
-      className="fixed top-0 left-0 right-0 z-50 bg-[#0A1020]/90 backdrop-blur-lg border-b border-cyber-accent/20 transition-all duration-300"
+      className="fixed top-0 left-0 right-0 z-50 bg-[#0A1020]/95 backdrop-blur-lg border-b border-indigo-500/10 transition-all duration-300"
       style={navStyles}
     >
       <div className="container mx-auto px-4 py-4">
         <div className="flex justify-between items-center">
           <Link to="/" className="flex items-center gap-2 group">
-            {/* Removed "Kali Dada" text as requested */}
+            <Shield className="h-6 w-6 text-indigo-500 group-hover:text-indigo-400 transition-colors" />
+            <span className="text-indigo-500 font-medium group-hover:text-indigo-400 transition-colors">Sujal Lamichhane</span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -75,8 +75,8 @@ export const Navigation = () => {
                 to={item.path}
                 className={`px-3 py-2 rounded-md transition-all duration-300 flex items-center gap-1.5 ${
                   location.pathname === item.path 
-                    ? "text-cyber-accent bg-white/5" 
-                    : "text-cyber-light/80 hover:text-cyber-accent hover:bg-white/5"
+                    ? "text-indigo-400 bg-white/5" 
+                    : "text-white/80 hover:text-indigo-400 hover:bg-white/5"
                 }`}
               >
                 {item.icon && <item.icon size={16} />}
@@ -88,7 +88,7 @@ export const Navigation = () => {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden text-cyber-light hover:text-cyber-accent focus:outline-none transition-colors duration-300"
+            className="md:hidden text-white hover:text-indigo-400 focus:outline-none transition-colors duration-300"
             aria-label="Toggle menu"
           >
             {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -104,7 +104,7 @@ export const Navigation = () => {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
-            className="md:hidden bg-[#0A1020] border-b border-cyber-accent/20"
+            className="md:hidden bg-[#0A1020] border-b border-indigo-500/20"
           >
             <div className="container mx-auto px-4 py-4">
               <div className="flex flex-col space-y-2">
@@ -114,8 +114,8 @@ export const Navigation = () => {
                     to={item.path}
                     className={`px-4 py-3 rounded-md transition-all duration-300 flex items-center gap-2 ${
                       location.pathname === item.path 
-                        ? "text-cyber-accent bg-white/5" 
-                        : "text-cyber-light/80 hover:text-cyber-accent hover:bg-white/5"
+                        ? "text-indigo-400 bg-white/5" 
+                        : "text-white/80 hover:text-indigo-400 hover:bg-white/5"
                     }`}
                   >
                     {item.icon && <item.icon size={18} />}

@@ -74,6 +74,8 @@ export default {
         neon: "0 0 5px theme('colors.cyber.accent'), 0 0 20px theme('colors.cyber.accent')",
         'neon-gold': "0 0 5px theme('colors.cyber.gold'), 0 0 20px theme('colors.cyber.gold')",
         'neon-soft': "0 0 10px rgba(79, 70, 229, 0.2)",
+        'professional': "0 10px 30px -5px rgba(0, 0, 0, 0.3)",
+        'card': "0 4px 20px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.05)",
       },
       keyframes: {
         "accordion-down": {
@@ -109,6 +111,9 @@ export default {
         "theme-toggle": {
           "0%": { transform: "rotate(0deg)" },
           "100%": { transform: "rotate(360deg)" },
+        },
+        "shimmer": {
+          "100%": { transform: "translateX(100%)" }
         }
       },
       animation: {
@@ -119,6 +124,12 @@ export default {
         "matrix-fade": "matrix-fade 0.5s ease-out forwards",
         "soft-pulse": "soft-pulse 3s ease-in-out infinite",
         "theme-toggle": "theme-toggle 0.5s ease-in-out",
+        "shimmer": "shimmer 1.5s infinite"
+      },
+      backgroundImage: {
+        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+        'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
+        'noise': "url('/noise.png')",
       },
     },
   },
