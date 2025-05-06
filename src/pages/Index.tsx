@@ -22,28 +22,22 @@ const Index = () => {
   useEffect(() => {
     document.title = "Sujal Lamichhane | Cybersecurity Expert";
     
-    // Optimize initial load
-    const prefetchImages = () => {
+    // Optimize initial load with image preloading
+    const preloadImages = () => {
       const urls = [
+        "/lovable-uploads/7aea702d-3f2b-469a-bb3e-6253e18d01d7.png",
         "/lovable-uploads/c2d208a2-4340-48b7-9992-95f3ff6252c3.png", 
         "/lovable-uploads/100dea00-2a24-40d2-b9ef-a3afe770222d.png", 
         "/lovable-uploads/79c2853c-f2db-47f3-9c44-742f4994a626.png"
       ];
       urls.forEach(url => {
-        const link = document.createElement('link');
-        link.rel = 'preload';
-        link.as = 'image';
-        link.href = url;
-        document.head.appendChild(link);
+        const img = new Image();
+        img.src = url;
       });
     };
     
-    // Defer non-critical operations
-    if (window.requestIdleCallback) {
-      window.requestIdleCallback(prefetchImages);
-    } else {
-      setTimeout(prefetchImages, 100);
-    }
+    // Execute preloading immediately for critical images
+    preloadImages();
   }, []);
 
   const sections = [

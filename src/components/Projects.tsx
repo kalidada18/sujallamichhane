@@ -1,7 +1,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Github, Shield, Link } from "lucide-react";
+import { Github, Shield, ExternalLink } from "lucide-react";
 import {
   Card,
   CardContent,
@@ -43,50 +43,60 @@ const projects = [
   }
 ];
 
-// Memoize project cards for better performance
 const ProjectCard = React.memo(({ project, index }: { project: typeof projects[0], index: number }) => (
   <motion.div
     key={index}
     initial={{ opacity: 0, y: 20 }}
     whileInView={{ opacity: 1, y: 0 }}
-    transition={{ delay: 0.1 * (index + 1) }}
-    whileHover={{ y: -5 }}
+    viewport={{ once: true }}
+    transition={{ delay: index * 0.1, duration: 0.4 }}
+    whileHover={{ y: -5, transition: { duration: 0.2 } }}
   >
-    <Card className="glass-card group transition-all duration-300 bg-cyber-dark/50 border border-cyber-accent/20 h-full hover:border-cyber-accent/40 hover:bg-cyber-dark/70">
-      <CardHeader>
+    <Card className="h-full bg-gradient-to-br from-gray-900/80 to-gray-800/80 border-[1px] border-gray-700/50 shadow-lg hover:shadow-xl hover:border-gray-600/50 transition-all duration-300">
+      <CardHeader className="pb-4">
         <div className="flex items-center justify-between mb-2">
-          <Shield className="h-6 w-6 text-cyber-accent/80 group-hover:text-cyber-accent" />
-          <span className="px-2 py-1 bg-cyber-accent/10 text-cyber-accent text-xs rounded-full">
+          <Shield className="h-6 w-6 text-cyan-400" />
+          <span className="px-2 py-1 bg-cyan-900/30 text-cyan-400 text-xs rounded-full font-medium">
             Security Tool
           </span>
         </div>
         <CardTitle className="text-xl sm:text-2xl text-white group-hover:text-cyber-accent transition-colors">
           {project.title}
         </CardTitle>
-        <CardDescription className="text-cyber-light/70 group-hover:text-cyber-light/90">
+        <CardDescription className="text-gray-300 text-sm leading-relaxed">
           {project.description}
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="flex flex-wrap gap-2 mb-4">
+        <div className="flex flex-wrap gap-2 mb-5">
           {project.techStack.map((tech, techIndex) => (
             <span
               key={techIndex}
-              className="px-3 py-1 rounded-full text-xs bg-cyber-accent/20 text-cyber-accent hover:bg-cyber-accent/30 transition-colors"
+              className="px-3 py-1 rounded-full text-xs bg-gray-800/70 text-cyan-300 border border-gray-700/50"
             >
               {tech}
             </span>
           ))}
         </div>
-        <a
-          href={project.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-white hover:text-cyber-accent transition-colors group"
-        >
-          <Github className="group-hover:rotate-12 transition-transform" size={20} />
-          <span>View on GitHub</span>
-        </a>
+        <div className="flex justify-between items-center">
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-white hover:text-cyan-300 transition-colors group"
+          >
+            <Github className="group-hover:rotate-12 transition-transform" size={18} />
+            <span className="text-sm font-medium">View Source</span>
+          </a>
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-gray-400 hover:text-cyan-300 transition-colors"
+          >
+            <ExternalLink size={18} />
+          </a>
+        </div>
       </CardContent>
     </Card>
   </motion.div>
@@ -94,7 +104,7 @@ const ProjectCard = React.memo(({ project, index }: { project: typeof projects[0
 
 export const Projects = () => {
   return (
-    <section className="py-16 sm:py-20 bg-gradient-to-b from-[#0c1428] to-[#1a2a4a]">
+    <section className="py-20 bg-gradient-to-b from-[#0c1428] to-[#1a2a4a]">
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -104,18 +114,20 @@ export const Projects = () => {
         <motion.div
           initial={{ y: 20, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
+          viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center max-w-3xl mx-auto mb-12"
+          className="text-center max-w-3xl mx-auto mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold text-white font-playfair mb-4">
+          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-6">
             Security Projects
           </h2>
-          <p className="text-cyber-light/70 text-lg">
+          <p className="text-gray-300 text-lg max-w-2xl mx-auto">
             Practical applications of cybersecurity principles showcasing my expertise and technical capabilities
           </p>
+          <div className="w-24 h-1 bg-gradient-to-r from-cyan-500 to-blue-500 mx-auto mt-6"></div>
         </motion.div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
           {projects.map((project, index) => (
             <ProjectCard key={project.title} project={project} index={index} />
           ))}

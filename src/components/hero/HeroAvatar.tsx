@@ -16,6 +16,8 @@ export const HeroAvatar = () => {
             src="/lovable-uploads/7aea702d-3f2b-469a-bb3e-6253e18d01d7.png" 
             alt="Sujal Lamichhane" 
             className="object-cover"
+            loading="eager"
+            fetchPriority="high"
           />
         </Avatar>
       </motion.div>
