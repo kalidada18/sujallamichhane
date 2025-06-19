@@ -7,113 +7,134 @@ import {
 
 const tools = [
   {
-    category: "Scanning & Enumeration",
-    items: ["Nmap", "Ping", "Netstat", "Traceroute", "WhoIs"],
+    category: "Reconnaissance & Scanning",
+    items: ["Nmap", "Masscan", "Netstat", "Traceroute", "WhoIs"],
     icon: Search,
     color: "text-cyan-400",
-    bgColor: "bg-cyan-900/20",
-    borderColor: "border-cyan-700/30",
+    bgColor: "bg-cyan-500/10",
+    borderColor: "border-cyan-500/30",
   },
   {
-    category: "Web Security",
-    items: ["OWASP ZAP", "Burp Suite (Community)", "Browser Dev Tools", "CookieEditor", "Firefox"],
+    category: "Web Application Security",
+    items: ["OWASP ZAP", "Burp Suite Professional", "SQLMap", "Nikto", "DirBuster"],
     icon: Bug,
     color: "text-purple-400",
-    bgColor: "bg-purple-900/20",
-    borderColor: "border-purple-700/30",
+    bgColor: "bg-purple-500/10",
+    borderColor: "border-purple-500/30",
   },
   {
-    category: "Network Tools",
-    items: ["Wireshark", "Tcpdump", "Netcat", "Angry IP Scanner", "PuTTY"],
+    category: "Network Analysis",
+    items: ["Wireshark", "Tcpdump", "Netcat", "Angry IP Scanner", "Ettercap"],
     icon: Network,
     color: "text-blue-400",
-    bgColor: "bg-blue-900/20",
-    borderColor: "border-blue-700/30",
+    bgColor: "bg-blue-500/10",
+    borderColor: "border-blue-500/30",
   },
   {
-    category: "System Tools",
-    items: ["GnuPG", "OpenSSL", "Git", "PowerShell", "Bash Scripting"],
+    category: "System Administration",
+    items: ["GnuPG", "OpenSSL", "Git", "PowerShell", "Advanced Bash Scripting"],
     icon: Binary,
     color: "text-red-400",
-    bgColor: "bg-red-900/20",
-    borderColor: "border-red-700/30",
+    bgColor: "bg-red-500/10",
+    borderColor: "border-red-500/30",
   },
   {
-    category: "Password & Auth",
-    items: ["KeePass", "Hashcat (Basic)", "John the Ripper (Basic)", "2FA Apps", "LastPass"],
+    category: "Cryptography & Authentication",
+    items: ["Hashcat", "John the Ripper", "KeePass", "2FA Implementation", "PKI Management"],
     icon: Lock,
     color: "text-amber-400",
-    bgColor: "bg-amber-900/20",
-    borderColor: "border-amber-700/30",
+    bgColor: "bg-amber-500/10",
+    borderColor: "border-amber-500/30",
   },
   {
-    category: "Wireless Testing",
-    items: ["Wifi Analyzer", "NetworkManager", "Aircrack-ng (Basic)", "inSSIDer", "Wifite"],
+    category: "Wireless Security",
+    items: ["Aircrack-ng", "Wifite", "Kismet", "NetworkManager", "RF Analysis"],
     icon: Wifi,
     color: "text-green-400",
-    bgColor: "bg-green-900/20",
-    borderColor: "border-green-700/30",
+    bgColor: "bg-green-500/10",
+    borderColor: "border-green-500/30",
   },
   {
-    category: "Analysis Tools",
-    items: ["VirusTotal", "Sandbox Analysis", "Strings", "Process Explorer", "Sysinternals"],
-    icon: Search,
+    category: "Malware Analysis",
+    items: ["VirusTotal", "Sandbox Analysis", "Ghidra", "Process Explorer", "YARA"],
+    icon: Shield,
     color: "text-indigo-400", 
-    bgColor: "bg-indigo-900/20",
-    borderColor: "border-indigo-700/30",
+    bgColor: "bg-indigo-500/10",
+    borderColor: "border-indigo-500/30",
   },
   {
-    category: "Learning Resources",
-    items: ["TryHackMe", "HackTheBox", "PicoCTF", "PortSwigger Academy", "OWASP Resources"],
+    category: "Professional Development",
+    items: ["TryHackMe", "HackTheBox", "Offensive Security", "SANS Training", "CVE Research"],
     icon: Terminal,
     color: "text-teal-400",
-    bgColor: "bg-teal-900/20",
-    borderColor: "border-teal-700/30",
+    bgColor: "bg-teal-500/10",
+    borderColor: "border-teal-500/30",
   }
 ];
 
 export const Tools = () => {
   return (
-    <section className="py-20 bg-gradient-to-b from-cyber-dark to-black">
+    <section className="py-24 bg-gradient-to-br from-[#0F1729] via-[#1A2332] to-[#0B1426]">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-16"
+          transition={{ duration: 0.8 }}
+          className="text-center mb-20"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Security Tools I've Used</h2>
-          <p className="text-gray-300 text-lg max-w-2xl mx-auto">
-            Professional security tools and technologies I've mastered throughout my cybersecurity career
-          </p>
-          <div className="w-24 h-1 bg-gradient-to-r from-cyan-500 to-blue-500 mx-auto mt-6"></div>
+          <motion.h2 
+            className="text-4xl sm:text-5xl font-bold text-white mb-6"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            Professional Arsenal
+          </motion.h2>
+          <motion.p 
+            className="text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
+            Advanced security tools and technologies mastered through years of professional cybersecurity practice
+          </motion.p>
+          <div className="w-32 h-1 bg-gradient-to-r from-cyan-500 to-blue-500 mx-auto mt-8"></div>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {tools.map((category, index) => (
             <motion.div
               key={category.category}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.3, delay: index * 0.05 }}
-              whileHover={{ y: -5, transition: { duration: 0.2 } }}
-              className="bg-gradient-to-br from-gray-900/90 to-gray-800/90 border border-gray-700/50 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300"
+              transition={{ duration: 0.6, delay: index * 0.1 }}
+              whileHover={{ y: -8, transition: { duration: 0.3 } }}
+              className="bg-gradient-to-br from-slate-800/60 to-slate-900/80 backdrop-blur-sm border border-slate-700/50 rounded-2xl shadow-2xl hover:shadow-xl transition-all duration-300 group hover:border-slate-600/50"
             >
-              <div className="p-6">
-                <div className={`flex items-center gap-3 mb-4 pb-4 border-b ${category.borderColor}`}>
-                  <div className={`p-2 rounded-lg ${category.bgColor}`}>
-                    <category.icon className={`h-6 w-6 ${category.color}`} />
+              <div className="p-8">
+                <div className={`flex items-center gap-4 mb-6 pb-6 border-b ${category.borderColor}`}>
+                  <div className={`p-3 rounded-xl ${category.bgColor} border ${category.borderColor}`}>
+                    <category.icon className={`h-7 w-7 ${category.color}`} />
                   </div>
-                  <h3 className="text-lg font-bold text-white">{category.category}</h3>
+                  <h3 className="text-lg font-bold text-white leading-tight">{category.category}</h3>
                 </div>
-                <ul className="space-y-3">
-                  {category.items.map((tool) => (
-                    <li key={tool} className="text-gray-300 flex items-center gap-2 text-sm">
-                      <span className={`w-1.5 h-1.5 ${category.color} rounded-full`} />
+                <ul className="space-y-4">
+                  {category.items.map((tool, toolIndex) => (
+                    <motion.li 
+                      key={tool} 
+                      className="text-slate-300 flex items-center gap-3 text-sm font-medium"
+                      initial={{ opacity: 0, x: -10 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.8 + toolIndex * 0.1 }}
+                    >
+                      <span className={`w-2 h-2 ${category.color} rounded-full flex-shrink-0`} />
                       {tool}
-                    </li>
+                    </motion.li>
                   ))}
                 </ul>
               </div>
