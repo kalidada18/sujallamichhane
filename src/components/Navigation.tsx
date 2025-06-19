@@ -84,17 +84,16 @@ export const Navigation = () => {
     >
       <div className="container mx-auto px-4 py-4">
         <div className="flex justify-between items-center">
-          <Link to="/" className="flex items-center gap-2 group">
-            <span className="text-indigo-500 font-medium group-hover:text-indigo-400 transition-colors">CyberSecurity</span>
-          </Link>
+          {/* Empty left side - no branding */}
+          <div className="w-8"></div>
 
-          {/* Desktop Navigation */}
+          {/* Desktop Navigation - Centered */}
           <div className="hidden md:flex space-x-1">
             {navItems.map((item) => (
               <Link
                 key={item.name}
                 to={item.path}
-                className={`px-3 py-2 rounded-md transition-all duration-300 flex items-center gap-1.5 ${
+                className={`px-4 py-2 rounded-md transition-all duration-300 flex items-center gap-1.5 font-medium ${
                   location.pathname === item.path 
                     ? "text-indigo-400 bg-white/5" 
                     : "text-white/80 hover:text-indigo-400 hover:bg-white/5"
@@ -132,7 +131,7 @@ export const Navigation = () => {
                   <Link
                     key={item.name}
                     to={item.path}
-                    className={`px-4 py-3 rounded-md transition-all duration-300 flex items-center gap-2 ${
+                    className={`px-4 py-3 rounded-md transition-all duration-300 flex items-center gap-2 font-medium ${
                       location.pathname === item.path 
                         ? "text-indigo-400 bg-white/5" 
                         : "text-white/80 hover:text-indigo-400 hover:bg-white/5"
