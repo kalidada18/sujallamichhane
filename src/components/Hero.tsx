@@ -20,7 +20,7 @@ export const Hero = () => {
       opacity: 1,
       y: 0,
       transition: {
-        delay: 1.0 + i * 0.03,
+        delay: 1.5 + i * 0.03,
         duration: 0.3,
         ease: "easeOut"
       }
