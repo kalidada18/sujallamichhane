@@ -42,80 +42,68 @@ const Index = () => {
 
   const sections = [
     {
-      title: "Core Skills & Expertise",
-      description: "Explore comprehensive cybersecurity competencies including advanced penetration testing, digital forensics, and enterprise security architecture.",
+      title: "Skills & Expertise",
+      description: "Explore my areas of expertise in cybersecurity including penetration testing, network security, and digital forensics.",
       link: "/skills",
-      color: "from-blue-600 to-cyan-500"
+      color: "from-blue-800 to-blue-600"
     },
     {
-      title: "Security Projects",
-      description: "View professional cybersecurity projects, research initiatives, and practical security implementations.",
+      title: "Projects",
+      description: "View my portfolio of cybersecurity projects, research, and contributions.",
       link: "/projects",
-      color: "from-purple-600 to-blue-500"
+      color: "from-blue-700 to-blue-500"
     },
     {
-      title: "Professional Arsenal",
-      description: "Discover advanced cybersecurity tools, frameworks, and technologies used in professional security operations.",
+      title: "Tools & Technologies",
+      description: "Discover the cybersecurity tools and technologies I specialize in.",
       link: "/tools",
-      color: "from-cyan-600 to-teal-500"
+      color: "from-blue-600 to-blue-400"
     },
     {
       title: "Education & Certifications",
-      description: "Learn about academic background, professional certifications, and continuous learning in cybersecurity.",
+      description: "Learn about my educational background and industry certifications in cybersecurity.",
       link: "/education",
-      color: "from-indigo-600 to-purple-500"
+      color: "from-blue-500 to-blue-300"
     }
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0B1426] via-[#1A2332] to-[#0F1729]">
+    <div className="min-h-screen bg-[#0A1020]">
       <Navigation />
       
       <Hero />
       
-      <section ref={sectionRef} className="py-24 bg-gradient-to-br from-[#0F1729] via-[#1A2332] to-[#0B1426]">
+      <section ref={sectionRef} className="py-16 md:py-24 bg-[#080e1b]">
         <div className="container mx-auto px-4">
           {isSectionInView && (
             <>
-              <motion.div 
-                className="text-center mb-20"
+              <motion.h2 
+                className="text-3xl md:text-4xl font-bold text-center mb-12 text-cyber-accent"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8 }}
+                transition={{ duration: 0.5 }}
               >
-                <h2 className="text-4xl sm:text-5xl font-bold text-white mb-6">
-                  Professional Portfolio
-                </h2>
-                <p className="text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed">
-                  Comprehensive showcase of cybersecurity expertise, practical implementations, and professional achievements
-                </p>
-                <div className="w-32 h-1 bg-gradient-to-r from-blue-500 to-cyan-400 mx-auto mt-8"></div>
-              </motion.div>
+                Explore My Work
+              </motion.h2>
               
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {sections.map((section, index) => (
                   <motion.div
                     key={section.title}
-                    className="group"
-                    initial={{ opacity: 0, y: 30 }}
+                    className="glass-card overflow-hidden"
+                    initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.15, duration: 0.6 }}
-                    whileHover={{ y: -8, transition: { duration: 0.3 } }}
+                    transition={{ delay: index * 0.1, duration: 0.5 }}
                   >
-                    <div className="bg-gradient-to-br from-slate-800/60 to-slate-900/80 backdrop-blur-sm border border-slate-700/50 rounded-2xl p-8 h-full shadow-2xl group-hover:shadow-blue-500/10 group-hover:border-blue-500/30 transition-all duration-300">
-                      <div className={`h-2 w-24 mb-6 rounded-full bg-gradient-to-r ${section.color}`}></div>
-                      <h3 className="text-2xl font-bold mb-4 text-white group-hover:text-blue-300 transition-colors">
-                        {section.title}
-                      </h3>
-                      <p className="text-slate-300 mb-8 leading-relaxed text-lg">
-                        {section.description}
-                      </p>
+                    <div className="p-6">
+                      <div className={`h-2 w-24 mb-4 rounded bg-gradient-to-r ${section.color}`}></div>
+                      <h3 className="text-xl md:text-2xl font-bold mb-3 text-white">{section.title}</h3>
+                      <p className="text-cyber-light/70 mb-6">{section.description}</p>
                       <Link 
                         to={section.link}
-                        className="inline-flex items-center text-blue-400 hover:text-blue-300 transition-colors font-semibold text-lg group/link"
+                        className="inline-flex items-center text-cyber-accent hover:text-cyber-accent/80 transition-colors"
                       >
-                        Explore Portfolio 
-                        <ArrowRight className="ml-2 h-5 w-5 group-hover/link:translate-x-1 transition-transform" />
+                        Explore <ArrowRight className="ml-2 h-4 w-4" />
                       </Link>
                     </div>
                   </motion.div>
