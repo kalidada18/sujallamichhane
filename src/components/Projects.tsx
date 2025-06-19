@@ -1,7 +1,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Github, Shield, ExternalLink } from "lucide-react";
+import { Github, Shield, ExternalLink, Network, Eye, Terminal } from "lucide-react";
 import {
   Card,
   CardContent,
@@ -103,6 +103,13 @@ const ProjectCard = React.memo(({ project, index }: { project: typeof projects[0
 ));
 
 export const Projects = () => {
+  const securityTools = [
+    { name: "pfSense", icon: Shield, description: "Firewall & Router" },
+    { name: "Wazuh", icon: Eye, description: "SIEM Solution" },
+    { name: "Suricata", icon: Network, description: "IDS/IPS" },
+    { name: "Kali Linux", icon: Terminal, description: "Penetration Testing" }
+  ];
+
   return (
     <section className="py-20 bg-gradient-to-b from-[#0c1428] to-[#1a2a4a]">
       <motion.div
@@ -125,6 +132,54 @@ export const Projects = () => {
             Practical applications of cybersecurity principles showcasing my expertise and technical capabilities
           </p>
           <div className="w-24 h-1 bg-gradient-to-r from-cyan-500 to-blue-500 mx-auto mt-6"></div>
+        </motion.div>
+
+        {/* Multi-layer Security Integration Section */}
+        <motion.div 
+          className="relative max-w-4xl mx-auto mb-16"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.3, duration: 0.6 }}
+        >
+          <div className="mb-8">
+            <h3 className="text-lg sm:text-xl font-semibold text-white/90 mb-4 text-center">
+              Multi-layer Security Integration with SIEM Solution
+            </h3>
+            <div className="w-24 h-1 bg-gradient-to-r from-indigo-500 to-purple-500 mx-auto mb-6"></div>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+            {securityTools.map((tool, index) => (
+              <motion.div
+                key={tool.name}
+                className="relative group"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.5 + index * 0.2, duration: 0.5 }}
+              >
+                <div className="bg-white/5 backdrop-blur-lg border border-white/10 rounded-lg p-4 hover:bg-white/10 hover:border-indigo-500/30 transition-all duration-300 group-hover:shadow-lg group-hover:shadow-indigo-500/10">
+                  <tool.icon className="w-8 h-8 text-indigo-400 mx-auto mb-3" />
+                  <h4 className="text-white font-medium text-sm mb-1">{tool.name}</h4>
+                  <p className="text-white/60 text-xs">{tool.description}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <motion.div 
+            className="mt-8 relative"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 1, duration: 0.5 }}
+          >
+            <div className="absolute inset-0 bg-gradient-to-r from-indigo-500/5 via-purple-500/5 to-blue-500/5 backdrop-blur-sm rounded-lg shadow-lg" />
+            <p className="relative z-10 text-sm sm:text-base text-white/80 py-3 px-6 italic font-light text-center">
+              "Implementing comprehensive security architectures with real-time monitoring and threat detection capabilities."
+            </p>
+          </motion.div>
         </motion.div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
