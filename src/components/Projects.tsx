@@ -1,7 +1,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Github, Shield, ExternalLink, Network, Eye, Terminal } from "lucide-react";
+import { Github, Shield, ExternalLink, Network, Eye, Terminal, Server } from "lucide-react";
 import {
   Card,
   CardContent,
@@ -10,24 +10,18 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 
-const projects = [
+const miniProjects = [
   {
-    title: "Secta Browser Extension",
-    description: "A comprehensive security browser extension featuring phishing protection, HTTPS enforcement, IP analysis, and real-time security alerts. Built to enhance user security while browsing the internet.",
-    github: "https://github.com/sujallamichhane18/Secta-Browerextension",
-    techStack: ["JavaScript", "Browser Security", "Network Security", "Real-time Monitoring"]
+    title: "DOS Attack Tool",
+    description: "A powerful DOS (Denial of Service) attack simulation tool developed in Python. This tool demonstrates various DOS attack vectors and can be used for security testing and educational purposes.",
+    github: "https://github.com/sujallamichhane18/dos-attack",
+    techStack: ["Python", "Network Security", "Cybersecurity"]
   },
   {
     title: "Ransomware Simulation",
     description: "An educational tool that simulates ransomware behavior to demonstrate encryption techniques and security vulnerabilities. Designed for cybersecurity training and awareness in controlled environments.",
     github: "https://github.com/sujallamichhane18/Ransomware-Simulation",
     techStack: ["Python", "Cryptography", "System Security", "Education"]
-  },
-  {
-    title: "DOS Attack Tool",
-    description: "A powerful DOS (Denial of Service) attack simulation tool developed in Python. This tool demonstrates various DOS attack vectors and can be used for security testing and educational purposes.",
-    github: "https://github.com/sujallamichhane18/dos-attack",
-    techStack: ["Python", "Network Security", "Cybersecurity"]
   },
   {
     title: "DNS Spoofing Tool",
@@ -43,7 +37,16 @@ const projects = [
   }
 ];
 
-const ProjectCard = React.memo(({ project, index }: { project: typeof projects[0], index: number }) => (
+const mainProjects = [
+  {
+    title: "Secta Browser Extension",
+    description: "A comprehensive security browser extension featuring phishing protection, HTTPS enforcement, IP analysis, and real-time security alerts. Built to enhance user security while browsing the internet.",
+    github: "https://github.com/sujallamichhane18/Secta-Browerextension",
+    techStack: ["JavaScript", "Browser Security", "Network Security", "Real-time Monitoring"]
+  }
+];
+
+const ProjectCard = React.memo(({ project, index, isMini = false }: { project: typeof miniProjects[0], index: number, isMini?: boolean }) => (
   <motion.div
     key={index}
     initial={{ opacity: 0, y: 20 }}
@@ -56,8 +59,12 @@ const ProjectCard = React.memo(({ project, index }: { project: typeof projects[0
       <CardHeader className="pb-4">
         <div className="flex items-center justify-between mb-2">
           <Shield className="h-6 w-6 text-cyan-400" />
-          <span className="px-2 py-1 bg-cyan-900/30 text-cyan-400 text-xs rounded-full font-medium">
-            Security Tool
+          <span className={`px-2 py-1 text-xs rounded-full font-medium ${
+            isMini 
+              ? "bg-purple-900/30 text-purple-400" 
+              : "bg-cyan-900/30 text-cyan-400"
+          }`}>
+            {isMini ? "Mini Project" : "Security Tool"}
           </span>
         </div>
         <CardTitle className="text-xl sm:text-2xl text-white group-hover:text-cyber-accent transition-colors">
@@ -136,56 +143,72 @@ export const Projects = () => {
 
         {/* Multi-layer Security Integration Section */}
         <motion.div 
-          className="relative max-w-4xl mx-auto mb-16"
+          className="relative max-w-5xl mx-auto mb-16"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.3, duration: 0.6 }}
         >
-          <div className="mb-8">
-            <h3 className="text-lg sm:text-xl font-semibold text-white/90 mb-4 text-center">
-              Multi-layer Security Integration with SIEM Solution
-            </h3>
-            <div className="w-24 h-1 bg-gradient-to-r from-indigo-500 to-purple-500 mx-auto mb-6"></div>
-          </div>
+          <div className="bg-gradient-to-br from-indigo-900/40 to-purple-900/40 backdrop-blur-lg border border-indigo-500/30 rounded-xl p-8 shadow-2xl">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="p-3 rounded-full bg-indigo-600/30 border border-indigo-500/50">
+                <Server className="h-8 w-8 text-indigo-400" />
+              </div>
+              <div>
+                <h3 className="text-2xl font-bold text-white mb-2">
+                  Multi-layer Security Integration with SIEM Solution
+                </h3>
+                <span className="px-3 py-1 bg-indigo-900/50 text-indigo-300 text-sm rounded-full font-medium">
+                  Featured Architecture
+                </span>
+              </div>
+            </div>
+            
+            <p className="text-gray-300 text-lg mb-8 leading-relaxed">
+              Comprehensive security architecture implementing multiple defense layers with centralized monitoring. 
+              This integration combines network security, intrusion detection, and real-time threat analysis through 
+              a unified SIEM platform, providing enterprise-grade protection and incident response capabilities.
+            </p>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-            {securityTools.map((tool, index) => (
-              <motion.div
-                key={tool.name}
-                className="relative group"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.5 + index * 0.2, duration: 0.5 }}
-              >
-                <div className="bg-white/5 backdrop-blur-lg border border-white/10 rounded-lg p-4 hover:bg-white/10 hover:border-indigo-500/30 transition-all duration-300 group-hover:shadow-lg group-hover:shadow-indigo-500/10">
-                  <tool.icon className="w-8 h-8 text-indigo-400 mx-auto mb-3" />
-                  <h4 className="text-white font-medium text-sm mb-1">{tool.name}</h4>
-                  <p className="text-white/60 text-xs">{tool.description}</p>
-                </div>
-              </motion.div>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+              {securityTools.map((tool, index) => (
+                <motion.div
+                  key={tool.name}
+                  className="relative group"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.5 + index * 0.2, duration: 0.5 }}
+                >
+                  <div className="bg-white/5 backdrop-blur-lg border border-white/10 rounded-lg p-4 hover:bg-white/10 hover:border-indigo-500/30 transition-all duration-300 group-hover:shadow-lg group-hover:shadow-indigo-500/10">
+                    <tool.icon className="w-8 h-8 text-indigo-400 mx-auto mb-3" />
+                    <h4 className="text-white font-medium text-sm mb-1">{tool.name}</h4>
+                    <p className="text-white/60 text-xs">{tool.description}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Main Projects */}
+        <div className="mb-16">
+          <h3 className="text-2xl font-bold text-white mb-8 text-center">Main Projects</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+            {mainProjects.map((project, index) => (
+              <ProjectCard key={project.title} project={project} index={index} isMini={false} />
             ))}
           </div>
+        </div>
 
-          <motion.div 
-            className="mt-8 relative"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 1, duration: 0.5 }}
-          >
-            <div className="absolute inset-0 bg-gradient-to-r from-indigo-500/5 via-purple-500/5 to-blue-500/5 backdrop-blur-sm rounded-lg shadow-lg" />
-            <p className="relative z-10 text-sm sm:text-base text-white/80 py-3 px-6 italic font-light text-center">
-              "Implementing comprehensive security architectures with real-time monitoring and threat detection capabilities."
-            </p>
-          </motion.div>
-        </motion.div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-          {projects.map((project, index) => (
-            <ProjectCard key={project.title} project={project} index={index} />
-          ))}
+        {/* Mini Projects */}
+        <div>
+          <h3 className="text-2xl font-bold text-white mb-8 text-center">Mini Projects</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+            {miniProjects.map((project, index) => (
+              <ProjectCard key={project.title} project={project} index={index} isMini={true} />
+            ))}
+          </div>
         </div>
       </motion.div>
     </section>

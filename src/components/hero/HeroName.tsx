@@ -42,39 +42,39 @@ export const HeroName = () => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.2, duration: 0.5, ease: "easeOut" }}
     >
-      <div className="flex items-center justify-center gap-3 mb-4">
+      <div className="flex items-center justify-center gap-4 mb-4">
         <motion.div
           initial={{ scale: 0, rotate: -180 }}
           animate={{ scale: 1, rotate: 0 }}
           transition={{ delay: 0.1, duration: 0.6, ease: "easeOut" }}
-          className="p-2 rounded-full bg-indigo-600/20 border border-indigo-500/30"
+          className="p-3 rounded-full bg-indigo-600/20 border border-indigo-500/30"
         >
-          <GraduationCap className="h-6 w-6 text-indigo-400" />
+          <GraduationCap className="h-8 w-8 text-indigo-400" />
         </motion.div>
-      </div>
-      
-      <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-white min-h-[1.2em] flex items-center justify-center">
-        <span
-          style={{ 
-            textShadow: "0 0 10px rgba(79, 70, 229, 0.4), 0 0 20px rgba(79, 70, 229, 0.2)"
-          }}
-        >
-          {displayText}
-          <motion.span
-            animate={{ opacity: [1, 0, 1] }}
-            transition={{ duration: 0.8, repeat: Infinity }}
-            className="text-indigo-400"
+        
+        <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-white min-h-[1.2em] flex items-center">
+          <span
+            style={{ 
+              textShadow: "0 0 10px rgba(79, 70, 229, 0.4), 0 0 20px rgba(79, 70, 229, 0.2)"
+            }}
           >
-            |
-          </motion.span>
-        </span>
-      </h1>
+            {displayText}
+            <motion.span
+              animate={{ opacity: [1, 0, 1] }}
+              transition={{ duration: 0.8, repeat: Infinity }}
+              className="text-indigo-400"
+            >
+              |
+            </motion.span>
+          </span>
+        </h1>
+      </div>
       
       <motion.p
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.8, duration: 0.5 }}
-        className="text-lg md:text-xl text-gray-300 mt-4 max-w-2xl mx-auto"
+        className="text-lg md:text-xl text-gray-300 mt-4 max-w-2xl mx-auto text-center"
       >
         Constantly exploring new ways to protect digital space.
       </motion.p>
