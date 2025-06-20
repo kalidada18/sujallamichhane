@@ -1,13 +1,11 @@
 
 import { motion } from "framer-motion";
-import { ArrowRight, Download } from "lucide-react";
+import { ArrowRight, FileText } from "lucide-react";
 import { Button } from "./ui/button";
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
 
 export const WorkWithMe = () => {
   const navigate = useNavigate();
-  const [isDownloading, setIsDownloading] = useState(false);
 
   const handleWorkWithMe = () => {
     navigate('/contact', { 
@@ -17,19 +15,8 @@ export const WorkWithMe = () => {
     });
   };
 
-  const handleDownloadResume = () => {
-    setIsDownloading(true);
-    // Add your resume download logic here
-    const resumeUrl = "/resume.pdf"; // Replace with your actual resume URL
-    
-    const link = document.createElement('a');
-    link.href = resumeUrl;
-    link.download = "Sujal_Lamichhane_Resume.pdf";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    
-    setTimeout(() => setIsDownloading(false), 1000);
+  const handleViewResume = () => {
+    navigate('/resume');
   };
 
   return (
@@ -65,15 +52,14 @@ export const WorkWithMe = () => {
               whileHover={{ scale: 1.05 }}
               className="relative group w-full sm:w-auto"
             >
-              <div className="absolute -inset-1 bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue rounded-lg blur opacity-0 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
+              <div className="absolute -inset-1 bg-gradient-to-r from-blue-500 via-purple-500 to-cyan-500 rounded-lg blur opacity-0 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
               <Button
-                onClick={handleDownloadResume}
-                className="relative w-full sm:w-auto bg-cyber-accent text-black hover:bg-cyber-accent/90 px-6 sm:px-8 py-4 sm:py-6 text-base sm:text-lg rounded-lg"
-                disabled={isDownloading}
+                onClick={handleViewResume}
+                className="relative w-full sm:w-auto bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:from-blue-700 hover:to-purple-700 px-6 sm:px-8 py-4 sm:py-6 text-base sm:text-lg rounded-lg border border-blue-500/30"
               >
                 <div className="flex items-center justify-center">
-                  <Download className="mr-2 h-4 sm:h-5 w-4 sm:w-5" />
-                  Download Resume
+                  <FileText className="mr-2 h-4 sm:h-5 w-4 sm:w-5" />
+                  View Resume
                 </div>
               </Button>
             </motion.div>
