@@ -3,11 +3,9 @@ import { motion } from "framer-motion";
 import { ArrowRight, Download } from "lucide-react";
 import { Button } from "./ui/button";
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
 
 export const WorkWithMe = () => {
   const navigate = useNavigate();
-  const [isDownloading, setIsDownloading] = useState(false);
 
   const handleWorkWithMe = () => {
     navigate('/contact', { 
@@ -18,18 +16,7 @@ export const WorkWithMe = () => {
   };
 
   const handleDownloadResume = () => {
-    setIsDownloading(true);
-    // Add your resume download logic here
-    const resumeUrl = "/resume.pdf"; // Replace with your actual resume URL
-    
-    const link = document.createElement('a');
-    link.href = resumeUrl;
-    link.download = "Sujal_Lamichhane_Resume.pdf";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    
-    setTimeout(() => setIsDownloading(false), 1000);
+    navigate('/resume');
   };
 
   return (
@@ -69,7 +56,6 @@ export const WorkWithMe = () => {
               <Button
                 onClick={handleDownloadResume}
                 className="relative w-full sm:w-auto bg-cyber-accent text-black hover:bg-cyber-accent/90 px-6 sm:px-8 py-4 sm:py-6 text-base sm:text-lg rounded-lg"
-                disabled={isDownloading}
               >
                 <div className="flex items-center justify-center">
                   <Download className="mr-2 h-4 sm:h-5 w-4 sm:w-5" />

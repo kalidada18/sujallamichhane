@@ -1,5 +1,5 @@
 
-import { Instagram, Facebook, Twitter, Linkedin } from "lucide-react";
+import { Instagram, Facebook, Twitter, Linkedin, MapPin } from "lucide-react";
 import { motion } from "framer-motion";
 
 export const Footer = () => {
@@ -7,43 +7,73 @@ export const Footer = () => {
     {
       icon: <Instagram className="h-5 w-5" />,
       url: "https://www.instagram.com/sujallamichhane_?igsh=N3BmcXF4MzBva3Az",
-      label: "Instagram"
+      label: "Instagram",
+      color: "hover:text-pink-400"
     },
     {
       icon: <Facebook className="h-5 w-5" />,
       url: "https://www.facebook.com/share/191jnCtAt5/",
-      label: "Facebook"
+      label: "Facebook",
+      color: "hover:text-blue-400"
     },
     {
       icon: <Twitter className="h-5 w-5" />,
       url: "https://x.com/sujalsixnine?t=t69Ej7IpxLdprMIg4_scNw&s=09",
-      label: "X (Twitter)"
+      label: "X (Twitter)",
+      color: "hover:text-cyan-400"
     },
     {
       icon: <Linkedin className="h-5 w-5" />,
       url: "https://www.linkedin.com/in/sujal-lamichhane/",
-      label: "LinkedIn"
+      label: "LinkedIn",
+      color: "hover:text-blue-300"
     }
   ];
 
   return (
-    <footer className="theme-transition bg-[#060810] dark:bg-[#060810] light:bg-gray-100 text-white light:text-gray-800 py-8 mt-16">
-      <div className="container mx-auto px-4">
-        <div className="flex flex-col items-center space-y-6">
-          <div className="text-center">
-            <h3 className="text-xl font-semibold mb-4 text-cyber-accent">Location</h3>
-            <p className="dark:text-cyber-light/60 light:text-gray-600">Bharatpur, Nepal</p>
-          </div>
+    <footer className="bg-gradient-to-t from-[#040810] to-[#080e1b] border-t border-white/5">
+      <div className="container mx-auto px-4 py-12">
+        <div className="flex flex-col items-center space-y-8">
+          {/* Location Section */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center"
+          >
+            <div className="flex items-center justify-center gap-2 mb-4">
+              <div className="p-2 rounded-full bg-gradient-to-r from-blue-500/20 to-purple-500/20 border border-blue-500/30">
+                <MapPin className="h-5 w-5 text-blue-400" />
+              </div>
+              <h3 className="text-xl font-semibold text-white">Based in Nepal</h3>
+            </div>
+            <p className="text-gray-400">Bharatpur, Chitwan</p>
+            <div className="mt-2 text-sm text-gray-500">
+              Securing Digital Infrastructure Globally
+            </div>
+          </motion.div>
           
-          <div className="flex justify-center space-x-6">
+          {/* Social Links */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="flex justify-center space-x-6"
+          >
             {socialLinks.map((link, index) => (
               <motion.a
                 key={link.label}
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                whileHover={{ scale: 1.2 }}
-                className="dark:text-cyber-light/60 light:text-gray-600 hover:text-cyber-accent transition-colors duration-300"
+                whileHover={{ 
+                  scale: 1.2,
+                  y: -2
+                }}
+                whileTap={{ scale: 0.95 }}
+                className={`p-3 rounded-full bg-white/5 border border-white/10 text-gray-400 ${link.color} transition-all duration-300 hover:bg-white/10 hover:border-white/20 hover:shadow-lg`}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
@@ -51,12 +81,23 @@ export const Footer = () => {
                 {link.icon}
               </motion.a>
             ))}
-          </div>
+          </motion.div>
+
+          {/* Divider */}
+          <div className="w-full max-w-md h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
         </div>
         
-        <div className="border-t dark:border-cyber-accent/20 light:border-gray-300 mt-8 pt-8 text-center dark:text-cyber-light/40 light:text-gray-500">
+        {/* Copyright */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+          className="text-center pt-8 text-gray-500"
+        >
           <p>&copy; {new Date().getFullYear()} Sujal Lamichhane. All rights reserved.</p>
-        </div>
+          <p className="text-sm mt-2">Cybersecurity Professional | Ethical Hacker</p>
+        </motion.div>
       </div>
     </footer>
   );
