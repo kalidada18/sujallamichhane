@@ -1,6 +1,6 @@
 
 import { motion } from "framer-motion";
-import { Activity, Shield, Search, Server, Bell, Terminal, Eye, Firewall } from "lucide-react";
+import { Activity, Shield, Search, Server, Bell, Terminal, Eye } from "lucide-react";
 
 const skills = [
   {
@@ -22,7 +22,7 @@ const skills = [
   {
     title: "Firewalls (Sophos, pfSense)",
     rating: 9,
-    icon: Firewall,
+    icon: Shield,
     description: "Expert configuration and management of enterprise firewall solutions",
     gradient: "from-orange-500/20 to-orange-600/10",
     accent: "text-orange-400"
