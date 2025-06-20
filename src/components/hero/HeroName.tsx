@@ -16,10 +16,10 @@ export const HeroName = () => {
           setDisplayText(fullText.slice(0, currentIndex + 1));
           setCurrentIndex(currentIndex + 1);
         } else {
-          // Hold for 1 second then start erasing
+          // Hold for 0.5 second then start erasing
           setTimeout(() => {
             setIsTyping(false);
-          }, 1000);
+          }, 500);
         }
       } else {
         if (currentIndex > 0) {
@@ -30,7 +30,7 @@ export const HeroName = () => {
           setIsTyping(true);
         }
       }
-    }, 150); // Typing speed
+    }, 80); // Faster typing speed
 
     return () => clearInterval(interval);
   }, [currentIndex, isTyping, fullText]);

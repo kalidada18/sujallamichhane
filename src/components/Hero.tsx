@@ -9,23 +9,6 @@ export const Hero = () => {
   // Use refs and InView hook for performance optimization
   const aboutRef = useRef(null);
   const isAboutInView = useInView(aboutRef, { once: true, margin: "-100px" });
-  
-  // Animation settings for subtitle text
-  const subtitleText = "Ethical Hacker & Cyber Security Enthusiast";
-  const subtitleArray = subtitleText.split("");
-  
-  const letterVariants = {
-    hidden: { opacity: 0, y: 5 },
-    visible: (i: number) => ({
-      opacity: 1,
-      y: 0,
-      transition: {
-        delay: 1.5 + i * 0.03,
-        duration: 0.3,
-        ease: "easeOut"
-      }
-    })
-  };
 
   return (
     <section className="min-h-screen relative overflow-hidden bg-[#0A1020] px-4 sm:px-6">
@@ -42,23 +25,12 @@ export const Hero = () => {
           
           <motion.div
             className="space-y-6"
-            initial={{ opacity: 1 }}
+            initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
+            transition={{ delay: 0.5, duration: 0.5 }}
           >
-            <h2 className="text-xl sm:text-2xl md:text-4xl font-bold">
-              {subtitleArray.map((char, index) => (
-                <motion.span
-                  key={`subtitle-${index}`}
-                  className={`inline-block ${char === " " ? "mr-1" : ""}`}
-                  custom={index}
-                  initial="hidden"
-                  animate="visible"
-                  variants={letterVariants}
-                  style={{ color: "#4F46E5" }}
-                >
-                  {char}
-                </motion.span>
-              ))}
+            <h2 className="text-xl sm:text-2xl md:text-4xl font-bold text-indigo-500">
+              Ethical Hacker & Cyber Security Enthusiast
             </h2>
           </motion.div>
 
