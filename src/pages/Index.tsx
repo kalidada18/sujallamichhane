@@ -2,7 +2,7 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, useInView } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Shield, Code, Wrench, GraduationCap } from "lucide-react";
 import { Hero } from "@/components/Hero";
 import { HireMe } from "@/components/HireMe";
 import { WorkWithMe } from "@/components/WorkWithMe";
@@ -43,27 +43,31 @@ const Index = () => {
   const sections = [
     {
       title: "Skills & Expertise",
-      description: "Explore my areas of expertise in cybersecurity including penetration testing, network security, and digital forensics.",
+      description: "Explore my cybersecurity expertise including SIEM engineering, firewall management, and digital forensics.",
       link: "/skills",
-      color: "from-blue-800 to-blue-600"
+      color: "from-blue-500 to-indigo-600",
+      icon: Shield
     },
     {
-      title: "Projects",
-      description: "View my portfolio of cybersecurity projects, research, and contributions.",
+      title: "Security Projects",
+      description: "View my cybersecurity projects including multi-layer security integration with SIEM solutions.",
       link: "/projects",
-      color: "from-blue-700 to-blue-500"
+      color: "from-purple-500 to-pink-600",
+      icon: Code
     },
     {
       title: "Tools & Technologies",
-      description: "Discover the cybersecurity tools and technologies I specialize in.",
+      description: "Discover the professional cybersecurity tools and technologies I specialize in using daily.",
       link: "/tools",
-      color: "from-blue-600 to-blue-400"
+      color: "from-cyan-500 to-blue-600",
+      icon: Wrench
     },
     {
       title: "Education & Certifications",
       description: "Learn about my educational background and industry certifications in cybersecurity.",
       link: "/education",
-      color: "from-blue-500 to-blue-300"
+      color: "from-green-500 to-teal-600",
+      icon: GraduationCap
     }
   ];
 
@@ -73,37 +77,58 @@ const Index = () => {
       
       <Hero />
       
-      <section ref={sectionRef} className="py-16 md:py-24 bg-[#080e1b]">
-        <div className="container mx-auto px-4">
+      <section ref={sectionRef} className="py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-[#080e1b] to-[#0c1428]">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           {isSectionInView && (
             <>
-              <motion.h2 
-                className="text-3xl md:text-4xl font-bold text-center mb-12 text-cyber-accent"
+              <motion.div 
+                className="text-center mb-12 sm:mb-16"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
+                transition={{ duration: 0.6 }}
               >
-                Explore My Work
-              </motion.h2>
+                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4 sm:mb-6">
+                  Explore My Work
+                </h2>
+                <p className="text-gray-300 text-base sm:text-lg lg:text-xl max-w-3xl mx-auto leading-relaxed">
+                  Discover my expertise in cybersecurity, explore my projects, and learn about my professional journey
+                </p>
+                <div className="w-24 h-1 bg-gradient-to-r from-cyan-500 to-blue-500 mx-auto mt-6"></div>
+              </motion.div>
               
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-6xl mx-auto">
                 {sections.map((section, index) => (
                   <motion.div
                     key={section.title}
-                    className="glass-card overflow-hidden"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.1, duration: 0.5 }}
+                    whileHover={{ y: -5, transition: { duration: 0.2 } }}
+                    className="group"
                   >
-                    <div className="p-6">
-                      <div className={`h-2 w-24 mb-4 rounded bg-gradient-to-r ${section.color}`}></div>
-                      <h3 className="text-xl md:text-2xl font-bold mb-3 text-white">{section.title}</h3>
-                      <p className="text-cyber-light/70 mb-6">{section.description}</p>
+                    <div className="bg-gradient-to-br from-white/5 to-white/10 backdrop-blur-lg border border-white/10 rounded-xl p-6 sm:p-8 h-full hover:bg-white/15 hover:border-white/20 transition-all duration-300 group-hover:shadow-xl">
+                      <div className="flex items-start gap-4 mb-4">
+                        <div className={`p-3 rounded-lg bg-gradient-to-r ${section.color} group-hover:scale-110 transition-transform duration-300`}>
+                          <section.icon className="h-6 w-6 text-white" />
+                        </div>
+                        <div className="flex-1">
+                          <h3 className="text-xl sm:text-2xl font-bold text-white mb-3 group-hover:text-cyan-300 transition-colors">
+                            {section.title}
+                          </h3>
+                          <div className={`h-1 w-16 bg-gradient-to-r ${section.color} rounded-full mb-4`}></div>
+                        </div>
+                      </div>
+                      
+                      <p className="text-gray-300 text-base sm:text-lg leading-relaxed mb-6">
+                        {section.description}
+                      </p>
+                      
                       <Link 
                         to={section.link}
-                        className="inline-flex items-center text-cyber-accent hover:text-cyber-accent/80 transition-colors"
+                        className="inline-flex items-center text-cyan-400 hover:text-cyan-300 transition-colors group-hover:translate-x-1 transform duration-200"
                       >
-                        Explore <ArrowRight className="ml-2 h-4 w-4" />
+                        <span className="font-semibold">Explore</span>
+                        <ArrowRight className="ml-2 h-5 w-5" />
                       </Link>
                     </div>
                   </motion.div>
