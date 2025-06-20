@@ -1,7 +1,7 @@
 
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
-import { GraduationCap, Flag } from "lucide-react";
+import { GraduationCap } from "lucide-react";
 
 export const HeroName = () => {
   const fullText = "Hi, I'm Sujal Lamichhane";
@@ -30,7 +30,7 @@ export const HeroName = () => {
           setIsTyping(true);
         }
       }
-    }, 100); // Slightly slower typing speed for better readability
+    }, 80); // Faster typing speed
 
     return () => clearInterval(interval);
   }, [currentIndex, isTyping, fullText]);
@@ -70,26 +70,14 @@ export const HeroName = () => {
         </h1>
       </div>
       
-      <motion.div
+      <motion.p
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.8, duration: 0.5 }}
-        className="text-center mt-6"
+        className="text-lg md:text-xl text-gray-300 mt-4 max-w-2xl mx-auto text-center"
       >
-        <div className="flex items-center justify-center gap-3 mb-4">
-          <Flag className="h-6 w-6 text-red-500" />
-          <div className="h-6 w-1 bg-gradient-to-b from-red-500 via-white to-red-500 rounded-full"></div>
-          <div className="h-6 w-1 bg-gradient-to-b from-blue-500 via-white to-red-500 rounded-full"></div>
-        </div>
-        
-        <h2 className="text-xl sm:text-2xl md:text-3xl font-bold bg-gradient-to-r from-red-400 via-white to-blue-400 bg-clip-text text-transparent mb-2">
-          On a Mission to Secure Nepal's Digital Future
-        </h2>
-        
-        <div className="flex justify-center">
-          <div className="w-32 h-1 bg-gradient-to-r from-red-500 via-white to-blue-500 rounded-full"></div>
-        </div>
-      </motion.div>
+        Constantly exploring new ways to protect digital space.
+      </motion.p>
     </motion.div>
   );
 };
