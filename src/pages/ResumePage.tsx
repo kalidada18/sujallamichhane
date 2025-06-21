@@ -1,28 +1,27 @@
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { FileText, Clock, User, Briefcase, GraduationCap, Award, Wrench } from "lucide-react";
+import { motion } from "framer-motion";
+import { FileText, Wrench, Clock, Settings, Code, Paintbrush } from "lucide-react";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 
 const ResumePage = () => {
-  const [buildingStage, setBuildingStage] = useState(0);
-  const [isComplete, setIsComplete] = useState(false);
+  const [constructionStage, setConstructionStage] = useState(0);
 
-  const buildingStages = [
-    { icon: User, label: "Compiling Your Personal Information", color: "text-blue-400" },
-    { icon: Briefcase, label: "Organizing Your Work Experience", color: "text-green-400" },
-    { icon: GraduationCap, label: "Formatting Your Education Details", color: "text-purple-400" },
-    { icon: Award, label: "Adding Your Certifications", color: "text-orange-400" },
-    { icon: Wrench, label: "Finalizing Your Resume", color: "text-yellow-400" }
+  const constructionStages = [
+    { icon: Settings, label: "Setting up infrastructure", color: "text-blue-400" },
+    { icon: Code, label: "Writing resume generator", color: "text-green-400" },
+    { icon: Paintbrush, label: "Designing layout templates", color: "text-purple-400" },
+    { icon: FileText, label: "Testing document formats", color: "text-orange-400" },
+    { icon: Wrench, label: "Final optimizations", color: "text-yellow-400" }
   ];
 
   useEffect(() => {
-    document.title = "Resume - Sujal Lamichhane";
+    document.title = "Resume - Under Construction | Sujal Lamichhane";
     
     const interval = setInterval(() => {
-      setBuildingStage(prev => {
-        if (prev < buildingStages.length - 1) {
+      setConstructionStage(prev => {
+        if (prev < constructionStages.length - 1) {
           return prev + 1;
         } else {
           clearInterval(interval);
@@ -34,7 +33,7 @@ const ResumePage = () => {
     return () => clearInterval(interval);
   }, []);
 
-  const progressPercentage = ((buildingStage + 1) / buildingStages.length) * 100;
+  const progressPercentage = ((constructionStage + 1) / constructionStages.length) * 100;
 
   return (
     <div className="min-h-screen bg-[#0A1020]">
@@ -49,14 +48,14 @@ const ResumePage = () => {
             className="max-w-4xl mx-auto text-center"
           >
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">
-              Creating Your Resume
+              Resume Under Construction
             </h1>
             <p className="text-xl text-gray-300 mb-12">
-              Your professional resume is being crafted with precision and care
+              Building an advanced resume generator with modern features
             </p>
 
             <div className="bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl p-8 md:p-12">
-              {/* Progress Circle */}
+              {/* Construction Progress */}
               <div className="relative w-48 h-48 mx-auto mb-8">
                 <svg className="w-48 h-48 transform -rotate-90" viewBox="0 0 144 144">
                   <circle
@@ -71,7 +70,7 @@ const ResumePage = () => {
                     cx="72"
                     cy="72"
                     r="64"
-                    stroke="url(#progressGradient)"
+                    stroke="url(#constructionGradient)"
                     strokeWidth="8"
                     fill="none"
                     strokeLinecap="round"
@@ -84,10 +83,10 @@ const ResumePage = () => {
                     }}
                   />
                   <defs>
-                    <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#3B82F6" />
-                      <stop offset="50%" stopColor="#8B5CF6" />
-                      <stop offset="100%" stopColor="#06B6D4" />
+                    <linearGradient id="constructionGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor="#F59E0B" />
+                      <stop offset="50%" stopColor="#EF4444" />
+                      <stop offset="100%" stopColor="#8B5CF6" />
                     </linearGradient>
                   </defs>
                 </svg>
@@ -104,40 +103,40 @@ const ResumePage = () => {
                       {Math.round(progressPercentage)}%
                     </motion.div>
                     <div className="text-sm text-gray-400">
-                      {progressPercentage === 100 ? "Complete" : "In Progress"}
+                      {progressPercentage === 100 ? "Ready Soon" : "Building"}
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Building Stages */}
+              {/* Construction Stages */}
               <div className="space-y-4 mb-8">
-                {buildingStages.map((stage, index) => (
+                {constructionStages.map((stage, index) => (
                   <motion.div
                     key={index}
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ 
-                      opacity: index <= buildingStage ? 1 : 0.3,
+                      opacity: index <= constructionStage ? 1 : 0.3,
                       x: 0
                     }}
                     transition={{ delay: index * 0.1 }}
                     className={`flex items-center gap-4 p-4 rounded-lg transition-all duration-500 ${
-                      index <= buildingStage 
+                      index <= constructionStage 
                         ? "bg-white/10 border border-white/20" 
                         : "bg-white/5 border border-white/5"
                     }`}
                   >
                     <div className={`p-2 rounded-full transition-all duration-300 ${
-                      index < buildingStage 
+                      index < constructionStage 
                         ? "bg-green-500/20 text-green-400" 
-                        : index === buildingStage 
-                          ? `bg-blue-500/20 ${stage.color}` 
+                        : index === constructionStage 
+                          ? `bg-orange-500/20 ${stage.color}` 
                           : "bg-gray-500/20 text-gray-400"
                     }`}>
-                      {index === buildingStage && buildingStage < buildingStages.length ? (
+                      {index === constructionStage && constructionStage < constructionStages.length ? (
                         <motion.div
                           animate={{ 
-                            rotateZ: buildingStage === buildingStages.length - 1 ? [0, 360] : 0,
+                            rotateZ: constructionStage === constructionStages.length - 1 ? [0, 360] : 0,
                             scale: [1, 1.1, 1]
                           }}
                           transition={{ 
@@ -152,20 +151,20 @@ const ResumePage = () => {
                       )}
                     </div>
                     <span className={`font-medium transition-colors duration-300 ${
-                      index <= buildingStage ? "text-white" : "text-gray-500"
+                      index <= constructionStage ? "text-white" : "text-gray-500"
                     }`}>
                       {stage.label}
                     </span>
-                    {index === buildingStage && buildingStage < buildingStages.length - 1 && (
+                    {index === constructionStage && constructionStage < constructionStages.length - 1 && (
                       <motion.div
                         animate={{ opacity: [0.5, 1, 0.5] }}
                         transition={{ duration: 1.5, repeat: Infinity }}
                         className="ml-auto"
                       >
-                        <Clock className="h-4 w-4 text-blue-400" />
+                        <Clock className="h-4 w-4 text-orange-400" />
                       </motion.div>
                     )}
-                    {index < buildingStage && (
+                    {index < constructionStage && (
                       <motion.div
                         initial={{ scale: 0 }}
                         animate={{ scale: 1 }}
@@ -180,53 +179,39 @@ const ResumePage = () => {
                 ))}
               </div>
 
-              {/* Completion Message */}
-              {progressPercentage === 100 ? (
-                <motion.div 
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.5 }}
-                  className="text-center space-y-6"
-                >
-                  <div className="p-6 bg-green-500/20 border border-green-500/30 rounded-lg">
-                    <motion.div
-                      initial={{ scale: 0 }}
-                      animate={{ scale: 1 }}
-                      transition={{ delay: 0.7, type: "spring", stiffness: 200 }}
-                      className="h-12 w-12 bg-green-400 rounded-full mx-auto mb-4 flex items-center justify-center"
-                    >
-                      <FileText className="h-6 w-6 text-black" />
-                    </motion.div>
-                    <h3 className="text-2xl font-semibold text-white mb-2">
-                      Your Resume is Ready!
-                    </h3>
-                    <p className="text-green-300">
-                      Your professional resume has been successfully created
-                    </p>
-                  </div>
-                </motion.div>
-              ) : (
-                <div className="text-center space-y-6">
-                  <div className="p-4 bg-blue-500/20 border border-blue-500/30 rounded-lg">
-                    <Wrench className="h-8 w-8 text-blue-400 mx-auto mb-2" />
-                    <h3 className="text-xl font-semibold text-white mb-2">
-                      Crafting Your Resume
-                    </h3>
-                    <p className="text-blue-300">
-                      Building your professional resume with attention to detail
-                    </p>
-                  </div>
-
-                  <div className="text-center text-gray-400">
-                    <motion.div
-                      animate={{ opacity: [0.5, 1, 0.5] }}
-                      transition={{ duration: 2, repeat: Infinity }}
-                    >
-                      Assembling your professional experience and achievements...
-                    </motion.div>
-                  </div>
+              {/* Status Message */}
+              <div className="text-center space-y-6">
+                <div className="p-6 bg-orange-500/20 border border-orange-500/30 rounded-lg">
+                  <motion.div
+                    animate={{ 
+                      rotateZ: [0, 360]
+                    }}
+                    transition={{ 
+                      duration: 3, 
+                      repeat: Infinity, 
+                      ease: "linear" 
+                    }}
+                    className="h-12 w-12 bg-orange-400 rounded-full mx-auto mb-4 flex items-center justify-center"
+                  >
+                    <Wrench className="h-6 w-6 text-black" />
+                  </motion.div>
+                  <h3 className="text-2xl font-semibold text-white mb-2">
+                    Under Construction
+                  </h3>
+                  <p className="text-orange-300">
+                    We're building an advanced resume system with interactive features
+                  </p>
                 </div>
-              )}
+
+                <div className="text-center text-gray-400">
+                  <motion.div
+                    animate={{ opacity: [0.5, 1, 0.5] }}
+                    transition={{ duration: 2, repeat: Infinity }}
+                  >
+                    Building something amazing for you...
+                  </motion.div>
+                </div>
+              </div>
             </div>
           </motion.div>
         </div>

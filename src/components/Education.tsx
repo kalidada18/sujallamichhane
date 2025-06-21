@@ -1,6 +1,6 @@
 
 import { motion } from "framer-motion";
-import { GraduationCap, Calendar, Clock } from "lucide-react";
+import { GraduationCap, Calendar, Clock, MapPin, Award, ExternalLink } from "lucide-react";
 
 const education = [
   {
@@ -8,29 +8,41 @@ const education = [
     degree: "Bachelor's in Computer Science",
     period: "2022 - 2026",
     type: "Bachelors",
+    location: "Kathmandu, Nepal",
     affiliation: "Affiliated with University of Computer Science and Skills (WSIU), Lodz, Poland",
-    status: "In Progress"
+    status: "In Progress",
+    highlights: ["Cybersecurity Focus", "Digital Forensics", "Network Security"]
   },
   {
     school: "Orchid Science College of Science and Management",
     degree: "Computer Science",
     period: "2020 - 2022",
     type: "College",
-    status: "Completed"
+    location: "Kathmandu, Nepal",
+    status: "Completed",
+    highlights: ["Programming Fundamentals", "Database Management", "Web Development"]
   },
   {
     school: "Lyceum International Model School",
     degree: "High School",
     period: "2007 - 2020",
     type: "School",
-    status: "Completed"
+    location: "Kathmandu, Nepal",
+    status: "Completed",
+    highlights: ["Science Stream", "Mathematics", "Computer Studies"]
   }
 ];
 
 export const Education = () => {
   return (
-    <section className="py-20 bg-gradient-to-b from-[#0c1428] to-[#0A1020]">
-      <div className="container mx-auto px-4">
+    <section className="py-20 bg-gradient-to-b from-[#0c1428] to-[#0A1020] relative overflow-hidden">
+      {/* Background decoration */}
+      <div className="absolute inset-0 opacity-5">
+        <div className="absolute top-20 left-10 w-72 h-72 bg-cyan-500 rounded-full mix-blend-multiply filter blur-xl animate-pulse"></div>
+        <div className="absolute top-40 right-10 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl animate-pulse" style={{ animationDelay: '2s' }}></div>
+      </div>
+
+      <div className="container mx-auto px-4 relative z-10">
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -38,75 +50,139 @@ export const Education = () => {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Education</h2>
-          <p className="text-gray-300 text-lg max-w-2xl mx-auto">Academic qualifications and formal training that form my knowledge foundation</p>
-          <div className="w-24 h-1 bg-gradient-to-r from-cyan-500 to-blue-500 mx-auto mt-6"></div>
+          <motion.div
+            initial={{ scale: 0.9, opacity: 0 }}
+            whileInView={{ scale: 1, opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="inline-flex items-center gap-2 bg-gradient-to-r from-cyan-500/10 to-purple-500/10 border border-cyan-500/20 rounded-full px-6 py-2 mb-6"
+          >
+            <GraduationCap className="h-5 w-5 text-cyan-400" />
+            <span className="text-cyan-400 font-medium">Academic Journey</span>
+          </motion.div>
+          
+          <h2 className="text-4xl sm:text-5xl font-bold text-white mb-6">
+            <span className="bg-gradient-to-r from-cyan-400 via-purple-400 to-blue-400 bg-clip-text text-transparent">
+              Education
+            </span>
+          </h2>
+          <p className="text-gray-300 text-lg max-w-3xl mx-auto leading-relaxed">
+            Academic qualifications and formal training that form the foundation of my cybersecurity expertise
+          </p>
+          <motion.div 
+            className="w-32 h-1 bg-gradient-to-r from-cyan-500 via-purple-500 to-blue-500 mx-auto mt-8 rounded-full"
+            initial={{ width: 0 }}
+            whileInView={{ width: 128 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1, delay: 0.5 }}
+          ></motion.div>
         </motion.div>
 
-        <div className="max-w-4xl mx-auto relative">
-          <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-cyan-500 to-blue-500 transform md:translate-x-[-0.5px]"></div>
+        <div className="max-w-5xl mx-auto relative">
+          {/* Timeline line */}
+          <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-cyan-500 via-purple-500 to-blue-500 transform md:translate-x-[-0.5px] rounded-full"></div>
           
           {education.map((edu, index) => (
             <motion.div
               key={edu.school}
-              initial={{ opacity: 0, x: index % 2 === 0 ? -20 : 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.2 }}
+              transition={{ duration: 0.6, delay: index * 0.2 }}
               className={`mb-16 relative md:flex ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}
             >
               <div className="md:w-1/2"></div>
-              <div className={`absolute left-0 md:left-1/2 top-0 h-5 w-5 rounded-full border-4 border-white bg-cyber-accent transform translate-x-[-9px] md:translate-x-[-10px] z-10`}></div>
-              <div className={`md:w-1/2 ${index % 2 === 0 ? 'md:pl-8' : 'md:pr-8'}`}>
-                <div className="bg-gradient-to-br from-gray-900/90 to-gray-800/90 border border-gray-700/50 p-6 rounded-lg shadow-xl">
-                  <div className="flex items-start gap-4">
-                    <div className="bg-cyber-accent/20 p-3 rounded-full">
-                      <GraduationCap className="h-6 w-6 text-cyan-400" />
-                    </div>
-                    <div className="flex-1">
-                      <h3 className="text-xl font-bold text-white mb-2">{edu.school}</h3>
-                      <p className="text-gray-300 mb-2">{edu.degree}</p>
-                      {edu.affiliation && (
-                        <p className="text-cyan-400 text-sm mb-4">{edu.affiliation}</p>
-                      )}
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center text-gray-400">
-                          <Calendar className="h-4 w-4 mr-2" />
-                          <span className="text-sm">{edu.period}</span>
+              
+              {/* Timeline dot */}
+              <motion.div 
+                className="absolute left-0 md:left-1/2 top-6 h-6 w-6 rounded-full border-4 border-white bg-gradient-to-r from-cyan-500 to-purple-500 transform translate-x-[-11px] md:translate-x-[-12px] z-10"
+                initial={{ scale: 0 }}
+                whileInView={{ scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: index * 0.2 + 0.3 }}
+                whileHover={{ scale: 1.2 }}
+              ></motion.div>
+              
+              <div className={`md:w-1/2 ${index % 2 === 0 ? 'md:pl-12' : 'md:pr-12'} pl-8`}>
+                <motion.div 
+                  className="group relative bg-gradient-to-br from-white/10 via-white/5 to-white/10 backdrop-blur-xl border border-white/20 p-8 rounded-2xl shadow-2xl hover:shadow-cyan-500/10 transition-all duration-500"
+                  whileHover={{ y: -5, scale: 1.02 }}
+                  transition={{ type: "spring", stiffness: 300 }}
+                >
+                  {/* Glow effect */}
+                  <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/10 to-purple-500/10 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  
+                  <div className="relative z-10">
+                    <div className="flex items-start justify-between mb-4">
+                      <div className="flex items-center gap-3">
+                        <div className="bg-gradient-to-r from-cyan-500 to-purple-500 p-3 rounded-xl">
+                          <GraduationCap className="h-6 w-6 text-white" />
                         </div>
-                        {edu.status === "Completed" ? (
-                          <div className="flex items-center text-green-400">
-                            <motion.div
-                              initial={{ scale: 0.8 }}
-                              animate={{ scale: 1 }}
-                              className="h-4 w-4 mr-1"
-                            >
-                              ✓
-                            </motion.div>
-                            <span className="text-sm">Completed</span>
-                          </div>
-                        ) : (
-                          <div className="flex items-center text-amber-400">
-                            <motion.div
-                              animate={{
-                                rotateZ: [0, 360]
-                              }}
-                              transition={{
-                                duration: 2,
-                                repeat: Infinity,
-                                ease: "linear"
-                              }}
-                              className="mr-2"
-                            >
-                              <Clock className="h-4 w-4" />
-                            </motion.div>
-                            <span className="text-sm">In Progress</span>
-                          </div>
-                        )}
+                        <div>
+                          <h3 className="text-xl font-bold text-white mb-1 group-hover:text-cyan-400 transition-colors">
+                            {edu.school}
+                          </h3>
+                          <span className="inline-flex items-center gap-1 text-xs font-medium px-2 py-1 bg-cyan-500/20 text-cyan-400 rounded-full">
+                            {edu.type}
+                          </span>
+                        </div>
+                      </div>
+                      
+                      {edu.status === "Completed" ? (
+                        <div className="flex items-center gap-1 text-green-400 bg-green-500/20 px-3 py-1 rounded-full">
+                          <Award className="h-4 w-4" />
+                          <span className="text-sm font-medium">Completed</span>
+                        </div>
+                      ) : (
+                        <div className="flex items-center gap-1 text-amber-400 bg-amber-500/20 px-3 py-1 rounded-full">
+                          <motion.div
+                            animate={{ rotateZ: [0, 360] }}
+                            transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                          >
+                            <Clock className="h-4 w-4" />
+                          </motion.div>
+                          <span className="text-sm font-medium">In Progress</span>
+                        </div>
+                      )}
+                    </div>
+
+                    <p className="text-gray-200 text-lg font-semibold mb-3">{edu.degree}</p>
+                    
+                    {edu.affiliation && (
+                      <div className="flex items-center gap-2 text-cyan-400 text-sm mb-4 p-3 bg-cyan-500/10 rounded-lg border border-cyan-500/20">
+                        <ExternalLink className="h-4 w-4" />
+                        <span>{edu.affiliation}</span>
+                      </div>
+                    )}
+
+                    <div className="flex flex-wrap items-center gap-4 text-gray-300 text-sm mb-4">
+                      <div className="flex items-center gap-2">
+                        <Calendar className="h-4 w-4 text-purple-400" />
+                        <span>{edu.period}</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <MapPin className="h-4 w-4 text-purple-400" />
+                        <span>{edu.location}</span>
                       </div>
                     </div>
+
+                    {edu.highlights && (
+                      <div className="mt-4">
+                        <p className="text-gray-400 text-sm mb-2 font-medium">Key Highlights:</p>
+                        <div className="flex flex-wrap gap-2">
+                          {edu.highlights.map((highlight, idx) => (
+                            <span 
+                              key={idx}
+                              className="text-xs bg-purple-500/20 text-purple-300 px-3 py-1 rounded-full border border-purple-500/30"
+                            >
+                              {highlight}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
-                </div>
+                </motion.div>
               </div>
             </motion.div>
           ))}
