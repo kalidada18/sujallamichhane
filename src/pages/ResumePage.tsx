@@ -1,7 +1,7 @@
 
 import { useEffect } from "react";
 import { motion } from "framer-motion";
-import { FileText, Clock, User, Briefcase, GraduationCap, Award, Wrench } from "lucide-react";
+import { FileText, Clock, Wrench } from "lucide-react";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 
@@ -142,7 +142,6 @@ const ResumePage = () => {
                   transition={{ duration: 3, repeat: Infinity }}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  whileInView={{ opacity: 1 }}
                 >
                   <h3 className="text-2xl font-bold text-white mb-3">
                     Coming Soon!
