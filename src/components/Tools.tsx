@@ -2,13 +2,13 @@
 import { motion } from "framer-motion";
 import { 
   Network, Bug, Database, Shield, 
-  Wifi, Lock, Terminal, Search, Binary, Eye
+  Wifi, Lock, Terminal, Search, Binary, Eye, Zap, Globe
 } from "lucide-react";
 
 const tools = [
   {
     category: "Scanning & Enumeration",
-    items: ["Nmap", "Ping", "Netstat", "Traceroute", "WhoIs"],
+    items: ["Nmap", "Ping", "Netstat", "Traceroute", "WhoIs", "Nikto"],
     icon: Search,
     gradient: "from-cyan-500 to-blue-600",
     bgGradient: "from-cyan-500/10 to-blue-600/5",
@@ -24,19 +24,27 @@ const tools = [
   },
   {
     category: "Network Tools",
-    items: ["Wireshark", "Tcpdump", "Netcat", "Angry IP Scanner", "PuTTY"],
+    items: ["Wireshark", "Tcpdump", "Netcat", "Angry IP Scanner", "PuTTY", "Ettercap"],
     icon: Network,
     gradient: "from-blue-500 to-indigo-600",
     bgGradient: "from-blue-500/10 to-indigo-600/5",
     borderGradient: "from-blue-500/30 to-indigo-600/30",
   },
   {
-    category: "System Tools",
-    items: ["GnuPG", "OpenSSL", "Git", "PowerShell", "Bash Scripting"],
-    icon: Terminal,
+    category: "Penetration Testing",
+    items: ["Metasploit", "Hydra", "Crunch", "John the Ripper", "Hashcat", "ProxyChains"],
+    icon: Zap,
     gradient: "from-red-500 to-orange-600",
     bgGradient: "from-red-500/10 to-orange-600/5",
     borderGradient: "from-red-500/30 to-orange-600/30",
+  },
+  {
+    category: "System Tools",
+    items: ["GnuPG", "OpenSSL", "Git", "PowerShell", "Bash Scripting"],
+    icon: Terminal,
+    gradient: "from-emerald-500 to-teal-600",
+    bgGradient: "from-emerald-500/10 to-teal-600/5",
+    borderGradient: "from-emerald-500/30 to-teal-600/30",
   },
   {
     category: "Password & Auth",
@@ -48,19 +56,27 @@ const tools = [
   },
   {
     category: "Wireless Testing",
-    items: ["Wifi Analyzer", "NetworkManager", "Aircrack-ng (Basic)", "inSSIDer", "Wifite"],
+    items: ["Wifi Analyzer", "NetworkManager", "Aircrack-ng", "inSSIDer", "Wifite"],
     icon: Wifi,
     gradient: "from-green-500 to-emerald-600",
     bgGradient: "from-green-500/10 to-emerald-600/5",
     borderGradient: "from-green-500/30 to-emerald-600/30",
   },
   {
-    category: "Analysis Tools",
-    items: ["VirusTotal", "Sandbox Analysis", "Strings", "Process Explorer", "Sysinternals"],
+    category: "OSINT & Investigation",
+    items: ["Maltego", "VirusTotal", "Sandbox Analysis", "Strings", "Process Explorer"],
     icon: Eye,
     gradient: "from-indigo-500 to-purple-600",
     bgGradient: "from-indigo-500/10 to-purple-600/5",
     borderGradient: "from-indigo-500/30 to-purple-600/30",
+  },
+  {
+    category: "Anonymity & Privacy",
+    items: ["Tor Browser", "ProxyChains", "VPN Tools", "Tails OS", "I2P"],
+    icon: Globe,
+    gradient: "from-violet-500 to-purple-600",
+    bgGradient: "from-violet-500/10 to-purple-600/5",
+    borderGradient: "from-violet-500/30 to-purple-600/30",
   },
   {
     category: "Learning Resources",

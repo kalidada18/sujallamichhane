@@ -1,5 +1,5 @@
 
-import { Instagram, Facebook, Twitter, Linkedin, MapPin } from "lucide-react";
+import { Instagram, Facebook, Twitter, Linkedin, Shield } from "lucide-react";
 import { motion } from "framer-motion";
 
 export const Footer = () => {
@@ -34,7 +34,7 @@ export const Footer = () => {
     <footer className="bg-gradient-to-t from-[#040810] to-[#080e1b] border-t border-white/5">
       <div className="container mx-auto px-4 py-12">
         <div className="flex flex-col items-center space-y-8">
-          {/* Location Section */}
+          {/* Mission Section */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -42,15 +42,16 @@ export const Footer = () => {
             transition={{ duration: 0.6 }}
             className="text-center"
           >
-            <div className="flex items-center justify-center gap-2 mb-4">
-              <div className="p-2 rounded-full bg-gradient-to-r from-blue-500/20 to-purple-500/20 border border-blue-500/30">
-                <MapPin className="h-5 w-5 text-blue-400" />
+            <div className="flex items-center justify-center gap-3 mb-4">
+              <div className="p-3 rounded-full bg-gradient-to-r from-blue-500/20 to-purple-500/20 border border-blue-500/30">
+                <Shield className="h-6 w-6 text-blue-400" />
               </div>
-              <h3 className="text-xl font-semibold text-white">Based in Nepal</h3>
+              <h3 className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                On a Mission to Secure Nepal's Digital Future
+              </h3>
             </div>
-            <p className="text-gray-400">Bharatpur, Chitwan</p>
-            <div className="mt-2 text-sm text-gray-500">
-              Securing Digital Infrastructure Globally
+            <div className="mt-4 text-sm text-gray-400 max-w-md mx-auto">
+              Protecting digital infrastructure and empowering cybersecurity awareness across Nepal
             </div>
           </motion.div>
           

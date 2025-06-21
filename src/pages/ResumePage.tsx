@@ -1,10 +1,8 @@
-
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FileText, Download, Clock, CheckCircle, User, Briefcase, GraduationCap, Award } from "lucide-react";
+import { FileText, Clock, User, Briefcase, GraduationCap, Award, Wrench } from "lucide-react";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
-import { Button } from "@/components/ui/button";
 
 const ResumePage = () => {
   const [buildingStage, setBuildingStage] = useState(0);
@@ -15,7 +13,7 @@ const ResumePage = () => {
     { icon: Briefcase, label: "Organizing Work Experience", color: "text-green-400" },
     { icon: GraduationCap, label: "Formatting Education Details", color: "text-purple-400" },
     { icon: Award, label: "Adding Certifications", color: "text-orange-400" },
-    { icon: FileText, label: "Finalizing Layout", color: "text-cyan-400" }
+    { icon: Wrench, label: "Under Construction", color: "text-yellow-400" }
   ];
 
   useEffect(() => {
@@ -26,7 +24,7 @@ const ResumePage = () => {
         if (prev < buildingStages.length - 1) {
           return prev + 1;
         } else {
-          setIsComplete(true);
+          // Don't set complete, keep it under construction
           clearInterval(interval);
           return prev;
         }
@@ -36,7 +34,7 @@ const ResumePage = () => {
     return () => clearInterval(interval);
   }, []);
 
-  const progressPercentage = ((buildingStage + 1) / buildingStages.length) * 100;
+  const progressPercentage = ((buildingStage + 1) / buildingStages.length) * 85; // Max 85% to show under construction
 
   return (
     <div className="min-h-screen bg-[#0A1020]">
@@ -51,7 +49,7 @@ const ResumePage = () => {
             className="max-w-4xl mx-auto text-center"
           >
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">
-              Resume Building
+              Resume Under Construction
             </h1>
             <p className="text-xl text-gray-300 mb-12">
               Your professional resume is being crafted with the latest information
@@ -99,7 +97,7 @@ const ResumePage = () => {
                     <div className="text-3xl font-bold text-white mb-2">
                       {Math.round(progressPercentage)}%
                     </div>
-                    <div className="text-sm text-gray-400">Complete</div>
+                    <div className="text-sm text-gray-400">In Progress</div>
                   </div>
                 </div>
               </div>
@@ -128,12 +126,10 @@ const ResumePage = () => {
                           ? `bg-blue-500/20 ${stage.color}` 
                           : "bg-gray-500/20 text-gray-400"
                     }`}>
-                      {index < buildingStage ? (
-                        <CheckCircle className="h-5 w-5" />
-                      ) : index === buildingStage ? (
+                      {index === buildingStage && index === buildingStages.length - 1 ? (
                         <motion.div
-                          animate={{ rotate: 360 }}
-                          transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                          animate={{ rotate: [0, 10, -10, 0] }}
+                          transition={{ duration: 2, repeat: Infinity }}
                         >
                           <stage.icon className="h-5 w-5" />
                         </motion.div>
@@ -146,63 +142,40 @@ const ResumePage = () => {
                     }`}>
                       {stage.label}
                     </span>
-                    {index === buildingStage && !isComplete && (
+                    {index === buildingStage && index === buildingStages.length - 1 && (
                       <motion.div
                         animate={{ opacity: [0.5, 1, 0.5] }}
                         transition={{ duration: 1.5, repeat: Infinity }}
                         className="ml-auto"
                       >
-                        <Clock className="h-4 w-4 text-blue-400" />
+                        <Clock className="h-4 w-4 text-yellow-400" />
                       </motion.div>
                     )}
                   </motion.div>
                 ))}
               </div>
 
-              {/* Completion Message */}
-              <AnimatePresence>
-                {isComplete && (
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.6, delay: 0.3 }}
-                    className="text-center space-y-6"
-                  >
-                    <div className="p-4 bg-green-500/20 border border-green-500/30 rounded-lg">
-                      <CheckCircle className="h-8 w-8 text-green-400 mx-auto mb-2" />
-                      <h3 className="text-xl font-semibold text-white mb-2">
-                        Resume Ready!
-                      </h3>
-                      <p className="text-green-300">
-                        Your professional resume has been successfully generated
-                      </p>
-                    </div>
+              {/* Under Construction Message */}
+              <div className="text-center space-y-6">
+                <div className="p-4 bg-yellow-500/20 border border-yellow-500/30 rounded-lg">
+                  <Wrench className="h-8 w-8 text-yellow-400 mx-auto mb-2" />
+                  <h3 className="text-xl font-semibold text-white mb-2">
+                    Coming Soon!
+                  </h3>
+                  <p className="text-yellow-300">
+                    Resume is currently under development and will be available soon
+                  </p>
+                </div>
 
-                    <Button
-                      className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white px-8 py-3 rounded-lg transition-all duration-300"
-                      onClick={() => {
-                        // Future: actual download functionality
-                        alert("Resume download will be available soon!");
-                      }}
-                    >
-                      <Download className="mr-2 h-5 w-5" />
-                      Download Resume
-                    </Button>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
-              {/* Building Animation */}
-              {!isComplete && (
                 <div className="text-center text-gray-400">
                   <motion.div
                     animate={{ opacity: [0.5, 1, 0.5] }}
                     transition={{ duration: 2, repeat: Infinity }}
                   >
-                    Please wait while we craft your professional resume...
+                    Working hard to bring you the best professional resume...
                   </motion.div>
                 </div>
-              )}
+              </div>
             </div>
           </motion.div>
         </div>
