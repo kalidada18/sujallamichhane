@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FileText, Clock, User, Briefcase, GraduationCap, Award, Wrench } from "lucide-react";
@@ -9,11 +10,11 @@ const ResumePage = () => {
   const [isComplete, setIsComplete] = useState(false);
 
   const buildingStages = [
-    { icon: User, label: "Compiling Personal Information", color: "text-blue-400" },
-    { icon: Briefcase, label: "Organizing Work Experience", color: "text-green-400" },
-    { icon: GraduationCap, label: "Formatting Education Details", color: "text-purple-400" },
-    { icon: Award, label: "Adding Certifications", color: "text-orange-400" },
-    { icon: Wrench, label: "Under Construction", color: "text-yellow-400" }
+    { icon: User, label: "Compiling Your Personal Information", color: "text-blue-400" },
+    { icon: Briefcase, label: "Organizing Your Work Experience", color: "text-green-400" },
+    { icon: GraduationCap, label: "Formatting Your Education Details", color: "text-purple-400" },
+    { icon: Award, label: "Adding Your Certifications", color: "text-orange-400" },
+    { icon: Wrench, label: "Finalizing Your Resume", color: "text-yellow-400" }
   ];
 
   useEffect(() => {
@@ -24,7 +25,6 @@ const ResumePage = () => {
         if (prev < buildingStages.length - 1) {
           return prev + 1;
         } else {
-          // Don't set complete, keep it under construction
           clearInterval(interval);
           return prev;
         }
@@ -34,7 +34,7 @@ const ResumePage = () => {
     return () => clearInterval(interval);
   }, []);
 
-  const progressPercentage = ((buildingStage + 1) / buildingStages.length) * 85; // Max 85% to show under construction
+  const progressPercentage = ((buildingStage + 1) / buildingStages.length) * 100;
 
   return (
     <div className="min-h-screen bg-[#0A1020]">
@@ -49,10 +49,10 @@ const ResumePage = () => {
             className="max-w-4xl mx-auto text-center"
           >
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">
-              Resume Under Construction
+              Creating Your Resume
             </h1>
             <p className="text-xl text-gray-300 mb-12">
-              Your professional resume is being crafted with the latest information
+              Your professional resume is being crafted with precision and care
             </p>
 
             <div className="bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl p-8 md:p-12">
@@ -77,7 +77,7 @@ const ResumePage = () => {
                     strokeLinecap="round"
                     initial={{ pathLength: 0 }}
                     animate={{ pathLength: progressPercentage / 100 }}
-                    transition={{ duration: 0.5, ease: "easeInOut" }}
+                    transition={{ duration: 0.8, ease: "easeInOut" }}
                     style={{
                       strokeDasharray: "402.12",
                       strokeDashoffset: `${402.12 * (1 - progressPercentage / 100)}`
@@ -94,10 +94,18 @@ const ResumePage = () => {
                 
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div className="text-center">
-                    <div className="text-3xl font-bold text-white mb-2">
+                    <motion.div 
+                      className="text-3xl font-bold text-white mb-2"
+                      key={progressPercentage}
+                      initial={{ scale: 0.8 }}
+                      animate={{ scale: 1 }}
+                      transition={{ duration: 0.3 }}
+                    >
                       {Math.round(progressPercentage)}%
+                    </motion.div>
+                    <div className="text-sm text-gray-400">
+                      {progressPercentage === 100 ? "Complete" : "In Progress"}
                     </div>
-                    <div className="text-sm text-gray-400">In Progress</div>
                   </div>
                 </div>
               </div>
@@ -113,23 +121,29 @@ const ResumePage = () => {
                       x: 0
                     }}
                     transition={{ delay: index * 0.1 }}
-                    className={`flex items-center gap-4 p-4 rounded-lg transition-all duration-300 ${
+                    className={`flex items-center gap-4 p-4 rounded-lg transition-all duration-500 ${
                       index <= buildingStage 
                         ? "bg-white/10 border border-white/20" 
                         : "bg-white/5 border border-white/5"
                     }`}
                   >
-                    <div className={`p-2 rounded-full ${
+                    <div className={`p-2 rounded-full transition-all duration-300 ${
                       index < buildingStage 
                         ? "bg-green-500/20 text-green-400" 
                         : index === buildingStage 
                           ? `bg-blue-500/20 ${stage.color}` 
                           : "bg-gray-500/20 text-gray-400"
                     }`}>
-                      {index === buildingStage && index === buildingStages.length - 1 ? (
+                      {index === buildingStage && buildingStage < buildingStages.length ? (
                         <motion.div
-                          animate={{ rotate: [0, 10, -10, 0] }}
-                          transition={{ duration: 2, repeat: Infinity }}
+                          animate={{ 
+                            rotateZ: buildingStage === buildingStages.length - 1 ? [0, 360] : 0,
+                            scale: [1, 1.1, 1]
+                          }}
+                          transition={{ 
+                            rotateZ: { duration: 2, repeat: Infinity, ease: "linear" },
+                            scale: { duration: 0.6, repeat: Infinity }
+                          }}
                         >
                           <stage.icon className="h-5 w-5" />
                         </motion.div>
@@ -137,45 +151,82 @@ const ResumePage = () => {
                         <stage.icon className="h-5 w-5" />
                       )}
                     </div>
-                    <span className={`font-medium ${
+                    <span className={`font-medium transition-colors duration-300 ${
                       index <= buildingStage ? "text-white" : "text-gray-500"
                     }`}>
                       {stage.label}
                     </span>
-                    {index === buildingStage && index === buildingStages.length - 1 && (
+                    {index === buildingStage && buildingStage < buildingStages.length - 1 && (
                       <motion.div
                         animate={{ opacity: [0.5, 1, 0.5] }}
                         transition={{ duration: 1.5, repeat: Infinity }}
                         className="ml-auto"
                       >
-                        <Clock className="h-4 w-4 text-yellow-400" />
+                        <Clock className="h-4 w-4 text-blue-400" />
+                      </motion.div>
+                    )}
+                    {index < buildingStage && (
+                      <motion.div
+                        initial={{ scale: 0 }}
+                        animate={{ scale: 1 }}
+                        className="ml-auto"
+                      >
+                        <div className="h-4 w-4 rounded-full bg-green-400 flex items-center justify-center">
+                          <span className="text-xs text-black">✓</span>
+                        </div>
                       </motion.div>
                     )}
                   </motion.div>
                 ))}
               </div>
 
-              {/* Under Construction Message */}
-              <div className="text-center space-y-6">
-                <div className="p-4 bg-yellow-500/20 border border-yellow-500/30 rounded-lg">
-                  <Wrench className="h-8 w-8 text-yellow-400 mx-auto mb-2" />
-                  <h3 className="text-xl font-semibold text-white mb-2">
-                    Coming Soon!
-                  </h3>
-                  <p className="text-yellow-300">
-                    Resume is currently under development and will be available soon
-                  </p>
-                </div>
+              {/* Completion Message */}
+              {progressPercentage === 100 ? (
+                <motion.div 
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.5 }}
+                  className="text-center space-y-6"
+                >
+                  <div className="p-6 bg-green-500/20 border border-green-500/30 rounded-lg">
+                    <motion.div
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      transition={{ delay: 0.7, type: "spring", stiffness: 200 }}
+                      className="h-12 w-12 bg-green-400 rounded-full mx-auto mb-4 flex items-center justify-center"
+                    >
+                      <FileText className="h-6 w-6 text-black" />
+                    </motion.div>
+                    <h3 className="text-2xl font-semibold text-white mb-2">
+                      Your Resume is Ready!
+                    </h3>
+                    <p className="text-green-300">
+                      Your professional resume has been successfully created
+                    </p>
+                  </div>
+                </motion.div>
+              ) : (
+                <div className="text-center space-y-6">
+                  <div className="p-4 bg-blue-500/20 border border-blue-500/30 rounded-lg">
+                    <Wrench className="h-8 w-8 text-blue-400 mx-auto mb-2" />
+                    <h3 className="text-xl font-semibold text-white mb-2">
+                      Crafting Your Resume
+                    </h3>
+                    <p className="text-blue-300">
+                      Building your professional resume with attention to detail
+                    </p>
+                  </div>
 
-                <div className="text-center text-gray-400">
-                  <motion.div
-                    animate={{ opacity: [0.5, 1, 0.5] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                  >
-                    Working hard to bring you the best professional resume...
-                  </motion.div>
+                  <div className="text-center text-gray-400">
+                    <motion.div
+                      animate={{ opacity: [0.5, 1, 0.5] }}
+                      transition={{ duration: 2, repeat: Infinity }}
+                    >
+                      Assembling your professional experience and achievements...
+                    </motion.div>
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           </motion.div>
         </div>
