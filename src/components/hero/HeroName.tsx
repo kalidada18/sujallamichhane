@@ -76,7 +76,7 @@ export const HeroName = () => {
         transition={{ delay: 0.8, duration: 0.5 }}
         className="text-lg md:text-xl text-gray-300 mt-4 max-w-2xl mx-auto text-center"
       >
-        Constantly exploring new ways to protect digital space.
+        Dedicated to continuously exploring new methodologies to secure the digital realm.
       </motion.p>
     </motion.div>
   );
