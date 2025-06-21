@@ -16,6 +16,7 @@ export const HeroName = () => {
           setDisplayText(fullText.slice(0, currentIndex + 1));
           setCurrentIndex(currentIndex + 1);
         } else {
+          // Hold for 0.5 second then start erasing
           setTimeout(() => {
             setIsTyping(false);
           }, 500);
@@ -25,10 +26,11 @@ export const HeroName = () => {
           setDisplayText(fullText.slice(0, currentIndex - 1));
           setCurrentIndex(currentIndex - 1);
         } else {
+          // Start typing again
           setIsTyping(true);
         }
       }
-    }, 80);
+    }, 80); // Faster typing speed
 
     return () => clearInterval(interval);
   }, [currentIndex, isTyping, fullText]);
@@ -40,7 +42,7 @@ export const HeroName = () => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.2, duration: 0.5, ease: "easeOut" }}
     >
-      <div className="flex items-center justify-center gap-4 mb-6">
+      <div className="flex items-center justify-center gap-4 mb-4">
         <motion.div
           initial={{ scale: 0, rotate: -180 }}
           animate={{ scale: 1, rotate: 0 }}
@@ -68,31 +70,14 @@ export const HeroName = () => {
         </h1>
       </div>
       
-      <motion.div
-        className="space-y-6"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.5, duration: 0.5 }}
+      <motion.p
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.8, duration: 0.5 }}
+        className="text-lg md:text-xl text-gray-300 mt-4 max-w-2xl mx-auto text-center"
       >
-        <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-white leading-tight">
-          Ethical Hacker & Cyber Security Enthusiast
-        </h2>
-        
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8, duration: 0.5 }}
-          className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-lg border border-white/20 rounded-xl p-6 max-w-3xl mx-auto"
-        >
-          <div className="flex items-center gap-3 mb-3">
-            <div className="h-1 w-12 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full"></div>
-            <span className="text-cyan-400 font-semibold text-lg">My Aim</span>
-          </div>
-          <p className="text-lg md:text-xl text-gray-200 leading-relaxed">
-            Constantly exploring new ways to protect digital spaces through innovative cybersecurity solutions and ethical hacking practices.
-          </p>
-        </motion.div>
-      </motion.div>
+        Constantly exploring new ways to protect digital space.
+      </motion.p>
     </motion.div>
   );
 };

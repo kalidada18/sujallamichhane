@@ -1,169 +1,179 @@
 
 import { motion } from "framer-motion";
-import { Award, ExternalLink, Calendar, Shield, Code, Globe } from "lucide-react";
+import { Award, ExternalLink, Clock } from "lucide-react";
+
+const inProgressCerts = [
+  {
+    title: "Certified Ethical Hacker (CEH)",
+    issuer: "EC-Council",
+    status: "in-progress"
+  },
+  {
+    title: "Offensive Security Certified Professional (OSCP)",
+    issuer: "Offensive Security",
+    status: "in-progress"
+  }
+];
 
 const certifications = [
   {
-    name: "Certified Ethical Hacker (CEH)",
-    issuer: "EC-Council",
-    year: "2024",
-    status: "In Progress",
-    category: "Ethical Hacking",
-    icon: Shield,
-    color: "from-red-500 to-orange-600"
+    title: "Junior Cybersecurity Analyst Career Path",
+    issuer: "Cisco",
+    date: "2024",
+    link: "https://www.credly.com/badges/a12232cc-d265-4028-b230-07b8a08b62b0/linked_in_profile",
+    status: "completed"
   },
   {
-    name: "CompTIA Security+",
-    issuer: "CompTIA",
-    year: "2024",
-    status: "Planned",
-    category: "Security Fundamentals",
-    icon: Award,
-    color: "from-blue-500 to-indigo-600"
+    title: "Cyber Threat Management",
+    issuer: "Cisco",
+    date: "2024",
+    link: "https://www.credly.com/badges/4acab3a6-4433-4be3-af45-356bb0742905/linked_in_profile",
+    status: "completed"
   },
   {
-    name: "CISSP",
-    issuer: "ISC2",
-    year: "2025",
-    status: "Planned",
-    category: "Information Security",
-    icon: Globe,
-    color: "from-green-500 to-teal-600"
+    title: "Ethical Hacker",
+    issuer: "Cisco",
+    date: "2024",
+    link: "https://www.credly.com/badges/c72a03fc-63f4-40f9-932b-fac4528e338a/linked_in_profile",
+    status: "completed"
   },
   {
-    name: "OSCP",
-    issuer: "Offensive Security",
-    year: "2025",
-    status: "Planned",
-    category: "Penetration Testing",
-    icon: Code,
-    color: "from-purple-500 to-pink-600"
+    title: "Network Defense",
+    issuer: "Cisco",
+    date: "2024",
+    link: "https://www.credly.com/badges/9474ea0c-6627-430c-b43e-8900ea565901/linked_in_profile",
+    status: "completed"
+  },
+  {
+    title: "Fortinet FortiGate 7.4 Operator",
+    issuer: "Fortinet",
+    date: "2024",
+    link: "https://www.credly.com/badges/044f674e-5897-486a-bca5-04bf264dd5d6/linked_in_profile",
+    status: "completed"
+  },
+  {
+    title: "Fortinet Certified Associate Cybersecurity",
+    issuer: "Fortinet",
+    date: "2024",
+    link: "https://www.credly.com/badges/9bc1df77-e415-4dc3-8db8-8210a0437633/linked_in_profile",
+    status: "completed"
   }
 ];
 
 export const Certifications = () => {
   return (
-    <section className="py-20 bg-gradient-to-b from-[#0A1020] to-[#0c1428]">
+    <motion.section 
+      className="py-20 bg-gradient-to-b from-[#0A1020] to-[#0c1428]"
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      transition={{ duration: 0.5 }}
+      viewport={{ once: true }}
+    >
       <div className="container mx-auto px-4">
         <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-16"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="text-center mb-12"
         >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
-            Certifications & Credentials
-          </h2>
-          <p className="text-gray-300 text-lg max-w-3xl mx-auto leading-relaxed">
-            Professional certifications and industry credentials that validate my cybersecurity expertise
-          </p>
-          <div className="w-24 h-1 bg-gradient-to-r from-cyan-500 to-blue-500 mx-auto mt-6"></div>
+          <h2 className="text-3xl font-bold text-white mb-4">Certifications & Achievements</h2>
+          <p className="text-cyber-light/60">Showcasing my commitment to cybersecurity excellence</p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
-          {certifications.map((cert, index) => (
-            <motion.div
-              key={cert.name}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.6, delay: index * 0.15 }}
-              whileHover={{ y: -8, scale: 1.02 }}
-              className="group relative"
-            >
-              <div className="absolute -inset-1 bg-gradient-to-r from-cyan-500/20 via-blue-500/20 to-purple-500/20 rounded-xl blur opacity-0 group-hover:opacity-100 transition duration-500"></div>
-              
-              <div className="relative bg-gradient-to-br from-white/5 to-white/10 backdrop-blur-lg border border-white/10 rounded-xl p-6 h-full hover:bg-white/15 hover:border-white/20 transition-all duration-300">
-                <div className="flex items-start gap-4 mb-4">
-                  <div className={`p-3 rounded-full bg-gradient-to-r ${cert.color} group-hover:scale-110 transition-transform duration-300`}>
-                    <cert.icon className="h-6 w-6 text-white" />
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex items-center justify-between mb-2">
-                      <span className={`px-3 py-1 rounded-full text-xs font-semibold bg-gradient-to-r ${cert.color} text-white`}>
-                        {cert.category}
-                      </span>
-                      <div className="flex items-center text-gray-400">
-                        <Calendar className="h-4 w-4 mr-1" />
-                        <span className="text-sm">{cert.year}</span>
+        {/* In Progress Certifications */}
+        <div className="mb-12">
+          <motion.h3 
+            className="text-xl font-semibold text-cyber-accent mb-6 text-center"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.4 }}
+          >
+            In Progress
+          </motion.h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl mx-auto">
+            {inProgressCerts.map((cert, index) => (
+              <motion.div
+                key={cert.title}
+                className="relative"
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.1, ease: "easeOut" }}
+              >
+                <div className="absolute left-0 top-0 bottom-0 w-1 bg-cyber-accent/20" />
+                <div className="glass-card p-6 ml-6 rounded-lg relative overflow-hidden border-2 border-cyber-accent/30 hover:border-cyber-accent/50 transition-all duration-300">
+                  <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue" />
+                  <div className="flex items-start gap-4">
+                    <div className="bg-cyber-accent/10 p-3 rounded-full">
+                      <Award className="h-6 w-6 text-cyber-accent animate-pulse" />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="text-xl font-semibold text-white mb-2">{cert.title}</h3>
+                      <p className="text-cyber-light/80 mb-2">{cert.issuer}</p>
+                      <div className="mt-4 flex items-center text-cyber-gold">
+                        <motion.div
+                          animate={{
+                            rotateZ: [0, 360]
+                          }}
+                          transition={{
+                            duration: 2,
+                            repeat: Infinity,
+                            ease: "linear"
+                          }}
+                          className="mr-2"
+                        >
+                          <Clock className="h-4 w-4" />
+                        </motion.div>
+                        <span className="text-sm">In Progress</span>
                       </div>
                     </div>
                   </div>
                 </div>
-
-                <h3 className="text-xl font-bold text-white mb-2 group-hover:text-cyan-300 transition-colors">
-                  {cert.name}
-                </h3>
-                
-                <p className="text-gray-300 mb-4">
-                  <span className="font-medium">Issued by:</span> {cert.issuer}
-                </p>
-
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center">
-                    {cert.status === "In Progress" ? (
-                      <div className="flex items-center text-amber-400">
-                        <motion.div
-                          animate={{ scale: [1, 1.2, 1] }}
-                          transition={{ duration: 2, repeat: Infinity }}
-                          className="h-2 w-2 rounded-full bg-amber-400 mr-2"
-                        ></motion.div>
-                        <span className="text-sm font-medium">In Progress</span>
-                      </div>
-                    ) : cert.status === "Completed" ? (
-                      <div className="flex items-center text-green-400">
-                        <motion.div
-                          initial={{ scale: 0.8 }}
-                          animate={{ scale: 1 }}
-                          className="h-4 w-4 mr-2"
-                        >
-                          ✓
-                        </motion.div>
-                        <span className="text-sm font-medium">Completed</span>
-                      </div>
-                    ) : (
-                      <div className="flex items-center text-blue-400">
-                        <div className="h-2 w-2 rounded-full bg-blue-400 mr-2"></div>
-                        <span className="text-sm font-medium">Planned</span>
-                      </div>
-                    )}
-                  </div>
-                  
-                  {cert.status === "Completed" && (
-                    <motion.button
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                      className="flex items-center text-cyan-400 hover:text-cyan-300 transition-colors"
-                    >
-                      <ExternalLink className="h-4 w-4 mr-1" />
-                      <span className="text-sm">View</span>
-                    </motion.button>
-                  )}
-                </div>
-              </div>
-            </motion.div>
-          ))}
+              </motion.div>
+            ))}
+          </div>
         </div>
 
-        {/* Future Goals Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-16 text-center"
-        >
-          <div className="bg-gradient-to-br from-white/5 to-white/10 backdrop-blur-lg border border-white/10 rounded-xl p-8 max-w-4xl mx-auto">
-            <h3 className="text-2xl font-bold text-white mb-4">Continuous Learning Journey</h3>
-            <p className="text-gray-300 leading-relaxed">
-              Committed to staying at the forefront of cybersecurity through continuous education, 
-              professional certifications, and hands-on experience with the latest security technologies 
-              and methodologies.
-            </p>
+        {/* Completed Certifications */}
+        <div>
+          <motion.h3 
+            className="text-xl font-semibold text-white mb-6 text-center"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.4 }}
+          >
+            Completed
+          </motion.h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl mx-auto">
+            {certifications.map((cert, index) => (
+              <motion.a
+                href={cert.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                key={cert.title}
+                className="glass-card p-6 rounded-lg group cursor-pointer relative overflow-hidden hover:scale-[1.02] transition-all duration-300"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.1, ease: "easeOut" }}
+              >
+                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue" />
+                <div className="flex items-start gap-4">
+                  <Award className="h-8 w-8 text-cyber-accent group-hover:text-cyber-gold transition-colors duration-300 mt-1 flex-shrink-0" />
+                  <div className="flex-1">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-lg font-semibold text-white group-hover:text-cyber-accent transition-colors duration-300">
+                        {cert.title}
+                      </h3>
+                      <ExternalLink className="h-4 w-4 text-cyber-light/40 group-hover:text-cyber-accent transition-colors duration-300" />
+                    </div>
+                    <p className="text-sm text-cyber-light/60 mt-1">{cert.issuer}</p>
+                    <p className="text-cyber-light/40 text-sm mt-2">{cert.date}</p>
+                  </div>
+                </div>
+              </motion.a>
+            ))}
           </div>
-        </motion.div>
+        </div>
       </div>
-    </section>
+    </motion.section>
   );
 };
