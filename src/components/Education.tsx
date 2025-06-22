@@ -8,7 +8,7 @@ const education = [
     degree: "Bachelor's in Computer Science",
     period: "2022 - 2026",
     type: "Bachelors",
-    location: "Kathmandu, Nepal",
+    location: "Bharatpur, Nepal",
     affiliation: "Affiliated with University of Computer Science and Skills (WSIU), Lodz, Poland",
     status: "In Progress",
     highlights: ["Cybersecurity Focus", "Digital Forensics", "Network Security"]
@@ -18,7 +18,7 @@ const education = [
     degree: "Computer Science",
     period: "2020 - 2022",
     type: "College",
-    location: "Kathmandu, Nepal",
+    location: "Bharatpur, Nepal",
     status: "Completed",
     highlights: ["Programming Fundamentals", "Database Management", "Web Development"]
   },
@@ -27,7 +27,7 @@ const education = [
     degree: "High School",
     period: "2007 - 2020",
     type: "School",
-    location: "Kathmandu, Nepal",
+    location: "Ratnanagar, Nepal",
     status: "Completed",
     highlights: ["Science Stream", "Mathematics", "Computer Studies"]
   }
