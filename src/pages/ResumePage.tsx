@@ -25,9 +25,6 @@ const ResumePage = () => {
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">
               Resume Under Construction
             </h1>
-            <p className="text-xl text-gray-300 mb-12">
-              Building an advanced resume generator with modern features
-            </p>
 
             <div className="bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl p-8 md:p-12">
               <div className="text-center space-y-6">
@@ -39,12 +36,8 @@ const ResumePage = () => {
                     Under Construction
                   </h3>
                   <p className="text-orange-300">
-                    We're building an advanced resume system with interactive features
+                    My resume will be available here soon
                   </p>
-                </div>
-
-                <div className="text-center text-gray-400">
-                  Building something amazing for you...
                 </div>
               </div>
             </div>
