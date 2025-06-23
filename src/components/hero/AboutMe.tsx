@@ -32,15 +32,15 @@ export const AboutMe = () => {
         {/* Content with improved spacing and readability */}
         <div className="relative z-10 p-6 sm:p-8">
           <p className="text-sm sm:text-base md:text-lg font-sans text-cyber-light/90 leading-relaxed">
-            I am a passionate cybersecurity student with a strong foundation in networking, penetration testing, and digital forensics. My expertise lies in ethical hacking, threat analysis, and security operations, with hands-on experience in setting up secure network infrastructures, conducting vulnerability assessments, and analyzing cyber threats.
+            As a dedicated cybersecurity professional, I bring comprehensive expertise in network security, penetration testing, and digital forensics. My technical proficiency encompasses ethical hacking methodologies, advanced threat analysis, and security operations management, complemented by extensive hands-on experience in designing secure network architectures, executing comprehensive vulnerability assessments, and conducting sophisticated cyber threat investigations.
           </p>
           
           <p className="text-sm sm:text-base md:text-lg font-sans text-cyber-light/90 leading-relaxed mt-4">
-            I actively work on cybersecurity research, testing real-world attack scenarios in isolated environments, and leveraging advanced forensic techniques for malware analysis, traffic inspection, and incident response.
+            My professional focus centers on cybersecurity research and development, where I conduct controlled penetration testing scenarios in isolated environments while employing cutting-edge forensic methodologies for malware analysis, network traffic inspection, and comprehensive incident response protocols.
           </p>
           
           <p className="text-sm sm:text-base md:text-lg font-sans text-cyber-light/90 leading-relaxed mt-4">
-            My aim is to build a cybersecurity and forensics company that strengthens digital safety, enhances cybercrime investigations, and contributes to Nepal's cybersecurity landscape. I am dedicated to innovating in cyber defense and ensuring a more secure digital future.
+            My strategic vision involves establishing a specialized cybersecurity and digital forensics consultancy that will enhance organizational digital resilience, advance cybercrime investigation capabilities, and contribute significantly to Nepal's evolving cybersecurity infrastructure. I remain committed to driving innovation in cyber defense technologies and fostering a more secure digital ecosystem.
           </p>
         </div>
       </motion.div>
