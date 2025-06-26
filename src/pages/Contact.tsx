@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Instagram, Facebook, Twitter, Mail, ArrowLeft, Linkedin, MessageCircle, Send, MapPin, Clock, Coffee } from "lucide-react";
+import { Instagram, Facebook, Twitter, ArrowLeft, Linkedin, MessageCircle, Send, MapPin, Clock, Coffee } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { Navigation } from "@/components/Navigation";
@@ -59,7 +59,7 @@ const Contact = () => {
     {
       icon: <MapPin className="h-5 w-5" />,
       title: "Location",
-      info: "Kathmandu, Nepal",
+      info: "Chitwan, Nepal",
       gradient: "from-green-500 to-emerald-500"
     },
     {
@@ -205,28 +205,6 @@ const Contact = () => {
             ))}
           </div>
         </div>
-
-        {/* Call to Action */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8, duration: 0.6 }}
-          className="text-center mt-16 p-8 bg-gradient-to-r from-cyan-900/20 to-blue-900/20 backdrop-blur-lg border border-cyan-500/20 rounded-xl max-w-2xl mx-auto"
-        >
-          <h3 className="text-xl sm:text-2xl font-bold text-white mb-4">
-            Let's Build Something Secure Together
-          </h3>
-          <p className="text-gray-300 mb-6">
-            Whether you're looking for cybersecurity consultation, collaboration on projects, 
-            or just want to discuss the latest security trends, I'm here to help.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button className="bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-6 py-3 hover:from-cyan-600 hover:to-blue-700">
-              <Mail className="mr-2 h-4 w-4" />
-              Send a Message
-            </Button>
-          </div>
-        </motion.div>
       </div>
       
       <Footer />
