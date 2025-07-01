@@ -8,6 +8,7 @@ import { HireMe } from "@/components/HireMe";
 import { WorkWithMe } from "@/components/WorkWithMe";
 import { Footer } from "@/components/Footer";
 import { Navigation } from "@/components/Navigation";
+import { Chatbot } from "@/components/Chatbot";
 
 const Index = () => {
   // Using refs for intersection observer to improve performance
@@ -148,6 +149,7 @@ const Index = () => {
       </div>
       
       <Footer />
+      <Chatbot />
     </div>
   );
 };
