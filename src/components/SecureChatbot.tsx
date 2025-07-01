@@ -27,8 +27,9 @@ export const SecureChatbot = () => {
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  // Replace this with your actual Cloudflare Worker URL
-  const WORKER_URL = 'https://your-worker-subdomain.your-account.workers.dev';
+  // OpenRouter API configuration
+  const OPENROUTER_API_KEY = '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';
+  const API_URL = 'https://openrouter.ai/api/v1/chat/completions';
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -53,25 +54,49 @@ export const SecureChatbot = () => {
     setIsLoading(true);
 
     try {
-      const response = await fetch(WORKER_URL, {
+      const response = await fetch(API_URL, {
         method: 'POST',
         headers: {
+          'Authorization': `Bearer ${OPENROUTER_API_KEY}`,
           'Content-Type': 'application/json',
+          'HTTP-Referer': 'https://lyrasecurity.pages.dev',
+          'X-Title': 'Sujal Portfolio Chatbot'
         },
         body: JSON.stringify({
-          message: inputValue
+          model: 'deepseek/deepseek-chat',
+          messages: [
+            {
+              role: 'system',
+              content: `You are Sujal Lamichhane's AI assistant on his portfolio website. Sujal is a cybersecurity professional from Chitwan, Nepal. He specializes in:
+- Network security and SIEM engineering
+- Penetration testing and ethical hacking
+- Digital forensics and malware analysis
+- Firewall management and security operations
+- Cybersecurity research and development
+
+He aims to establish a cybersecurity consultancy in Nepal. Be helpful, professional, and knowledgeable about cybersecurity topics. Keep responses concise but informative.`
+            },
+            {
+              role: 'user',
+              content: inputValue
+            }
+          ],
+          temperature: 0.7,
+          max_tokens: 500
         })
       });
 
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || 'Failed to get response');
+        throw new Error(data.error?.message || 'API request failed');
       }
+
+      const reply = data.choices[0]?.message?.content || 'Sorry, I could not generate a response.';
 
       const assistantMessage: Message = {
         id: (Date.now() + 1).toString(),
-        content: data.reply,
+        content: reply,
         role: 'assistant',
         timestamp: new Date()
       };
