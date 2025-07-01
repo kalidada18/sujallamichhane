@@ -1,3 +1,4 @@
+
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, useInView } from "framer-motion";
@@ -7,7 +8,7 @@ import { HireMe } from "@/components/HireMe";
 import { WorkWithMe } from "@/components/WorkWithMe";
 import { Footer } from "@/components/Footer";
 import { Navigation } from "@/components/Navigation";
-import { SecureChatbot } from "@/components/SecureChatbot";
+import { EnhancedChatbot } from "@/components/EnhancedChatbot";
 
 const Index = () => {
   // Using refs for intersection observer to improve performance
@@ -148,7 +149,7 @@ const Index = () => {
       </div>
       
       <Footer />
-      <SecureChatbot />
+      <EnhancedChatbot />
     </div>
   );
 };
