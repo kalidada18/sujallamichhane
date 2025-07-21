@@ -1,7 +1,7 @@
 
 import { useEffect } from "react";
 import { motion } from "framer-motion";
-import { FileText, Download, Eye } from "lucide-react";
+import { FileText, Download } from "lucide-react";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -16,10 +16,6 @@ const ResumePage = () => {
     link.href = '/resume/Sujal_Lamichhane_Resume.pdf';
     link.download = 'Sujal_Lamichhane_Resume.pdf';
     link.click();
-  };
-
-  const handleView = () => {
-    window.open('/resume/Sujal_Lamichhane_Resume.pdf', '_blank');
   };
 
   return (
@@ -38,37 +34,39 @@ const ResumePage = () => {
               My Resume
             </h1>
 
-            <div className="bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl p-8 md:p-12">
-              <div className="text-center space-y-6">
-                <div className="p-6 bg-blue-500/20 border border-blue-500/30 rounded-lg">
-                  <div className="h-16 w-16 bg-blue-400 rounded-full mx-auto mb-4 flex items-center justify-center">
-                    <FileText className="h-8 w-8 text-black" />
+            <div className="bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl p-12 md:p-16">
+              <div className="max-w-md mx-auto text-center">
+                <div className="mb-8">
+                  <div className="h-20 w-20 bg-gradient-to-br from-primary to-primary/80 rounded-2xl mx-auto mb-6 flex items-center justify-center shadow-lg">
+                    <FileText className="h-10 w-10 text-primary-foreground" />
                   </div>
-                  <h3 className="text-2xl font-semibold text-white mb-2">
-                    Cybersecurity Professional
-                  </h3>
-                  <p className="text-blue-300 mb-6">
-                    Download or view my complete professional resume
+                  <h2 className="text-3xl font-bold text-white mb-3">
+                    Professional Resume
+                  </h2>
+                  <p className="text-muted-foreground text-lg leading-relaxed">
+                    Download my comprehensive cybersecurity and software development resume in PDF format.
                   </p>
-                  
-                  <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                    <Button
-                      onClick={handleDownload}
-                      className="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3"
-                    >
-                      <Download className="mr-2 h-5 w-5" />
-                      Download PDF
-                    </Button>
-                    <Button
-                      onClick={handleView}
-                      variant="outline"
-                      className="border-blue-400 text-blue-300 hover:bg-blue-500/20 px-6 py-3"
-                    >
-                      <Eye className="mr-2 h-5 w-5" />
-                      View Online
-                    </Button>
-                  </div>
                 </div>
+                
+                <motion.div
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="relative group"
+                >
+                  <div className="absolute -inset-1 bg-gradient-to-r from-primary via-primary/80 to-primary rounded-xl blur opacity-25 group-hover:opacity-75 transition duration-300"></div>
+                  <Button
+                    onClick={handleDownload}
+                    size="lg"
+                    className="relative w-full bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-4 text-lg font-semibold rounded-lg shadow-lg"
+                  >
+                    <Download className="mr-3 h-5 w-5" />
+                    Download Resume PDF
+                  </Button>
+                </motion.div>
+                
+                <p className="text-sm text-muted-foreground/60 mt-6">
+                  PDF • Updated January 2025
+                </p>
               </div>
             </div>
           </motion.div>
