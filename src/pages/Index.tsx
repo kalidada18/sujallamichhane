@@ -4,6 +4,8 @@ import { Link } from "react-router-dom";
 import { motion, useInView } from "framer-motion";
 import { ArrowRight, Shield, Code, Wrench, GraduationCap } from "lucide-react";
 import { Hero } from "@/components/Hero";
+import { ProfessionalStats } from "@/components/ProfessionalStats";
+import { FeaturedWork } from "@/components/FeaturedWork";
 import { HireMe } from "@/components/HireMe";
 import { WorkWithMe } from "@/components/WorkWithMe";
 import { Footer } from "@/components/Footer";
@@ -73,63 +75,72 @@ const Index = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#0A1020]">
+    <div className="min-h-screen bg-gradient-to-b from-[#0A1020] via-[#0c1428] to-[#091123]">
       <Navigation />
       
       <Hero />
       
-      <section ref={sectionRef} className="py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-[#080e1b] to-[#0c1428]">
+      <ProfessionalStats />
+      
+      <FeaturedWork />
+      
+      <section ref={sectionRef} className="py-20 bg-gradient-to-b from-[#0A1020] to-[#0c1428]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           {isSectionInView && (
             <>
               <motion.div 
-                className="text-center mb-12 sm:mb-16"
+                className="text-center mb-16"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
               >
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4 sm:mb-6">
-                  Explore My Work
+                <h2 className="text-4xl sm:text-5xl font-bold text-white mb-6 font-poppins">
+                  <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Explore</span> My Expertise
                 </h2>
-                <p className="text-gray-300 text-base sm:text-lg lg:text-xl max-w-3xl mx-auto leading-relaxed">
-                  Discover my expertise in cybersecurity, explore my projects, and learn about my professional journey
+                <p className="text-gray-300 text-lg max-w-3xl mx-auto leading-relaxed">
+                  Discover comprehensive cybersecurity solutions, explore cutting-edge projects, 
+                  and learn about my professional journey in protecting digital assets
                 </p>
-                <div className="w-24 h-1 bg-gradient-to-r from-cyan-500 to-blue-500 mx-auto mt-6"></div>
+                <div className="w-32 h-1 bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-500 mx-auto mt-8 rounded-full"></div>
               </motion.div>
               
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-6xl mx-auto">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
                 {sections.map((section, index) => (
                   <motion.div
                     key={section.title}
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.1, duration: 0.5 }}
-                    whileHover={{ y: -5, transition: { duration: 0.2 } }}
+                    transition={{ delay: index * 0.15, duration: 0.6 }}
+                    whileHover={{ y: -8, transition: { duration: 0.3 } }}
                     className="group"
                   >
-                    <div className="bg-gradient-to-br from-white/5 to-white/10 backdrop-blur-lg border border-white/10 rounded-xl p-6 sm:p-8 h-full hover:bg-white/15 hover:border-white/20 transition-all duration-300 group-hover:shadow-xl">
-                      <div className="flex items-start gap-4 mb-4">
-                        <div className={`p-3 rounded-lg bg-gradient-to-r ${section.color} group-hover:scale-110 transition-transform duration-300`}>
-                          <section.icon className="h-6 w-6 text-white" />
+                    <div className="relative bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl p-8 h-full hover:bg-white/10 hover:border-white/20 transition-all duration-300 group-hover:shadow-2xl overflow-hidden">
+                      <div className="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-500">
+                        <div className={`absolute inset-0 bg-gradient-to-br ${section.color} blur-2xl`}></div>
+                      </div>
+                      
+                      <div className="relative flex items-start gap-6 mb-6">
+                        <div className={`p-4 rounded-2xl bg-gradient-to-br ${section.color} group-hover:scale-110 transition-transform duration-300 shadow-lg`}>
+                          <section.icon className="h-8 w-8 text-white" />
                         </div>
                         <div className="flex-1">
-                          <h3 className="text-xl sm:text-2xl font-bold text-white mb-3 group-hover:text-cyan-300 transition-colors">
+                          <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-cyan-300 transition-colors font-poppins">
                             {section.title}
                           </h3>
-                          <div className={`h-1 w-16 bg-gradient-to-r ${section.color} rounded-full mb-4`}></div>
+                          <div className={`h-1 w-20 bg-gradient-to-r ${section.color} rounded-full`}></div>
                         </div>
                       </div>
                       
-                      <p className="text-gray-300 text-base sm:text-lg leading-relaxed mb-6">
+                      <p className="relative text-gray-300 text-lg leading-relaxed mb-8">
                         {section.description}
                       </p>
                       
                       <Link 
                         to={section.link}
-                        className="inline-flex items-center text-cyan-400 hover:text-cyan-300 transition-colors group-hover:translate-x-1 transform duration-200"
+                        className="relative inline-flex items-center text-cyan-400 hover:text-cyan-300 transition-all duration-300 group-hover:translate-x-2 transform font-semibold"
                       >
-                        <span className="font-semibold">Explore</span>
-                        <ArrowRight className="ml-2 h-5 w-5" />
+                        <span>Explore Details</span>
+                        <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform duration-300" />
                       </Link>
                     </div>
                   </motion.div>
