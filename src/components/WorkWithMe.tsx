@@ -16,7 +16,10 @@ export const WorkWithMe = () => {
   };
 
   const handleDownloadResume = () => {
-    navigate('/resume');
+    const link = document.createElement('a');
+    link.href = '/resume/Sujal_Lamichhane_Resume.pdf';
+    link.download = 'Sujal_Lamichhane_Resume.pdf';
+    link.click();
   };
 
   return (
