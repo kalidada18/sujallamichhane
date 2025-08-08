@@ -1,7 +1,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Shield, Eye, Network, Terminal, Database } from "lucide-react";
+import { Shield, Eye, Network, Terminal, Database, ExternalLink } from "lucide-react";
 
 export const Projects = () => {
   const securityTools = [
@@ -63,6 +63,35 @@ export const Projects = () => {
               This integration combines network security, intrusion detection, and real-time threat analysis through 
               a unified SIEM platform, providing enterprise-grade protection and incident response capabilities.
             </p>
+
+            <div className="flex flex-wrap gap-3 sm:gap-4 mb-8">
+              <a
+                href="https://www.linkedin.com/posts/sujal-lamichhane_cybersecurity-siem-threatdetection-activity-7358856801150267392-VFxi?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAEWsbvsBiAzibSChSTDJyuZs2hLmTTEtkL0"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white/90 hover:bg-white/10 hover:border-indigo-500/30 transition-colors"
+                aria-label="View LinkedIn post: SIEM Threat Detection"
+              >
+                <ExternalLink className="w-4 h-4 text-indigo-300" />
+                <span className="text-sm">LinkedIn: SIEM Threat Detection</span>
+              </a>
+              
+              <a
+                href="https://www.linkedin.com/posts/sujal-lamichhane_cybersecurity-siem-wazuh-activity-7333424429273649153-6bpX?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAEWsbvsBiAzibSChSTDJyuZs2hLmTTEtkL0"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-3 py-2 bg-white/5 border border-white/10 rounded-lg text-white/90 hover:bg-white/10 hover:border-indigo-500/30 transition-colors"
+                aria-label="View LinkedIn post: Wazuh SIEM"
+              >
+                <ExternalLink className="w-4 h-4 text-indigo-300" />
+                <span className="text-sm">LinkedIn: Wazuh SIEM</span>
+              </a>
+
+              <span className="inline-flex items-center gap-2 px-3 py-2 bg-emerald-500/10 border border-emerald-400/20 rounded-lg text-emerald-200">
+                <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                <span className="text-sm">VirusTotal hash comparison integrated</span>
+              </span>
+            </div>
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
               {securityTools.map((tool, index) => (
