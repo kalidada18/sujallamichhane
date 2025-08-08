@@ -11,7 +11,7 @@ export const Hero = () => {
   const isAboutInView = useInView(aboutRef, { once: true, margin: "-100px" });
 
   return (
-    <section className="min-h-screen relative overflow-hidden bg-background px-4 sm:px-6">
+    <section className="min-h-screen relative overflow-hidden bg-[#0A1020] px-4 sm:px-6">
       <HeroBackground />
       
       <div className="container mx-auto relative z-10">
