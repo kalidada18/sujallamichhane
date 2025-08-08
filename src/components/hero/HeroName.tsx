@@ -1,5 +1,5 @@
 
-import { motion } from "framer-motion";
+import { motion, useSpring } from "framer-motion";
 import { useState, useEffect } from "react";
 import { GraduationCap } from "lucide-react";
 
@@ -9,6 +9,23 @@ export const HeroName = () => {
   const [isTyping, setIsTyping] = useState(true);
   const [currentIndex, setCurrentIndex] = useState(0);
 
+  // 3D tilt animation using framer-motion springs
+  const rotateX = useSpring(0, { stiffness: 150, damping: 20 });
+  const rotateY = useSpring(0, { stiffness: 150, damping: 20 });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    const MAX = 12; // degrees
+    rotateX.set(-py * MAX);
+    rotateY.set(px * MAX);
+  };
+
+  const handleMouseLeave = () => {
+    rotateX.set(0);
+    rotateY.set(0);
+  };
   useEffect(() => {
     const interval = setInterval(() => {
       if (isTyping) {
@@ -52,22 +69,30 @@ export const HeroName = () => {
           <GraduationCap className="h-8 w-8 text-indigo-400" />
         </motion.div>
         
-        <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-white min-h-[1.2em] flex items-center">
-          <span
-            style={{ 
-              textShadow: "0 0 10px rgba(79, 70, 229, 0.4), 0 0 20px rgba(79, 70, 229, 0.2)"
-            }}
-          >
-            {displayText}
-            <motion.span
-              animate={{ opacity: [1, 0, 1] }}
-              transition={{ duration: 0.8, repeat: Infinity }}
-              className="text-indigo-400"
+        <motion.div
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
+          style={{ rotateX, rotateY, transformPerspective: 900 }}
+          className="will-change-transform [transform-style:preserve-3d]"
+        >
+          <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-white min-h-[1.2em] flex items-center">
+            <span
+              style={{
+                textShadow: "0 0 10px rgba(79, 70, 229, 0.4), 0 0 20px rgba(79, 70, 229, 0.2)"
+              }}
+              className="bg-clip-text text-transparent bg-gradient-to-r from-cyber-blue via-cyber-accent to-cyber-purple"
             >
-              |
-            </motion.span>
-          </span>
-        </h1>
+              {displayText}
+              <motion.span
+                animate={{ opacity: [1, 0, 1] }}
+                transition={{ duration: 0.8, repeat: Infinity }}
+                className="text-indigo-300"
+              >
+                |
+              </motion.span>
+            </span>
+          </h1>
+        </motion.div>
       </div>
       
       <motion.blockquote

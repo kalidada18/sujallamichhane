@@ -73,7 +73,7 @@ const Index = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#0A1020]">
+    <div className="min-h-screen bg-background">
       <Navigation />
       
       <Hero />
