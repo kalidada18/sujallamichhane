@@ -29,7 +29,7 @@ export const Hero = () => {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5, duration: 0.5 }}
           >
-            <h2 className="text-xl sm:text-2xl md:text-4xl font-bold text-indigo-500">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-extrabold bg-gradient-to-r from-cyan-400 via-indigo-400 to-fuchsia-400 bg-clip-text text-transparent tracking-tight">
               Ethical Hacker & Cyber Security Enthusiast
             </h2>
           </motion.div>
