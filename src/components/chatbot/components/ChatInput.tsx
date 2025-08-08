@@ -34,7 +34,7 @@ export const ChatInput = ({ onSendMessage, onClearHistory, disabled }: ChatInput
   };
 
   return (
-    <div className="p-4 border-t border-white/10 bg-gradient-to-r from-[#0A1020] to-[#0c1428]">
+    <div className="p-4 border-t border-cyber-light/10 bg-gradient-to-r from-cyber-dark to-cyber-navy">
       <div className="flex gap-2">
         <div className="flex-1 relative">
           <Input
@@ -42,7 +42,7 @@ export const ChatInput = ({ onSendMessage, onClearHistory, disabled }: ChatInput
             onChange={(e) => setInputValue(e.target.value)}
             onKeyPress={handleKeyPress}
             placeholder="Type your message... (or /clear to reset)"
-            className="bg-white/5 border-white/10 text-white placeholder-gray-400 rounded-full pr-12 focus:ring-2 focus:ring-cyan-500/50 transition-all"
+            className="bg-cyber-light/5 border-cyber-light/10 text-cyber-light placeholder-cyber-muted rounded-full pr-12 focus:ring-2 focus:ring-cyber-accent/50 transition-all"
             disabled={disabled}
           />
           {inputValue.trim() && (
@@ -50,7 +50,7 @@ export const ChatInput = ({ onSendMessage, onClearHistory, disabled }: ChatInput
               onClick={handleSend}
               disabled={disabled}
               size="sm"
-              className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 p-0"
+              className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8 rounded-full bg-gradient-to-r from-cyber-purple to-cyber-blue hover:from-cyber-blue hover:to-cyber-purple p-0"
             >
               <Send className="h-3 w-3" />
             </Button>
@@ -61,7 +61,7 @@ export const ChatInput = ({ onSendMessage, onClearHistory, disabled }: ChatInput
           onClick={onClearHistory}
           variant="ghost"
           size="sm"
-          className="text-gray-400 hover:text-white hover:bg-white/10 rounded-full w-10 h-10 p-0"
+          className="text-cyber-muted hover:text-cyber-light hover:bg-cyber-light/10 rounded-full w-10 h-10 p-0"
           title="Clear chat history"
         >
           <RotateCcw className="h-4 w-4" />

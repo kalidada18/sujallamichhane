@@ -18,27 +18,27 @@ export const ChatMessage = ({ message }: ChatMessageProps) => {
       className={`flex items-start gap-3 ${isUser ? 'justify-end' : 'justify-start'}`}
     >
       {!isUser && (
-        <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 flex items-center justify-center">
-          <Bot className="w-4 h-4 text-white" />
+        <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gradient-to-r from-cyber-purple to-cyber-blue flex items-center justify-center">
+          <Bot className="w-4 h-4 text-cyber-light" />
         </div>
       )}
       
       <div
         className={`max-w-[85%] p-3 rounded-2xl ${
           isUser
-            ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white rounded-br-md'
-            : 'bg-white/10 border border-white/10 text-gray-100 rounded-bl-md'
+            ? 'bg-gradient-to-r from-cyber-purple to-cyber-blue text-cyber-light rounded-br-md'
+            : 'bg-cyber-light/5 border border-cyber-light/10 text-cyber-light rounded-bl-md'
         }`}
       >
         <p className="text-sm leading-relaxed whitespace-pre-wrap">{message.content}</p>
-        <span className={`text-xs mt-1 block ${isUser ? 'text-cyan-100' : 'text-gray-400'}`}>
+        <span className={`text-xs mt-1 block ${isUser ? 'text-cyber-light/70' : 'text-cyber-muted'}`}>
           {message.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
         </span>
       </div>
 
       {isUser && (
-        <div className="flex-shrink-0 w-8 h-8 rounded-full bg-white/10 border border-white/20 flex items-center justify-center">
-          <User className="w-4 h-4 text-white" />
+        <div className="flex-shrink-0 w-8 h-8 rounded-full bg-cyber-light/5 border border-cyber-light/20 flex items-center justify-center">
+          <User className="w-4 h-4 text-cyber-light" />
         </div>
       )}
     </motion.div>

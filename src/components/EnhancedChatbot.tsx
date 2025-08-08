@@ -106,7 +106,7 @@ export const EnhancedChatbot = () => {
         <div className="relative">
           <Button
             onClick={handleOpenChat}
-            className="rounded-full w-14 h-14 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110"
+            className="rounded-full w-14 h-14 bg-gradient-to-r from-cyber-purple to-cyber-blue hover:from-cyber-blue hover:to-cyber-purple shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 text-cyber-light"
           >
             <MessageCircle className="h-6 w-6" />
           </Button>
@@ -116,7 +116,7 @@ export const EnhancedChatbot = () => {
             <motion.div
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
-              className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full border-2 border-white"
+              className="absolute -top-1 -right-1 w-4 h-4 bg-cyber-gold rounded-full border-2 border-cyber-light"
             />
           )}
         </div>
@@ -130,20 +130,20 @@ export const EnhancedChatbot = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="fixed bottom-6 right-6 z-50 w-96 max-w-[calc(100vw-2rem)] h-[600px] max-h-[calc(100vh-3rem)] bg-gradient-to-br from-[#0A1020] via-[#0c1428] to-[#1a2a4a] border border-white/10 rounded-2xl shadow-2xl backdrop-blur-lg overflow-hidden"
+            className="fixed bottom-6 right-6 z-50 w-96 max-w-[calc(100vw-2rem)] h-[600px] max-h-[calc(100vh-3rem)] bg-gradient-to-br from-cyber-dark via-cyber-navy to-cyber-deepnavy border border-cyber-light/10 rounded-2xl shadow-2xl backdrop-blur-lg overflow-hidden"
           >
             {/* Header */}
-            <div className="flex items-center justify-between p-4 border-b border-white/10 bg-gradient-to-r from-[#0A1020] to-[#0c1428]">
+            <div className="flex items-center justify-between p-4 border-b border-cyber-light/10 bg-gradient-to-r from-cyber-dark to-cyber-navy">
               <div className="flex items-center gap-3">
                 <div className="relative">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 flex items-center justify-center">
-                    <span className="text-white font-semibold text-sm">L</span>
+                  <div className="w-10 h-10 rounded-full bg-gradient-to-r from-cyber-purple to-cyber-blue flex items-center justify-center">
+                    <span className="text-cyber-light font-semibold text-sm">L</span>
                   </div>
-                  <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-green-400 rounded-full border-2 border-[#0A1020]"></div>
+                  <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-cyber-green rounded-full border-2 border-cyber-dark"></div>
                 </div>
                 <div>
-                  <h3 className="text-white font-semibold">Lyra</h3>
-                  <p className="text-cyan-400 text-xs">Sujal's AI Assistant</p>
+                  <h3 className="text-cyber-light font-semibold">Lyra</h3>
+                  <p className="text-cyber-accent text-xs">Sujal's AI Assistant</p>
                 </div>
               </div>
               
@@ -152,7 +152,7 @@ export const EnhancedChatbot = () => {
                   variant="ghost"
                   size="sm"
                   onClick={() => setIsOpen(false)}
-                  className="text-gray-400 hover:text-white hover:bg-white/10 rounded-full w-8 h-8 p-0"
+                  className="text-cyber-muted hover:text-cyber-light hover:bg-cyber-light/10 rounded-full w-8 h-8 p-0"
                 >
                   <Minimize2 className="h-4 w-4" />
                 </Button>
@@ -160,7 +160,7 @@ export const EnhancedChatbot = () => {
                   variant="ghost"
                   size="sm"
                   onClick={() => setIsOpen(false)}
-                  className="text-gray-400 hover:text-white hover:bg-white/10 rounded-full w-8 h-8 p-0"
+                  className="text-cyber-muted hover:text-cyber-light hover:bg-cyber-light/10 rounded-full w-8 h-8 p-0"
                 >
                   <X className="h-4 w-4" />
                 </Button>
