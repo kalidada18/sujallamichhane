@@ -36,11 +36,11 @@ export const Hero = () => {
             transition={{ delay: 0.4, duration: 0.5 }}
           >
             <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-indigo-400">
-              Cybersecurity & Digital Forensics Expert
+              Certified Ethical Hacker v13
             </h2>
             
             <p className="text-lg sm:text-xl md:text-2xl text-indigo-300 font-semibold">
-              Certified Ethical Hacker v13 | Threat Intelligence Analyst | Malware Analyst
+              Threat Intelligence Analyst | Malware Analyst | Digital Forensics Expert
             </p>
             
             <p className="text-base sm:text-lg md:text-xl text-gray-300">
