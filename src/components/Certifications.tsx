@@ -4,11 +4,6 @@ import { Award, ExternalLink, Clock } from "lucide-react";
 
 const inProgressCerts = [
   {
-    title: "Certified Ethical Hacker (CEH)",
-    issuer: "EC-Council",
-    status: "in-progress"
-  },
-  {
     title: "Offensive Security Certified Professional (OSCP)",
     issuer: "Offensive Security",
     status: "in-progress"
@@ -16,6 +11,13 @@ const inProgressCerts = [
 ];
 
 const certifications = [
+  {
+    title: "Certified Ethical Hacker v13",
+    issuer: "EC-Council",
+    date: "2024",
+    link: "#",
+    status: "completed"
+  },
   {
     title: "Junior Cybersecurity Analyst Career Path",
     issuer: "Cisco",

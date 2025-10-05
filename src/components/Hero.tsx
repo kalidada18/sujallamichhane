@@ -30,7 +30,7 @@ export const Hero = () => {
             transition={{ delay: 0.5, duration: 0.5 }}
           >
             <h2 className="text-xl sm:text-2xl md:text-4xl font-bold text-indigo-500">
-              Ethical Hacker & Cyber Security Enthusiast
+              Certified Ethical Hacker v13
             </h2>
           </motion.div>
 
