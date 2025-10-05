@@ -2,6 +2,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Shield, Eye, Network, Terminal, Database, ExternalLink } from "lucide-react";
+import siemDiagram from "@/assets/siem-architecture.png";
 
 export const Projects = () => {
   const securityTools = [
@@ -58,11 +59,20 @@ export const Projects = () => {
               </div>
             </div>
             
-            <p className="text-gray-300 text-base sm:text-lg mb-8 leading-relaxed">
+            <p className="text-gray-300 text-base sm:text-lg mb-6 leading-relaxed">
               Comprehensive security architecture implementing multiple defense layers with centralized monitoring. 
               This integration combines network security, intrusion detection, and real-time threat analysis through 
               a unified SIEM platform, providing enterprise-grade protection and incident response capabilities.
             </p>
+
+            {/* Architecture Diagram */}
+            <div className="mb-8 rounded-lg overflow-hidden border border-white/10 bg-white/5">
+              <img 
+                src={siemDiagram} 
+                alt="Multi-Layer Security Integration Architecture showing pfSense, Suricata, Wazuh, and VirusTotal integration"
+                className="w-full h-auto"
+              />
+            </div>
 
             <div className="flex flex-wrap gap-3 sm:gap-4 mb-8">
               <a
