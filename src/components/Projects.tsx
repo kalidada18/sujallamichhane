@@ -28,10 +28,10 @@ export const Projects = () => {
           className="text-center max-w-3xl mx-auto mb-16"
         >
           <h2 className="text-3xl sm:text-4xl font-bold text-white mb-6">
-            Security Projects
+            Sujal Lamichhane's Cybersecurity Projects
           </h2>
           <p className="text-gray-300 text-lg max-w-2xl mx-auto">
-            Practical applications of cybersecurity principles showcasing my expertise and technical capabilities
+            Practical applications of cybersecurity principles showcasing expertise in threat intelligence, SIEM implementation, digital forensics, and network security by Sujal Lamichhane
           </p>
           <div className="w-24 h-1 bg-gradient-to-r from-cyan-500 to-blue-500 mx-auto mt-6"></div>
         </motion.div>
@@ -60,16 +60,16 @@ export const Projects = () => {
             </div>
             
             <p className="text-gray-300 text-base sm:text-lg mb-6 leading-relaxed">
-              Comprehensive security architecture implementing multiple defense layers with centralized monitoring. 
+              Developed by <strong>Sujal Lamichhane</strong>, this comprehensive security architecture implements multiple defense layers with centralized monitoring using Wazuh SIEM, pfSense firewall, and Suricata IDS/IPS. 
               This integration combines network security, intrusion detection, and real-time threat analysis through 
-              a unified SIEM platform, providing enterprise-grade protection and incident response capabilities.
+              a unified SIEM platform, providing enterprise-grade protection and incident response capabilities. The project includes VirusTotal hash comparison for enhanced malware detection and threat intelligence.
             </p>
 
             {/* Architecture Diagram */}
             <div className="mb-8 rounded-lg overflow-hidden border border-white/10 bg-white/5">
               <img 
                 src={siemDiagram} 
-                alt="Multi-Layer Security Integration Architecture showing pfSense, Suricata, Wazuh, and VirusTotal integration"
+                alt="Sujal Lamichhane's Multi-Layer Security Integration Architecture - SIEM solution with pfSense firewall, Suricata IDS/IPS, Wazuh SIEM, and VirusTotal hash comparison for comprehensive threat detection and network security"
                 className="w-full h-auto"
               />
             </div>

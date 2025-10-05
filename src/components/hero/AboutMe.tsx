@@ -33,15 +33,15 @@ export const AboutMe = () => {
           {/* Content with improved responsive spacing */}
           <div className="relative z-10 space-mobile">
             <p className="paragraph text-cyber-light/90">
-              As a dedicated cybersecurity professional, I bring comprehensive expertise in network security, penetration testing, and digital forensics. My technical proficiency encompasses ethical hacking methodologies, advanced threat analysis, and security operations management, complemented by extensive hands-on experience in designing secure network architectures, executing comprehensive vulnerability assessments, and conducting sophisticated cyber threat investigations.
+              <strong>Sujal Lamichhane</strong> is a dedicated cybersecurity professional with comprehensive expertise in network security, penetration testing, and digital forensics. As a Certified Ethical Hacker v13, Sujal's technical proficiency encompasses ethical hacking methodologies, advanced threat analysis, and security operations management, complemented by extensive hands-on experience in designing secure network architectures, executing comprehensive vulnerability assessments, and conducting sophisticated cyber threat investigations.
             </p>
             
             <p className="paragraph text-cyber-light/90">
-              My professional focus centers on cybersecurity research and development, where I conduct controlled penetration testing scenarios in isolated environments while employing cutting-edge forensic methodologies for malware analysis, network traffic inspection, and comprehensive incident response protocols.
+              Sujal's professional focus centers on cybersecurity research and development, specializing in threat intelligence analysis, malware analysis, and incident response. With expertise in SIEM solutions like Wazuh and network security tools like PfSense, Sujal conducts controlled penetration testing scenarios in isolated environments while employing cutting-edge forensic methodologies for malware analysis, network traffic inspection, and comprehensive incident response protocols.
             </p>
             
             <p className="paragraph text-cyber-light/90">
-              My strategic vision involves establishing a specialized cybersecurity and digital forensics consultancy that will enhance organizational digital resilience, advance cybercrime investigation capabilities, and contribute significantly to Nepal's evolving cybersecurity infrastructure. I remain committed to driving innovation in cyber defense technologies and fostering a more secure digital ecosystem.
+              Sujal Lamichhane's strategic vision involves establishing a specialized cybersecurity and digital forensics consultancy in Nepal that will enhance organizational digital resilience, advance cybercrime investigation capabilities, and contribute significantly to Nepal's evolving cybersecurity infrastructure. Committed to driving innovation in cyber defense technologies, Sujal continues to foster a more secure digital ecosystem through ethical hacking and comprehensive security solutions.
             </p>
           </div>
         </div>
