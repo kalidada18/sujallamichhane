@@ -46,17 +46,29 @@ export const AboutMe = () => {
           </div>
         </motion.div>
 
+        {/* Tagline */}
+        <motion.div
+          className="mb-8"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5, duration: 0.5 }}
+        >
+          <p className="text-xl sm:text-2xl text-indigo-300 font-medium">
+            Cybersecurity Professional
+          </p>
+        </motion.div>
+
         {/* Animated Name */}
         <motion.div
           className="mb-12"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 0.5 }}
+          transition={{ delay: 0.6, duration: 0.5 }}
         >
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white tracking-wide mb-2">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-wide mb-2">
             {displayedName}
             <motion.span
-              className="inline-block w-1 h-10 sm:h-12 md:h-14 bg-indigo-400 ml-1"
+              className="inline-block w-1 h-8 sm:h-10 md:h-12 bg-indigo-400 ml-1"
               animate={{ opacity: [1, 0, 1] }}
               transition={{ duration: 0.8, repeat: Infinity }}
             />

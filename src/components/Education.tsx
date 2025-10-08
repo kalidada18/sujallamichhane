@@ -105,7 +105,7 @@ export const Education = () => {
               
               <div className={`md:w-1/2 ${index % 2 === 0 ? 'md:pl-12' : 'md:pr-12'} pl-8`}>
                 <motion.div 
-                  className="group relative bg-gradient-to-br from-white/10 via-white/5 to-white/10 backdrop-blur-xl border border-white/20 p-8 rounded-2xl shadow-2xl hover:shadow-cyan-500/10 transition-all duration-500"
+                  className="group relative bg-gradient-to-br from-white/10 via-white/5 to-white/10 backdrop-blur-xl border border-white/20 p-6 sm:p-8 rounded-2xl shadow-2xl hover:shadow-cyan-500/10 transition-all duration-500"
                   whileHover={{ y: -5, scale: 1.02 }}
                   transition={{ type: "spring", stiffness: 300 }}
                 >
@@ -113,13 +113,13 @@ export const Education = () => {
                   <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/10 to-purple-500/10 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                   
                   <div className="relative z-10">
-                    <div className="flex items-start justify-between mb-4">
-                      <div className="flex items-center gap-3">
-                        <div className="bg-gradient-to-r from-cyan-500 to-purple-500 p-3 rounded-xl">
-                          <GraduationCap className="h-6 w-6 text-white" />
+                    <div className="flex flex-col sm:flex-row items-start justify-between gap-4 mb-4">
+                      <div className="flex items-start gap-3 flex-1">
+                        <div className="bg-gradient-to-r from-cyan-500 to-purple-500 p-2.5 sm:p-3 rounded-xl flex-shrink-0">
+                          <GraduationCap className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
                         </div>
-                        <div>
-                          <h3 className="text-xl font-bold text-white mb-1 group-hover:text-cyan-400 transition-colors">
+                        <div className="flex-1 min-w-0">
+                          <h3 className="text-lg sm:text-xl font-bold text-white mb-1 group-hover:text-cyan-400 transition-colors break-words">
                             {edu.school}
                           </h3>
                           <span className="inline-flex items-center gap-1 text-xs font-medium px-2 py-1 bg-cyan-500/20 text-cyan-400 rounded-full">
@@ -129,40 +129,40 @@ export const Education = () => {
                       </div>
                       
                       {edu.status === "Completed" ? (
-                        <div className="flex items-center gap-1 text-green-400 bg-green-500/20 px-3 py-1 rounded-full">
+                        <div className="flex items-center gap-1 text-green-400 bg-green-500/20 px-3 py-1 rounded-full flex-shrink-0">
                           <Award className="h-4 w-4" />
-                          <span className="text-sm font-medium">Completed</span>
+                          <span className="text-xs sm:text-sm font-medium">Completed</span>
                         </div>
                       ) : (
-                        <div className="flex items-center gap-1 text-amber-400 bg-amber-500/20 px-3 py-1 rounded-full">
+                        <div className="flex items-center gap-1 text-amber-400 bg-amber-500/20 px-3 py-1 rounded-full flex-shrink-0">
                           <motion.div
                             animate={{ rotateZ: [0, 360] }}
                             transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
                           >
                             <Clock className="h-4 w-4" />
                           </motion.div>
-                          <span className="text-sm font-medium">In Progress</span>
+                          <span className="text-xs sm:text-sm font-medium">In Progress</span>
                         </div>
                       )}
                     </div>
 
-                    <p className="text-gray-200 text-lg font-semibold mb-3">{edu.degree}</p>
+                    <p className="text-gray-200 text-base sm:text-lg font-semibold mb-3 break-words">{edu.degree}</p>
                     
                     {edu.affiliation && (
-                      <div className="flex items-center gap-2 text-cyan-400 text-sm mb-4 p-3 bg-cyan-500/10 rounded-lg border border-cyan-500/20">
-                        <ExternalLink className="h-4 w-4" />
-                        <span>{edu.affiliation}</span>
+                      <div className="flex items-start gap-2 text-cyan-400 text-xs sm:text-sm mb-4 p-2.5 sm:p-3 bg-cyan-500/10 rounded-lg border border-cyan-500/20">
+                        <ExternalLink className="h-4 w-4 flex-shrink-0 mt-0.5" />
+                        <span className="break-words">{edu.affiliation}</span>
                       </div>
                     )}
 
-                    <div className="flex flex-wrap items-center gap-4 text-gray-300 text-sm mb-4">
+                    <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 sm:gap-4 text-gray-300 text-xs sm:text-sm mb-4">
                       <div className="flex items-center gap-2">
-                        <Calendar className="h-4 w-4 text-purple-400" />
+                        <Calendar className="h-4 w-4 text-purple-400 flex-shrink-0" />
                         <span>{edu.period}</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <MapPin className="h-4 w-4 text-purple-400" />
-                        <span>{edu.location}</span>
+                        <MapPin className="h-4 w-4 text-purple-400 flex-shrink-0" />
+                        <span className="break-words">{edu.location}</span>
                       </div>
                     </div>
 

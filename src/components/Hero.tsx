@@ -20,15 +20,6 @@ export const Hero = () => {
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="text-center space-y-6 sm:space-y-8 pt-24 sm:pt-32"
         >
-          <motion.h1
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-4"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            <span className="text-white">Sujal Lamichhane</span>
-          </motion.h1>
-          
           <motion.div
             className="space-y-4"
             initial={{ opacity: 0 }}
@@ -41,10 +32,6 @@ export const Hero = () => {
             
             <p className="text-lg sm:text-xl md:text-2xl text-indigo-300 font-semibold">
               Threat Intelligence Analyst | Malware Analyst | Digital Forensics Expert
-            </p>
-            
-            <p className="text-base sm:text-lg md:text-xl text-gray-300">
-              Specializing in Cyber Defense, Incident Response, Network Security & SIEM Solutions
             </p>
           </motion.div>
 
