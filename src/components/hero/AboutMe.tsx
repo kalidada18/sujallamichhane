@@ -46,12 +46,24 @@ export const AboutMe = () => {
           </div>
         </motion.div>
 
-        {/* Animated Name */}
+        {/* Tagline */}
         <motion.div
-          className="mb-6"
+          className="mb-8"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5, duration: 0.5 }}
+        >
+          <p className="text-xl sm:text-2xl text-indigo-300 font-medium">
+            Cybersecurity Professional
+          </p>
+        </motion.div>
+
+        {/* Animated Name */}
+        <motion.div
+          className="mb-12"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.6, duration: 0.5 }}
         >
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-wide mb-2">
             {displayedName}
@@ -61,24 +73,6 @@ export const AboutMe = () => {
               transition={{ duration: 0.8, repeat: Infinity }}
             />
           </h2>
-        </motion.div>
-
-        {/* Titles */}
-        <motion.div
-          className="mb-12 space-y-2"
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6, duration: 0.5 }}
-        >
-          <p className="text-lg sm:text-xl text-indigo-300 font-medium">
-            Certified Ethical Hacker v13
-          </p>
-          <p className="text-lg sm:text-xl text-indigo-300 font-medium">
-            Threat Intelligence Analyst
-          </p>
-          <p className="text-lg sm:text-xl text-indigo-300 font-medium">
-            Information Security Researcher
-          </p>
         </motion.div>
 
         {/* About Text */}
