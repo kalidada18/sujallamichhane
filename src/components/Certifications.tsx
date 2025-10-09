@@ -12,7 +12,7 @@ const inProgressCerts = [
 
 const certifications = [
   {
-    title: "CEH v13 AI",
+    title: "Certified Ethical Hacker v13",
     issuer: "EC-Council",
     date: "2025",
     link: "#",
@@ -159,7 +159,7 @@ export const Certifications = () => {
               >
                 <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue" />
                 <div className="flex items-start gap-4">
-                  {cert.title === "CEH v13 AI" ? (
+                  {cert.title === "Certified Ethical Hacker v13" ? (
                     <img src={cehLogo} alt="CEH Logo" className="h-8 w-8 object-contain flex-shrink-0 mt-1" />
                   ) : (
                     <Award className="h-8 w-8 text-cyber-accent group-hover:text-cyber-gold transition-colors duration-300 mt-1 flex-shrink-0" />
