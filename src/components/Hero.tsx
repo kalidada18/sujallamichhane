@@ -5,10 +5,6 @@ import { HeroBackground } from "./hero/HeroBackground";
 import { AboutMe } from "./hero/AboutMe";
 
 export const Hero = () => {
-  // Use refs and InView hook for performance optimization
-  const aboutRef = useRef(null);
-  const isAboutInView = useInView(aboutRef, { once: true, margin: "-100px" });
-
   return (
     <section className="min-h-screen relative overflow-hidden bg-[#0A1020] px-4 sm:px-6">
       <HeroBackground />
@@ -20,11 +16,7 @@ export const Hero = () => {
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="text-center space-y-6 sm:space-y-8 pt-24 sm:pt-32"
         >
-
-          {/* Optimize AboutMe section with intersection observer */}
-          <div ref={aboutRef}>
-            {isAboutInView && <AboutMe />}
-          </div>
+          <AboutMe />
         </motion.div>
       </div>
     </section>
