@@ -20,20 +20,6 @@ export const Hero = () => {
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="text-center space-y-6 sm:space-y-8 pt-24 sm:pt-32"
         >
-          <motion.div
-            className="space-y-4"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.4, duration: 0.5 }}
-          >
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-indigo-400">
-              Certified Ethical Hacker v13
-            </h2>
-            
-            <p className="text-lg sm:text-xl md:text-2xl text-indigo-300 font-semibold">
-              Threat Intelligence Analyst | Malware Analyst | Digital Forensics Expert
-            </p>
-          </motion.div>
 
           {/* Optimize AboutMe section with intersection observer */}
           <div ref={aboutRef}>
