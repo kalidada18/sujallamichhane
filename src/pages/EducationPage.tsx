@@ -8,7 +8,7 @@ import { Footer } from "@/components/Footer";
 
 const EducationPage = () => {
   useEffect(() => {
-    document.title = "Education & Certifications | Sujal Lamichhane";
+    document.title = "Education & Certifications | Sujal Lamichhane (CEH)";
     window.scrollTo(0, 0);
   }, []);
 

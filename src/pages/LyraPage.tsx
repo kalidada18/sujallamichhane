@@ -7,7 +7,7 @@ import { Bot, Sparkles } from "lucide-react";
 
 const LyraPage = () => {
   useEffect(() => {
-    document.title = "Lyra - AI Assistant | Sujal Lamichhane";
+    document.title = "Lyra - AI Assistant | Sujal Lamichhane (CEH)";
     window.scrollTo(0, 0);
   }, []);
 

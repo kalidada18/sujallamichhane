@@ -12,7 +12,7 @@ const Contact = () => {
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
   
   useEffect(() => {
-    document.title = "Contact | Sujal Lamichhane";
+    document.title = "Contact | Sujal Lamichhane (CEH) - Get in Touch";
     window.scrollTo(0, 0);
   }, []);
   

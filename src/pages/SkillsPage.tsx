@@ -7,7 +7,7 @@ import { Footer } from "@/components/Footer";
 
 const SkillsPage = () => {
   useEffect(() => {
-    document.title = "Skills | Kali Dada";
+    document.title = "Skills | Sujal Lamichhane (CEH) - Cybersecurity Expertise";
     window.scrollTo(0, 0);
   }, []);
 

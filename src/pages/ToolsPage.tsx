@@ -7,7 +7,7 @@ import { Footer } from "@/components/Footer";
 
 const ToolsPage = () => {
   useEffect(() => {
-    document.title = "Security Tools | Kali Dada";
+    document.title = "Security Tools | Sujal Lamichhane (CEH) - Cybersecurity Arsenal";
     window.scrollTo(0, 0);
   }, []);
 

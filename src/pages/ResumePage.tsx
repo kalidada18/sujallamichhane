@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 
 const ResumePage = () => {
   useEffect(() => {
-    document.title = "Resume | Sujal Lamichhane";
+    document.title = "Resume | Sujal Lamichhane (CEH) - Professional CV";
   }, []);
 
   const handleDownload = () => {
