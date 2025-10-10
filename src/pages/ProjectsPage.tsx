@@ -7,7 +7,7 @@ import { Footer } from "@/components/Footer";
 
 const ProjectsPage = () => {
   useEffect(() => {
-    document.title = "Projects | Kali Dada";
+    document.title = "Projects | Sujal Lamichhane (CEH) - Cybersecurity Portfolio";
     window.scrollTo(0, 0);
   }, []);
 

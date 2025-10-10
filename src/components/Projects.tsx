@@ -31,7 +31,7 @@ export const Projects = () => {
             My Cybersecurity Projects
           </h2>
           <p className="text-gray-300 text-lg max-w-2xl mx-auto">
-            Practical applications of cybersecurity principles showcasing expertise in threat intelligence, SIEM implementation, digital forensics, and network security by Sujal Lamichhane (CEH)
+            Real-world cybersecurity implementations and security solutions
           </p>
           <div className="w-24 h-1 bg-gradient-to-r from-cyan-500 to-blue-500 mx-auto mt-6"></div>
         </motion.div>
