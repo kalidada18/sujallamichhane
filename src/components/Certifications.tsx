@@ -15,7 +15,7 @@ const certifications = [
     title: "Certified Ethical Hacker v13",
     issuer: "EC-Council",
     date: "2025",
-    link: "#",
+    link: "https://aspen.eccouncil.org/VerifyBadge?type=certification&a=nEI28zcR8yxjDlK2RqEz5EIz5r8U3WnN37dtOUzwguU=",
     status: "completed"
   },
   {
