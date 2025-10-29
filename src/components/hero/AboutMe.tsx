@@ -89,20 +89,20 @@ export const AboutMe = () => {
 
         {/* About Text */}
         <motion.div
-          className="space-y-6 text-gray-300 text-base sm:text-lg leading-relaxed px-4 sm:px-6"
+          className="space-y-5 sm:space-y-6 text-gray-300 text-base sm:text-lg leading-relaxed px-4 sm:px-6"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.7, duration: 0.6 }}
         >
-          <p className="text-justify sm:text-center">
+          <p className="text-left sm:text-center">
             As a dedicated cybersecurity professional, I bring extensive expertise in network security, penetration testing, and digital forensics. My technical proficiency covers ethical hacking methodologies, advanced threat analysis, and security operations management, backed by hands-on experience in designing secure network architectures, performing comprehensive vulnerability assessments, and executing sophisticated cyber threat investigations.
           </p>
           
-          <p className="text-justify sm:text-center">
+          <p className="text-left sm:text-center">
             My professional focus lies in cybersecurity research and development, where I conduct controlled penetration testing scenarios within isolated environments, applying cutting-edge forensic methodologies for malware analysis, network traffic inspection, and incident response.
           </p>
           
-          <p className="text-justify sm:text-center">
+          <p className="text-left sm:text-center">
             Looking ahead, my strategic vision is to establish a specialized cybersecurity and digital forensics consultancy aimed at strengthening organizational digital resilience, advancing cybercrime investigation capabilities, and contributing to Nepal's evolving cybersecurity landscape. I remain committed to driving innovation in cyber defense technologies and fostering a more secure digital ecosystem for the future.
           </p>
         </motion.div>
