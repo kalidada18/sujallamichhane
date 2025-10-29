@@ -5,11 +5,13 @@ import { GraduationCap, Calendar, Clock, MapPin, Award, ExternalLink } from "luc
 const education = [
   {
     school: "Forbes College",
+    schoolUrl: "https://forbescollege.edu.np/",
     degree: "Bachelor's in Computer Science",
     period: "2022 - 2026",
     type: "Bachelors",
     location: "Bharatpur, Nepal",
     affiliation: "Affiliated with Asia Pacific University (APU)",
+    affiliationUrl: "https://www.apu.edu.my/",
     status: "In Progress",
     highlights: ["Cybersecurity Focus", "Digital Forensics", "Network Security"]
   },
@@ -119,9 +121,21 @@ export const Education = () => {
                           <GraduationCap className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <h3 className="text-lg sm:text-xl font-bold text-white mb-1 group-hover:text-cyan-400 transition-colors break-words">
-                            {edu.school}
-                          </h3>
+                          {edu.schoolUrl ? (
+                            <a 
+                              href={edu.schoolUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-lg sm:text-xl font-bold text-white mb-1 group-hover:text-cyan-400 transition-colors break-words inline-flex items-center gap-2 hover:underline"
+                            >
+                              {edu.school}
+                              <ExternalLink className="h-4 w-4" />
+                            </a>
+                          ) : (
+                            <h3 className="text-lg sm:text-xl font-bold text-white mb-1 group-hover:text-cyan-400 transition-colors break-words">
+                              {edu.school}
+                            </h3>
+                          )}
                           <span className="inline-flex items-center gap-1 text-xs font-medium px-2 py-1 bg-cyan-500/20 text-cyan-400 rounded-full">
                             {edu.type}
                           </span>
@@ -151,7 +165,18 @@ export const Education = () => {
                     {edu.affiliation && (
                       <div className="flex items-start gap-2 text-cyan-400 text-xs sm:text-sm mb-4 p-2.5 sm:p-3 bg-cyan-500/10 rounded-lg border border-cyan-500/20">
                         <ExternalLink className="h-4 w-4 flex-shrink-0 mt-0.5" />
-                        <span className="break-words">{edu.affiliation}</span>
+                        {edu.affiliationUrl ? (
+                          <a 
+                            href={edu.affiliationUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="break-words hover:text-cyan-300 hover:underline transition-colors"
+                          >
+                            {edu.affiliation}
+                          </a>
+                        ) : (
+                          <span className="break-words">{edu.affiliation}</span>
+                        )}
                       </div>
                     )}
 
