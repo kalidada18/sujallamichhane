@@ -9,7 +9,7 @@ const education = [
     period: "2022 - 2026",
     type: "Bachelors",
     location: "Bharatpur, Nepal",
-    affiliation: "Affiliated with University of Computer Science and Skills (WSIU), Lodz, Poland",
+    affiliation: "Affiliated with Asia Pacific University (APU) and University of Computer Science and Skills (WSIU), Lodz, Poland",
     status: "In Progress",
     highlights: ["Cybersecurity Focus", "Digital Forensics", "Network Security"]
   },
