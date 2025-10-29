@@ -60,9 +60,10 @@ export const Projects = () => {
             </div>
             
             <p className="text-gray-300 text-base sm:text-lg mb-6 leading-relaxed">
-              Developed by <strong>Sujal Lamichhane (CEH)</strong>, this comprehensive security architecture implements multiple defense layers with centralized monitoring using Wazuh SIEM, pfSense firewall, and Suricata IDS/IPS. 
-              This integration combines network security, intrusion detection, and real-time threat analysis through 
-              a unified SIEM platform, providing enterprise-grade protection and incident response capabilities. The project includes VirusTotal hash comparison for enhanced malware detection and threat intelligence.
+              A comprehensive security architecture that implements multiple defense layers with centralized monitoring and threat intelligence. 
+              This enterprise-grade solution integrates Wazuh SIEM for real-time security event correlation, pfSense firewall for network perimeter protection, 
+              and Suricata IDS/IPS for deep packet inspection and intrusion prevention. The system features automated threat detection, 
+              VirusTotal hash comparison for malware analysis, and unified incident response capabilities across all security layers.
             </p>
 
             {/* Architecture Diagram */}
