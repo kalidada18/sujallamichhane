@@ -18,9 +18,8 @@ export const Projects = () => {
     { name: "Suricata", icon: Network, description: "IDS/IPS" },
     { name: "Wazuh", icon: Eye, description: "SIEM Platform" },
     { name: "Shuffle SOAR", icon: Network, description: "Automation" },
-    { name: "Splunk SOAR", icon: Database, description: "SOAR Platform" },
-    { name: "Splunk Enterprise", icon: Database, description: "Analytics" },
-    { name: "Red Hat Linux 9", icon: Terminal, description: "OS Platform" }
+    { name: "TheHive", icon: Database, description: "Case Management" },
+    { name: "Cortex", icon: Eye, description: "Analysis Engine" }
   ];
 
   return (
