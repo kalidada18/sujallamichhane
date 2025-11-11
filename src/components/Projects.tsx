@@ -14,7 +14,6 @@ export const Projects = () => {
 
   const majorProjectTools = [
     { name: "pfSense", icon: Shield, description: "Firewall & API" },
-    { name: "Palo Alto", icon: Shield, description: "Enterprise Firewall" },
     { name: "Suricata", icon: Network, description: "IDS/IPS" },
     { name: "Wazuh", icon: Eye, description: "SIEM Platform" },
     { name: "Shuffle SOAR", icon: Network, description: "Automation" },
