@@ -1,7 +1,7 @@
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { motion } from "framer-motion";
-import { Instagram, Facebook, Twitter, ArrowLeft, Linkedin, MessageCircle, Send, MapPin, Clock, Coffee, Mail, User } from "lucide-react";
+import { Instagram, Facebook, Twitter, ArrowLeft, Linkedin, MessageCircle, Send, MapPin, Clock, Coffee, Mail, User, Rocket, CheckCircle2, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { Navigation } from "@/components/Navigation";
@@ -20,17 +20,27 @@ const contactSchema = z.object({
   email: z.string().trim().email("Invalid email address").max(255, "Email must be less than 255 characters"),
   subject: z.string().trim().max(150, "Subject must be less than 150 characters").optional(),
   message: z.string().trim().min(1, "Message is required").max(1000, "Message must be less than 1000 characters"),
+  honeypot: z.string().max(0, "Invalid submission"), // Honeypot field - must be empty
 });
 
 type ContactFormData = z.infer<typeof contactSchema>;
+
+const RATE_LIMIT_KEY = "contact_form_last_submission";
+const RATE_LIMIT_DURATION = 60000; // 1 minute
+const MIN_TIME_ON_PAGE = 3000; // 3 seconds
 
 const Contact = () => {
   const navigate = useNavigate();
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
   const [isSending, setIsSending] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
+  const pageLoadTime = useRef(Date.now());
   
   const { register, handleSubmit, formState: { errors }, reset } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
+    defaultValues: {
+      honeypot: "", // Initialize honeypot field
+    }
   });
 
   useEffect(() => {
@@ -39,6 +49,39 @@ const Contact = () => {
   }, []);
 
   const onSubmit = async (data: ContactFormData) => {
+    // Rate limiting check
+    const lastSubmission = localStorage.getItem(RATE_LIMIT_KEY);
+    if (lastSubmission) {
+      const timeSinceLastSubmission = Date.now() - parseInt(lastSubmission);
+      if (timeSinceLastSubmission < RATE_LIMIT_DURATION) {
+        const remainingTime = Math.ceil((RATE_LIMIT_DURATION - timeSinceLastSubmission) / 1000);
+        toast({
+          title: "Please wait",
+          description: `You can send another message in ${remainingTime} seconds.`,
+          variant: "destructive",
+        });
+        return;
+      }
+    }
+
+    // Time-based validation (prevent instant bot submissions)
+    const timeOnPage = Date.now() - pageLoadTime.current;
+    if (timeOnPage < MIN_TIME_ON_PAGE) {
+      toast({
+        title: "Submission too fast",
+        description: "Please take a moment to fill out the form properly.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    // Honeypot check
+    if (data.honeypot) {
+      // Silent fail - likely a bot
+      console.warn("Honeypot field filled - possible spam");
+      return;
+    }
+
     setIsSending(true);
     
     try {
@@ -57,12 +100,21 @@ const Contact = () => {
         "_EzakFCpZXcRHce0W"
       );
 
+      // Store submission time for rate limiting
+      localStorage.setItem(RATE_LIMIT_KEY, Date.now().toString());
+
+      // Show success animation
+      setShowSuccess(true);
+      
       toast({
         title: "Message sent successfully!",
         description: "I'll get back to you within 24 hours.",
       });
 
       reset();
+      
+      // Reset success animation after 3 seconds
+      setTimeout(() => setShowSuccess(false), 3000);
     } catch (error) {
       console.error("Failed to send email:", error);
       toast({
@@ -283,31 +335,123 @@ const Contact = () => {
                 )}
               </div>
 
-              <Button
-                type="submit"
-                disabled={isSending}
-                className="w-full bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white font-semibold py-6 text-base"
-              >
-                {isSending ? (
-                  <>
+              {/* Honeypot field - hidden from users */}
+              <div className="hidden" aria-hidden="true">
+                <Input
+                  {...register("honeypot")}
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+              </div>
+
+              <div className="relative">
+                <Button
+                  type="submit"
+                  disabled={isSending || showSuccess}
+                  className="w-full bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white font-semibold py-6 text-base relative overflow-hidden"
+                >
+                  {showSuccess ? (
                     <motion.div
-                      animate={{ rotate: 360 }}
-                      transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                      className="mr-2"
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      className="flex items-center"
                     >
-                      <Send className="h-5 w-5" />
+                      <CheckCircle2 className="mr-2 h-5 w-5" />
+                      Message Sent!
                     </motion.div>
-                    Sending...
-                  </>
-                ) : (
-                  <>
-                    <Send className="mr-2 h-5 w-5" />
-                    Send Message
-                  </>
+                  ) : isSending ? (
+                    <div className="flex items-center justify-center">
+                      <motion.div
+                        animate={{ 
+                          y: [0, -30, -30, 0],
+                          opacity: [1, 1, 0, 0]
+                        }}
+                        transition={{ 
+                          duration: 2,
+                          repeat: Infinity,
+                          ease: "easeInOut"
+                        }}
+                        className="mr-2"
+                      >
+                        <Rocket className="h-6 w-6 rotate-45" />
+                      </motion.div>
+                      <span>Launching Message...</span>
+                      
+                      {/* Particle effects */}
+                      {[...Array(6)].map((_, i) => (
+                        <motion.div
+                          key={i}
+                          className="absolute bottom-0 left-1/2"
+                          initial={{ y: 0, x: 0, opacity: 1 }}
+                          animate={{
+                            y: [0, -50],
+                            x: [(i - 3) * 10, (i - 3) * 30],
+                            opacity: [1, 0],
+                          }}
+                          transition={{
+                            duration: 1,
+                            repeat: Infinity,
+                            delay: i * 0.1,
+                            ease: "easeOut"
+                          }}
+                        >
+                          <Sparkles className="h-3 w-3 text-yellow-300" />
+                        </motion.div>
+                      ))}
+                    </div>
+                  ) : (
+                    <>
+                      <Send className="mr-2 h-5 w-5" />
+                      Send Message
+                    </>
+                  )}
+                </Button>
+                
+                {/* Success animation overlay */}
+                {showSuccess && (
+                  <motion.div
+                    className="absolute inset-0 pointer-events-none flex items-center justify-center"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                  >
+                    {[...Array(12)].map((_, i) => (
+                      <motion.div
+                        key={i}
+                        className="absolute"
+                        initial={{ scale: 0, x: 0, y: 0 }}
+                        animate={{
+                          scale: [0, 1, 1],
+                          x: Math.cos((i * 30 * Math.PI) / 180) * 100,
+                          y: Math.sin((i * 30 * Math.PI) / 180) * 100,
+                          opacity: [1, 1, 0],
+                        }}
+                        transition={{
+                          duration: 1.5,
+                          ease: "easeOut",
+                        }}
+                      >
+                        <Sparkles className="h-4 w-4 text-cyan-400" />
+                      </motion.div>
+                    ))}
+                  </motion.div>
                 )}
-              </Button>
+              </div>
             </form>
           </div>
+        </motion.div>
+
+        {/* Security Notice */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.5, duration: 0.6 }}
+          className="max-w-2xl mx-auto mb-12 text-center"
+        >
+          <p className="text-gray-500 text-xs flex items-center justify-center gap-2">
+            <CheckCircle2 className="h-3 w-3 text-green-500" />
+            Protected by spam prevention and rate limiting. Your data is secure.
+          </p>
         </motion.div>
 
         {/* Separator */}
