@@ -17,7 +17,10 @@ import { toast } from "@/hooks/use-toast";
 
 const contactSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(100, "Name must be less than 100 characters"),
-  email: z.string().trim().email("Invalid email address").max(255, "Email must be less than 255 characters"),
+  email: z.string().trim().email("Invalid email address").max(255, "Email must be less than 255 characters").refine(
+    (email) => email.toLowerCase().endsWith("@gmail.com"),
+    { message: "Only Gmail addresses are accepted" }
+  ),
   subject: z.string().trim().max(150, "Subject must be less than 150 characters").optional(),
   message: z.string().trim().min(1, "Message is required").max(1000, "Message must be less than 1000 characters"),
   honeypot: z.string().max(0, "Invalid submission"), // Honeypot field - must be empty
