@@ -1,20 +1,79 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Instagram, Facebook, Twitter, ArrowLeft, Linkedin, MessageCircle, Send, MapPin, Clock, Coffee } from "lucide-react";
+import { Instagram, Facebook, Twitter, ArrowLeft, Linkedin, MessageCircle, Send, MapPin, Clock, Coffee, Mail, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
+import emailjs from "@emailjs/browser";
+import { toast } from "@/hooks/use-toast";
+
+const contactSchema = z.object({
+  name: z.string().trim().min(1, "Name is required").max(100, "Name must be less than 100 characters"),
+  email: z.string().trim().email("Invalid email address").max(255, "Email must be less than 255 characters"),
+  subject: z.string().trim().max(150, "Subject must be less than 150 characters").optional(),
+  message: z.string().trim().min(1, "Message is required").max(1000, "Message must be less than 1000 characters"),
+});
+
+type ContactFormData = z.infer<typeof contactSchema>;
 
 const Contact = () => {
   const navigate = useNavigate();
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
+  const [isSending, setIsSending] = useState(false);
   
+  const { register, handleSubmit, formState: { errors }, reset } = useForm<ContactFormData>({
+    resolver: zodResolver(contactSchema),
+  });
+
   useEffect(() => {
     document.title = "Contact | Sujal Lamichhane (CEH) - Get in Touch";
     window.scrollTo(0, 0);
   }, []);
+
+  const onSubmit = async (data: ContactFormData) => {
+    setIsSending(true);
+    
+    try {
+      const templateParams = {
+        from_name: data.name,
+        from_email: data.email,
+        subject: data.subject || "No subject",
+        message: data.message,
+        to_email: "lamichhanesujal18@gmail.com",
+      };
+
+      await emailjs.send(
+        "service_dz53e8r",
+        "template_ofdxohk",
+        templateParams,
+        "_EzakFCpZXcRHce0W"
+      );
+
+      toast({
+        title: "Message sent successfully!",
+        description: "I'll get back to you within 24 hours.",
+      });
+
+      reset();
+    } catch (error) {
+      console.error("Failed to send email:", error);
+      toast({
+        title: "Failed to send message",
+        description: "Please try again or contact me directly via email.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSending(false);
+    }
+  };
   
   const socialLinks = [
     {
@@ -139,12 +198,138 @@ const Contact = () => {
           ))}
         </motion.div>
 
+        {/* Contact Form */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4, duration: 0.6 }}
+          className="max-w-2xl mx-auto mb-16"
+        >
+          <div className="bg-gradient-to-br from-white/5 to-white/10 backdrop-blur-lg border border-white/10 rounded-xl p-6 sm:p-8">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="p-3 rounded-full bg-gradient-to-r from-cyan-500 to-blue-500">
+                <Send className="h-6 w-6" />
+              </div>
+              <div>
+                <h2 className="text-2xl sm:text-3xl font-bold text-white">Send Me a Message</h2>
+                <p className="text-gray-400 text-sm">I'll respond within 24 hours</p>
+              </div>
+            </div>
+
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+              <div>
+                <Label htmlFor="name" className="text-white mb-2 flex items-center gap-2">
+                  <User className="h-4 w-4 text-cyan-400" />
+                  Name
+                </Label>
+                <Input
+                  id="name"
+                  {...register("name")}
+                  placeholder="Your full name"
+                  className="bg-white/5 border-white/10 text-white placeholder:text-gray-500 focus:border-cyan-400 focus:ring-cyan-400"
+                />
+                {errors.name && (
+                  <p className="text-red-400 text-sm mt-1">{errors.name.message}</p>
+                )}
+              </div>
+
+              <div>
+                <Label htmlFor="email" className="text-white mb-2 flex items-center gap-2">
+                  <Mail className="h-4 w-4 text-cyan-400" />
+                  Email
+                </Label>
+                <Input
+                  id="email"
+                  type="email"
+                  {...register("email")}
+                  placeholder="your.email@example.com"
+                  className="bg-white/5 border-white/10 text-white placeholder:text-gray-500 focus:border-cyan-400 focus:ring-cyan-400"
+                />
+                {errors.email && (
+                  <p className="text-red-400 text-sm mt-1">{errors.email.message}</p>
+                )}
+              </div>
+
+              <div>
+                <Label htmlFor="subject" className="text-white mb-2 flex items-center gap-2">
+                  <MessageCircle className="h-4 w-4 text-cyan-400" />
+                  Subject (Optional)
+                </Label>
+                <Input
+                  id="subject"
+                  {...register("subject")}
+                  placeholder="What's this about?"
+                  className="bg-white/5 border-white/10 text-white placeholder:text-gray-500 focus:border-cyan-400 focus:ring-cyan-400"
+                />
+                {errors.subject && (
+                  <p className="text-red-400 text-sm mt-1">{errors.subject.message}</p>
+                )}
+              </div>
+
+              <div>
+                <Label htmlFor="message" className="text-white mb-2 flex items-center gap-2">
+                  <Send className="h-4 w-4 text-cyan-400" />
+                  Message
+                </Label>
+                <Textarea
+                  id="message"
+                  {...register("message")}
+                  placeholder="Your message here..."
+                  rows={6}
+                  className="bg-white/5 border-white/10 text-white placeholder:text-gray-500 focus:border-cyan-400 focus:ring-cyan-400 resize-none"
+                />
+                {errors.message && (
+                  <p className="text-red-400 text-sm mt-1">{errors.message.message}</p>
+                )}
+              </div>
+
+              <Button
+                type="submit"
+                disabled={isSending}
+                className="w-full bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white font-semibold py-6 text-base"
+              >
+                {isSending ? (
+                  <>
+                    <motion.div
+                      animate={{ rotate: 360 }}
+                      transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                      className="mr-2"
+                    >
+                      <Send className="h-5 w-5" />
+                    </motion.div>
+                    Sending...
+                  </>
+                ) : (
+                  <>
+                    <Send className="mr-2 h-5 w-5" />
+                    Send Message
+                  </>
+                )}
+              </Button>
+            </form>
+          </div>
+        </motion.div>
+
+        {/* Separator */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.6, duration: 0.6 }}
+          className="max-w-4xl mx-auto mb-12"
+        >
+          <div className="flex items-center gap-4">
+            <div className="flex-1 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+            <span className="text-gray-400 text-sm">or connect via social media</span>
+            <div className="flex-1 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+          </div>
+        </motion.div>
+
         {/* Social Links */}
         <div className="max-w-4xl mx-auto">
           <motion.h2 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.4, duration: 0.6 }}
+            transition={{ delay: 0.7, duration: 0.6 }}
             className="text-2xl sm:text-3xl font-bold text-center mb-8 text-white"
           >
             Connect With Me
@@ -159,7 +344,7 @@ const Contact = () => {
                 rel="noopener noreferrer"
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.5 + index * 0.1, duration: 0.5 }}
+                transition={{ delay: 0.8 + index * 0.1, duration: 0.5 }}
                 onMouseEnter={() => setHoveredCard(index)}
                 onMouseLeave={() => setHoveredCard(null)}
                 whileHover={{ scale: 1.02, transition: { duration: 0.2 } }}
