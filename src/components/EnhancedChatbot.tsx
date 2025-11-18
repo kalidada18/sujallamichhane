@@ -17,7 +17,7 @@ export const EnhancedChatbot = () => {
   const [messages, setMessages] = useState<Message[]>([]);
   const [hasNewMessage, setHasNewMessage] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
-  const { sendMessage, isLoading } = useChatAPI();
+  const { sendMessage, isLoading, isOnline } = useChatAPI();
 
   // Initialize with welcome message and load history
   useEffect(() => {
@@ -143,7 +143,10 @@ export const EnhancedChatbot = () => {
                 </div>
                 <div>
                   <h3 className="text-cyber-light font-semibold">Lyra</h3>
-                  <p className="text-cyber-accent text-xs">Sujal's AI Assistant</p>
+                  <div className="flex items-center gap-1.5">
+                    <div className={`w-1.5 h-1.5 rounded-full ${isOnline ? 'bg-green-400' : 'bg-red-400'} animate-pulse`} />
+                    <p className="text-cyber-accent text-xs">{isOnline ? 'Online' : 'Maintenance'}</p>
+                  </div>
                 </div>
               </div>
               
