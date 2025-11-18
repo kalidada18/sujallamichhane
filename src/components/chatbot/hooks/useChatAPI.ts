@@ -26,6 +26,7 @@ const API_URL = 'https://openrouter.ai/api/v1/chat/completions';
 
 export const useChatAPI = () => {
   const [isLoading, setIsLoading] = useState(false);
+  const [isOnline, setIsOnline] = useState(true);
 
   const sendMessage = async (message: string, onMessage: (message: Message) => void) => {
     setIsLoading(true);
@@ -73,12 +74,14 @@ export const useChatAPI = () => {
         timestamp: new Date()
       };
 
+      setIsOnline(true);
       onMessage(assistantMessage);
     } catch (error) {
       console.error('Chat error:', error);
+      setIsOnline(false);
       const errorMessage: Message = {
         id: (Date.now() + 1).toString(),
-        content: 'Sorry, I encountered an error. Please try again.',
+        content: '🔧 Lyra is currently under maintenance. Please check back later. Sorry for the inconvenience!',
         role: 'assistant',
         timestamp: new Date()
       };
@@ -88,5 +91,5 @@ export const useChatAPI = () => {
     }
   };
 
-  return { sendMessage, isLoading };
+  return { sendMessage, isLoading, isOnline };
 };
