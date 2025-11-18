@@ -1,6 +1,6 @@
 
 import { motion } from "framer-motion";
-import { Activity, Shield, Search, Server, Bell, Terminal, Eye } from "lucide-react";
+import { Activity, Shield, Search, Server, Bell, Terminal, Eye, Workflow } from "lucide-react";
 
 const skills = [
   {
@@ -15,12 +15,12 @@ const skills = [
     title: "SIEM Engineering",
     rating: 9,
     icon: Eye,
-    description: "Advanced Security Information and Event Management system design and implementation",
+    description: "Splunk, Wazuh - Advanced Security Information and Event Management system design and implementation",
     gradient: "from-blue-500/20 to-blue-600/10",
     accent: "text-blue-400"
   },
   {
-    title: "Firewalls (Sophos, pfSense)",
+    title: "Firewalls (Sophos, pfSense, Fortinet, OPNSense)",
     rating: 9,
     icon: Shield,
     description: "Expert configuration and management of enterprise firewall solutions",
@@ -58,6 +58,14 @@ const skills = [
     description: "Expert proficiency in Zabbix, Sophos, and Uptime Kuma",
     gradient: "from-yellow-500/20 to-yellow-600/10",
     accent: "text-yellow-400"
+  },
+  {
+    title: "SOAR Automation",
+    rating: 9,
+    icon: Workflow,
+    description: "Shuffle SOAR - Security Orchestration, Automation and Response for incident handling",
+    gradient: "from-pink-500/20 to-pink-600/10",
+    accent: "text-pink-400"
   },
   {
     title: "Terminal & Command Line",
