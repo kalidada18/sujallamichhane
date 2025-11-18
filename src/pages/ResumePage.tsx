@@ -65,7 +65,7 @@ const ResumePage = () => {
                 </motion.div>
                 
                 <p className="text-sm text-muted-foreground/60 mt-6">
-                  PDF • Updated January 2025
+                  PDF • Updated November 2025
                 </p>
               </div>
             </div>
