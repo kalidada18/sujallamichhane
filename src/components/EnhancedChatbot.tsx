@@ -135,17 +135,14 @@ export const EnhancedChatbot = () => {
             {/* Header */}
             <div className="flex items-center justify-between p-4 border-b border-cyber-light/10 bg-gradient-to-r from-cyber-dark to-cyber-navy">
               <div className="flex items-center gap-3">
-                <div className="relative">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-r from-cyber-purple to-cyber-blue flex items-center justify-center">
-                    <span className="text-cyber-light font-semibold text-sm">L</span>
-                  </div>
-                  <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-cyber-green rounded-full border-2 border-cyber-dark"></div>
+                <div className="w-10 h-10 rounded-full bg-gradient-to-r from-cyber-purple to-cyber-blue flex items-center justify-center shadow-lg">
+                  <span className="text-cyber-light font-semibold text-lg">L</span>
                 </div>
                 <div>
-                  <h3 className="text-cyber-light font-semibold">Lyra</h3>
+                  <h3 className="text-cyber-light font-semibold text-base">Lyra</h3>
                   <div className="flex items-center gap-1.5">
-                    <div className={`w-1.5 h-1.5 rounded-full ${isOnline ? 'bg-green-400' : 'bg-red-400'} animate-pulse`} />
-                    <p className="text-cyber-accent text-xs">{isOnline ? 'Online' : 'Maintenance'}</p>
+                    <div className={`w-2 h-2 rounded-full ${isOnline ? 'bg-green-400' : 'bg-red-400'} animate-pulse shadow-sm`} />
+                    <p className="text-cyber-accent text-xs font-medium">{isOnline ? 'Online' : 'Maintenance'}</p>
                   </div>
                 </div>
               </div>
