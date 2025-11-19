@@ -21,7 +21,7 @@ const cleanAndFormatResponse = (text: string): string => {
     .trim();
 };
 
-const OPENROUTER_API_KEY = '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';
+const OPENROUTER_API_KEY = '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';
 const API_URL = 'https://openrouter.ai/api/v1/chat/completions';
 
 export const useChatAPI = () => {
