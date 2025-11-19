@@ -1,6 +1,7 @@
 
 import { useState } from 'react';
 import { Message } from '../types';
+import { findBestMatch } from '../utils/portfolioKnowledge';
 
 const cleanAndFormatResponse = (text: string): string => {
   return text
@@ -30,6 +31,21 @@ export const useChatAPI = () => {
 
   const sendMessage = async (message: string, onMessage: (message: Message) => void) => {
     setIsLoading(true);
+    
+    // Try to find a local match first
+    const localResponse = findBestMatch(message);
+    if (localResponse) {
+      const assistantMessage: Message = {
+        id: (Date.now() + 1).toString(),
+        content: localResponse,
+        role: 'assistant',
+        timestamp: new Date()
+      };
+      setIsOnline(true);
+      onMessage(assistantMessage);
+      setIsLoading(false);
+      return;
+    }
     
     try {
       const response = await fetch(API_URL, {
