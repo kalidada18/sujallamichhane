@@ -1,29 +1,13 @@
-
 import { useState } from 'react';
+import { OpenRouter } from '@openrouter/sdk';
 import { Message } from '../types';
 import { findBestMatch } from '../utils/portfolioKnowledge';
 
-const cleanAndFormatResponse = (text: string): string => {
-  return text
-    // Remove excessive symbols but keep emojis
-    .replace(/[#$%&*+\-=@\\^_`|~<>{}[\]]/g, '')
-    // Remove excessive punctuation
-    .replace(/[!]{2,}/g, '!')
-    .replace(/[?]{2,}/g, '?')
-    .replace(/[.]{3,}/g, '...')
-    // Clean up whitespace
-    .replace(/\s+/g, ' ')
-    .replace(/\n\s*\n\s*\n/g, '\n\n')
-    // Remove markdown-style formatting that might look messy
-    .replace(/\*\*(.*?)\*\*/g, '$1')
-    .replace(/\*(.*?)\*/g, '$1')
-    // Ensure proper sentence structure
-    .replace(/([.!?])\s*([a-z])/g, '$1 $2')
-    .trim();
-};
-
 const OPENROUTER_API_KEY = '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';
-const API_URL = 'https://openrouter.ai/api/v1/chat/completions';
+
+const openRouter = new OpenRouter({
+  apiKey: OPENROUTER_API_KEY,
+});
 
 export const useChatAPI = () => {
   const [isLoading, setIsLoading] = useState(false);
@@ -32,7 +16,7 @@ export const useChatAPI = () => {
   const sendMessage = async (message: string, onMessage: (message: Message) => void) => {
     setIsLoading(true);
     
-    // Try to find a local match first
+    // Try to find a local match first for instant responses
     const localResponse = findBestMatch(message);
     if (localResponse) {
       const assistantMessage: Message = {
@@ -48,56 +32,56 @@ export const useChatAPI = () => {
     }
     
     try {
-      const response = await fetch(API_URL, {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${OPENROUTER_API_KEY}`,
-          'Content-Type': 'application/json',
-          'HTTP-Referer': 'https://lyrasecurity.pages.dev',
-          'X-Title': 'Sujal Portfolio Chatbot'
-        },
-        body: JSON.stringify({
-          model: 'deepseek/deepseek-chat',
-          messages: [
-            {
-              role: 'system',
-              content: `You are Lyra, Sujal Lamichhane's AI assistant. Sujal is a cybersecurity professional from Nepal specializing in network security, penetration testing, digital forensics, and security operations. Be helpful, professional, and concise. Avoid unnecessary symbols, emojis, or formatting. Provide clear, well-structured responses.`
-            },
-            {
-              role: 'user',
-              content: message
-            }
-          ],
-          temperature: 0.3,
-          max_tokens: 300,
-          top_p: 0.9
-        })
+      const stream = await openRouter.chat.send({
+        model: 'openai/gpt-4o',
+        messages: [
+          {
+            role: 'system',
+            content: `You are Lyra, Sujal Lamichhane's AI assistant. Sujal is a Certified Ethical Hacker v13, cybersecurity professional from Nepal specializing in network security, penetration testing, digital forensics, threat intelligence analysis, and security operations. 
+
+Key Skills: Network Security (pfSense, OPNSense, Fortinet), SIEM (Wazuh, Splunk), SOAR (Shuffle), Penetration Testing, Digital Forensics, Malware Analysis, Incident Response.
+
+Education: Forbes College affiliated with Asia Pacific University (APU).
+
+Major Project: Integration of Open-Source and Enterprise Security Tools for a Unified SOC Framework - featuring pfSense, Suricata, Wazuh, Shuffle SOAR, TheHive, Cortex, with automated threat response reducing manual alert handling by 60%.
+
+Be helpful, professional, and concise. Provide clear, well-structured responses about Sujal's expertise and projects.`
+          },
+          {
+            role: 'user',
+            content: message
+          }
+        ],
+        stream: true,
       });
 
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.error?.message || 'API request failed');
+      let fullContent = '';
+      
+      for await (const chunk of stream) {
+        const content = chunk.choices?.[0]?.delta?.content;
+        if (content) {
+          fullContent += content;
+          
+          // Update message with streaming content
+          const assistantMessage: Message = {
+            id: (Date.now() + 1).toString(),
+            content: fullContent,
+            role: 'assistant',
+            timestamp: new Date()
+          };
+          onMessage(assistantMessage);
+        }
       }
 
-      const rawReply = data.choices[0]?.message?.content || 'Sorry, I could not generate a response.';
-      const cleanReply = cleanAndFormatResponse(rawReply);
-
-      const assistantMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        content: cleanReply,
-        role: 'assistant',
-        timestamp: new Date()
-      };
-
       setIsOnline(true);
-      onMessage(assistantMessage);
     } catch (error) {
       console.error('Chat error:', error);
       setIsOnline(false);
+      
+      // Fallback to generic error message
       const errorMessage: Message = {
         id: (Date.now() + 1).toString(),
-        content: '🔧 Lyra is currently under maintenance. Please check back later. Sorry for the inconvenience!',
+        content: 'I apologize, but I\'m having trouble connecting right now. However, I can still answer basic questions about Sujal\'s portfolio! Try asking about his skills, projects, or experience.',
         role: 'assistant',
         timestamp: new Date()
       };
