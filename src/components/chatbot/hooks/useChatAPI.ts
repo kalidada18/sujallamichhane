@@ -27,13 +27,17 @@ export const useChatAPI = () => {
     }
     
     try {
-      // Use the deployed Cloudflare Worker as proxy
-      const response = await fetch('https://chatbot-proxy.sujallamichhane18.workers.dev/', {
+      // Direct API call to OpenRouter
+      const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
         method: 'POST',
         headers: {
+          'Authorization': `Bearer ${OPENROUTER_API_KEY}`,
           'Content-Type': 'application/json',
+          'HTTP-Referer': 'https://sujalamichhane.com.np',
+          'X-Title': 'Sujal Lamichhane Portfolio'
         },
         body: JSON.stringify({
+          model: 'deepseek/deepseek-r1:free',
           messages: [
             {
               role: 'system',
@@ -51,7 +55,8 @@ Be helpful, professional, and concise. Provide clear, well-structured responses 
               role: 'user',
               content: message
             }
-          ]
+          ],
+          stream: true
         })
       });
 
