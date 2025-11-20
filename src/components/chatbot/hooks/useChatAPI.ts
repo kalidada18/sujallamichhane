@@ -1,13 +1,8 @@
 import { useState } from 'react';
-import { OpenRouter } from '@openrouter/sdk';
 import { Message } from '../types';
 import { findBestMatch } from '../utils/portfolioKnowledge';
 
 const OPENROUTER_API_KEY = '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';
-
-const openRouter = new OpenRouter({
-  apiKey: OPENROUTER_API_KEY,
-});
 
 export const useChatAPI = () => {
   const [isLoading, setIsLoading] = useState(false);
@@ -32,12 +27,20 @@ export const useChatAPI = () => {
     }
     
     try {
-      const stream = await openRouter.chat.send({
-        model: 'openai/gpt-4o',
-        messages: [
-          {
-            role: 'system',
-            content: `You are Lyra, Sujal Lamichhane's AI assistant. Sujal is a Certified Ethical Hacker v13, cybersecurity professional from Nepal specializing in network security, penetration testing, digital forensics, threat intelligence analysis, and security operations. 
+      const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${OPENROUTER_API_KEY}`,
+          'Content-Type': 'application/json',
+          'HTTP-Referer': window.location.origin,
+          'X-Title': 'Sujal Lamichhane Portfolio'
+        },
+        body: JSON.stringify({
+          model: 'openai/gpt-4o',
+          messages: [
+            {
+              role: 'system',
+              content: `You are Lyra, Sujal Lamichhane's AI assistant. Sujal is a Certified Ethical Hacker v13, cybersecurity professional from Nepal specializing in network security, penetration testing, digital forensics, threat intelligence analysis, and security operations. 
 
 Key Skills: Network Security (pfSense, OPNSense, Fortinet), SIEM (Wazuh, Splunk), SOAR (Shuffle), Penetration Testing, Digital Forensics, Malware Analysis, Incident Response.
 
@@ -46,30 +49,54 @@ Education: Forbes College affiliated with Asia Pacific University (APU).
 Major Project: Integration of Open-Source and Enterprise Security Tools for a Unified SOC Framework - featuring pfSense, Suricata, Wazuh, Shuffle SOAR, TheHive, Cortex, with automated threat response reducing manual alert handling by 60%.
 
 Be helpful, professional, and concise. Provide clear, well-structured responses about Sujal's expertise and projects.`
-          },
-          {
-            role: 'user',
-            content: message
-          }
-        ],
-        stream: true,
+            },
+            {
+              role: 'user',
+              content: message
+            }
+          ],
+          stream: true
+        })
       });
 
+      if (!response.ok) {
+        throw new Error(`API error: ${response.status}`);
+      }
+
+      const reader = response.body?.getReader();
+      const decoder = new TextDecoder();
       let fullContent = '';
-      
-      for await (const chunk of stream) {
-        const content = chunk.choices?.[0]?.delta?.content;
-        if (content) {
-          fullContent += content;
-          
-          // Update message with streaming content
-          const assistantMessage: Message = {
-            id: (Date.now() + 1).toString(),
-            content: fullContent,
-            role: 'assistant',
-            timestamp: new Date()
-          };
-          onMessage(assistantMessage);
+
+      if (reader) {
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+
+          const chunk = decoder.decode(value);
+          const lines = chunk.split('\n');
+
+          for (const line of lines) {
+            if (line.startsWith('data: ') && line !== 'data: [DONE]') {
+              try {
+                const data = JSON.parse(line.slice(6));
+                const content = data.choices?.[0]?.delta?.content;
+                
+                if (content) {
+                  fullContent += content;
+                  
+                  const assistantMessage: Message = {
+                    id: (Date.now() + 1).toString(),
+                    content: fullContent,
+                    role: 'assistant',
+                    timestamp: new Date()
+                  };
+                  onMessage(assistantMessage);
+                }
+              } catch (e) {
+                // Skip malformed JSON
+              }
+            }
+          }
         }
       }
 
