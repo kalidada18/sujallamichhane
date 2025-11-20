@@ -1,6 +1,7 @@
+// Cloudflare Worker for OpenRouter API proxy with streaming support
+// Deploy this to Cloudflare Workers at: sujallamichhane18.workers.dev
 
-// Cloudflare Worker for OpenRouter API proxy
-// Deploy this to Cloudflare Workers and set your API key as an environment variable
+const OPENROUTER_API_KEY = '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';
 
 addEventListener('fetch', event => {
   event.respondWith(handleRequest(event.request))
@@ -24,60 +25,46 @@ async function handleRequest(request) {
   }
 
   try {
-    const { message } = await request.json()
+    const { messages } = await request.json()
     
-    if (!message) {
-      return new Response(JSON.stringify({ error: 'Message is required' }), {
+    if (!messages || !Array.isArray(messages)) {
+      return new Response(JSON.stringify({ error: 'Messages array is required' }), {
         status: 400,
-        headers: { 'Content-Type': 'application/json' }
+        headers: { 
+          'Content-Type': 'application/json',
+          'Access-Control-Allow-Origin': '*'
+        }
       })
     }
 
-    // Call OpenRouter API with DeepSeek model
+    // Call OpenRouter API with streaming
     const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
       method: 'POST',
       headers: {
-        'Authorization': `Bearer ${OPENROUTER_API_KEY}`, // Set this as environment variable
+        'Authorization': `Bearer ${OPENROUTER_API_KEY}`,
         'Content-Type': 'application/json',
-        'HTTP-Referer': 'https://lyrasecurity.pages.dev',
-        'X-Title': 'Sujal Portfolio Chatbot'
+        'HTTP-Referer': 'https://sujalamichhane.com.np',
+        'X-Title': 'Sujal Lamichhane Portfolio'
       },
       body: JSON.stringify({
-        model: 'deepseek/deepseek-chat',
-        messages: [
-          {
-            role: 'system',
-            content: `You are Sujal Lamichhane's AI assistant on his portfolio website. Sujal is a cybersecurity professional from Chitwan, Nepal. He specializes in:
-- Network security and SIEM engineering
-- Penetration testing and ethical hacking
-- Digital forensics and malware analysis
-- Firewall management and security operations
-- Cybersecurity research and development
-
-He aims to establish a cybersecurity consultancy in Nepal. Be helpful, professional, and knowledgeable about cybersecurity topics. Keep responses concise but informative.`
-          },
-          {
-            role: 'user',
-            content: message
-          }
-        ],
-        temperature: 0.7,
-        max_tokens: 500
+        model: 'openai/gpt-4o',
+        messages: messages,
+        stream: true
       })
     })
 
-    const data = await response.json()
-    
     if (!response.ok) {
-      throw new Error(data.error?.message || 'API request failed')
+      const errorData = await response.json();
+      throw new Error(errorData.error?.message || 'API request failed')
     }
 
-    const reply = data.choices[0]?.message?.content || 'Sorry, I could not generate a response.'
-
-    return new Response(JSON.stringify({ reply }), {
+    // Return streaming response with CORS headers
+    return new Response(response.body, {
       status: 200,
       headers: {
-        'Content-Type': 'application/json',
+        'Content-Type': 'text/event-stream',
+        'Cache-Control': 'no-cache',
+        'Connection': 'keep-alive',
         'Access-Control-Allow-Origin': '*',
       },
     })
@@ -95,3 +82,4 @@ He aims to establish a cybersecurity consultancy in Nepal. Be helpful, professio
     })
   }
 }
+

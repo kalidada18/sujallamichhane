@@ -27,16 +27,13 @@ export const useChatAPI = () => {
     }
     
     try {
-      const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+      // Use the deployed Cloudflare Worker as proxy
+      const response = await fetch('https://chatbot-proxy.sujallamichhane18.workers.dev/', {
         method: 'POST',
         headers: {
-          'Authorization': `Bearer ${OPENROUTER_API_KEY}`,
           'Content-Type': 'application/json',
-          'HTTP-Referer': window.location.origin,
-          'X-Title': 'Sujal Lamichhane Portfolio'
         },
         body: JSON.stringify({
-          model: 'openai/gpt-4o',
           messages: [
             {
               role: 'system',
@@ -54,8 +51,7 @@ Be helpful, professional, and concise. Provide clear, well-structured responses 
               role: 'user',
               content: message
             }
-          ],
-          stream: true
+          ]
         })
       });
 
