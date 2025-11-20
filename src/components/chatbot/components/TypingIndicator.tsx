@@ -14,22 +14,31 @@ export const TypingIndicator = () => {
         <Bot className="w-4 h-4 text-cyber-light" />
       </div>
       
-      <div className="bg-cyber-light/5 border border-cyber-light/10 p-3 rounded-2xl rounded-bl-md">
-        <div className="flex space-x-1">
+      <div className="bg-cyber-light/5 border border-cyber-light/10 p-4 rounded-2xl rounded-bl-md">
+        <div className="flex space-x-2">
           <motion.div
-            className="w-2 h-2 bg-cyber-accent rounded-full"
-            animate={{ scale: [1, 1.2, 1] }}
-            transition={{ duration: 1, repeat: Infinity, delay: 0 }}
+            className="w-2.5 h-2.5 bg-gradient-to-r from-cyber-purple to-cyber-blue rounded-full"
+            animate={{ 
+              scale: [1, 1.3, 1],
+              opacity: [0.5, 1, 0.5]
+            }}
+            transition={{ duration: 1.2, repeat: Infinity, delay: 0 }}
           />
           <motion.div
-            className="w-2 h-2 bg-cyber-accent rounded-full"
-            animate={{ scale: [1, 1.2, 1] }}
-            transition={{ duration: 1, repeat: Infinity, delay: 0.2 }}
+            className="w-2.5 h-2.5 bg-gradient-to-r from-cyber-blue to-cyber-purple rounded-full"
+            animate={{ 
+              scale: [1, 1.3, 1],
+              opacity: [0.5, 1, 0.5]
+            }}
+            transition={{ duration: 1.2, repeat: Infinity, delay: 0.3 }}
           />
           <motion.div
-            className="w-2 h-2 bg-cyber-accent rounded-full"
-            animate={{ scale: [1, 1.2, 1] }}
-            transition={{ duration: 1, repeat: Infinity, delay: 0.4 }}
+            className="w-2.5 h-2.5 bg-gradient-to-r from-cyber-purple to-cyber-blue rounded-full"
+            animate={{ 
+              scale: [1, 1.3, 1],
+              opacity: [0.5, 1, 0.5]
+            }}
+            transition={{ duration: 1.2, repeat: Infinity, delay: 0.6 }}
           />
         </div>
       </div>
