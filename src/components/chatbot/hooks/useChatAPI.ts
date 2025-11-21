@@ -53,8 +53,12 @@ Be helpful, professional, and concise. Provide clear, well-structured responses 
         })
       });
 
+      console.log('API response status:', response.status);
+      
       if (!response.ok) {
-        throw new Error(`API error: ${response.status}`);
+        const errorText = await response.text();
+        console.error('API error response:', errorText);
+        throw new Error(`API error: ${response.status} - ${errorText}`);
       }
 
       const reader = response.body?.getReader();
@@ -96,7 +100,8 @@ Be helpful, professional, and concise. Provide clear, well-structured responses 
 
       setIsOnline(true);
     } catch (error) {
-      console.error('Chat error:', error);
+      console.error('Chat API error:', error);
+      console.error('Error details:', error instanceof Error ? error.message : 'Unknown error');
       setIsOnline(false);
       
       // Fallback to generic error message
