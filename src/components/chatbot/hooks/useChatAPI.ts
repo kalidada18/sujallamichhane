@@ -2,8 +2,6 @@ import { useState } from 'react';
 import { Message } from '../types';
 import { findBestMatch } from '../utils/portfolioKnowledge';
 
-const OPENROUTER_API_KEY = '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';
-
 export const useChatAPI = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [isOnline, setIsOnline] = useState(true);
@@ -27,17 +25,13 @@ export const useChatAPI = () => {
     }
     
     try {
-      // Direct API call to OpenRouter
-      const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+      // Call Cloudflare Pages Function
+      const response = await fetch('/api/chat', {
         method: 'POST',
         headers: {
-          'Authorization': `Bearer ${OPENROUTER_API_KEY}`,
           'Content-Type': 'application/json',
-          'HTTP-Referer': 'https://sujalamichhane.com.np',
-          'X-Title': 'Sujal Lamichhane Portfolio'
         },
         body: JSON.stringify({
-          model: 'deepseek/deepseek-r1:free',
           messages: [
             {
               role: 'system',
@@ -55,8 +49,7 @@ Be helpful, professional, and concise. Provide clear, well-structured responses 
               role: 'user',
               content: message
             }
-          ],
-          stream: true
+          ]
         })
       });
 
