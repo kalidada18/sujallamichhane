@@ -25,8 +25,8 @@ export const useChatAPI = () => {
     }
     
     try {
-      // Call Cloudflare Pages Function
-      const response = await fetch('/api/chat', {
+      // Call Cloudflare Worker
+      const response = await fetch('https://sujallamichhane18.workers.dev', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
