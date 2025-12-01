@@ -1,7 +1,7 @@
 // Cloudflare Worker for OpenRouter API proxy with streaming support
 // Deploy this to Cloudflare Workers at: sujallamichhane18.workers.dev
 
-const OPENROUTER_API_KEY = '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';
+const OPENROUTER_API_KEY = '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';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -53,7 +53,7 @@ async function handleRequest(request) {
         'X-Title': 'Sujal Lamichhane Portfolio'
       },
       body: JSON.stringify({
-        model: 'deepseek/deepseek-r1:free',
+        model: 'x-ai/grok-4.1-fast:free',
         messages: messages,
         stream: true
       })
