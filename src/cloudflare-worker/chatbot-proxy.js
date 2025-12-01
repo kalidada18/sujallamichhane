@@ -3,6 +3,13 @@
 
 const OPENROUTER_API_KEY = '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';
 
+const corsHeaders = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+  'Access-Control-Max-Age': '86400',
+};
+
 addEventListener('fetch', event => {
   event.respondWith(handleRequest(event.request))
 })
@@ -11,17 +18,16 @@ async function handleRequest(request) {
   // Handle CORS preflight requests
   if (request.method === 'OPTIONS') {
     return new Response(null, {
-      status: 200,
-      headers: {
-        'Access-Control-Allow-Origin': '*',
-        'Access-Control-Allow-Methods': 'POST, OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type',
-      },
+      status: 204,
+      headers: corsHeaders
     })
   }
 
   if (request.method !== 'POST') {
-    return new Response('Method not allowed', { status: 405 })
+    return new Response('Method not allowed', { 
+      status: 405,
+      headers: corsHeaders
+    })
   }
 
   try {
@@ -31,8 +37,8 @@ async function handleRequest(request) {
       return new Response(JSON.stringify({ error: 'Messages array is required' }), {
         status: 400,
         headers: { 
-          'Content-Type': 'application/json',
-          'Access-Control-Allow-Origin': '*'
+          ...corsHeaders,
+          'Content-Type': 'application/json'
         }
       })
     }
@@ -62,10 +68,10 @@ async function handleRequest(request) {
     return new Response(response.body, {
       status: 200,
       headers: {
+        ...corsHeaders,
         'Content-Type': 'text/event-stream',
         'Cache-Control': 'no-cache',
         'Connection': 'keep-alive',
-        'Access-Control-Allow-Origin': '*',
       },
     })
 
@@ -76,8 +82,8 @@ async function handleRequest(request) {
     }), {
       status: 500,
       headers: {
+        ...corsHeaders,
         'Content-Type': 'application/json',
-        'Access-Control-Allow-Origin': '*',
       },
     })
   }
