@@ -1,3 +1,4 @@
+
 import { motion } from "framer-motion";
 import { Award, ExternalLink, Clock } from "lucide-react";
 import cehLogo from "@/assets/ceh-logo.png";
@@ -65,7 +66,7 @@ const certifications = [
 export const Certifications = () => {
   return (
     <motion.section 
-      className="py-20 bg-gradient-to-b from-[#0A1020] to-[#0c1428]"
+      className="py-8"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
@@ -78,14 +79,15 @@ export const Certifications = () => {
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl font-bold text-white mb-4">Certifications & Achievements</h2>
-          <p className="text-cyber-light/60">Showcasing my commitment to cybersecurity excellence</p>
+          <h2 className="text-3xl font-bold text-foreground mb-4">Certifications & Achievements</h2>
+          <p className="text-muted-foreground">Showcasing my commitment to cybersecurity excellence</p>
+          <div className="w-24 h-1 bg-foreground mx-auto mt-6 rounded-full"></div>
         </motion.div>
 
         {/* In Progress Certifications */}
         <div className="mb-12">
           <motion.h3 
-            className="text-xl font-semibold text-cyber-accent mb-6 text-center"
+            className="text-xl font-semibold text-foreground mb-6 text-center"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ duration: 0.4 }}
@@ -101,31 +103,25 @@ export const Certifications = () => {
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1, ease: "easeOut" }}
               >
-                <div className="absolute left-0 top-0 bottom-0 w-1 bg-cyber-accent/20" />
-                <div className="glass-card p-6 ml-6 rounded-lg relative overflow-hidden border-2 border-cyber-accent/30 hover:border-cyber-accent/50 transition-all duration-300">
-                  <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue" />
+                <div className="absolute left-0 top-0 bottom-0 w-1 bg-foreground/20 rounded-full" />
+                <div className="bg-card border-2 border-foreground/20 p-6 ml-6 rounded-xl relative overflow-hidden hover:border-foreground/40 transition-all duration-300 shadow-soft">
+                  <div className="absolute top-0 left-0 w-full h-1 bg-foreground" />
                   <div className="flex items-start gap-4">
-                    <div className="bg-cyber-accent/10 p-3 rounded-full">
-                      <Award className="h-6 w-6 text-cyber-accent animate-pulse" />
+                    <div className="bg-muted p-3 rounded-full">
+                      <Award className="h-6 w-6 text-foreground animate-pulse" />
                     </div>
                     <div className="flex-1">
-                      <h3 className="text-xl font-semibold text-white mb-2">{cert.title}</h3>
-                      <p className="text-cyber-light/80 mb-2">{cert.issuer}</p>
-                      <div className="mt-4 flex items-center text-cyber-gold">
+                      <h3 className="text-xl font-semibold text-foreground mb-2">{cert.title}</h3>
+                      <p className="text-muted-foreground mb-2">{cert.issuer}</p>
+                      <div className="mt-4 flex items-center text-amber-600">
                         <motion.div
-                          animate={{
-                            rotateZ: [0, 360]
-                          }}
-                          transition={{
-                            duration: 2,
-                            repeat: Infinity,
-                            ease: "linear"
-                          }}
+                          animate={{ rotateZ: [0, 360] }}
+                          transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
                           className="mr-2"
                         >
                           <Clock className="h-4 w-4" />
                         </motion.div>
-                        <span className="text-sm">In Progress</span>
+                        <span className="text-sm font-medium">In Progress</span>
                       </div>
                     </div>
                   </div>
@@ -138,7 +134,7 @@ export const Certifications = () => {
         {/* Completed Certifications */}
         <div>
           <motion.h3 
-            className="text-xl font-semibold text-white mb-6 text-center"
+            className="text-xl font-semibold text-foreground mb-6 text-center"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ duration: 0.4 }}
@@ -152,27 +148,28 @@ export const Certifications = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 key={cert.title}
-                className="glass-card p-6 rounded-lg group cursor-pointer relative overflow-hidden hover:scale-[1.02] transition-all duration-300"
+                className="bg-card border border-border p-6 rounded-xl group cursor-pointer relative overflow-hidden hover:border-foreground/30 hover:shadow-medium transition-all duration-300"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1, ease: "easeOut" }}
+                whileHover={{ y: -4 }}
               >
-                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyber-purple via-cyber-accent to-cyber-blue" />
+                <div className="absolute top-0 left-0 w-full h-1 bg-foreground" />
                 <div className="flex items-start gap-4">
                   {cert.title === "Certified Ethical Hacker v13" ? (
                     <img src={cehLogo} alt="CEH Logo" className="h-8 w-8 object-contain flex-shrink-0 mt-1" />
                   ) : (
-                    <Award className="h-8 w-8 text-cyber-accent group-hover:text-cyber-gold transition-colors duration-300 mt-1 flex-shrink-0" />
+                    <Award className="h-8 w-8 text-foreground mt-1 flex-shrink-0" />
                   )}
                   <div className="flex-1">
                     <div className="flex items-center justify-between">
-                      <h3 className="text-lg font-semibold text-white group-hover:text-cyber-accent transition-colors duration-300">
+                      <h3 className="text-lg font-semibold text-foreground group-hover:underline transition-colors duration-300">
                         {cert.title}
                       </h3>
-                      <ExternalLink className="h-4 w-4 text-cyber-light/40 group-hover:text-cyber-accent transition-colors duration-300" />
+                      <ExternalLink className="h-4 w-4 text-muted-foreground group-hover:text-foreground transition-colors duration-300" />
                     </div>
-                    <p className="text-sm text-cyber-light/60 mt-1">{cert.issuer}</p>
-                    <p className="text-cyber-light/40 text-sm mt-2">{cert.date}</p>
+                    <p className="text-sm text-muted-foreground mt-1">{cert.issuer}</p>
+                    <p className="text-muted-foreground/60 text-sm mt-2">{cert.date}</p>
                   </div>
                 </div>
               </motion.a>

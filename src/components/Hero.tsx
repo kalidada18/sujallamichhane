@@ -1,8 +1,8 @@
 
 import { motion } from "framer-motion";
-import { useState, useEffect } from "react";
 import { ArrowRight, Sparkles, ChevronDown } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
 
 export const Hero = () => {
   const [currentTime, setCurrentTime] = useState(new Date());
@@ -82,8 +82,7 @@ export const Hero = () => {
           transition={{ delay: 0.4, duration: 0.6 }}
           className="paragraph-large text-muted-foreground max-w-2xl mx-auto mb-10 px-4"
         >
-          A <span className="text-red-500 font-semibold">Certified Ethical Hacker v13</span> & Cybersecurity Professional, 
-          specializing in threat intelligence and digital forensics
+          Cybersecurity Enthusiast | <span className="text-red-500 font-semibold">Certified Ethical Hacker</span> | Penetration Testing & Security Operations
         </motion.p>
 
         {/* CTA Button */}
