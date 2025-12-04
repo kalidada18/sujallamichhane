@@ -4,6 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Home, Briefcase, User, FileText, Menu, X, Linkedin, Github, Mail } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useResponsive } from "@/hooks/use-responsive";
+import profileImage from "@/assets/sujal-profile.webp";
 
 export const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -87,11 +88,13 @@ export const Navigation = () => {
       >
         <div className="responsive-container">
           <div className="flex justify-between items-center">
-            {/* Logo */}
+            {/* Logo - Profile Photo */}
             <Link to="/" className="flex items-center">
-              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-foreground text-background flex items-center justify-center font-bold text-lg sm:text-xl">
-                SL
-              </div>
+              <img 
+                src={profileImage}
+                alt="Sujal Lamichhane"
+                className="w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover border-2 border-foreground/20 hover:border-foreground/40 transition-colors"
+              />
             </Link>
 
             {/* Desktop Navigation - Center Pill */}
