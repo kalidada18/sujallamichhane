@@ -1,5 +1,5 @@
 
-import { Instagram, Facebook, Twitter, Linkedin } from "lucide-react";
+import { Instagram, Facebook, Twitter, Linkedin, Github } from "lucide-react";
 import { motion } from "framer-motion";
 
 export const Footer = () => {
@@ -7,31 +7,32 @@ export const Footer = () => {
     {
       icon: <Instagram className="h-5 w-5" />,
       url: "https://www.instagram.com/sujallamichhane_?igsh=N3BmcXF4MzBva3Az",
-      label: "Instagram",
-      color: "hover:text-pink-400"
+      label: "Instagram"
     },
     {
       icon: <Facebook className="h-5 w-5" />,
       url: "https://www.facebook.com/share/191jnCtAt5/",
-      label: "Facebook",
-      color: "hover:text-blue-400"
+      label: "Facebook"
     },
     {
       icon: <Twitter className="h-5 w-5" />,
       url: "https://x.com/sujalsixnine?t=t69Ej7IpxLdprMIg4_scNw&s=09",
-      label: "X (Twitter)",
-      color: "hover:text-cyan-400"
+      label: "X (Twitter)"
     },
     {
       icon: <Linkedin className="h-5 w-5" />,
       url: "https://www.linkedin.com/in/sujal-lamichhane/",
-      label: "LinkedIn",
-      color: "hover:text-blue-300"
+      label: "LinkedIn"
+    },
+    {
+      icon: <Github className="h-5 w-5" />,
+      url: "https://github.com/sujallamichhane18",
+      label: "GitHub"
     }
   ];
 
   return (
-    <footer className="bg-gradient-to-t from-[#040810] to-[#080e1b] border-t border-white/5">
+    <footer className="bg-card border-t border-border">
       <div className="container mx-auto px-4 py-12">
         <div className="flex flex-col items-center space-y-8">
           {/* Social Links */}
@@ -40,7 +41,7 @@ export const Footer = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="flex justify-center space-x-6"
+            className="flex justify-center space-x-4"
           >
             {socialLinks.map((link, index) => (
               <motion.a
@@ -48,12 +49,9 @@ export const Footer = () => {
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                whileHover={{ 
-                  scale: 1.2,
-                  y: -2
-                }}
+                whileHover={{ scale: 1.1, y: -2 }}
                 whileTap={{ scale: 0.95 }}
-                className={`p-3 rounded-full bg-white/5 border border-white/10 text-gray-400 ${link.color} transition-all duration-300 hover:bg-white/10 hover:border-white/20 hover:shadow-lg`}
+                className="p-3 rounded-full border border-border text-muted-foreground hover:text-foreground hover:bg-muted transition-all duration-300"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
@@ -64,7 +62,7 @@ export const Footer = () => {
           </motion.div>
 
           {/* Divider */}
-          <div className="w-full max-w-md h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+          <div className="w-full max-w-md h-px bg-gradient-to-r from-transparent via-border to-transparent"></div>
         </div>
         
         {/* Copyright */}
@@ -73,7 +71,7 @@ export const Footer = () => {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-center pt-8 text-gray-500"
+          className="text-center pt-8 text-muted-foreground"
         >
           <p>&copy; {new Date().getFullYear()} Sujal Lamichhane. All rights reserved.</p>
           <p className="text-sm mt-2">Cybersecurity Professional | Ethical Hacker</p>

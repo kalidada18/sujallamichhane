@@ -1,7 +1,7 @@
 
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { Home, Briefcase, User, FileText, Menu, X, Linkedin, Github, Mail } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useResponsive } from "@/hooks/use-responsive";
 
@@ -12,12 +12,10 @@ export const Navigation = () => {
   const location = useLocation();
   const { isMobile, isTablet } = useResponsive();
   
-  // Close mobile menu when route changes
   useEffect(() => {
     setIsMenuOpen(false);
   }, [location.pathname]);
 
-  // Enhanced scroll-based visibility with better performance
   useEffect(() => {
     let ticking = false;
     
@@ -28,7 +26,7 @@ export const Navigation = () => {
         setIsVisible(true);
       } else if (currentScrollY > lastScrollY && currentScrollY > 100) {
         setIsVisible(false);
-        setIsMenuOpen(false); // Close menu when hiding nav
+        setIsMenuOpen(false);
       } else if (currentScrollY < lastScrollY) {
         setIsVisible(true);
       }
@@ -51,7 +49,6 @@ export const Navigation = () => {
     };
   }, [lastScrollY]);
 
-  // Prevent body scroll when mobile menu is open
   useEffect(() => {
     if (isMenuOpen && (isMobile || isTablet)) {
       document.body.style.overflow = 'hidden';
@@ -65,12 +62,16 @@ export const Navigation = () => {
   }, [isMenuOpen, isMobile, isTablet]);
 
   const navItems = [
-    { name: "Home", path: "/" },
-    { name: "Skills", path: "/skills" },
-    { name: "Projects", path: "/projects" },
-    { name: "Tools", path: "/tools" },
-    { name: "Education", path: "/education" },
-    { name: "Contact", path: "/contact" }
+    { name: "Home", path: "/", icon: Home },
+    { name: "Projects", path: "/projects", icon: Briefcase },
+    { name: "Skills", path: "/skills", icon: User },
+    { name: "Resume", path: "/resume", icon: FileText },
+  ];
+
+  const socialLinks = [
+    { icon: Linkedin, url: "https://www.linkedin.com/in/sujal-lamichhane/", label: "LinkedIn" },
+    { icon: Github, url: "https://github.com/sujallamichhane18", label: "GitHub" },
+    { icon: Mail, url: "/contact", label: "Email", isInternal: true },
   ];
 
   return (
@@ -82,51 +83,62 @@ export const Navigation = () => {
           y: isVisible ? 0 : -100,
           opacity: isVisible ? 1 : 0
         }}
-        transition={{ 
-          duration: 0.3,
-          ease: "easeInOut"
-        }}
+        transition={{ duration: 0.3, ease: "easeInOut" }}
       >
         <div className="responsive-container">
-          <div className="flex justify-between items-center py-3 sm:py-4">
-            {/* Logo/Brand space - auto-responsive */}
-            <div className="w-6 sm:w-8"></div>
+          <div className="flex justify-between items-center">
+            {/* Logo */}
+            <Link to="/" className="flex items-center">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-foreground text-background flex items-center justify-center font-bold text-lg sm:text-xl">
+                SL
+              </div>
+            </Link>
 
-            {/* Desktop Navigation - Auto-responsive centering */}
-            <div className="hidden md:flex items-center space-x-1 lg:space-x-2 bg-white/5 backdrop-blur-lg rounded-full px-4 lg:px-6 py-2 border border-white/10">
-              {navItems.map((item, index) => (
-                <motion.div
+            {/* Desktop Navigation - Center Pill */}
+            <div className="hidden md:flex nav-pill">
+              {navItems.map((item) => (
+                <Link
                   key={item.name}
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.05, duration: 0.3 }}
+                  to={item.path}
+                  className={`nav-icon-btn ${location.pathname === item.path ? 'active' : ''}`}
+                  title={item.name}
                 >
-                  <Link
-                    to={item.path}
-                    className={`relative px-3 py-2 lg:px-4 lg:py-2 rounded-full transition-all duration-200 flex items-center gap-1.5 font-medium group text-sm lg:text-base ${
-                      location.pathname === item.path 
-                        ? "text-white bg-gradient-to-r from-blue-500/20 to-purple-500/20 border border-blue-500/30" 
-                        : "text-white/70 hover:text-white hover:bg-white/10"
-                    }`}
-                  >
-                    {location.pathname === item.path && (
-                      <motion.div
-                        layoutId="activeTab"
-                        className="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-full border border-blue-500/30"
-                        transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                      />
-                    )}
-                    
-                    <span className="relative z-10">{item.name}</span>
-                  </Link>
-                </motion.div>
+                  <item.icon className="h-5 w-5" />
+                </Link>
               ))}
             </div>
 
-            {/* Mobile Menu Button - Enhanced touch target */}
+            {/* Desktop Social Links - Right */}
+            <div className="hidden md:flex items-center gap-3">
+              {socialLinks.map((link) => (
+                link.isInternal ? (
+                  <Link
+                    key={link.label}
+                    to={link.url}
+                    className="w-9 h-9 flex items-center justify-center rounded-full border border-border text-foreground hover:bg-muted transition-colors"
+                    title={link.label}
+                  >
+                    <link.icon className="h-4 w-4" />
+                  </Link>
+                ) : (
+                  <a
+                    key={link.label}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-9 h-9 flex items-center justify-center rounded-full border border-border text-foreground hover:bg-muted transition-colors"
+                    title={link.label}
+                  >
+                    <link.icon className="h-4 w-4" />
+                  </a>
+                )
+              ))}
+            </div>
+
+            {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="md:hidden relative touch-target text-white hover:text-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all duration-200 bg-white/5 backdrop-blur-lg rounded-lg border border-white/10"
+              className="md:hidden touch-target text-foreground hover:bg-muted rounded-lg border border-border transition-all duration-200"
               aria-label="Toggle menu"
               aria-expanded={isMenuOpen}
             >
@@ -162,23 +174,21 @@ export const Navigation = () => {
       <AnimatePresence>
         {isMenuOpen && (
           <>
-            {/* Backdrop */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.3 }}
-              className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 md:hidden"
+              className="fixed inset-0 bg-foreground/20 backdrop-blur-sm z-40 md:hidden"
               onClick={() => setIsMenuOpen(false)}
             />
             
-            {/* Mobile Menu */}
             <motion.div
               initial={{ opacity: 0, y: -20, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -20, scale: 0.95 }}
               transition={{ duration: 0.3, ease: "easeInOut" }}
-              className="fixed top-16 sm:top-20 left-4 right-4 z-50 md:hidden bg-[#0A1020]/95 backdrop-blur-xl border border-blue-500/20 rounded-2xl safe-area"
+              className="fixed top-20 left-4 right-4 z-50 md:hidden bg-card border border-border rounded-2xl shadow-lg safe-area"
             >
               <div className="p-4 sm:p-6">
                 <div className="space-mobile">
@@ -191,25 +201,43 @@ export const Navigation = () => {
                     >
                       <Link
                         to={item.path}
-                        className={`mobile-nav-item rounded-xl font-medium group ${
+                        className={`mobile-nav-item flex items-center gap-3 ${
                           location.pathname === item.path 
-                            ? "text-white bg-gradient-to-r from-blue-500/20 to-purple-500/20 border border-blue-500/30" 
-                            : "text-white/80 hover:text-white border border-transparent hover:border-white/10"
+                            ? "text-foreground bg-muted font-medium" 
+                            : "text-muted-foreground hover:text-foreground"
                         }`}
                         onClick={() => setIsMenuOpen(false)}
                       >
-                        <div className="flex items-center gap-3">
-                          <div className={`w-2 h-2 rounded-full transition-all duration-200 ${
-                            location.pathname === item.path 
-                              ? "bg-blue-400" 
-                              : "bg-white/30 group-hover:bg-white/60"
-                          }`} />
-                          <span className="group-hover:translate-x-1 transition-transform duration-200 text-base">
-                            {item.name}
-                          </span>
-                        </div>
+                        <item.icon className="h-5 w-5" />
+                        <span>{item.name}</span>
                       </Link>
                     </motion.div>
+                  ))}
+                </div>
+                
+                {/* Mobile Social Links */}
+                <div className="flex items-center justify-center gap-4 mt-6 pt-6 border-t border-border">
+                  {socialLinks.map((link) => (
+                    link.isInternal ? (
+                      <Link
+                        key={link.label}
+                        to={link.url}
+                        className="w-10 h-10 flex items-center justify-center rounded-full border border-border text-foreground hover:bg-muted transition-colors"
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        <link.icon className="h-5 w-5" />
+                      </Link>
+                    ) : (
+                      <a
+                        key={link.label}
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-10 h-10 flex items-center justify-center rounded-full border border-border text-foreground hover:bg-muted transition-colors"
+                      >
+                        <link.icon className="h-5 w-5" />
+                      </a>
+                    )
                   ))}
                 </div>
               </div>
