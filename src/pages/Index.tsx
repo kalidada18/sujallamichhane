@@ -2,7 +2,7 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, useInView } from "framer-motion";
-import { ArrowRight, Shield, Code, Wrench, GraduationCap } from "lucide-react";
+import { ArrowUpRight, Shield, Briefcase } from "lucide-react";
 import { Hero } from "@/components/Hero";
 import { Footer } from "@/components/Footer";
 import { Navigation } from "@/components/Navigation";
@@ -15,30 +15,24 @@ const Index = () => {
     document.title = "Sujal Lamichhane | Cybersecurity Expert";
   }, []);
 
-  const sections = [
+  const projects = [
     {
-      title: "Skills & Expertise",
-      description: "Explore my cybersecurity expertise including SIEM engineering, firewall management, and digital forensics.",
-      link: "/skills",
-      icon: Shield
+      title: "Unified SOC Framework",
+      description: "Designed and implemented a Security Operations Center framework integrating pfSense, Suricata, Wazuh SIEM, and Shuffle SOAR for automated threat detection and response.",
+      tags: [
+        { label: "Enterprise", icon: Briefcase },
+        { label: "60% Reduced Manual Handling", highlight: true }
+      ],
+      link: "/projects"
     },
     {
-      title: "Security Projects",
-      description: "View my cybersecurity projects including multi-layer security integration with SIEM solutions.",
-      link: "/projects",
-      icon: Code
-    },
-    {
-      title: "Tools & Technologies",
-      description: "Discover the professional cybersecurity tools and technologies I specialize in using daily.",
-      link: "/tools",
-      icon: Wrench
-    },
-    {
-      title: "Education & Certifications",
-      description: "Learn about my educational background and industry certifications in cybersecurity.",
-      link: "/education",
-      icon: GraduationCap
+      title: "Multi-Layer Security Integration",
+      description: "Developed a comprehensive security solution with SIEM integration, featuring real-time log analysis, automated alerting, and incident response workflows.",
+      tags: [
+        { label: "Open Source", icon: Shield },
+        { label: "Real-time Monitoring", highlight: true }
+      ],
+      link: "/projects"
     }
   ];
 
@@ -48,76 +42,90 @@ const Index = () => {
       
       <Hero />
       
-      <section ref={sectionRef} className="relative py-16 sm:py-20 md:py-28 bg-card overflow-hidden">
+      <section id="my-work" ref={sectionRef} className="relative py-20 sm:py-28 md:py-36 bg-background overflow-hidden">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {isSectionInView && (
             <>
               <motion.div 
-                className="text-center mb-12 sm:mb-16 md:mb-20"
+                className="text-center mb-16 sm:mb-20"
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, ease: "easeOut" }}
               >
                 <motion.h2 
-                  className="heading-lg text-foreground mb-4 sm:mb-6"
+                  className="text-4xl sm:text-5xl md:text-6xl font-bold text-foreground"
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.8, delay: 0.2 }}
                 >
-                  Explore My Work
+                  My Work
                 </motion.h2>
-                <motion.p 
-                  className="text-muted-foreground paragraph-base max-w-2xl mx-auto"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.6, delay: 0.4 }}
-                >
-                  Discover my expertise in cybersecurity, explore my projects, and learn about my professional journey
-                </motion.p>
-                <motion.div 
-                  className="w-20 h-1 bg-foreground mx-auto mt-6 rounded-full"
-                  initial={{ width: 0, opacity: 0 }}
-                  animate={{ width: "5rem", opacity: 1 }}
-                  transition={{ duration: 0.8, delay: 0.6 }}
-                ></motion.div>
               </motion.div>
               
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 max-w-5xl mx-auto">
-                {sections.map((section, index) => (
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 max-w-6xl mx-auto">
+                {projects.map((project, index) => (
                   <motion.div
-                    key={section.title}
-                    initial={{ opacity: 0, y: 30 }}
+                    key={project.title}
+                    initial={{ opacity: 0, y: 40 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.1 * index + 0.8, duration: 0.6, ease: "easeOut" }}
-                    whileHover={{ y: -4, transition: { duration: 0.2 } }}
+                    transition={{ delay: 0.2 * index + 0.4, duration: 0.7, ease: "easeOut" }}
                     className="group"
                   >
-                    <Link to={section.link}>
-                      <div className="relative bg-background border border-border rounded-2xl p-6 sm:p-8 h-full hover:border-foreground/30 hover:shadow-lg transition-all duration-300">
-                        <div className="flex items-start gap-4 mb-4">
-                          <div className="p-3 rounded-xl bg-muted">
-                            <section.icon className="h-6 w-6 text-foreground" />
-                          </div>
-                          <div className="flex-1">
-                            <h3 className="text-xl font-bold text-foreground mb-2 group-hover:text-foreground/80 transition-colors">
-                              {section.title}
-                            </h3>
-                          </div>
-                        </div>
+                    <Link to={project.link}>
+                      <div className="relative bg-card rounded-3xl p-8 sm:p-10 h-full border border-border hover:border-border/80 hover:shadow-xl transition-all duration-500">
+                        {/* Project Title */}
+                        <h3 className="text-2xl sm:text-3xl font-bold text-foreground mb-4 group-hover:text-foreground/80 transition-colors">
+                          {project.title}
+                        </h3>
                         
-                        <p className="text-muted-foreground paragraph-base mb-6">
-                          {section.description}
+                        {/* Project Description */}
+                        <p className="text-muted-foreground text-base sm:text-lg leading-relaxed mb-8">
+                          {project.description}
                         </p>
                         
-                        <div className="inline-flex items-center text-foreground font-medium group-hover:gap-3 gap-2 transition-all">
-                          <span>Explore</span>
-                          <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                        {/* Tags */}
+                        <div className="flex flex-wrap gap-3 mb-8">
+                          {project.tags.map((tag, tagIndex) => (
+                            <span
+                              key={tagIndex}
+                              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium border ${
+                                tag.highlight 
+                                  ? 'bg-primary/10 text-primary border-primary/20' 
+                                  : 'bg-muted text-foreground border-border'
+                              }`}
+                            >
+                              {tag.icon && <tag.icon className="h-4 w-4" />}
+                              {tag.label}
+                            </span>
+                          ))}
+                        </div>
+                        
+                        {/* View Project Link */}
+                        <div className="flex items-center gap-2 text-foreground font-medium group-hover:gap-3 transition-all">
+                          <span>View Project</span>
+                          <ArrowUpRight className="h-5 w-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                         </div>
                       </div>
                     </Link>
                   </motion.div>
                 ))}
               </div>
+              
+              {/* View All Work Button */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1, duration: 0.6 }}
+                className="text-center mt-16"
+              >
+                <Link
+                  to="/projects"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-border text-foreground font-medium hover:bg-muted transition-all duration-300"
+                >
+                  View All Projects
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+              </motion.div>
             </>
           )}
         </div>

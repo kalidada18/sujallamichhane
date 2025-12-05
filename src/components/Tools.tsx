@@ -8,22 +8,22 @@ import {
 const tools = [
   {
     category: "Scanning & Enumeration",
-    items: ["Nmap", "Ping", "Netstat", "Traceroute", "WhoIs", "Nikto"],
+    items: ["Nmap", "Nikto", "Dirb", "Enum4linux", "WhoIs", "Netstat", "Traceroute"],
     icon: Search,
   },
   {
     category: "Web Security",
-    items: ["OWASP ZAP", "Burp Suite (Community)", "Browser Dev Tools", "CookieEditor", "Firefox"],
+    items: ["OWASP ZAP", "Burp Suite (Community)", "SQLMap", "Browser Dev Tools", "CookieEditor"],
     icon: Bug,
   },
   {
     category: "Network Tools",
-    items: ["Wireshark", "Tcpdump", "Netcat", "Angry IP Scanner", "PuTTY", "Ettercap"],
+    items: ["Wireshark", "Tcpdump", "Netcat", "Ettercap", "Angry IP Scanner", "PuTTY"],
     icon: Network,
   },
   {
     category: "Penetration Testing",
-    items: ["Metasploit", "Hydra", "Crunch", "John the Ripper", "Hashcat", "ProxyChains"],
+    items: ["Metasploit", "Hydra", "Searchsploit", "John the Ripper", "Hashcat", "ProxyChains"],
     icon: Zap,
   },
   {
@@ -33,12 +33,12 @@ const tools = [
   },
   {
     category: "Password & Auth",
-    items: ["KeePass", "Hashcat (Basic)", "John the Ripper (Basic)", "2FA Apps", "LastPass"],
+    items: ["KeePass", "Hashcat", "John the Ripper", "Crunch", "2FA Apps"],
     icon: Lock,
   },
   {
     category: "Wireless Testing",
-    items: ["Wifi Analyzer", "NetworkManager", "Aircrack-ng", "inSSIDer", "Wifite"],
+    items: ["Aircrack-ng", "Fluxion", "Wifite", "Wifi Analyzer", "NetworkManager"],
     icon: Wifi,
   },
   {
