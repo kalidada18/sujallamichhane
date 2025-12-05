@@ -100,20 +100,24 @@ export const Hero = () => {
           </Link>
         </motion.div>
 
-        {/* Scroll Indicator */}
+        {/* Explore My Work - Below Let's Connect */}
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2, duration: 0.6 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-muted-foreground"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.8, duration: 0.6 }}
+          className="mt-16 flex flex-col items-center gap-3"
         >
-          <span className="text-sm">Explore my work</span>
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
+          <span className="text-muted-foreground text-base">Explore my work</span>
+          <motion.button
+            onClick={() => {
+              document.getElementById('my-work')?.scrollIntoView({ behavior: 'smooth' });
+            }}
+            animate={{ y: [0, 6, 0] }}
             transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+            className="w-12 h-12 rounded-full bg-primary flex items-center justify-center hover:bg-primary/90 transition-colors"
           >
-            <ChevronDown className="h-5 w-5" />
-          </motion.div>
+            <ChevronDown className="h-6 w-6 text-primary-foreground" />
+          </motion.button>
         </motion.div>
       </div>
     </section>
