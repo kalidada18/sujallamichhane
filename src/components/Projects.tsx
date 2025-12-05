@@ -1,7 +1,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Shield, Eye, Network, Terminal, Database, ExternalLink } from "lucide-react";
+import { Shield, Eye, Network, Terminal, Database } from "lucide-react";
 import siemDiagram from "@/assets/siem-architecture.png";
 
 export const Projects = () => {
@@ -53,14 +53,14 @@ export const Projects = () => {
           viewport={{ once: true }}
           transition={{ delay: 0.2, duration: 0.6 }}
         >
-          <div className="bg-card border border-border rounded-2xl p-6 sm:p-8 shadow-soft">
+          <div className="bg-card border border-border rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow duration-300">
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-6">
-              <div className="p-3 rounded-xl bg-muted">
-                <Database className="h-6 w-6 sm:h-8 sm:w-8 text-foreground" />
+              <div className="p-3 rounded-xl bg-foreground text-background">
+                <Database className="h-6 w-6 sm:h-7 sm:w-7" />
               </div>
               <div className="flex-1">
                 <h3 className="text-xl sm:text-2xl font-bold text-foreground mb-2">
-                  Integration of Open-Source and Enterprise Security Tools for a Unified SOC Framework
+                  Unified SOC Framework Integration
                 </h3>
                 <span className="px-3 py-1 bg-foreground text-background text-sm rounded-full font-medium">
                   Major Project
@@ -68,76 +68,52 @@ export const Projects = () => {
               </div>
             </div>
             
-            <div className="space-y-6 text-muted-foreground">
-              <div>
-                <h4 className="text-lg font-semibold text-foreground mb-3">Overview</h4>
-                <p className="text-base leading-relaxed">
-                  Designed and implemented a unified Security Operations Center (SOC) framework by integrating multiple open-source and enterprise-grade security solutions to achieve centralized monitoring, automated response, and enhanced threat visibility.
-                </p>
-              </div>
+            <p className="text-muted-foreground text-base leading-relaxed mb-6">
+              Designed and implemented a unified Security Operations Center framework integrating open-source and enterprise security tools. 
+              Achieved centralized monitoring, automated incident response via SOAR playbooks, and enhanced threat visibility. 
+              Reduced manual alert handling by ~60% through automated correlation and threat intelligence enrichment.
+            </p>
 
-              <div>
-                <h4 className="text-lg font-semibold text-foreground mb-3">Key Integrations</h4>
-                <ul className="space-y-3 text-base">
-                  <li className="flex items-start gap-3">
-                    <span className="text-foreground mt-1">•</span>
-                    <span><span className="font-semibold text-foreground">Network Security:</span> pfSense (firewall) and Suricata (IDS/IPS) for real-time network traffic monitoring and intrusion detection.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-foreground mt-1">•</span>
-                    <span><span className="font-semibold text-foreground">SIEM Platform:</span> Wazuh for log aggregation, correlation, and security event management.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-foreground mt-1">•</span>
-                    <span><span className="font-semibold text-foreground">SOAR Automation:</span> Shuffle to orchestrate automated workflows for alert triage and incident response.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-foreground mt-1">•</span>
-                    <span><span className="font-semibold text-foreground">Threat Intelligence & Analysis:</span> TheHive (case management) integrated with Cortex, AlienVault OTX, and VirusTotal for threat enrichment and investigation.</span>
-                  </li>
-                </ul>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6">
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <span className="w-2 h-2 rounded-full bg-foreground"></span>
+                <span>Network Security (pfSense, Suricata)</span>
               </div>
-
-              <div>
-                <h4 className="text-lg font-semibold text-foreground mb-3">Enhanced Automation & Incident Response</h4>
-                <ul className="space-y-3 text-base">
-                  <li className="flex items-start gap-3">
-                    <span className="text-foreground mt-1">•</span>
-                    <span>Implemented automatic blocking of malicious IPs via the pfSense API by adding IPs to a dedicated alias list and enforcing blocking rules at the WAN interface.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-foreground mt-1">•</span>
-                    <span>Built SOAR playbooks to trigger IP blocking in real-time based on threat intelligence enrichment.</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span className="text-foreground mt-1">•</span>
-                    <span>Automated correlation and enrichment of security alerts from multiple sources, reducing manual alert handling by ~60%.</span>
-                  </li>
-                </ul>
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <span className="w-2 h-2 rounded-full bg-foreground"></span>
+                <span>SIEM Platform (Wazuh)</span>
               </div>
-
-              <div>
-                <h4 className="text-lg font-semibold text-foreground mb-3">Tech Stack</h4>
-                <p className="text-base">
-                  pfSense (API) | Suricata | Wazuh | Shuffle SOAR | TheHive | Cortex | AlienVault OTX | VirusTotal | Python | REST APIs | Linux
-                </p>
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <span className="w-2 h-2 rounded-full bg-foreground"></span>
+                <span>SOAR Automation (Shuffle)</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <span className="w-2 h-2 rounded-full bg-foreground"></span>
+                <span>TheHive & Cortex</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <span className="w-2 h-2 rounded-full bg-foreground"></span>
+                <span>Threat Intelligence (OTX, VirusTotal)</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <span className="w-2 h-2 rounded-full bg-foreground"></span>
+                <span>Python & REST APIs</span>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+            <div className="grid grid-cols-3 md:grid-cols-6 gap-3">
               {majorProjectTools.map((tool, index) => (
                 <motion.div
                   key={tool.name}
                   className="relative group"
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: 0.5 + index * 0.1, duration: 0.5 }}
+                  transition={{ delay: 0.3 + index * 0.05, duration: 0.4 }}
                 >
-                  <div className="bg-muted border border-border rounded-xl p-4 hover:bg-foreground hover:text-background transition-all duration-300 text-center">
-                    <tool.icon className="w-6 h-6 mx-auto mb-2" />
-                    <h4 className="font-medium text-sm mb-1">{tool.name}</h4>
-                    <p className="text-xs opacity-70">{tool.description}</p>
+                  <div className="bg-muted border border-border rounded-xl p-3 hover:bg-foreground hover:text-background transition-all duration-300 text-center">
+                    <tool.icon className="w-5 h-5 mx-auto mb-1.5" />
+                    <h4 className="font-medium text-xs">{tool.name}</h4>
                   </div>
                 </motion.div>
               ))}
@@ -153,14 +129,14 @@ export const Projects = () => {
           viewport={{ once: true }}
           transition={{ delay: 0.3, duration: 0.6 }}
         >
-          <div className="bg-card border border-border rounded-2xl p-6 sm:p-8 shadow-soft">
+          <div className="bg-card border border-border rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow duration-300">
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-6">
               <div className="p-3 rounded-xl bg-muted">
-                <Database className="h-6 w-6 sm:h-8 sm:w-8 text-foreground" />
+                <Database className="h-6 w-6 sm:h-7 sm:w-7 text-foreground" />
               </div>
               <div className="flex-1">
                 <h3 className="text-xl sm:text-2xl font-bold text-foreground mb-2">
-                  Multi-layer Security Integration with SIEM Solution
+                  Multi-layer Security Integration with SIEM
                 </h3>
                 <span className="px-3 py-1 bg-muted text-foreground text-sm rounded-full font-medium">
                   Minor Project
@@ -169,13 +145,13 @@ export const Projects = () => {
             </div>
             
             <p className="text-muted-foreground text-base mb-6 leading-relaxed">
-              A comprehensive security architecture that implements multiple defense layers with centralized monitoring and threat intelligence. 
-              This enterprise-grade solution integrates Wazuh SIEM for real-time security event correlation, pfSense firewall for network perimeter protection, 
-              and Suricata IDS/IPS for deep packet inspection and intrusion prevention.
+              Enterprise-grade security architecture implementing multiple defense layers with centralized monitoring. 
+              Integrates Wazuh SIEM for real-time event correlation, pfSense firewall for perimeter protection, 
+              and Suricata IDS/IPS for deep packet inspection with VirusTotal hash comparison.
             </p>
 
             {/* Architecture Diagram */}
-            <div className="mb-8 rounded-xl overflow-hidden border border-border">
+            <div className="mb-6 rounded-xl overflow-hidden border border-border">
               <img 
                 src={siemDiagram} 
                 alt="Multi-Layer Security Integration Architecture by Sujal Lamichhane (CEH)"
@@ -183,46 +159,19 @@ export const Projects = () => {
               />
             </div>
 
-            <div className="flex flex-wrap gap-3 mb-8">
-              <a
-                href="https://www.linkedin.com/posts/sujal-lamichhane_cybersecurity-siem-threatdetection-activity-7358856801150267392-VFxi"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3 py-2 bg-muted border border-border rounded-lg text-foreground hover:bg-foreground hover:text-background transition-colors"
-              >
-                <ExternalLink className="w-4 h-4" />
-                <span className="text-sm">LinkedIn: SIEM Threat Detection</span>
-              </a>
-              
-              <a
-                href="https://www.linkedin.com/posts/sujal-lamichhane_cybersecurity-siem-wazuh-activity-7333424429273649153-6bpX"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3 py-2 bg-muted border border-border rounded-lg text-foreground hover:bg-foreground hover:text-background transition-colors"
-              >
-                <ExternalLink className="w-4 h-4" />
-                <span className="text-sm">LinkedIn: Wazuh SIEM</span>
-              </a>
-
-              <span className="inline-flex items-center gap-2 px-3 py-2 bg-green-50 border border-green-200 rounded-lg text-green-700">
-                <span className="w-2 h-2 rounded-full bg-green-500" />
-                <span className="text-sm">VirusTotal hash comparison integrated</span>
-              </span>
-            </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
               {minorProjectTools.map((tool, index) => (
                 <motion.div
                   key={tool.name}
                   className="relative group"
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: 0.5 + index * 0.2, duration: 0.5 }}
+                  transition={{ delay: 0.4 + index * 0.1, duration: 0.4 }}
                 >
-                  <div className="bg-muted border border-border rounded-xl p-4 hover:bg-foreground hover:text-background transition-all duration-300 text-center">
-                    <tool.icon className="w-6 h-6 mx-auto mb-2" />
-                    <h4 className="font-medium text-sm mb-1">{tool.name}</h4>
+                  <div className="bg-muted border border-border rounded-xl p-3 hover:bg-foreground hover:text-background transition-all duration-300 text-center">
+                    <tool.icon className="w-5 h-5 mx-auto mb-1.5" />
+                    <h4 className="font-medium text-xs mb-0.5">{tool.name}</h4>
                     <p className="text-xs opacity-70">{tool.description}</p>
                   </div>
                 </motion.div>
