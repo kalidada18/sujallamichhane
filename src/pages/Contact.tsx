@@ -1,7 +1,7 @@
 
 import { useEffect, useState, useRef } from "react";
 import { motion } from "framer-motion";
-import { Instagram, Facebook, Twitter, ArrowLeft, Linkedin, MessageCircle, Send, MapPin, Clock, Coffee, Mail, User, Rocket, CheckCircle2, Sparkles } from "lucide-react";
+import { Instagram, Facebook, Twitter, ArrowLeft, Linkedin, MessageCircle, Send, MapPin, Clock, Coffee, Mail, User, Rocket, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { Navigation } from "@/components/Navigation";
@@ -17,10 +17,18 @@ import { toast } from "@/hooks/use-toast";
 
 const contactSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(100, "Name must be less than 100 characters"),
-  email: z.string().trim().email("Invalid email address").max(255, "Email must be less than 255 characters").refine(
-    (email) => email.toLowerCase().endsWith("@gmail.com"),
-    { message: "Only Gmail addresses are accepted" }
-  ),
+  email: z.string().trim()
+    .min(1, "Email is required")
+    .email("Please enter a valid email address")
+    .max(255, "Email must be less than 255 characters")
+    .refine(
+      (email) => {
+        // Check for valid email format with proper domain
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        return emailRegex.test(email);
+      },
+      { message: "Please enter a valid email with a real domain" }
+    ),
   subject: z.string().trim().max(150, "Subject must be less than 150 characters").optional(),
   message: z.string().trim().min(1, "Message is required").max(1000, "Message must be less than 1000 characters"),
   honeypot: z.string().max(0, "Invalid submission"),
@@ -94,10 +102,10 @@ const Contact = () => {
   };
   
   const socialLinks = [
-    { icon: <Instagram className="h-6 w-6" />, url: "https://www.instagram.com/sujallamichhane_", label: "Instagram", username: "@sujallamichhane_", description: "Follow my cybersecurity journey" },
-    { icon: <Facebook className="h-6 w-6" />, url: "https://www.facebook.com/share/191jnCtAt5/", label: "Facebook", username: "Sujal Lamichhane", description: "Connect and stay updated" },
-    { icon: <Twitter className="h-6 w-6" />, url: "https://x.com/sujalsixnine", label: "X (Twitter)", username: "@sujalsixnine", description: "Real-time thoughts on cybersecurity" },
-    { icon: <Linkedin className="h-6 w-6" />, url: "https://www.linkedin.com/in/sujal-lamichhane/", label: "LinkedIn", username: "Sujal Lamichhane", description: "Professional networking" }
+    { icon: <Instagram className="h-5 w-5" />, url: "https://www.instagram.com/sujallamichhane_", label: "Instagram", username: "@sujallamichhane_" },
+    { icon: <Facebook className="h-5 w-5" />, url: "https://www.facebook.com/share/191jnCtAt5/", label: "Facebook", username: "Sujal Lamichhane" },
+    { icon: <Twitter className="h-5 w-5" />, url: "https://x.com/sujalsixnine", label: "X (Twitter)", username: "@sujalsixnine" },
+    { icon: <Linkedin className="h-5 w-5" />, url: "https://www.linkedin.com/in/sujal-lamichhane/", label: "LinkedIn", username: "Sujal Lamichhane" }
   ];
 
   const contactInfo = [
@@ -117,105 +125,146 @@ const Contact = () => {
           </Button>
         </motion.div>
 
-        <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-center mb-12 sm:mb-16">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 text-foreground">Let's Connect</h1>
-          <p className="text-muted-foreground text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed">
-            Ready to collaborate on cybersecurity projects or discuss digital security? I'm always excited to connect.
+        <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-center mb-12">
+          <h1 className="text-4xl sm:text-5xl font-bold mb-4 text-foreground">Let's Connect</h1>
+          <p className="text-muted-foreground text-lg max-w-xl mx-auto">
+            Ready to collaborate on cybersecurity projects? I'm always excited to connect.
           </p>
-          <div className="flex items-center justify-center gap-2 mt-6">
-            <MessageCircle className="h-5 w-5 text-foreground" />
-            <span className="text-foreground text-sm font-medium">Available for consultation</span>
-          </div>
         </motion.div>
 
         {/* Contact Info Cards */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.6 }} className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 mb-12 max-w-4xl mx-auto">
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.5 }} className="grid grid-cols-3 gap-3 sm:gap-4 mb-10 max-w-2xl mx-auto">
           {contactInfo.map((item, index) => (
-            <motion.div key={item.title} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.3 + index * 0.1, duration: 0.4 }}
-              className="bg-card border border-border rounded-xl p-4 sm:p-6 text-center hover:shadow-medium transition-all duration-300">
-              <div className="inline-flex p-3 rounded-full bg-foreground text-background mb-3">{item.icon}</div>
-              <h3 className="font-semibold text-foreground mb-1">{item.title}</h3>
-              <p className="text-muted-foreground text-sm">{item.info}</p>
+            <motion.div key={item.title} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.3 + index * 0.1, duration: 0.4 }}
+              className="bg-card border border-border rounded-xl p-3 sm:p-4 text-center hover:shadow-sm transition-all duration-300">
+              <div className="inline-flex p-2 rounded-full bg-muted text-foreground mb-2">{item.icon}</div>
+              <h3 className="font-medium text-foreground text-sm mb-0.5">{item.title}</h3>
+              <p className="text-muted-foreground text-xs">{item.info}</p>
             </motion.div>
           ))}
         </motion.div>
 
         {/* Contact Form */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, duration: 0.6 }} className="max-w-2xl mx-auto mb-16">
-          <div className="bg-card border border-border rounded-2xl p-6 sm:p-8 shadow-soft">
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, duration: 0.5 }} className="max-w-xl mx-auto mb-12">
+          <div className="bg-card border border-border rounded-2xl p-6 sm:p-8 shadow-sm">
             <div className="flex items-center gap-3 mb-6">
-              <div className="p-3 rounded-full bg-foreground text-background"><Send className="h-6 w-6" /></div>
+              <div className="p-2.5 rounded-full bg-foreground text-background">
+                <Send className="h-5 w-5" />
+              </div>
               <div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-foreground">Send Me a Message</h2>
+                <h2 className="text-xl sm:text-2xl font-bold text-foreground">Send a Message</h2>
                 <p className="text-muted-foreground text-sm">I'll respond within 24 hours</p>
               </div>
             </div>
 
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-              <div>
-                <Label htmlFor="name" className="text-foreground mb-2 flex items-center gap-2"><User className="h-4 w-4" />Name</Label>
-                <Input id="name" {...register("name")} placeholder="Your full name" className="bg-background border-border text-foreground" />
-                {errors.name && <p className="text-red-500 text-sm mt-1">{errors.name.message}</p>}
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <Label htmlFor="name" className="text-foreground text-sm mb-1.5 flex items-center gap-1.5">
+                    <User className="h-3.5 w-3.5" />Name
+                  </Label>
+                  <Input 
+                    id="name" 
+                    {...register("name")} 
+                    placeholder="Your name" 
+                    className="bg-background border-border text-foreground h-10 text-sm" 
+                  />
+                  {errors.name && <p className="text-destructive text-xs mt-1">{errors.name.message}</p>}
+                </div>
+
+                <div>
+                  <Label htmlFor="email" className="text-foreground text-sm mb-1.5 flex items-center gap-1.5">
+                    <Mail className="h-3.5 w-3.5" />Email
+                  </Label>
+                  <Input 
+                    id="email" 
+                    type="email" 
+                    {...register("email")} 
+                    placeholder="your@email.com" 
+                    className="bg-background border-border text-foreground h-10 text-sm" 
+                  />
+                  {errors.email && <p className="text-destructive text-xs mt-1">{errors.email.message}</p>}
+                </div>
               </div>
 
               <div>
-                <Label htmlFor="email" className="text-foreground mb-2 flex items-center gap-2"><Mail className="h-4 w-4" />Email</Label>
-                <Input id="email" type="email" {...register("email")} placeholder="your.email@gmail.com" className="bg-background border-border text-foreground" />
-                {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>}
+                <Label htmlFor="subject" className="text-foreground text-sm mb-1.5 flex items-center gap-1.5">
+                  <MessageCircle className="h-3.5 w-3.5" />Subject (Optional)
+                </Label>
+                <Input 
+                  id="subject" 
+                  {...register("subject")} 
+                  placeholder="What's this about?" 
+                  className="bg-background border-border text-foreground h-10 text-sm" 
+                />
               </div>
 
               <div>
-                <Label htmlFor="subject" className="text-foreground mb-2 flex items-center gap-2"><MessageCircle className="h-4 w-4" />Subject (Optional)</Label>
-                <Input id="subject" {...register("subject")} placeholder="What's this about?" className="bg-background border-border text-foreground" />
+                <Label htmlFor="message" className="text-foreground text-sm mb-1.5 flex items-center gap-1.5">
+                  <Send className="h-3.5 w-3.5" />Message
+                </Label>
+                <Textarea 
+                  id="message" 
+                  {...register("message")} 
+                  placeholder="Your message here..." 
+                  rows={5} 
+                  className="bg-background border-border text-foreground resize-none text-sm" 
+                />
+                {errors.message && <p className="text-destructive text-xs mt-1">{errors.message.message}</p>}
               </div>
 
-              <div>
-                <Label htmlFor="message" className="text-foreground mb-2 flex items-center gap-2"><Send className="h-4 w-4" />Message</Label>
-                <Textarea id="message" {...register("message")} placeholder="Your message here..." rows={6} className="bg-background border-border text-foreground resize-none" />
-                {errors.message && <p className="text-red-500 text-sm mt-1">{errors.message.message}</p>}
+              <div className="hidden" aria-hidden="true">
+                <Input {...register("honeypot")} tabIndex={-1} autoComplete="off" />
               </div>
 
-              <div className="hidden" aria-hidden="true"><Input {...register("honeypot")} tabIndex={-1} autoComplete="off" /></div>
-
-              <div className="relative">
-                <Button type="submit" disabled={isSending || showSuccess} className="w-full bg-foreground hover:bg-foreground/90 text-background font-semibold py-6 text-base rounded-xl">
-                  {showSuccess ? (
-                    <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} className="flex items-center"><CheckCircle2 className="mr-2 h-5 w-5" />Message Sent!</motion.div>
-                  ) : isSending ? (
-                    <div className="flex items-center justify-center">
-                      <motion.div animate={{ y: [0, -30, -30, 0], opacity: [1, 1, 0, 0] }} transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }} className="mr-2">
-                        <Rocket className="h-6 w-6 rotate-45" />
-                      </motion.div>
-                      <span>Launching Message...</span>
-                    </div>
-                  ) : (<><Send className="mr-2 h-5 w-5" />Send Message</>)}
-                </Button>
-              </div>
+              <Button 
+                type="submit" 
+                disabled={isSending || showSuccess} 
+                className="w-full bg-foreground hover:bg-foreground/90 text-background font-medium py-5 text-sm rounded-xl transition-all duration-300"
+              >
+                {showSuccess ? (
+                  <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} className="flex items-center">
+                    <CheckCircle2 className="mr-2 h-4 w-4" />Message Sent!
+                  </motion.div>
+                ) : isSending ? (
+                  <div className="flex items-center justify-center">
+                    <motion.div animate={{ y: [0, -20, -20, 0], opacity: [1, 1, 0, 0] }} transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }} className="mr-2">
+                      <Rocket className="h-4 w-4 rotate-45" />
+                    </motion.div>
+                    <span>Sending...</span>
+                  </div>
+                ) : (
+                  <><Send className="mr-2 h-4 w-4" />Send Message</>
+                )}
+              </Button>
             </form>
+
+            <p className="text-muted-foreground text-xs text-center mt-4 flex items-center justify-center gap-1.5">
+              <CheckCircle2 className="h-3 w-3 text-green-500" />
+              Protected by spam prevention
+            </p>
           </div>
         </motion.div>
 
-        {/* Security Notice */}
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.6 }} className="max-w-2xl mx-auto mb-12 text-center">
-          <p className="text-muted-foreground text-xs flex items-center justify-center gap-2">
-            <CheckCircle2 className="h-3 w-3 text-green-500" />
-            Protected by spam prevention and rate limiting. Your data is secure.
-          </p>
-        </motion.div>
-
         {/* Social Links */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, duration: 0.6 }} className="max-w-4xl mx-auto">
-          <h2 className="text-2xl font-bold text-foreground text-center mb-8">Connect on Social Media</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.5 }} className="max-w-2xl mx-auto">
+          <h2 className="text-lg font-semibold text-foreground text-center mb-6">Connect on Social Media</h2>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {socialLinks.map((link, index) => (
-              <motion.a key={link.label} href={link.url} target="_blank" rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 + index * 0.1, duration: 0.4 }}
-                whileHover={{ y: -4 }}
-                className="bg-card border border-border p-5 rounded-xl hover:shadow-medium hover:border-foreground/30 transition-all duration-300 text-center group">
-                <div className="flex justify-center mb-3 text-foreground group-hover:scale-110 transition-transform">{link.icon}</div>
-                <h3 className="font-semibold text-foreground mb-1">{link.label}</h3>
-                <p className="text-muted-foreground text-sm mb-2">{link.username}</p>
-                <p className="text-muted-foreground text-xs">{link.description}</p>
+              <motion.a 
+                key={link.label} 
+                href={link.url} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, y: 10 }} 
+                animate={{ opacity: 1, y: 0 }} 
+                transition={{ delay: 0.6 + index * 0.1, duration: 0.3 }}
+                whileHover={{ y: -2 }}
+                className="bg-card border border-border p-4 rounded-xl hover:shadow-sm hover:border-foreground/20 transition-all duration-300 text-center group"
+              >
+                <div className="flex justify-center mb-2 text-foreground group-hover:scale-110 transition-transform">{link.icon}</div>
+                <h3 className="font-medium text-foreground text-sm">{link.label}</h3>
+                <p className="text-muted-foreground text-xs">{link.username}</p>
               </motion.a>
             ))}
           </div>

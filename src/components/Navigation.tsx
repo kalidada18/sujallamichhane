@@ -1,9 +1,10 @@
 
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Home, Briefcase, User, FileText, Menu, X, Linkedin, Github, Mail } from "lucide-react";
+import { Home, Briefcase, User, FileText, Menu, X, Linkedin, Github, Mail, Wrench, GraduationCap } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useResponsive } from "@/hooks/use-responsive";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import profileImage from "@/assets/sujal-profile.webp";
 
 export const Navigation = () => {
@@ -66,6 +67,8 @@ export const Navigation = () => {
     { name: "Home", path: "/", icon: Home },
     { name: "Projects", path: "/projects", icon: Briefcase },
     { name: "Skills", path: "/skills", icon: User },
+    { name: "Tools", path: "/tools", icon: Wrench },
+    { name: "Education", path: "/education", icon: GraduationCap },
     { name: "Resume", path: "/resume", icon: FileText },
   ];
 
@@ -76,178 +79,188 @@ export const Navigation = () => {
   ];
 
   return (
-    <>
-      <motion.nav 
-        className="nav-responsive"
-        initial={false}
-        animate={{ 
-          y: isVisible ? 0 : -100,
-          opacity: isVisible ? 1 : 0
-        }}
-        transition={{ duration: 0.3, ease: "easeInOut" }}
-      >
-        <div className="responsive-container">
-          <div className="flex justify-between items-center">
-            {/* Logo - Profile Photo */}
-            <Link to="/" className="flex items-center">
-              <img 
-                src={profileImage}
-                alt="Sujal Lamichhane"
-                className="w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover border-2 border-foreground/20 hover:border-foreground/40 transition-colors"
-              />
-            </Link>
+    <TooltipProvider delayDuration={100}>
+      <>
+        <motion.nav 
+          className="nav-responsive"
+          initial={false}
+          animate={{ 
+            y: isVisible ? 0 : -100,
+            opacity: isVisible ? 1 : 0
+          }}
+          transition={{ duration: 0.3, ease: "easeInOut" }}
+        >
+          <div className="responsive-container">
+            <div className="flex justify-between items-center">
+              {/* Logo - Profile Photo */}
+              <Link to="/" className="flex items-center">
+                <img 
+                  src={profileImage}
+                  alt="Sujal Lamichhane"
+                  className="w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover border-2 border-foreground/20 hover:border-foreground/40 transition-colors"
+                />
+              </Link>
 
-            {/* Desktop Navigation - Center Pill */}
-            <div className="hidden md:flex nav-pill">
-              {navItems.map((item) => (
-                <Link
-                  key={item.name}
-                  to={item.path}
-                  className={`nav-icon-btn ${location.pathname === item.path ? 'active' : ''}`}
-                  title={item.name}
-                >
-                  <item.icon className="h-5 w-5" />
-                </Link>
-              ))}
-            </div>
-
-            {/* Desktop Social Links - Right */}
-            <div className="hidden md:flex items-center gap-3">
-              {socialLinks.map((link) => (
-                link.isInternal ? (
-                  <Link
-                    key={link.label}
-                    to={link.url}
-                    className="w-9 h-9 flex items-center justify-center rounded-full border border-border text-foreground hover:bg-muted transition-colors"
-                    title={link.label}
-                  >
-                    <link.icon className="h-4 w-4" />
-                  </Link>
-                ) : (
-                  <a
-                    key={link.label}
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-9 h-9 flex items-center justify-center rounded-full border border-border text-foreground hover:bg-muted transition-colors"
-                    title={link.label}
-                  >
-                    <link.icon className="h-4 w-4" />
-                  </a>
-                )
-              ))}
-            </div>
-
-            {/* Mobile Menu Button */}
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="md:hidden touch-target text-foreground hover:bg-muted rounded-lg border border-border transition-all duration-200"
-              aria-label="Toggle menu"
-              aria-expanded={isMenuOpen}
-            >
-              <AnimatePresence mode="wait">
-                {isMenuOpen ? (
-                  <motion.div
-                    key="close"
-                    initial={{ rotate: -90, opacity: 0 }}
-                    animate={{ rotate: 0, opacity: 1 }}
-                    exit={{ rotate: 90, opacity: 0 }}
-                    transition={{ duration: 0.15 }}
-                  >
-                    <X size={isMobile ? 20 : 24} />
-                  </motion.div>
-                ) : (
-                  <motion.div
-                    key="menu"
-                    initial={{ rotate: 90, opacity: 0 }}
-                    animate={{ rotate: 0, opacity: 1 }}
-                    exit={{ rotate: -90, opacity: 0 }}
-                    transition={{ duration: 0.15 }}
-                  >
-                    <Menu size={isMobile ? 20 : 24} />
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </button>
-          </div>
-        </div>
-      </motion.nav>
-
-      {/* Mobile Navigation Overlay */}
-      <AnimatePresence>
-        {isMenuOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              className="fixed inset-0 bg-foreground/20 backdrop-blur-sm z-40 md:hidden"
-              onClick={() => setIsMenuOpen(false)}
-            />
-            
-            <motion.div
-              initial={{ opacity: 0, y: -20, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -20, scale: 0.95 }}
-              transition={{ duration: 0.3, ease: "easeInOut" }}
-              className="fixed top-20 left-4 right-4 z-50 md:hidden bg-card border border-border rounded-2xl shadow-lg safe-area"
-            >
-              <div className="p-4 sm:p-6">
-                <div className="space-mobile">
-                  {navItems.map((item, index) => (
-                    <motion.div
-                      key={item.name}
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * 0.05, duration: 0.3 }}
-                    >
+              {/* Desktop Navigation - Center Pill */}
+              <div className="hidden md:flex nav-pill">
+                {navItems.map((item) => (
+                  <Tooltip key={item.name}>
+                    <TooltipTrigger asChild>
                       <Link
                         to={item.path}
-                        className={`mobile-nav-item flex items-center gap-3 ${
-                          location.pathname === item.path 
-                            ? "text-foreground bg-muted font-medium" 
-                            : "text-muted-foreground hover:text-foreground"
-                        }`}
-                        onClick={() => setIsMenuOpen(false)}
+                        className={`nav-icon-btn ${location.pathname === item.path ? 'active' : ''}`}
                       >
                         <item.icon className="h-5 w-5" />
-                        <span>{item.name}</span>
                       </Link>
-                    </motion.div>
-                  ))}
-                </div>
-                
-                {/* Mobile Social Links */}
-                <div className="flex items-center justify-center gap-4 mt-6 pt-6 border-t border-border">
-                  {socialLinks.map((link) => (
-                    link.isInternal ? (
-                      <Link
-                        key={link.label}
-                        to={link.url}
-                        className="w-10 h-10 flex items-center justify-center rounded-full border border-border text-foreground hover:bg-muted transition-colors"
-                        onClick={() => setIsMenuOpen(false)}
-                      >
-                        <link.icon className="h-5 w-5" />
-                      </Link>
-                    ) : (
-                      <a
-                        key={link.label}
-                        href={link.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-10 h-10 flex items-center justify-center rounded-full border border-border text-foreground hover:bg-muted transition-colors"
-                      >
-                        <link.icon className="h-5 w-5" />
-                      </a>
-                    )
-                  ))}
-                </div>
+                    </TooltipTrigger>
+                    <TooltipContent side="bottom" className="bg-foreground text-background text-xs font-medium px-2 py-1">
+                      {item.name}
+                    </TooltipContent>
+                  </Tooltip>
+                ))}
               </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
-    </>
+
+              {/* Desktop Social Links - Right */}
+              <div className="hidden md:flex items-center gap-2">
+                {socialLinks.map((link) => (
+                  <Tooltip key={link.label}>
+                    <TooltipTrigger asChild>
+                      {link.isInternal ? (
+                        <Link
+                          to={link.url}
+                          className="w-9 h-9 flex items-center justify-center rounded-full border border-border text-foreground hover:bg-muted transition-colors"
+                        >
+                          <link.icon className="h-4 w-4" />
+                        </Link>
+                      ) : (
+                        <a
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-9 h-9 flex items-center justify-center rounded-full border border-border text-foreground hover:bg-muted transition-colors"
+                        >
+                          <link.icon className="h-4 w-4" />
+                        </a>
+                      )}
+                    </TooltipTrigger>
+                    <TooltipContent side="bottom" className="bg-foreground text-background text-xs font-medium px-2 py-1">
+                      {link.label}
+                    </TooltipContent>
+                  </Tooltip>
+                ))}
+              </div>
+
+              {/* Mobile Menu Button */}
+              <button
+                onClick={() => setIsMenuOpen(!isMenuOpen)}
+                className="md:hidden touch-target text-foreground hover:bg-muted rounded-lg border border-border transition-all duration-200"
+                aria-label="Toggle menu"
+                aria-expanded={isMenuOpen}
+              >
+                <AnimatePresence mode="wait">
+                  {isMenuOpen ? (
+                    <motion.div
+                      key="close"
+                      initial={{ rotate: -90, opacity: 0 }}
+                      animate={{ rotate: 0, opacity: 1 }}
+                      exit={{ rotate: 90, opacity: 0 }}
+                      transition={{ duration: 0.15 }}
+                    >
+                      <X size={isMobile ? 20 : 24} />
+                    </motion.div>
+                  ) : (
+                    <motion.div
+                      key="menu"
+                      initial={{ rotate: 90, opacity: 0 }}
+                      animate={{ rotate: 0, opacity: 1 }}
+                      exit={{ rotate: -90, opacity: 0 }}
+                      transition={{ duration: 0.15 }}
+                    >
+                      <Menu size={isMobile ? 20 : 24} />
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </button>
+            </div>
+          </div>
+        </motion.nav>
+
+        {/* Mobile Navigation Overlay */}
+        <AnimatePresence>
+          {isMenuOpen && (
+            <>
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.3 }}
+                className="fixed inset-0 bg-foreground/20 backdrop-blur-sm z-40 md:hidden"
+                onClick={() => setIsMenuOpen(false)}
+              />
+              
+              <motion.div
+                initial={{ opacity: 0, y: -20, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -20, scale: 0.95 }}
+                transition={{ duration: 0.3, ease: "easeInOut" }}
+                className="fixed top-20 left-4 right-4 z-50 md:hidden bg-card border border-border rounded-2xl shadow-lg safe-area"
+              >
+                <div className="p-4 sm:p-6">
+                  <div className="space-mobile">
+                    {navItems.map((item, index) => (
+                      <motion.div
+                        key={item.name}
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: index * 0.05, duration: 0.3 }}
+                      >
+                        <Link
+                          to={item.path}
+                          className={`mobile-nav-item flex items-center gap-3 ${
+                            location.pathname === item.path 
+                              ? "text-foreground bg-muted font-medium" 
+                              : "text-muted-foreground hover:text-foreground"
+                          }`}
+                          onClick={() => setIsMenuOpen(false)}
+                        >
+                          <item.icon className="h-5 w-5" />
+                          <span>{item.name}</span>
+                        </Link>
+                      </motion.div>
+                    ))}
+                  </div>
+                  
+                  {/* Mobile Social Links */}
+                  <div className="flex items-center justify-center gap-4 mt-6 pt-6 border-t border-border">
+                    {socialLinks.map((link) => (
+                      link.isInternal ? (
+                        <Link
+                          key={link.label}
+                          to={link.url}
+                          className="w-10 h-10 flex items-center justify-center rounded-full border border-border text-foreground hover:bg-muted transition-colors"
+                          onClick={() => setIsMenuOpen(false)}
+                        >
+                          <link.icon className="h-5 w-5" />
+                        </Link>
+                      ) : (
+                        <a
+                          key={link.label}
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-10 h-10 flex items-center justify-center rounded-full border border-border text-foreground hover:bg-muted transition-colors"
+                        >
+                          <link.icon className="h-5 w-5" />
+                        </a>
+                      )
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            </>
+          )}
+        </AnimatePresence>
+      </>
+    </TooltipProvider>
   );
 };
