@@ -12,7 +12,7 @@ const Index = () => {
   const isSectionInView = useInView(sectionRef, { once: true, amount: 0.1 });
 
   useEffect(() => {
-    document.title = "Sujal Lamichhane | Cybersecurity Expert";
+    document.title = "Sujal Lamichhane | Certified Ethical Hacker (CEH) | Cybersecurity Expert";
   }, []);
 
   const projects = [
@@ -40,96 +40,105 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <Navigation />
       
-      <Hero />
-      
-      <section id="my-work" ref={sectionRef} className="relative py-20 sm:py-28 md:py-36 bg-background overflow-hidden">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          {isSectionInView && (
-            <>
-              <motion.div 
-                className="text-center mb-16 sm:mb-20"
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, ease: "easeOut" }}
-              >
-                <motion.h2 
-                  className="text-4xl sm:text-5xl md:text-6xl font-bold text-foreground"
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.8, delay: 0.2 }}
+      <main>
+        <Hero />
+        
+        <section 
+          id="my-work" 
+          ref={sectionRef} 
+          className="relative section-padding bg-background overflow-hidden"
+          aria-labelledby="my-work-heading"
+        >
+          <div className="responsive-container relative z-10">
+            {isSectionInView && (
+              <>
+                <motion.div 
+                  className="text-center mb-12 sm:mb-16 md:mb-20"
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.7, ease: "easeOut" }}
                 >
-                  My Work
-                </motion.h2>
-              </motion.div>
-              
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 max-w-6xl mx-auto">
-                {projects.map((project, index) => (
-                  <motion.div
-                    key={project.title}
-                    initial={{ opacity: 0, y: 40 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.2 * index + 0.4, duration: 0.7, ease: "easeOut" }}
-                    className="group"
+                  <motion.h2 
+                    id="my-work-heading"
+                    className="heading-lg text-foreground"
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.8, delay: 0.2 }}
                   >
-                    <Link to={project.link}>
-                      <div className="relative bg-card rounded-3xl p-8 sm:p-10 h-full border border-border hover:border-border/80 hover:shadow-xl transition-all duration-500">
-                        {/* Project Title */}
-                        <h3 className="text-2xl sm:text-3xl font-bold text-foreground mb-4 group-hover:text-foreground/80 transition-colors">
-                          {project.title}
-                        </h3>
-                        
-                        {/* Project Description */}
-                        <p className="text-muted-foreground text-base sm:text-lg leading-relaxed mb-8">
-                          {project.description}
-                        </p>
-                        
-                        {/* Tags */}
-                        <div className="flex flex-wrap gap-3 mb-8">
-                          {project.tags.map((tag, tagIndex) => (
-                            <span
-                              key={tagIndex}
-                              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium border ${
-                                tag.highlight 
-                                  ? 'bg-primary/10 text-primary border-primary/20' 
-                                  : 'bg-muted text-foreground border-border'
-                              }`}
-                            >
-                              {tag.icon && <tag.icon className="h-4 w-4" />}
-                              {tag.label}
-                            </span>
-                          ))}
+                    My Work
+                  </motion.h2>
+                </motion.div>
+                
+                <div className="responsive-grid-2 max-w-5xl mx-auto">
+                  {projects.map((project, index) => (
+                    <motion.article
+                      key={project.title}
+                      initial={{ opacity: 0, y: 40 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.2 * index + 0.4, duration: 0.7, ease: "easeOut" }}
+                      className="group"
+                    >
+                      <Link to={project.link} aria-label={`View ${project.title} project`}>
+                        <div className="relative bg-card rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 h-full border border-border card-hover">
+                          {/* Project Title */}
+                          <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground mb-3 sm:mb-4 group-hover:text-foreground/80 transition-colors">
+                            {project.title}
+                          </h3>
+                          
+                          {/* Project Description */}
+                          <p className="text-muted-foreground text-sm sm:text-base md:text-lg leading-relaxed mb-6 sm:mb-8">
+                            {project.description}
+                          </p>
+                          
+                          {/* Tags */}
+                          <div className="flex flex-wrap gap-2 sm:gap-3 mb-6 sm:mb-8">
+                            {project.tags.map((tag, tagIndex) => (
+                              <span
+                                key={tagIndex}
+                                className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium border ${
+                                  tag.highlight 
+                                    ? 'bg-primary/10 text-primary border-primary/20' 
+                                    : 'bg-muted text-foreground border-border'
+                                }`}
+                              >
+                                {tag.icon && <tag.icon className="h-3 w-3 sm:h-4 sm:w-4" aria-hidden="true" />}
+                                {tag.label}
+                              </span>
+                            ))}
+                          </div>
+                          
+                          {/* View Project Link */}
+                          <div className="flex items-center gap-2 text-foreground font-medium group-hover:gap-3 transition-all text-sm sm:text-base">
+                            <span>View Project</span>
+                            <ArrowUpRight className="h-4 w-4 sm:h-5 sm:w-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" aria-hidden="true" />
+                          </div>
                         </div>
-                        
-                        {/* View Project Link */}
-                        <div className="flex items-center gap-2 text-foreground font-medium group-hover:gap-3 transition-all">
-                          <span>View Project</span>
-                          <ArrowUpRight className="h-5 w-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                        </div>
-                      </div>
-                    </Link>
-                  </motion.div>
-                ))}
-              </div>
-              
-              {/* View All Work Button */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1, duration: 0.6 }}
-                className="text-center mt-16"
-              >
-                <Link
-                  to="/projects"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-border text-foreground font-medium hover:bg-muted transition-all duration-300"
+                      </Link>
+                    </motion.article>
+                  ))}
+                </div>
+                
+                {/* View All Work Button */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 1, duration: 0.6 }}
+                  className="text-center mt-12 sm:mt-16"
                 >
-                  View All Projects
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
-              </motion.div>
-            </>
-          )}
-        </div>
-      </section>
+                  <Link
+                    to="/projects"
+                    className="btn-secondary"
+                    aria-label="View all projects by Sujal Lamichhane"
+                  >
+                    View All Projects
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </motion.div>
+              </>
+            )}
+          </div>
+        </section>
+      </main>
       
       <Footer />
     </div>

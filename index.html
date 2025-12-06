@@ -1,44 +1,74 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="light">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.gpteng.co https://cdn.emailjs.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.emailjs.com https://*.supabase.co; frame-src 'self';" />
+    
+    <!-- Favicon -->
     <link rel="icon" type="image/png" href="/lovable-uploads/100dea00-2a24-40d2-b9ef-a3afe770222d.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-    <title>Sujal Lamichhane (CEH) – Certified Ethical Hacker v13 | Cybersecurity Specialist | Threat Intelligence | Digital Forensics | Network Security</title>
-    <meta name="description" content="Portfolio of Sujal Lamichhane (CEH) – Certified Ethical Hacker v13, Cybersecurity Specialist, Threat Intelligence Analyst, Digital Forensics Expert, Malware Analyst, Network Security Professional." />
-    <meta name="author" content="Sujal Lamichhane (CEH)" />
-    <meta name="keywords" content="Sujal Lamichhane, CEH, Certified Ethical Hacker, CEH v13, Cybersecurity Specialist, Threat Intelligence, Digital Forensics, Malware Analysis, Network Security, SIEM, Wazuh, PfSense, Nepal Cybersecurity" />
+    <link rel="apple-touch-icon" href="/lovable-uploads/100dea00-2a24-40d2-b9ef-a3afe770222d.png" />
+    
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    <!-- Font loading with display swap for better LCP -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+    
+    <!-- Primary SEO Meta Tags -->
+    <title>Sujal Lamichhane | Certified Ethical Hacker (CEH v13) | Cybersecurity Expert Nepal</title>
+    <meta name="title" content="Sujal Lamichhane | Certified Ethical Hacker (CEH v13) | Cybersecurity Expert Nepal" />
+    <meta name="description" content="Sujal Lamichhane - Certified Ethical Hacker (CEH v13), Cybersecurity Specialist, Threat Intelligence Analyst, Digital Forensics Expert. Professional portfolio showcasing penetration testing, SIEM, network security expertise." />
+    <meta name="author" content="Sujal Lamichhane" />
+    <meta name="keywords" content="Sujal Lamichhane, CEH, Certified Ethical Hacker, CEH v13, Cybersecurity Specialist, Threat Intelligence, Digital Forensics, Malware Analysis, Network Security, SIEM, Wazuh, PfSense, Nepal Cybersecurity, Penetration Testing, Security Operations" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
     <link rel="canonical" href="https://sujalamichhane.com.np/" />
     
-    <!-- Open Graph Meta Tags -->
+    <!-- Theme color for mobile browsers -->
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    
+    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://sujalamichhane.com.np/" />
-    <meta property="og:title" content="Sujal Lamichhane (CEH) – Certified Ethical Hacker v13 | Cybersecurity Specialist" />
-    <meta property="og:description" content="Portfolio of Sujal Lamichhane (CEH) – Certified Ethical Hacker v13, Cybersecurity Specialist, Threat Intelligence, Digital Forensics, Network Security Professional." />
-    <meta property="og:image" content="https://sujalamichhane.com.np/lovable-uploads/100dea00-2a24-40d2-b9ef-a3afe770222d.png" />
-    <meta property="og:site_name" content="Sujal Lamichhane (CEH) - Cybersecurity Portfolio" />
+    <meta property="og:title" content="Sujal Lamichhane | Certified Ethical Hacker (CEH v13) | Cybersecurity Expert" />
+    <meta property="og:description" content="Professional portfolio of Sujal Lamichhane - Certified Ethical Hacker (CEH v13), Cybersecurity Specialist, Threat Intelligence Analyst, and Digital Forensics Expert." />
+    <meta property="og:image" content="https://sujalamichhane.com.np/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sujal Lamichhane - Cybersecurity Expert Portfolio" />
+    <meta property="og:site_name" content="Sujal Lamichhane - Cybersecurity Portfolio" />
+    <meta property="og:locale" content="en_US" />
     
-    <!-- Twitter Card Meta Tags -->
+    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://sujalamichhane.com.np/" />
-    <meta name="twitter:title" content="Sujal Lamichhane (CEH) – Certified Ethical Hacker v13 | Cybersecurity Specialist" />
-    <meta name="twitter:description" content="Portfolio of Sujal Lamichhane (CEH) – Certified Ethical Hacker v13, Cybersecurity Specialist, Threat Intelligence, Digital Forensics, Network Security." />
-    <meta name="twitter:image" content="https://sujalamichhane.com.np/lovable-uploads/100dea00-2a24-40d2-b9ef-a3afe770222d.png" />
+    <meta name="twitter:title" content="Sujal Lamichhane | Certified Ethical Hacker (CEH v13) | Cybersecurity Expert" />
+    <meta name="twitter:description" content="Professional portfolio of Sujal Lamichhane - Certified Ethical Hacker, Cybersecurity Specialist, Threat Intelligence Analyst." />
+    <meta name="twitter:image" content="https://sujalamichhane.com.np/og-image.png" />
+    <meta name="twitter:creator" content="@sujalsixnine" />
     
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Person",
-      "name": "Sujal Lamichhane (CEH)",
+      "@id": "https://sujalamichhane.com.np/#person",
+      "name": "Sujal Lamichhane",
+      "alternateName": "Sujal Lamichhane CEH",
       "url": "https://sujalamichhane.com.np",
-      "image": "https://sujalamichhane.com.np/lovable-uploads/100dea00-2a24-40d2-b9ef-a3afe770222d.png",
-      "jobTitle": "Certified Ethical Hacker (CEH) v13 | Cybersecurity Specialist | Threat Intelligence Analyst | Digital Forensics Expert | Network Security Professional",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://sujalamichhane.com.np/lovable-uploads/100dea00-2a24-40d2-b9ef-a3afe770222d.png",
+        "width": 400,
+        "height": 400
+      },
+      "jobTitle": "Certified Ethical Hacker (CEH v13) | Cybersecurity Specialist | Threat Intelligence Analyst",
+      "description": "Sujal Lamichhane is a Certified Ethical Hacker (CEH v13) and Cybersecurity Specialist with expertise in threat intelligence, digital forensics, penetration testing, and network security.",
       "worksFor": {
         "@type": "Organization",
         "name": "Independent / Freelance"
@@ -48,17 +78,31 @@
         "addressLocality": "Chitwan",
         "addressRegion": "Bagmati",
         "postalCode": "44200",
-        "addressCountry": "Nepal"
+        "addressCountry": "NP"
       },
       "email": "lamichhanesujal18@gmail.com",
       "sameAs": [
         "https://www.linkedin.com/in/sujal-lamichhane/",
-        "https://github.com/sujallamichhane18"
+        "https://github.com/sujallamichhane18",
+        "https://x.com/sujalsixnine"
       ],
-      "alumniOf": "Tribhuvan University",
+      "alumniOf": {
+        "@type": "EducationalOrganization",
+        "name": "Tribhuvan University"
+      },
+      "hasCredential": {
+        "@type": "EducationalOccupationalCredential",
+        "credentialCategory": "Professional Certification",
+        "name": "Certified Ethical Hacker (CEH) v13",
+        "recognizedBy": {
+          "@type": "Organization",
+          "name": "EC-Council"
+        }
+      },
       "knowsAbout": [
         "Cybersecurity",
         "Ethical Hacking",
+        "Penetration Testing",
         "Threat Intelligence",
         "Digital Forensics",
         "Malware Analysis",
@@ -66,18 +110,27 @@
         "Network Security",
         "SIEM",
         "Wazuh",
-        "PfSense"
+        "PfSense",
+        "Security Operations Center"
       ]
     }
     </script>
-    <style>
-      link[rel="icon"] {
-        border-radius: 50%;
-        overflow: hidden;
+    
+    <!-- Website Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Sujal Lamichhane - Cybersecurity Portfolio",
+      "url": "https://sujalamichhane.com.np",
+      "description": "Professional cybersecurity portfolio of Sujal Lamichhane, Certified Ethical Hacker (CEH v13)",
+      "author": {
+        "@id": "https://sujalamichhane.com.np/#person"
       }
-    </style>
+    }
+    </script>
   </head>
-  <body class="bg-cyber-dark">
+  <body class="bg-background">
     <div id="root"></div>
     <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
     <script type="module" src="/src/main.tsx"></script>
