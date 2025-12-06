@@ -93,12 +93,30 @@ export const Navigation = () => {
         >
           <div className="responsive-container">
             <div className="flex justify-between items-center">
-              {/* Logo - Profile Photo */}
-              <Link to="/" className="flex items-center" aria-label="Sujal Lamichhane - Home">
+              {/* Mobile Navigation - Compact Pill */}
+              <div className="flex md:hidden nav-pill !px-1 !py-1 !gap-0">
+                {navItems.map((item) => (
+                  <Link
+                    key={item.name}
+                    to={item.path}
+                    className={`w-8 h-8 flex items-center justify-center rounded-full transition-all ${
+                      location.pathname === item.path 
+                        ? 'bg-background text-foreground shadow-sm' 
+                        : 'text-muted-foreground hover:text-foreground'
+                    }`}
+                    aria-label={item.name}
+                  >
+                    <item.icon className="h-4 w-4" />
+                  </Link>
+                ))}
+              </div>
+
+              {/* Desktop Logo - Profile Photo */}
+              <Link to="/" className="hidden md:flex items-center" aria-label="Sujal Lamichhane - Home">
                 <img 
                   src={profileImage}
                   alt="Sujal Lamichhane - Certified Ethical Hacker"
-                  className="w-9 h-9 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full object-cover border-2 border-foreground/20 hover:border-foreground/40 transition-colors"
+                  className="w-10 h-10 md:w-12 md:h-12 rounded-full object-cover border-2 border-foreground/20 hover:border-foreground/40 transition-colors"
                   loading="eager"
                   width={48}
                   height={48}
@@ -159,11 +177,11 @@ export const Navigation = () => {
               </div>
 
               {/* Mobile Right Section */}
-              <div className="flex md:hidden items-center gap-2">
+              <div className="flex md:hidden items-center gap-1.5">
                 <ThemeToggle />
                 <button
                   onClick={() => setIsMenuOpen(!isMenuOpen)}
-                  className="touch-target text-foreground hover:bg-muted rounded-lg border border-border transition-all duration-200"
+                  className="w-10 h-10 flex items-center justify-center text-foreground hover:bg-muted rounded-lg border border-border transition-all duration-200"
                   aria-label={isMenuOpen ? "Close menu" : "Open menu"}
                   aria-expanded={isMenuOpen}
                 >
@@ -176,7 +194,7 @@ export const Navigation = () => {
                         exit={{ rotate: 90, opacity: 0 }}
                         transition={{ duration: 0.15 }}
                       >
-                        <X size={20} />
+                        <X size={18} />
                       </motion.div>
                     ) : (
                       <motion.div
@@ -186,7 +204,7 @@ export const Navigation = () => {
                         exit={{ rotate: -90, opacity: 0 }}
                         transition={{ duration: 0.15 }}
                       >
-                        <Menu size={20} />
+                        <Menu size={18} />
                       </motion.div>
                     )}
                   </AnimatePresence>
