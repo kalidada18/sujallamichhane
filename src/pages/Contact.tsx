@@ -1,4 +1,3 @@
-
 import { useEffect, useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { Instagram, Facebook, Twitter, ArrowLeft, Linkedin, MessageCircle, Send, MapPin, Clock, Coffee, Mail, User, Rocket, CheckCircle2 } from "lucide-react";
@@ -14,6 +13,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import emailjs from "@emailjs/browser";
 import { toast } from "@/hooks/use-toast";
+import NightSkyBackground from "@/components/NightSkyBackground";
 
 const contactSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(100, "Name must be less than 100 characters"),
@@ -23,7 +23,6 @@ const contactSchema = z.object({
     .max(255, "Email must be less than 255 characters")
     .refine(
       (email) => {
-        // Check for valid email format with proper domain
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
         return emailRegex.test(email);
       },
@@ -115,7 +114,8 @@ const Contact = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background dotted-grid-bg">
+    <div className="min-h-screen bg-background dotted-grid-bg relative">
+      <NightSkyBackground />
       <Navigation />
       
       <div className="container mx-auto px-4 pt-24 sm:pt-28 pb-16">
