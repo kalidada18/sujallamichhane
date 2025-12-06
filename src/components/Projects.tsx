@@ -156,6 +156,8 @@ export const Projects = () => {
                 src={siemDiagram} 
                 alt="Multi-Layer Security Integration Architecture by Sujal Lamichhane (CEH)"
                 className="w-full h-auto"
+                loading="lazy"
+                decoding="async"
               />
             </div>
 

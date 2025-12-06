@@ -93,23 +93,17 @@ export const Navigation = () => {
         >
           <div className="responsive-container">
             <div className="flex justify-between items-center">
-              {/* Mobile Navigation - Compact Pill */}
-              <div className="flex md:hidden nav-pill !px-1 !py-1 !gap-0">
-                {navItems.map((item) => (
-                  <Link
-                    key={item.name}
-                    to={item.path}
-                    className={`w-8 h-8 flex items-center justify-center rounded-full transition-all ${
-                      location.pathname === item.path 
-                        ? 'bg-background text-foreground shadow-sm' 
-                        : 'text-muted-foreground hover:text-foreground'
-                    }`}
-                    aria-label={item.name}
-                  >
-                    <item.icon className="h-4 w-4" />
-                  </Link>
-                ))}
-              </div>
+              {/* Mobile Logo - Profile Photo */}
+              <Link to="/" className="flex md:hidden items-center" aria-label="Sujal Lamichhane - Home">
+                <img 
+                  src={profileImage}
+                  alt="Sujal Lamichhane - Certified Ethical Hacker"
+                  className="w-9 h-9 rounded-full object-cover border-2 border-foreground/20 hover:border-foreground/40 transition-colors"
+                  loading="eager"
+                  width={36}
+                  height={36}
+                />
+              </Link>
 
               {/* Desktop Logo - Profile Photo */}
               <Link to="/" className="hidden md:flex items-center" aria-label="Sujal Lamichhane - Home">
