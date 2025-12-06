@@ -1,4 +1,3 @@
-
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, useInView } from "framer-motion";
@@ -6,6 +5,7 @@ import { ArrowUpRight, Shield, Briefcase } from "lucide-react";
 import { Hero } from "@/components/Hero";
 import { Footer } from "@/components/Footer";
 import { Navigation } from "@/components/Navigation";
+import NightSkyBackground from "@/components/NightSkyBackground";
 
 const Index = () => {
   const sectionRef = useRef(null);
@@ -37,7 +37,8 @@ const Index = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background relative">
+      <NightSkyBackground />
       <Navigation />
       
       <main>
