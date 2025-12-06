@@ -5,6 +5,7 @@ import { Home, Briefcase, User, FileText, Menu, X, Linkedin, Github, Mail, Wrenc
 import { motion, AnimatePresence } from "framer-motion";
 import { useResponsive } from "@/hooks/use-responsive";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { ThemeToggle } from "./ThemeToggle";
 import profileImage from "@/assets/sujal-profile.webp";
 
 export const Navigation = () => {
@@ -93,11 +94,14 @@ export const Navigation = () => {
           <div className="responsive-container">
             <div className="flex justify-between items-center">
               {/* Logo - Profile Photo */}
-              <Link to="/" className="flex items-center">
+              <Link to="/" className="flex items-center" aria-label="Sujal Lamichhane - Home">
                 <img 
                   src={profileImage}
-                  alt="Sujal Lamichhane"
-                  className="w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover border-2 border-foreground/20 hover:border-foreground/40 transition-colors"
+                  alt="Sujal Lamichhane - Certified Ethical Hacker"
+                  className="w-9 h-9 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full object-cover border-2 border-foreground/20 hover:border-foreground/40 transition-colors"
+                  loading="eager"
+                  width={48}
+                  height={48}
                 />
               </Link>
 
@@ -109,8 +113,9 @@ export const Navigation = () => {
                       <Link
                         to={item.path}
                         className={`nav-icon-btn ${location.pathname === item.path ? 'active' : ''}`}
+                        aria-label={item.name}
                       >
-                        <item.icon className="h-5 w-5" />
+                        <item.icon className="h-4 w-4 sm:h-5 sm:w-5" />
                       </Link>
                     </TooltipTrigger>
                     <TooltipContent side="bottom" className="bg-foreground text-background text-xs font-medium px-2 py-1">
@@ -120,7 +125,7 @@ export const Navigation = () => {
                 ))}
               </div>
 
-              {/* Desktop Social Links - Right */}
+              {/* Desktop Right Section - Social Links + Theme Toggle */}
               <div className="hidden md:flex items-center gap-2">
                 {socialLinks.map((link) => (
                   <Tooltip key={link.label}>
@@ -128,7 +133,8 @@ export const Navigation = () => {
                       {link.isInternal ? (
                         <Link
                           to={link.url}
-                          className="w-9 h-9 flex items-center justify-center rounded-full border border-border text-foreground hover:bg-muted transition-colors"
+                          className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-full border border-border text-foreground hover:bg-muted transition-colors"
+                          aria-label={link.label}
                         >
                           <link.icon className="h-4 w-4" />
                         </Link>
@@ -137,7 +143,8 @@ export const Navigation = () => {
                           href={link.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="w-9 h-9 flex items-center justify-center rounded-full border border-border text-foreground hover:bg-muted transition-colors"
+                          className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-full border border-border text-foreground hover:bg-muted transition-colors"
+                          aria-label={link.label}
                         >
                           <link.icon className="h-4 w-4" />
                         </a>
@@ -148,39 +155,43 @@ export const Navigation = () => {
                     </TooltipContent>
                   </Tooltip>
                 ))}
+                <ThemeToggle />
               </div>
 
-              {/* Mobile Menu Button */}
-              <button
-                onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="md:hidden touch-target text-foreground hover:bg-muted rounded-lg border border-border transition-all duration-200"
-                aria-label="Toggle menu"
-                aria-expanded={isMenuOpen}
-              >
-                <AnimatePresence mode="wait">
-                  {isMenuOpen ? (
-                    <motion.div
-                      key="close"
-                      initial={{ rotate: -90, opacity: 0 }}
-                      animate={{ rotate: 0, opacity: 1 }}
-                      exit={{ rotate: 90, opacity: 0 }}
-                      transition={{ duration: 0.15 }}
-                    >
-                      <X size={isMobile ? 20 : 24} />
-                    </motion.div>
-                  ) : (
-                    <motion.div
-                      key="menu"
-                      initial={{ rotate: 90, opacity: 0 }}
-                      animate={{ rotate: 0, opacity: 1 }}
-                      exit={{ rotate: -90, opacity: 0 }}
-                      transition={{ duration: 0.15 }}
-                    >
-                      <Menu size={isMobile ? 20 : 24} />
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </button>
+              {/* Mobile Right Section */}
+              <div className="flex md:hidden items-center gap-2">
+                <ThemeToggle />
+                <button
+                  onClick={() => setIsMenuOpen(!isMenuOpen)}
+                  className="touch-target text-foreground hover:bg-muted rounded-lg border border-border transition-all duration-200"
+                  aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+                  aria-expanded={isMenuOpen}
+                >
+                  <AnimatePresence mode="wait">
+                    {isMenuOpen ? (
+                      <motion.div
+                        key="close"
+                        initial={{ rotate: -90, opacity: 0 }}
+                        animate={{ rotate: 0, opacity: 1 }}
+                        exit={{ rotate: 90, opacity: 0 }}
+                        transition={{ duration: 0.15 }}
+                      >
+                        <X size={20} />
+                      </motion.div>
+                    ) : (
+                      <motion.div
+                        key="menu"
+                        initial={{ rotate: 90, opacity: 0 }}
+                        animate={{ rotate: 0, opacity: 1 }}
+                        exit={{ rotate: -90, opacity: 0 }}
+                        transition={{ duration: 0.15 }}
+                      >
+                        <Menu size={20} />
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </button>
+              </div>
             </div>
           </div>
         </motion.nav>
@@ -203,12 +214,12 @@ export const Navigation = () => {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -20, scale: 0.95 }}
                 transition={{ duration: 0.3, ease: "easeInOut" }}
-                className="fixed top-20 left-4 right-4 z-50 md:hidden bg-card border border-border rounded-2xl shadow-lg safe-area"
+                className="fixed top-16 sm:top-20 left-4 right-4 z-50 md:hidden bg-card border border-border rounded-2xl shadow-lg safe-area"
               >
-                <div className="p-4 sm:p-6">
-                  <div className="space-mobile">
+                <nav className="p-4 sm:p-6" aria-label="Mobile navigation">
+                  <ul className="space-y-1">
                     {navItems.map((item, index) => (
-                      <motion.div
+                      <motion.li
                         key={item.name}
                         initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
@@ -226,9 +237,9 @@ export const Navigation = () => {
                           <item.icon className="h-5 w-5" />
                           <span>{item.name}</span>
                         </Link>
-                      </motion.div>
+                      </motion.li>
                     ))}
-                  </div>
+                  </ul>
                   
                   {/* Mobile Social Links */}
                   <div className="flex items-center justify-center gap-4 mt-6 pt-6 border-t border-border">
@@ -237,8 +248,9 @@ export const Navigation = () => {
                         <Link
                           key={link.label}
                           to={link.url}
-                          className="w-10 h-10 flex items-center justify-center rounded-full border border-border text-foreground hover:bg-muted transition-colors"
+                          className="touch-target rounded-full border border-border text-foreground hover:bg-muted transition-colors"
                           onClick={() => setIsMenuOpen(false)}
+                          aria-label={link.label}
                         >
                           <link.icon className="h-5 w-5" />
                         </Link>
@@ -248,14 +260,15 @@ export const Navigation = () => {
                           href={link.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="w-10 h-10 flex items-center justify-center rounded-full border border-border text-foreground hover:bg-muted transition-colors"
+                          className="touch-target rounded-full border border-border text-foreground hover:bg-muted transition-colors"
+                          aria-label={link.label}
                         >
                           <link.icon className="h-5 w-5" />
                         </a>
                       )
                     ))}
                   </div>
-                </div>
+                </nav>
               </motion.div>
             </>
           )}
