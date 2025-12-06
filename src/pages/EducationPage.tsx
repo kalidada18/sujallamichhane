@@ -1,10 +1,10 @@
-
 import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { Education } from "@/components/Education";
 import { Certifications } from "@/components/Certifications";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
+import NightSkyBackground from "@/components/NightSkyBackground";
 
 const EducationPage = () => {
   useEffect(() => {
@@ -13,7 +13,8 @@ const EducationPage = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background dotted-grid-bg">
+    <div className="min-h-screen bg-background dotted-grid-bg relative">
+      <NightSkyBackground />
       <Navigation />
       <motion.div 
         className="container mx-auto px-4 pt-28 pb-16"

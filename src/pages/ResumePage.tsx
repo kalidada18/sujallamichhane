@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { FileText, Download, ExternalLink, Eye } from "lucide-react";
@@ -6,6 +5,7 @@ import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { useResponsive } from "@/hooks/use-responsive";
+import NightSkyBackground from "@/components/NightSkyBackground";
 
 const ResumePage = () => {
   const [isLoading, setIsLoading] = useState(true);
@@ -27,7 +27,8 @@ const ResumePage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background dotted-grid-bg">
+    <div className="min-h-screen bg-background dotted-grid-bg relative">
+      <NightSkyBackground />
       <Navigation />
       
       <div className="pt-20 sm:pt-24 pb-16">
