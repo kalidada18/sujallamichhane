@@ -93,8 +93,8 @@ export const Navigation = () => {
         >
           <div className="responsive-container">
             <div className="flex justify-between items-center">
-              {/* Mobile Logo - Profile Photo */}
-              <Link to="/" className="flex md:hidden items-center" aria-label="Sujal Lamichhane - Home">
+              {/* Mobile/Tablet Logo - Profile Photo */}
+              <Link to="/" className="flex lg:hidden items-center" aria-label="Sujal Lamichhane - Home">
                 <img 
                   src={profileImage}
                   alt="Sujal Lamichhane - Certified Ethical Hacker"
@@ -106,19 +106,19 @@ export const Navigation = () => {
               </Link>
 
               {/* Desktop Logo - Profile Photo */}
-              <Link to="/" className="hidden md:flex items-center" aria-label="Sujal Lamichhane - Home">
+              <Link to="/" className="hidden lg:flex items-center" aria-label="Sujal Lamichhane - Home">
                 <img 
                   src={profileImage}
                   alt="Sujal Lamichhane - Certified Ethical Hacker"
-                  className="w-10 h-10 md:w-12 md:h-12 rounded-full object-cover border-2 border-foreground/20 hover:border-foreground/40 transition-colors"
+                  className="w-10 h-10 lg:w-12 lg:h-12 rounded-full object-cover border-2 border-foreground/20 hover:border-foreground/40 transition-colors"
                   loading="eager"
                   width={48}
                   height={48}
                 />
               </Link>
 
-              {/* Desktop Navigation - Center Pill */}
-              <div className="hidden md:flex nav-pill">
+              {/* Desktop Navigation - Center Pill - Hidden on mobile/tablet */}
+              <div className="hidden lg:flex nav-pill">
                 {navItems.map((item) => (
                   <Tooltip key={item.name}>
                     <TooltipTrigger asChild>
@@ -138,7 +138,7 @@ export const Navigation = () => {
               </div>
 
               {/* Desktop Right Section - Social Links + Theme Toggle */}
-              <div className="hidden md:flex items-center gap-2">
+              <div className="hidden lg:flex items-center gap-2">
                 {socialLinks.map((link) => (
                   <Tooltip key={link.label}>
                     <TooltipTrigger asChild>
@@ -170,8 +170,8 @@ export const Navigation = () => {
                 <ThemeToggle />
               </div>
 
-              {/* Mobile Right Section */}
-              <div className="flex md:hidden items-center gap-1.5">
+              {/* Mobile/Tablet Right Section */}
+              <div className="flex lg:hidden items-center gap-1.5">
                 <ThemeToggle />
                 <button
                   onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -217,7 +217,7 @@ export const Navigation = () => {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.3 }}
-                className="fixed inset-0 bg-foreground/20 backdrop-blur-sm z-40 md:hidden"
+                className="fixed inset-0 bg-foreground/20 backdrop-blur-sm z-40 lg:hidden"
                 onClick={() => setIsMenuOpen(false)}
               />
               
@@ -226,7 +226,7 @@ export const Navigation = () => {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -20, scale: 0.95 }}
                 transition={{ duration: 0.3, ease: "easeInOut" }}
-                className="fixed top-16 sm:top-20 left-4 right-4 z-50 md:hidden bg-card border border-border rounded-2xl shadow-lg safe-area"
+                className="fixed top-16 sm:top-20 left-4 right-4 z-50 lg:hidden bg-card border border-border rounded-2xl shadow-lg safe-area"
               >
                 <nav className="p-4 sm:p-6" aria-label="Mobile navigation">
                   <ul className="space-y-1">
