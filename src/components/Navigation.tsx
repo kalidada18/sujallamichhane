@@ -117,8 +117,8 @@ export const Navigation = () => {
                 />
               </Link>
 
-              {/* Desktop Navigation - Center Pill - Hidden on mobile/tablet */}
-              <div className="hidden lg:flex nav-pill">
+              {/* Desktop Navigation - Center Pill - Only visible on large screens */}
+              <nav className="nav-pill hidden lg:flex" aria-label="Main navigation">
                 {navItems.map((item) => (
                   <Tooltip key={item.name}>
                     <TooltipTrigger asChild>
@@ -135,7 +135,7 @@ export const Navigation = () => {
                     </TooltipContent>
                   </Tooltip>
                 ))}
-              </div>
+              </nav>
 
               {/* Desktop Right Section - Social Links + Theme Toggle */}
               <div className="hidden lg:flex items-center gap-2">

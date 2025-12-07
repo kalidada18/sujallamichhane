@@ -13,11 +13,15 @@ interface Star {
 interface Meteor {
   x: number;
   y: number;
-  speed: number;
+  speedX: number;
+  speedY: number;
   size: number;
   tailLength: number;
   opacity: number;
   active: boolean;
+  angle: number;
+  life: number;
+  maxLife: number;
 }
 
 const NightSkyBackground = () => {
@@ -86,15 +90,23 @@ const NightSkyBackground = () => {
     };
 
     const createMeteor = (): Meteor => {
-      const startFromTop = Math.random() > 0.5;
+      // Random angle between 30-60 degrees for varied falling directions
+      const angle = (Math.random() * 30 + 30) * (Math.PI / 180);
+      const baseSpeed = Math.random() * 0.8 + 0.4; // Very slow (0.4-1.2 px/frame)
+      const maxLife = Math.random() * 200 + 150; // Longer lifespan for slow travel
+      
       return {
-        x: startFromTop ? Math.random() * canvas.width : canvas.width + 50,
-        y: startFromTop ? -50 : Math.random() * canvas.height * 0.4,
-        speed: Math.random() * 1.5 + 1, // Much slower speed (1-2.5 instead of 8-15)
-        size: Math.random() * 2 + 1.5,
-        tailLength: Math.random() * 50 + 60,
-        opacity: 1,
-        active: true
+        x: Math.random() * canvas.width * 0.8 + canvas.width * 0.1,
+        y: -20,
+        speedX: Math.cos(angle) * baseSpeed,
+        speedY: Math.sin(angle) * baseSpeed,
+        size: Math.random() * 1.5 + 1,
+        tailLength: Math.random() * 80 + 60,
+        opacity: 0,
+        active: true,
+        angle: angle,
+        life: 0,
+        maxLife: maxLife
       };
     };
 
@@ -136,43 +148,44 @@ const NightSkyBackground = () => {
     };
 
     const drawMeteor = (meteor: Meteor) => {
-      if (!meteor.active) return;
+      if (!meteor.active || meteor.opacity <= 0) return;
 
-      const angle = Math.PI / 4; // 45 degrees
-      const tailEndX = meteor.x + Math.cos(angle) * meteor.tailLength;
-      const tailEndY = meteor.y - Math.sin(angle) * meteor.tailLength;
+      // Calculate tail direction based on movement
+      const tailEndX = meteor.x - Math.cos(meteor.angle) * meteor.tailLength;
+      const tailEndY = meteor.y - Math.sin(meteor.angle) * meteor.tailLength;
 
-      // Glowing tail - more subtle
+      // Glowing tail with fade
       const gradient = ctx.createLinearGradient(meteor.x, meteor.y, tailEndX, tailEndY);
-      gradient.addColorStop(0, `hsla(200, 100%, 90%, ${meteor.opacity * 0.9})`);
-      gradient.addColorStop(0.4, `hsla(200, 80%, 80%, ${meteor.opacity * 0.4})`);
-      gradient.addColorStop(1, 'hsla(200, 60%, 70%, 0)');
+      gradient.addColorStop(0, `hsla(200, 100%, 95%, ${meteor.opacity * 0.95})`);
+      gradient.addColorStop(0.2, `hsla(200, 90%, 85%, ${meteor.opacity * 0.6})`);
+      gradient.addColorStop(0.5, `hsla(210, 80%, 75%, ${meteor.opacity * 0.25})`);
+      gradient.addColorStop(1, 'hsla(220, 60%, 60%, 0)');
 
       ctx.beginPath();
       ctx.moveTo(meteor.x, meteor.y);
       ctx.lineTo(tailEndX, tailEndY);
       ctx.strokeStyle = gradient;
-      ctx.lineWidth = meteor.size * 0.6;
+      ctx.lineWidth = meteor.size * 0.8;
       ctx.lineCap = 'round';
       ctx.stroke();
 
-      // Glowing head - smaller glow
-      const headGlow = ctx.createRadialGradient(
+      // Subtle outer glow
+      const outerGlow = ctx.createRadialGradient(
         meteor.x, meteor.y, 0,
-        meteor.x, meteor.y, meteor.size * 2.5
+        meteor.x, meteor.y, meteor.size * 4
       );
-      headGlow.addColorStop(0, `hsla(200, 100%, 100%, ${meteor.opacity})`);
-      headGlow.addColorStop(0.5, `hsla(200, 100%, 90%, ${meteor.opacity * 0.4})`);
-      headGlow.addColorStop(1, 'hsla(200, 100%, 80%, 0)');
+      outerGlow.addColorStop(0, `hsla(200, 100%, 100%, ${meteor.opacity * 0.6})`);
+      outerGlow.addColorStop(0.3, `hsla(200, 100%, 90%, ${meteor.opacity * 0.2})`);
+      outerGlow.addColorStop(1, 'hsla(200, 100%, 80%, 0)');
 
       ctx.beginPath();
-      ctx.arc(meteor.x, meteor.y, meteor.size * 2.5, 0, Math.PI * 2);
-      ctx.fillStyle = headGlow;
+      ctx.arc(meteor.x, meteor.y, meteor.size * 4, 0, Math.PI * 2);
+      ctx.fillStyle = outerGlow;
       ctx.fill();
 
       // Bright core
       ctx.beginPath();
-      ctx.arc(meteor.x, meteor.y, meteor.size * 0.8, 0, Math.PI * 2);
+      ctx.arc(meteor.x, meteor.y, meteor.size * 0.6, 0, Math.PI * 2);
       ctx.fillStyle = `hsla(0, 0%, 100%, ${meteor.opacity})`;
       ctx.fill();
     };
@@ -181,12 +194,26 @@ const NightSkyBackground = () => {
       meteorsRef.current.forEach(meteor => {
         if (!meteor.active) return;
 
-        // Move diagonally down-left - slower movement
-        meteor.x -= meteor.speed * 0.7;
-        meteor.y += meteor.speed * 0.7;
+        meteor.life++;
+        
+        // Smooth fade in/out based on life cycle
+        const fadeInDuration = 30;
+        const fadeOutStart = meteor.maxLife - 60;
+        
+        if (meteor.life < fadeInDuration) {
+          meteor.opacity = meteor.life / fadeInDuration;
+        } else if (meteor.life > fadeOutStart) {
+          meteor.opacity = Math.max(0, (meteor.maxLife - meteor.life) / 60);
+        } else {
+          meteor.opacity = 1;
+        }
 
-        // Fade out near edges
-        if (meteor.x < -100 || meteor.y > canvas.height + 100) {
+        // Move diagonally - realistic slow fall
+        meteor.x += meteor.speedX;
+        meteor.y += meteor.speedY;
+
+        // Deactivate when off screen or life ended
+        if (meteor.x > canvas.width + 50 || meteor.y > canvas.height + 50 || meteor.life >= meteor.maxLife) {
           meteor.active = false;
         }
       });
