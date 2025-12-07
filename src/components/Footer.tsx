@@ -76,7 +76,6 @@ export const Footer = () => {
           className="text-center pt-6 sm:pt-8 text-muted-foreground"
         >
           <p className="text-sm sm:text-base">&copy; {new Date().getFullYear()} Sujal Lamichhane. All rights reserved.</p>
-          <p className="text-xs sm:text-sm mt-2">Cybersecurity Professional | Certified Ethical Hacker (CEH)</p>
         </motion.div>
       </div>
     </footer>
