@@ -4,10 +4,13 @@ import { useTheme } from './ThemeProvider';
 interface Star {
   x: number;
   y: number;
-  size: number;
+  z: number; // Depth for 3D effect
+  baseSize: number;
   opacity: number;
   twinkleSpeed: number;
   twinklePhase: number;
+  twinkleIntensity: number;
+  color: { h: number; s: number; l: number };
 }
 
 interface Meteor {
@@ -24,11 +27,19 @@ interface Meteor {
   maxLife: number;
 }
 
+interface MoonCrater {
+  x: number;
+  y: number;
+  radius: number;
+  depth: number;
+}
+
 const NightSkyBackground = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const animationRef = useRef<number>();
   const starsRef = useRef<Star[]>([]);
   const meteorsRef = useRef<Meteor[]>([]);
+  const moonCratersRef = useRef<MoonCrater[]>([]);
   const lastMeteorTime = useRef<number>(0);
   const { resolvedTheme } = useTheme();
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
@@ -54,23 +65,39 @@ const NightSkyBackground = () => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    // Initialize moon craters once
+    const initMoonCraters = () => {
+      moonCratersRef.current = [];
+      for (let i = 0; i < 8; i++) {
+        moonCratersRef.current.push({
+          x: (Math.random() - 0.5) * 24,
+          y: (Math.random() - 0.5) * 24,
+          radius: Math.random() * 4 + 2,
+          depth: Math.random() * 0.3 + 0.1
+        });
+      }
+    };
+
     const resizeCanvas = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
       initStars();
+      if (moonCratersRef.current.length === 0) {
+        initMoonCraters();
+      }
     };
 
     const getStarCount = () => {
       const width = window.innerWidth;
-      if (width < 640) return 25; // Mobile - fewer stars
-      if (width < 1024) return 40; // Tablet
-      return 60; // Desktop
+      if (width < 640) return 60; // Mobile - more stars
+      if (width < 1024) return 100; // Tablet
+      return 150; // Desktop - many stars
     };
 
     const getMeteorSpawnInterval = () => {
       const width = window.innerWidth;
-      if (width < 640) return { min: 8000, max: 15000 }; // Mobile - much slower spawning
-      return { min: 5000, max: 10000 }; // Desktop/Tablet - slower spawning
+      if (width < 640) return { min: 8000, max: 15000 };
+      return { min: 5000, max: 10000 };
     };
 
     const initStars = () => {
@@ -78,22 +105,44 @@ const NightSkyBackground = () => {
       starsRef.current = [];
       
       for (let i = 0; i < starCount; i++) {
+        // Varied star colors (white, blue-white, yellow-white)
+        const colorType = Math.random();
+        let color: { h: number; s: number; l: number };
+        if (colorType < 0.6) {
+          // White stars
+          color = { h: 210, s: 20, l: 95 };
+        } else if (colorType < 0.85) {
+          // Blue-white stars
+          color = { h: 220, s: 60, l: 90 };
+        } else {
+          // Warm yellow-white stars
+          color = { h: 45, s: 40, l: 92 };
+        }
+
+        // Depth creates 3D parallax effect (0 = far, 1 = close)
+        const z = Math.random();
+        
         starsRef.current.push({
           x: Math.random() * canvas.width,
           y: Math.random() * canvas.height,
-          size: Math.random() * 1.2 + 0.3,
-          opacity: Math.random() * 0.4 + 0.2,
-          twinkleSpeed: Math.random() * 0.003 + 0.001, // Much slower twinkling
-          twinklePhase: Math.random() * Math.PI * 2
+          z: z,
+          baseSize: Math.random() * 1.2 + 0.3,
+          opacity: 0.3 + z * 0.5, // Closer stars are brighter
+          twinkleSpeed: Math.random() * 0.002 + 0.0005, // Very slow twinkling
+          twinklePhase: Math.random() * Math.PI * 2,
+          twinkleIntensity: Math.random() * 0.4 + 0.1, // How much they twinkle
+          color
         });
       }
+      
+      // Sort by depth so far stars render first
+      starsRef.current.sort((a, b) => a.z - b.z);
     };
 
     const createMeteor = (): Meteor => {
-      // Random angle between 30-60 degrees for varied falling directions
       const angle = (Math.random() * 30 + 30) * (Math.PI / 180);
-      const baseSpeed = Math.random() * 0.8 + 0.4; // Very slow (0.4-1.2 px/frame)
-      const maxLife = Math.random() * 200 + 150; // Longer lifespan for slow travel
+      const baseSpeed = Math.random() * 0.8 + 0.4;
+      const maxLife = Math.random() * 200 + 150;
       
       return {
         x: Math.random() * canvas.width * 0.8 + canvas.width * 0.1,
@@ -110,51 +159,162 @@ const NightSkyBackground = () => {
       };
     };
 
-    const drawMoonGlow = () => {
-      const moonX = canvas.width - 80;
-      const moonY = 60;
-      const gradient = ctx.createRadialGradient(moonX, moonY, 0, moonX, moonY, 120);
-      gradient.addColorStop(0, 'hsla(210, 20%, 90%, 0.12)');
-      gradient.addColorStop(0.5, 'hsla(210, 20%, 80%, 0.04)');
-      gradient.addColorStop(1, 'hsla(210, 20%, 70%, 0)');
+    const drawCrescentMoon = (time: number) => {
+      const moonX = canvas.width - 100;
+      const moonY = 100;
+      const moonRadius = 35;
       
-      ctx.fillStyle = gradient;
+      // Outer glow layers (atmosphere effect)
+      for (let i = 4; i >= 0; i--) {
+        const glowRadius = moonRadius + 30 + i * 25;
+        const gradient = ctx.createRadialGradient(moonX, moonY, moonRadius, moonX, moonY, glowRadius);
+        gradient.addColorStop(0, `hsla(45, 30%, 95%, ${0.08 - i * 0.015})`);
+        gradient.addColorStop(0.5, `hsla(45, 25%, 85%, ${0.04 - i * 0.008})`);
+        gradient.addColorStop(1, 'hsla(45, 20%, 80%, 0)');
+        
+        ctx.fillStyle = gradient;
+        ctx.beginPath();
+        ctx.arc(moonX, moonY, glowRadius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Create crescent shape using clipping
+      ctx.save();
       ctx.beginPath();
-      ctx.arc(moonX, moonY, 120, 0, Math.PI * 2);
+      ctx.arc(moonX, moonY, moonRadius, 0, Math.PI * 2);
+      ctx.clip();
+
+      // Moon base with subtle gradient
+      const moonGradient = ctx.createRadialGradient(
+        moonX - moonRadius * 0.3, moonY - moonRadius * 0.3, 0,
+        moonX, moonY, moonRadius
+      );
+      moonGradient.addColorStop(0, 'hsla(45, 20%, 98%, 0.95)');
+      moonGradient.addColorStop(0.5, 'hsla(45, 15%, 92%, 0.9)');
+      moonGradient.addColorStop(1, 'hsla(220, 10%, 85%, 0.85)');
+      
+      ctx.fillStyle = moonGradient;
+      ctx.beginPath();
+      ctx.arc(moonX, moonY, moonRadius, 0, Math.PI * 2);
       ctx.fill();
 
-      // Inner moon - subtle
-      const innerGradient = ctx.createRadialGradient(moonX, moonY, 0, moonX, moonY, 20);
-      innerGradient.addColorStop(0, 'hsla(210, 20%, 95%, 0.2)');
-      innerGradient.addColorStop(1, 'hsla(210, 20%, 90%, 0.05)');
+      // Draw craters for texture
+      moonCratersRef.current.forEach(crater => {
+        const craterGradient = ctx.createRadialGradient(
+          moonX + crater.x - 1, moonY + crater.y - 1, 0,
+          moonX + crater.x, moonY + crater.y, crater.radius
+        );
+        craterGradient.addColorStop(0, `hsla(220, 10%, 75%, ${crater.depth * 0.6})`);
+        craterGradient.addColorStop(0.6, `hsla(220, 10%, 80%, ${crater.depth * 0.3})`);
+        craterGradient.addColorStop(1, 'hsla(220, 10%, 85%, 0)');
+        
+        ctx.fillStyle = craterGradient;
+        ctx.beginPath();
+        ctx.arc(moonX + crater.x, moonY + crater.y, crater.radius, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Add subtle surface texture with noise-like pattern
+      const texturePoints = 15;
+      for (let i = 0; i < texturePoints; i++) {
+        const tx = moonX + (Math.sin(i * 2.5 + time * 0.00001) * moonRadius * 0.6);
+        const ty = moonY + (Math.cos(i * 3.1 + time * 0.00001) * moonRadius * 0.6);
+        const tRadius = Math.random() * 2 + 1;
+        
+        ctx.fillStyle = `hsla(45, 10%, 88%, ${0.15 + Math.sin(i) * 0.05})`;
+        ctx.beginPath();
+        ctx.arc(tx, ty, tRadius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Dark shadow for crescent effect
+      const shadowOffset = moonRadius * 0.6;
+      const shadowGradient = ctx.createRadialGradient(
+        moonX + shadowOffset, moonY, 0,
+        moonX + shadowOffset, moonY, moonRadius * 1.2
+      );
+      shadowGradient.addColorStop(0, 'hsla(222, 47%, 6%, 1)');
+      shadowGradient.addColorStop(0.7, 'hsla(222, 47%, 6%, 0.98)');
+      shadowGradient.addColorStop(1, 'hsla(222, 47%, 6%, 0.3)');
       
-      ctx.fillStyle = innerGradient;
+      ctx.fillStyle = shadowGradient;
       ctx.beginPath();
-      ctx.arc(moonX, moonY, 20, 0, Math.PI * 2);
+      ctx.arc(moonX + shadowOffset, moonY, moonRadius * 1.1, 0, Math.PI * 2);
       ctx.fill();
+
+      ctx.restore();
+
+      // Edge glow on the lit crescent
+      ctx.save();
+      const edgeGlow = ctx.createRadialGradient(
+        moonX - moonRadius * 0.4, moonY, moonRadius * 0.8,
+        moonX - moonRadius * 0.2, moonY, moonRadius + 8
+      );
+      edgeGlow.addColorStop(0, 'hsla(45, 30%, 100%, 0)');
+      edgeGlow.addColorStop(0.7, 'hsla(45, 40%, 98%, 0.15)');
+      edgeGlow.addColorStop(1, 'hsla(45, 30%, 95%, 0)');
+      
+      ctx.fillStyle = edgeGlow;
+      ctx.beginPath();
+      ctx.arc(moonX, moonY, moonRadius + 8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
     };
 
     const drawStars = (time: number) => {
       starsRef.current.forEach(star => {
-        const twinkle = prefersReducedMotion 
-          ? star.opacity 
-          : Math.sin(time * star.twinkleSpeed + star.twinklePhase) * 0.25 + 0.75; // Slower, subtler twinkle
+        // 3D depth-based size scaling
+        const depthScale = 0.5 + star.z * 0.8;
+        const size = star.baseSize * depthScale;
         
+        // Realistic twinkling with multiple frequencies
+        let twinkle = 1;
+        if (!prefersReducedMotion) {
+          const primaryTwinkle = Math.sin(time * star.twinkleSpeed + star.twinklePhase);
+          const secondaryTwinkle = Math.sin(time * star.twinkleSpeed * 1.7 + star.twinklePhase * 0.5);
+          twinkle = 1 - star.twinkleIntensity * (primaryTwinkle * 0.6 + secondaryTwinkle * 0.4);
+        }
+        
+        const currentOpacity = star.opacity * twinkle;
+        
+        // Outer glow for closer/brighter stars
+        if (star.z > 0.6 && size > 1) {
+          const glowGradient = ctx.createRadialGradient(
+            star.x, star.y, 0,
+            star.x, star.y, size * 4
+          );
+          glowGradient.addColorStop(0, `hsla(${star.color.h}, ${star.color.s}%, ${star.color.l}%, ${currentOpacity * 0.4})`);
+          glowGradient.addColorStop(0.5, `hsla(${star.color.h}, ${star.color.s}%, ${star.color.l}%, ${currentOpacity * 0.1})`);
+          glowGradient.addColorStop(1, `hsla(${star.color.h}, ${star.color.s}%, ${star.color.l}%, 0)`);
+          
+          ctx.fillStyle = glowGradient;
+          ctx.beginPath();
+          ctx.arc(star.x, star.y, size * 4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        
+        // Star core with color
         ctx.beginPath();
-        ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
-        ctx.fillStyle = `hsla(210, 30%, 95%, ${star.opacity * twinkle})`;
+        ctx.arc(star.x, star.y, size, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(${star.color.h}, ${star.color.s}%, ${star.color.l}%, ${currentOpacity})`;
         ctx.fill();
+        
+        // Bright center for larger stars
+        if (size > 0.8) {
+          ctx.beginPath();
+          ctx.arc(star.x, star.y, size * 0.4, 0, Math.PI * 2);
+          ctx.fillStyle = `hsla(0, 0%, 100%, ${currentOpacity * 0.8})`;
+          ctx.fill();
+        }
       });
     };
 
     const drawMeteor = (meteor: Meteor) => {
       if (!meteor.active || meteor.opacity <= 0) return;
 
-      // Calculate tail direction based on movement
       const tailEndX = meteor.x - Math.cos(meteor.angle) * meteor.tailLength;
       const tailEndY = meteor.y - Math.sin(meteor.angle) * meteor.tailLength;
 
-      // Glowing tail with fade
       const gradient = ctx.createLinearGradient(meteor.x, meteor.y, tailEndX, tailEndY);
       gradient.addColorStop(0, `hsla(200, 100%, 95%, ${meteor.opacity * 0.95})`);
       gradient.addColorStop(0.2, `hsla(200, 90%, 85%, ${meteor.opacity * 0.6})`);
@@ -169,7 +329,6 @@ const NightSkyBackground = () => {
       ctx.lineCap = 'round';
       ctx.stroke();
 
-      // Subtle outer glow
       const outerGlow = ctx.createRadialGradient(
         meteor.x, meteor.y, 0,
         meteor.x, meteor.y, meteor.size * 4
@@ -183,7 +342,6 @@ const NightSkyBackground = () => {
       ctx.fillStyle = outerGlow;
       ctx.fill();
 
-      // Bright core
       ctx.beginPath();
       ctx.arc(meteor.x, meteor.y, meteor.size * 0.6, 0, Math.PI * 2);
       ctx.fillStyle = `hsla(0, 0%, 100%, ${meteor.opacity})`;
@@ -196,7 +354,6 @@ const NightSkyBackground = () => {
 
         meteor.life++;
         
-        // Smooth fade in/out based on life cycle
         const fadeInDuration = 30;
         const fadeOutStart = meteor.maxLife - 60;
         
@@ -208,17 +365,14 @@ const NightSkyBackground = () => {
           meteor.opacity = 1;
         }
 
-        // Move diagonally - realistic slow fall
         meteor.x += meteor.speedX;
         meteor.y += meteor.speedY;
 
-        // Deactivate when off screen or life ended
         if (meteor.x > canvas.width + 50 || meteor.y > canvas.height + 50 || meteor.life >= meteor.maxLife) {
           meteor.active = false;
         }
       });
 
-      // Remove inactive meteors
       meteorsRef.current = meteorsRef.current.filter(m => m.active);
     };
 
@@ -237,8 +391,8 @@ const NightSkyBackground = () => {
     const animate = (time: number) => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      drawMoonGlow();
       drawStars(time);
+      drawCrescentMoon(time);
       
       if (!prefersReducedMotion) {
         spawnMeteor(time);
