@@ -4,7 +4,7 @@ import { useTheme } from './ThemeProvider';
 interface Star {
   x: number;
   y: number;
-  z: number; // Depth for 3D effect
+  z: number;
   baseSize: number;
   opacity: number;
   twinkleSpeed: number;
@@ -14,6 +14,7 @@ interface Star {
 }
 
 interface Meteor {
+  id: number;
   x: number;
   y: number;
   speedX: number;
@@ -27,19 +28,37 @@ interface Meteor {
   maxLife: number;
 }
 
-interface MoonCrater {
+interface Particle {
   x: number;
   y: number;
-  radius: number;
-  depth: number;
+  vx: number;
+  vy: number;
+  size: number;
+  life: number;
+  maxLife: number;
+  color: { h: number; s: number; l: number };
+  decay: number;
 }
+
+interface Explosion {
+  x: number;
+  y: number;
+  particles: Particle[];
+  life: number;
+  maxLife: number;
+  phase: number;
+  flashRadius: number;
+  active: boolean;
+}
+
+let meteorIdCounter = 0;
 
 const NightSkyBackground = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const animationRef = useRef<number>();
   const starsRef = useRef<Star[]>([]);
   const meteorsRef = useRef<Meteor[]>([]);
-  const moonCratersRef = useRef<MoonCrater[]>([]);
+  const explosionsRef = useRef<Explosion[]>([]);
   const lastMeteorTime = useRef<number>(0);
   const { resolvedTheme } = useTheme();
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
@@ -65,39 +84,23 @@ const NightSkyBackground = () => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    // Initialize moon craters once
-    const initMoonCraters = () => {
-      moonCratersRef.current = [];
-      for (let i = 0; i < 8; i++) {
-        moonCratersRef.current.push({
-          x: (Math.random() - 0.5) * 24,
-          y: (Math.random() - 0.5) * 24,
-          radius: Math.random() * 4 + 2,
-          depth: Math.random() * 0.3 + 0.1
-        });
-      }
-    };
-
     const resizeCanvas = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
       initStars();
-      if (moonCratersRef.current.length === 0) {
-        initMoonCraters();
-      }
     };
 
     const getStarCount = () => {
       const width = window.innerWidth;
-      if (width < 640) return 60; // Mobile - more stars
-      if (width < 1024) return 100; // Tablet
-      return 150; // Desktop - many stars
+      if (width < 640) return 80;
+      if (width < 1024) return 120;
+      return 180;
     };
 
     const getMeteorSpawnInterval = () => {
       const width = window.innerWidth;
-      if (width < 640) return { min: 8000, max: 15000 };
-      return { min: 5000, max: 10000 };
+      if (width < 640) return { min: 4000, max: 8000 };
+      return { min: 2000, max: 5000 };
     };
 
     const initStars = () => {
@@ -105,21 +108,16 @@ const NightSkyBackground = () => {
       starsRef.current = [];
       
       for (let i = 0; i < starCount; i++) {
-        // Varied star colors (white, blue-white, yellow-white)
         const colorType = Math.random();
         let color: { h: number; s: number; l: number };
         if (colorType < 0.6) {
-          // White stars
           color = { h: 210, s: 20, l: 95 };
         } else if (colorType < 0.85) {
-          // Blue-white stars
           color = { h: 220, s: 60, l: 90 };
         } else {
-          // Warm yellow-white stars
           color = { h: 45, s: 40, l: 92 };
         }
 
-        // Depth creates 3D parallax effect (0 = far, 1 = close)
         const z = Math.random();
         
         starsRef.current.push({
@@ -127,30 +125,65 @@ const NightSkyBackground = () => {
           y: Math.random() * canvas.height,
           z: z,
           baseSize: Math.random() * 1.2 + 0.3,
-          opacity: 0.3 + z * 0.5, // Closer stars are brighter
-          twinkleSpeed: Math.random() * 0.002 + 0.0005, // Very slow twinkling
+          opacity: 0.3 + z * 0.5,
+          twinkleSpeed: Math.random() * 0.006 + 0.002, // Faster twinkling
           twinklePhase: Math.random() * Math.PI * 2,
-          twinkleIntensity: Math.random() * 0.4 + 0.1, // How much they twinkle
+          twinkleIntensity: Math.random() * 0.5 + 0.3, // More intense twinkling
           color
         });
       }
       
-      // Sort by depth so far stars render first
       starsRef.current.sort((a, b) => a.z - b.z);
     };
 
     const createMeteor = (): Meteor => {
-      const angle = (Math.random() * 30 + 30) * (Math.PI / 180);
-      const baseSpeed = Math.random() * 0.8 + 0.4;
-      const maxLife = Math.random() * 200 + 150;
+      const edge = Math.floor(Math.random() * 4); // 0: top, 1: right, 2: bottom, 3: left
+      let x: number, y: number, targetX: number, targetY: number;
+      
+      // Spawn from random edge
+      switch (edge) {
+        case 0: // Top
+          x = Math.random() * canvas.width;
+          y = -20;
+          targetX = canvas.width * 0.2 + Math.random() * canvas.width * 0.6;
+          targetY = canvas.height * 0.3 + Math.random() * canvas.height * 0.5;
+          break;
+        case 1: // Right
+          x = canvas.width + 20;
+          y = Math.random() * canvas.height * 0.5;
+          targetX = Math.random() * canvas.width * 0.6;
+          targetY = canvas.height * 0.3 + Math.random() * canvas.height * 0.5;
+          break;
+        case 2: // Bottom
+          x = Math.random() * canvas.width;
+          y = canvas.height + 20;
+          targetX = canvas.width * 0.2 + Math.random() * canvas.width * 0.6;
+          targetY = Math.random() * canvas.height * 0.5;
+          break;
+        default: // Left
+          x = -20;
+          y = Math.random() * canvas.height * 0.5;
+          targetX = canvas.width * 0.4 + Math.random() * canvas.width * 0.6;
+          targetY = canvas.height * 0.3 + Math.random() * canvas.height * 0.5;
+          break;
+      }
+      
+      const dx = targetX - x;
+      const dy = targetY - y;
+      const distance = Math.sqrt(dx * dx + dy * dy);
+      const angle = Math.atan2(dy, dx);
+      
+      const baseSpeed = Math.random() * 1.5 + 1;
+      const maxLife = Math.min(distance / baseSpeed, 300);
       
       return {
-        x: Math.random() * canvas.width * 0.8 + canvas.width * 0.1,
-        y: -20,
+        id: meteorIdCounter++,
+        x,
+        y,
         speedX: Math.cos(angle) * baseSpeed,
         speedY: Math.sin(angle) * baseSpeed,
-        size: Math.random() * 1.5 + 1,
-        tailLength: Math.random() * 80 + 60,
+        size: Math.random() * 2 + 1.5,
+        tailLength: Math.random() * 100 + 80,
         opacity: 0,
         active: true,
         angle: angle,
@@ -159,125 +192,200 @@ const NightSkyBackground = () => {
       };
     };
 
-    const drawCrescentMoon = (time: number) => {
-      const moonX = canvas.width - 100;
-      const moonY = 100;
-      const moonRadius = 35;
+    const createExplosion = (x: number, y: number): Explosion => {
+      const particles: Particle[] = [];
+      const particleCount = 40;
       
-      // Outer glow layers (atmosphere effect)
-      for (let i = 4; i >= 0; i--) {
-        const glowRadius = moonRadius + 30 + i * 25;
-        const gradient = ctx.createRadialGradient(moonX, moonY, moonRadius, moonX, moonY, glowRadius);
-        gradient.addColorStop(0, `hsla(45, 30%, 95%, ${0.08 - i * 0.015})`);
-        gradient.addColorStop(0.5, `hsla(45, 25%, 85%, ${0.04 - i * 0.008})`);
-        gradient.addColorStop(1, 'hsla(45, 20%, 80%, 0)');
+      for (let i = 0; i < particleCount; i++) {
+        const angle = (Math.PI * 2 / particleCount) * i + Math.random() * 0.5;
+        const speed = Math.random() * 3 + 1;
+        const colorPhase = Math.random();
         
-        ctx.fillStyle = gradient;
+        let color: { h: number; s: number; l: number };
+        if (colorPhase < 0.3) {
+          color = { h: 0, s: 0, l: 100 }; // White
+        } else if (colorPhase < 0.6) {
+          color = { h: 35, s: 100, l: 60 }; // Orange
+        } else {
+          color = { h: 10, s: 100, l: 50 }; // Red
+        }
+        
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          size: Math.random() * 3 + 1,
+          life: 0,
+          maxLife: Math.random() * 150 + 100,
+          color,
+          decay: Math.random() * 0.02 + 0.01
+        });
+      }
+      
+      return {
+        x,
+        y,
+        particles,
+        life: 0,
+        maxLife: 280, // ~4.7 seconds at 60fps
+        phase: 0,
+        flashRadius: 0,
+        active: true
+      };
+    };
+
+    const checkCollisions = () => {
+      const activeMeteors = meteorsRef.current.filter(m => m.active && m.opacity > 0.5);
+      
+      for (let i = 0; i < activeMeteors.length; i++) {
+        for (let j = i + 1; j < activeMeteors.length; j++) {
+          const m1 = activeMeteors[i];
+          const m2 = activeMeteors[j];
+          
+          const dx = m1.x - m2.x;
+          const dy = m1.y - m2.y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          const minDistance = (m1.size + m2.size) * 8;
+          
+          if (distance < minDistance) {
+            // Collision detected!
+            const collisionX = (m1.x + m2.x) / 2;
+            const collisionY = (m1.y + m2.y) / 2;
+            
+            m1.active = false;
+            m2.active = false;
+            
+            if (explosionsRef.current.length < 2) {
+              explosionsRef.current.push(createExplosion(collisionX, collisionY));
+            }
+          }
+        }
+      }
+    };
+
+    const drawExplosion = (explosion: Explosion) => {
+      if (!explosion.active) return;
+      
+      const progress = explosion.life / explosion.maxLife;
+      
+      // Phase 1: Bright flash (0-20%)
+      if (progress < 0.2) {
+        const flashProgress = progress / 0.2;
+        const flashRadius = flashProgress * 60;
+        const flashOpacity = 1 - flashProgress * 0.5;
+        
+        const flashGradient = ctx.createRadialGradient(
+          explosion.x, explosion.y, 0,
+          explosion.x, explosion.y, flashRadius
+        );
+        flashGradient.addColorStop(0, `hsla(0, 0%, 100%, ${flashOpacity})`);
+        flashGradient.addColorStop(0.3, `hsla(45, 100%, 80%, ${flashOpacity * 0.8})`);
+        flashGradient.addColorStop(0.6, `hsla(30, 100%, 60%, ${flashOpacity * 0.4})`);
+        flashGradient.addColorStop(1, 'hsla(10, 100%, 50%, 0)');
+        
+        ctx.fillStyle = flashGradient;
         ctx.beginPath();
-        ctx.arc(moonX, moonY, glowRadius, 0, Math.PI * 2);
+        ctx.arc(explosion.x, explosion.y, flashRadius, 0, Math.PI * 2);
         ctx.fill();
       }
-
-      // Create crescent shape using clipping
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(moonX, moonY, moonRadius, 0, Math.PI * 2);
-      ctx.clip();
-
-      // Moon base with subtle gradient
-      const moonGradient = ctx.createRadialGradient(
-        moonX - moonRadius * 0.3, moonY - moonRadius * 0.3, 0,
-        moonX, moonY, moonRadius
-      );
-      moonGradient.addColorStop(0, 'hsla(45, 20%, 98%, 0.95)');
-      moonGradient.addColorStop(0.5, 'hsla(45, 15%, 92%, 0.9)');
-      moonGradient.addColorStop(1, 'hsla(220, 10%, 85%, 0.85)');
       
-      ctx.fillStyle = moonGradient;
-      ctx.beginPath();
-      ctx.arc(moonX, moonY, moonRadius, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Draw craters for texture
-      moonCratersRef.current.forEach(crater => {
-        const craterGradient = ctx.createRadialGradient(
-          moonX + crater.x - 1, moonY + crater.y - 1, 0,
-          moonX + crater.x, moonY + crater.y, crater.radius
-        );
-        craterGradient.addColorStop(0, `hsla(220, 10%, 75%, ${crater.depth * 0.6})`);
-        craterGradient.addColorStop(0.6, `hsla(220, 10%, 80%, ${crater.depth * 0.3})`);
-        craterGradient.addColorStop(1, 'hsla(220, 10%, 85%, 0)');
+      // Phase 2 & 3: Particles
+      explosion.particles.forEach(particle => {
+        if (particle.life >= particle.maxLife) return;
         
-        ctx.fillStyle = craterGradient;
+        const particleProgress = particle.life / particle.maxLife;
+        const opacity = 1 - particleProgress;
+        const size = particle.size * (1 - particleProgress * 0.5);
+        
+        // Particle glow
+        const glowGradient = ctx.createRadialGradient(
+          particle.x, particle.y, 0,
+          particle.x, particle.y, size * 3
+        );
+        glowGradient.addColorStop(0, `hsla(${particle.color.h}, ${particle.color.s}%, ${particle.color.l}%, ${opacity})`);
+        glowGradient.addColorStop(0.5, `hsla(${particle.color.h}, ${particle.color.s}%, ${particle.color.l}%, ${opacity * 0.3})`);
+        glowGradient.addColorStop(1, `hsla(${particle.color.h}, ${particle.color.s}%, ${particle.color.l}%, 0)`);
+        
+        ctx.fillStyle = glowGradient;
         ctx.beginPath();
-        ctx.arc(moonX + crater.x, moonY + crater.y, crater.radius, 0, Math.PI * 2);
+        ctx.arc(particle.x, particle.y, size * 3, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Particle core
+        ctx.beginPath();
+        ctx.arc(particle.x, particle.y, size, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(${particle.color.h}, ${particle.color.s}%, ${particle.color.l}%, ${opacity})`;
         ctx.fill();
       });
-
-      // Add subtle surface texture with noise-like pattern
-      const texturePoints = 15;
-      for (let i = 0; i < texturePoints; i++) {
-        const tx = moonX + (Math.sin(i * 2.5 + time * 0.00001) * moonRadius * 0.6);
-        const ty = moonY + (Math.cos(i * 3.1 + time * 0.00001) * moonRadius * 0.6);
-        const tRadius = Math.random() * 2 + 1;
+      
+      // Central ember glow (fades over time)
+      if (progress > 0.1 && progress < 0.8) {
+        const emberProgress = (progress - 0.1) / 0.7;
+        const emberRadius = 20 + emberProgress * 30;
+        const emberOpacity = (1 - emberProgress) * 0.4;
         
-        ctx.fillStyle = `hsla(45, 10%, 88%, ${0.15 + Math.sin(i) * 0.05})`;
+        const emberGradient = ctx.createRadialGradient(
+          explosion.x, explosion.y, 0,
+          explosion.x, explosion.y, emberRadius
+        );
+        emberGradient.addColorStop(0, `hsla(25, 100%, 60%, ${emberOpacity})`);
+        emberGradient.addColorStop(0.5, `hsla(15, 100%, 40%, ${emberOpacity * 0.5})`);
+        emberGradient.addColorStop(1, 'hsla(10, 100%, 30%, 0)');
+        
+        ctx.fillStyle = emberGradient;
         ctx.beginPath();
-        ctx.arc(tx, ty, tRadius, 0, Math.PI * 2);
+        ctx.arc(explosion.x, explosion.y, emberRadius, 0, Math.PI * 2);
         ctx.fill();
       }
+    };
 
-      // Dark shadow for crescent effect
-      const shadowOffset = moonRadius * 0.6;
-      const shadowGradient = ctx.createRadialGradient(
-        moonX + shadowOffset, moonY, 0,
-        moonX + shadowOffset, moonY, moonRadius * 1.2
-      );
-      shadowGradient.addColorStop(0, 'hsla(222, 47%, 6%, 1)');
-      shadowGradient.addColorStop(0.7, 'hsla(222, 47%, 6%, 0.98)');
-      shadowGradient.addColorStop(1, 'hsla(222, 47%, 6%, 0.3)');
+    const updateExplosions = () => {
+      explosionsRef.current.forEach(explosion => {
+        if (!explosion.active) return;
+        
+        explosion.life++;
+        
+        // Update particles
+        explosion.particles.forEach(particle => {
+          particle.life++;
+          particle.x += particle.vx;
+          particle.y += particle.vy;
+          
+          // Slow down and add gravity
+          particle.vx *= 0.98;
+          particle.vy *= 0.98;
+          particle.vy += 0.02; // Slight gravity
+        });
+        
+        if (explosion.life >= explosion.maxLife) {
+          explosion.active = false;
+        }
+      });
       
-      ctx.fillStyle = shadowGradient;
-      ctx.beginPath();
-      ctx.arc(moonX + shadowOffset, moonY, moonRadius * 1.1, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.restore();
-
-      // Edge glow on the lit crescent
-      ctx.save();
-      const edgeGlow = ctx.createRadialGradient(
-        moonX - moonRadius * 0.4, moonY, moonRadius * 0.8,
-        moonX - moonRadius * 0.2, moonY, moonRadius + 8
-      );
-      edgeGlow.addColorStop(0, 'hsla(45, 30%, 100%, 0)');
-      edgeGlow.addColorStop(0.7, 'hsla(45, 40%, 98%, 0.15)');
-      edgeGlow.addColorStop(1, 'hsla(45, 30%, 95%, 0)');
-      
-      ctx.fillStyle = edgeGlow;
-      ctx.beginPath();
-      ctx.arc(moonX, moonY, moonRadius + 8, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
+      explosionsRef.current = explosionsRef.current.filter(e => e.active);
     };
 
     const drawStars = (time: number) => {
       starsRef.current.forEach(star => {
-        // 3D depth-based size scaling
         const depthScale = 0.5 + star.z * 0.8;
         const size = star.baseSize * depthScale;
         
-        // Realistic twinkling with multiple frequencies
         let twinkle = 1;
         if (!prefersReducedMotion) {
           const primaryTwinkle = Math.sin(time * star.twinkleSpeed + star.twinklePhase);
-          const secondaryTwinkle = Math.sin(time * star.twinkleSpeed * 1.7 + star.twinklePhase * 0.5);
-          twinkle = 1 - star.twinkleIntensity * (primaryTwinkle * 0.6 + secondaryTwinkle * 0.4);
+          const secondaryTwinkle = Math.sin(time * star.twinkleSpeed * 2.3 + star.twinklePhase * 0.7);
+          const tertiaryTwinkle = Math.sin(time * star.twinkleSpeed * 0.5 + star.twinklePhase * 1.3);
+          twinkle = 1 - star.twinkleIntensity * (primaryTwinkle * 0.5 + secondaryTwinkle * 0.3 + tertiaryTwinkle * 0.2);
+          
+          // Occasional bright flash
+          if (Math.sin(time * 0.0003 + star.twinklePhase * 10) > 0.98) {
+            twinkle = 1.5;
+          }
         }
         
-        const currentOpacity = star.opacity * twinkle;
+        const currentOpacity = Math.min(1, star.opacity * twinkle);
         
-        // Outer glow for closer/brighter stars
         if (star.z > 0.6 && size > 1) {
           const glowGradient = ctx.createRadialGradient(
             star.x, star.y, 0,
@@ -293,13 +401,11 @@ const NightSkyBackground = () => {
           ctx.fill();
         }
         
-        // Star core with color
         ctx.beginPath();
         ctx.arc(star.x, star.y, size, 0, Math.PI * 2);
         ctx.fillStyle = `hsla(${star.color.h}, ${star.color.s}%, ${star.color.l}%, ${currentOpacity})`;
         ctx.fill();
         
-        // Bright center for larger stars
         if (size > 0.8) {
           ctx.beginPath();
           ctx.arc(star.x, star.y, size * 0.4, 0, Math.PI * 2);
@@ -368,7 +474,11 @@ const NightSkyBackground = () => {
         meteor.x += meteor.speedX;
         meteor.y += meteor.speedY;
 
-        if (meteor.x > canvas.width + 50 || meteor.y > canvas.height + 50 || meteor.life >= meteor.maxLife) {
+        if (
+          meteor.x < -100 || meteor.x > canvas.width + 100 ||
+          meteor.y < -100 || meteor.y > canvas.height + 100 ||
+          meteor.life >= meteor.maxLife
+        ) {
           meteor.active = false;
         }
       });
@@ -382,7 +492,8 @@ const NightSkyBackground = () => {
       const interval = getMeteorSpawnInterval();
       const spawnInterval = Math.random() * (interval.max - interval.min) + interval.min;
       
-      if (time - lastMeteorTime.current > spawnInterval && meteorsRef.current.length < 3) {
+      // Allow more meteors for collisions
+      if (time - lastMeteorTime.current > spawnInterval && meteorsRef.current.length < 5) {
         meteorsRef.current.push(createMeteor());
         lastMeteorTime.current = time;
       }
@@ -392,12 +503,15 @@ const NightSkyBackground = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       drawStars(time);
-      drawCrescentMoon(time);
       
       if (!prefersReducedMotion) {
         spawnMeteor(time);
         updateMeteors();
+        checkCollisions();
+        updateExplosions();
+        
         meteorsRef.current.forEach(drawMeteor);
+        explosionsRef.current.forEach(drawExplosion);
       }
 
       animationRef.current = requestAnimationFrame(animate);
