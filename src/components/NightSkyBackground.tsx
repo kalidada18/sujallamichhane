@@ -51,16 +51,6 @@ interface Explosion {
   active: boolean;
 }
 
-interface Nebula {
-  x: number;
-  y: number;
-  radius: number;
-  color1: { h: number; s: number; l: number };
-  color2: { h: number; s: number; l: number };
-  rotation: number;
-  opacity: number;
-}
-
 let meteorIdCounter = 0;
 
 const NightSkyBackground = () => {
@@ -69,7 +59,6 @@ const NightSkyBackground = () => {
   const starsRef = useRef<Star[]>([]);
   const meteorsRef = useRef<Meteor[]>([]);
   const explosionsRef = useRef<Explosion[]>([]);
-  const nebulaeRef = useRef<Nebula[]>([]);
   const lastMeteorTime = useRef<number>(0);
   const { resolvedTheme } = useTheme();
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
@@ -99,38 +88,6 @@ const NightSkyBackground = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
       initStars();
-      initNebulae();
-    };
-
-    const initNebulae = () => {
-      nebulaeRef.current = [];
-      const nebulaCount = window.innerWidth < 640 ? 2 : 4;
-      
-      for (let i = 0; i < nebulaCount; i++) {
-        const colorType = Math.random();
-        let color1: { h: number; s: number; l: number };
-        let color2: { h: number; s: number; l: number };
-        
-        if (colorType < 0.5) {
-          // Purple-blue nebula
-          color1 = { h: 260, s: 70, l: 30 };
-          color2 = { h: 220, s: 60, l: 25 };
-        } else {
-          // Cyan-purple nebula
-          color1 = { h: 195, s: 80, l: 25 };
-          color2 = { h: 280, s: 60, l: 20 };
-        }
-        
-        nebulaeRef.current.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height * 0.7,
-          radius: Math.random() * 200 + 150,
-          color1,
-          color2,
-          rotation: Math.random() * Math.PI * 2,
-          opacity: Math.random() * 0.08 + 0.04
-        });
-      }
     };
 
     const getStarCount = () => {
@@ -542,46 +499,9 @@ const NightSkyBackground = () => {
       }
     };
 
-    const drawNebulae = (time: number) => {
-      nebulaeRef.current.forEach(nebula => {
-        const pulseOpacity = nebula.opacity * (0.85 + 0.15 * Math.sin(time * 0.0002 + nebula.rotation));
-        
-        // Create multiple layers for depth
-        for (let layer = 0; layer < 3; layer++) {
-          const layerRadius = nebula.radius * (1 - layer * 0.25);
-          const layerOpacity = pulseOpacity * (1 - layer * 0.3);
-          
-          const gradient = ctx.createRadialGradient(
-            nebula.x, nebula.y, 0,
-            nebula.x, nebula.y, layerRadius
-          );
-          
-          gradient.addColorStop(0, `hsla(${nebula.color1.h}, ${nebula.color1.s}%, ${nebula.color1.l}%, ${layerOpacity * 0.8})`);
-          gradient.addColorStop(0.4, `hsla(${nebula.color2.h}, ${nebula.color2.s}%, ${nebula.color2.l}%, ${layerOpacity * 0.5})`);
-          gradient.addColorStop(0.7, `hsla(${nebula.color1.h + 20}, ${nebula.color1.s - 10}%, ${nebula.color1.l - 5}%, ${layerOpacity * 0.2})`);
-          gradient.addColorStop(1, 'hsla(260, 50%, 20%, 0)');
-          
-          ctx.save();
-          ctx.translate(nebula.x, nebula.y);
-          ctx.rotate(nebula.rotation + time * 0.00001 * (layer + 1));
-          ctx.scale(1.3, 0.8);
-          ctx.translate(-nebula.x, -nebula.y);
-          
-          ctx.fillStyle = gradient;
-          ctx.beginPath();
-          ctx.arc(nebula.x, nebula.y, layerRadius, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-      });
-    };
-
     const animate = (time: number) => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Draw nebulae first (behind everything)
-      drawNebulae(time);
-      
       drawStars(time);
       
       if (!prefersReducedMotion) {

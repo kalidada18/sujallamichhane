@@ -52,12 +52,6 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        cyber: {
-          blue: "hsl(var(--cyber-blue))",
-          cyan: "hsl(var(--cyber-cyan))",
-          purple: "hsl(var(--cyber-purple))",
-          glow: "hsl(var(--cyber-glow))",
-        },
       },
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],
