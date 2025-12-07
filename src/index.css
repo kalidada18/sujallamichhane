@@ -127,7 +127,14 @@
 }
 
 .nav-pill {
-  @apply flex items-center gap-1 bg-foreground rounded-full px-2 py-2;
+  @apply items-center gap-1 bg-foreground rounded-full px-2 py-2;
+  display: none !important;
+}
+
+@media (min-width: 1024px) {
+  .nav-pill {
+    display: flex !important;
+  }
 }
 
 .nav-icon-btn {
