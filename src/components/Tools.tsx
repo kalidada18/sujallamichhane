@@ -1,15 +1,15 @@
 
 import { motion } from "framer-motion";
 import { 
-  Network, Bug, Database, Shield, 
-  Wifi, Lock, Terminal, Search, Eye, Zap, Globe
+  Network, Bug, BookOpen, ShieldCheck, 
+  Wifi, KeyRound, TerminalSquare, SearchCode, ScanEye, Zap, Globe
 } from "lucide-react";
 
 const tools = [
   {
     category: "Scanning & Enumeration",
     items: ["Nmap", "Nikto", "Dirb", "Enum4linux", "WhoIs", "Netstat", "Traceroute"],
-    icon: Search,
+    icon: SearchCode,
   },
   {
     category: "Web Security",
@@ -29,12 +29,12 @@ const tools = [
   {
     category: "System Tools",
     items: ["GnuPG", "OpenSSL", "Git", "PowerShell", "Bash Scripting"],
-    icon: Terminal,
+    icon: TerminalSquare,
   },
   {
     category: "Password & Auth",
     items: ["KeePass", "Hashcat", "John the Ripper", "Crunch", "2FA Apps"],
-    icon: Lock,
+    icon: KeyRound,
   },
   {
     category: "Wireless Testing",
@@ -44,7 +44,7 @@ const tools = [
   {
     category: "OSINT & Investigation",
     items: ["Maltego", "VirusTotal", "Sandbox Analysis", "Strings", "Process Explorer"],
-    icon: Eye,
+    icon: ScanEye,
   },
   {
     category: "Anonymity & Privacy",
@@ -54,7 +54,7 @@ const tools = [
   {
     category: "Learning Resources",
     items: ["TryHackMe", "HackTheBox", "PicoCTF", "PortSwigger Academy", "OWASP Resources"],
-    icon: Database,
+    icon: BookOpen,
   }
 ];
 

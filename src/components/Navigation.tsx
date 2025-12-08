@@ -1,7 +1,7 @@
 
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Home, Briefcase, User, FileText, Menu, X, Linkedin, Github, Mail, Wrench, GraduationCap } from "lucide-react";
+import { House, FolderKanban, UserRound, FileUser, Menu, X, Linkedin, Github, Mail, Hammer, GraduationCap } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useResponsive } from "@/hooks/use-responsive";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
@@ -65,12 +65,12 @@ export const Navigation = () => {
   }, [isMenuOpen, isMobile, isTablet]);
 
   const navItems = [
-    { name: "Home", path: "/", icon: Home },
-    { name: "Projects", path: "/projects", icon: Briefcase },
-    { name: "Skills", path: "/skills", icon: User },
-    { name: "Tools", path: "/tools", icon: Wrench },
+    { name: "Home", path: "/", icon: House },
+    { name: "Projects", path: "/projects", icon: FolderKanban },
+    { name: "Skills", path: "/skills", icon: UserRound },
+    { name: "Tools", path: "/tools", icon: Hammer },
     { name: "Education", path: "/education", icon: GraduationCap },
-    { name: "Resume", path: "/resume", icon: FileText },
+    { name: "Resume", path: "/resume", icon: FileUser },
   ];
 
   const socialLinks = [
