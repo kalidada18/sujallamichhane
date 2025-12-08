@@ -59,7 +59,7 @@ export const CompanyInfo = () => {
                   }}
                 >
                   <img 
-                    src="/lovable-uploads/9ee531a3-f266-424d-b0aa-580b916ed43c.png"
+                    src="/sujal-uploads/9ee531a3-f266-424d-b0aa-580b916ed43c.png"
                     alt="Kaal Bhairav Security"
                     className="w-[85%] h-[85%] object-contain"
                   />

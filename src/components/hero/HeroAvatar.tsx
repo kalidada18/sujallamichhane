@@ -15,7 +15,7 @@ export const HeroAvatar = () => {
         <Avatar className="w-32 h-32 sm:w-40 sm:h-40 border-4 border-indigo-500/20 shadow-lg">
           <AvatarFallback className="bg-indigo-500/20 text-indigo-500">SL</AvatarFallback>
           <AvatarImage 
-            src="/lovable-uploads/7aea702d-3f2b-469a-bb3e-6253e18d01d7.png" 
+            src="/sujal-uploads/7aea702d-3f2b-469a-bb3e-6253e18d01d7.png" 
             alt="Sujal Lamichhane" 
             className="object-cover"
             loading="eager"

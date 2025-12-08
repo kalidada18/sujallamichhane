@@ -20,7 +20,7 @@ Crawl-delay: 1
 
 # Google Images
 User-agent: Googlebot-Image
-Allow: /lovable-uploads/
+Allow: /sujal-uploads/
 Allow: /src/assets/
 
 # Bing Search Bot
