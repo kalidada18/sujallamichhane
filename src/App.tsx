@@ -12,6 +12,7 @@ import ProjectsPage from "./pages/ProjectsPage";
 import ToolsPage from "./pages/ToolsPage";
 import EducationPage from "./pages/EducationPage";
 import ResumePage from "./pages/ResumePage";
+import ExperiencePage from "./pages/ExperiencePage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -32,6 +33,7 @@ const App = () => (
               <Route path="/education" element={<EducationPage />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/resume" element={<ResumePage />} />
+              <Route path="/experience" element={<ExperiencePage />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </BrowserRouter>
