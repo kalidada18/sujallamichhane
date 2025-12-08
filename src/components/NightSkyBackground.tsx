@@ -99,8 +99,8 @@ const NightSkyBackground = () => {
 
     const getMeteorSpawnInterval = () => {
       const width = window.innerWidth;
-      if (width < 640) return { min: 1500, max: 3000 };
-      return { min: 800, max: 2000 };
+      if (width < 640) return { min: 4000, max: 8000 };
+      return { min: 2000, max: 5000 };
     };
 
     const initStars = () => {
@@ -246,7 +246,7 @@ const NightSkyBackground = () => {
           const dx = m1.x - m2.x;
           const dy = m1.y - m2.y;
           const distance = Math.sqrt(dx * dx + dy * dy);
-          const minDistance = (m1.size + m2.size) * 20;
+          const minDistance = (m1.size + m2.size) * 8;
           
           if (distance < minDistance) {
             // Collision detected!
@@ -493,7 +493,7 @@ const NightSkyBackground = () => {
       const spawnInterval = Math.random() * (interval.max - interval.min) + interval.min;
       
       // Allow more meteors for collisions
-      if (time - lastMeteorTime.current > spawnInterval && meteorsRef.current.length < 8) {
+      if (time - lastMeteorTime.current > spawnInterval && meteorsRef.current.length < 5) {
         meteorsRef.current.push(createMeteor());
         lastMeteorTime.current = time;
       }
