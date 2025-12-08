@@ -1,6 +1,6 @@
 
 import { motion } from "framer-motion";
-import { GraduationCap, Calendar, Clock, MapPin, Award, ExternalLink } from "lucide-react";
+import { GraduationCap, CalendarDays, Clock, MapPinned, BadgeCheck, ExternalLink } from "lucide-react";
 
 const education = [
   {
@@ -130,12 +130,12 @@ export const Education = () => {
                     </div>
                     
                     {edu.status === "Completed" ? (
-                      <div className="flex items-center gap-1 text-green-700 bg-green-50 px-3 py-1 rounded-full">
-                        <Award className="h-4 w-4" />
+                      <div className="flex items-center gap-1 text-green-700 bg-green-50 dark:bg-green-900/30 dark:text-green-400 px-3 py-1 rounded-full">
+                        <BadgeCheck className="h-4 w-4" />
                         <span className="text-xs sm:text-sm font-medium">Completed</span>
                       </div>
                     ) : (
-                      <div className="flex items-center gap-1 text-amber-700 bg-amber-50 px-3 py-1 rounded-full">
+                      <div className="flex items-center gap-1 text-amber-700 bg-amber-50 dark:bg-amber-900/30 dark:text-amber-400 px-3 py-1 rounded-full">
                         <motion.div
                           animate={{ rotateZ: [0, 360] }}
                           transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
@@ -169,11 +169,11 @@ export const Education = () => {
 
                   <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 sm:gap-4 text-muted-foreground text-xs sm:text-sm mb-4">
                     <div className="flex items-center gap-2">
-                      <Calendar className="h-4 w-4" />
+                      <CalendarDays className="h-4 w-4" />
                       <span>{edu.period}</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <MapPin className="h-4 w-4" />
+                      <MapPinned className="h-4 w-4" />
                       <span>{edu.location}</span>
                     </div>
                   </div>

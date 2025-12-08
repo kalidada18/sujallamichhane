@@ -1,24 +1,24 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Shield, Eye, Network, Terminal, Database } from "lucide-react";
+import { ShieldCheck, ScanEye, Network, TerminalSquare, DatabaseZap, Workflow, ServerCog } from "lucide-react";
 import siemDiagram from "@/assets/siem-architecture.png";
 
 export const Projects = () => {
   const minorProjectTools = [
-    { name: "pfSense", icon: Shield, description: "Firewall & Router" },
-    { name: "Wazuh", icon: Eye, description: "SIEM Solution" },
+    { name: "pfSense", icon: ShieldCheck, description: "Firewall & Router" },
+    { name: "Wazuh", icon: ScanEye, description: "SIEM Solution" },
     { name: "Suricata", icon: Network, description: "IDS/IPS" },
-    { name: "Kali Linux", icon: Terminal, description: "Penetration Testing" }
+    { name: "Kali Linux", icon: TerminalSquare, description: "Penetration Testing" }
   ];
 
   const majorProjectTools = [
-    { name: "pfSense", icon: Shield, description: "Firewall & API" },
+    { name: "pfSense", icon: ShieldCheck, description: "Firewall & API" },
     { name: "Suricata", icon: Network, description: "IDS/IPS" },
-    { name: "Wazuh", icon: Eye, description: "SIEM Platform" },
-    { name: "Shuffle SOAR", icon: Network, description: "Automation" },
-    { name: "TheHive", icon: Database, description: "Case Management" },
-    { name: "Cortex", icon: Eye, description: "Analysis Engine" }
+    { name: "Wazuh", icon: ScanEye, description: "SIEM Platform" },
+    { name: "Shuffle SOAR", icon: Workflow, description: "Automation" },
+    { name: "TheHive", icon: DatabaseZap, description: "Case Management" },
+    { name: "Cortex", icon: ServerCog, description: "Analysis Engine" }
   ];
 
   return (
@@ -56,7 +56,7 @@ export const Projects = () => {
           <div className="bg-card border border-border rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow duration-300">
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-6">
               <div className="p-3 rounded-xl bg-foreground text-background">
-                <Database className="h-6 w-6 sm:h-7 sm:w-7" />
+                <DatabaseZap className="h-6 w-6 sm:h-7 sm:w-7" />
               </div>
               <div className="flex-1">
                 <h3 className="text-xl sm:text-2xl font-bold text-foreground mb-2">
@@ -132,7 +132,7 @@ export const Projects = () => {
           <div className="bg-card border border-border rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow duration-300">
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-6">
               <div className="p-3 rounded-xl bg-muted">
-                <Database className="h-6 w-6 sm:h-7 sm:w-7 text-foreground" />
+                <ServerCog className="h-6 w-6 sm:h-7 sm:w-7 text-foreground" />
               </div>
               <div className="flex-1">
                 <h3 className="text-xl sm:text-2xl font-bold text-foreground mb-2">

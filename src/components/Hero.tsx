@@ -1,6 +1,6 @@
 
 import { motion } from "framer-motion";
-import { ArrowRight, Sparkles, ChevronDown } from "lucide-react";
+import { ArrowRight, Sparkle, ChevronDown } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useState, useEffect, useCallback } from "react";
 
@@ -40,7 +40,7 @@ export const Hero = () => {
         transition={{ delay: 1, duration: 0.6 }}
         style={{ writingMode: 'vertical-rl', textOrientation: 'mixed' }}
       >
-        <Sparkles className="h-4 w-4 rotate-90" aria-hidden="true" />
+        <Sparkle className="h-4 w-4 rotate-90" aria-hidden="true" />
         <span className="text-sm tracking-wider">Securing through Skills & Passion</span>
       </motion.div>
 

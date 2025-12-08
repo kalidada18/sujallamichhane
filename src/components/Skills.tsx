@@ -1,48 +1,48 @@
 
 import { motion } from "framer-motion";
-import { Activity, Shield, Search, Server, Bell, Terminal, Eye, Workflow } from "lucide-react";
+import { ShieldCheck, ShieldAlert, SearchCode, ServerCog, BellRing, TerminalSquare, ScanEye, Workflow, Network } from "lucide-react";
 
 const skills = [
   {
     title: "Cybersecurity & Threat Analysis",
     rating: 9,
-    icon: Shield,
+    icon: ShieldCheck,
     description: "Expert-level security assessments, penetration testing, and vulnerability management"
   },
   {
     title: "SIEM Engineering",
     rating: 9,
-    icon: Eye,
+    icon: ScanEye,
     description: "Splunk, Wazuh - Advanced Security Information and Event Management system design and implementation"
   },
   {
     title: "Firewalls (Sophos, pfSense, Fortinet, OPNSense)",
     rating: 9,
-    icon: Shield,
+    icon: ShieldAlert,
     description: "Expert configuration and management of enterprise firewall solutions"
   },
   {
     title: "OSINT & Digital Forensics",
     rating: 8,
-    icon: Search,
+    icon: SearchCode,
     description: "Advanced Open-Source Intelligence methodologies and digital investigations"
   },
   {
     title: "Network Security & Administration",
     rating: 9,
-    icon: Activity,
+    icon: Network,
     description: "Advanced network security architecture and implementation"
   },
   {
     title: "Linux & Server Management",
     rating: 8,
-    icon: Server,
+    icon: ServerCog,
     description: "Professional-grade Linux infrastructure deployment and security"
   },
   {
     title: "Security Monitoring Tools",
     rating: 9,
-    icon: Bell,
+    icon: BellRing,
     description: "Expert proficiency in Zabbix, Sophos, and Uptime Kuma"
   },
   {
@@ -54,7 +54,7 @@ const skills = [
   {
     title: "Terminal & Command Line",
     rating: 9,
-    icon: Terminal,
+    icon: TerminalSquare,
     description: "Advanced command line proficiency for security operations and automation"
   },
 ];

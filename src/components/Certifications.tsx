@@ -1,6 +1,6 @@
 
 import { motion } from "framer-motion";
-import { Award, ExternalLink, Clock } from "lucide-react";
+import { BadgeCheck, ExternalLink, Clock, Medal } from "lucide-react";
 import cehLogo from "@/assets/ceh-logo.png";
 
 const inProgressCerts = [
@@ -108,7 +108,7 @@ export const Certifications = () => {
                   <div className="absolute top-0 left-0 w-full h-1 bg-foreground" />
                   <div className="flex items-start gap-4">
                     <div className="bg-muted p-3 rounded-full">
-                      <Award className="h-6 w-6 text-foreground animate-pulse" />
+                      <Medal className="h-6 w-6 text-foreground animate-pulse" />
                     </div>
                     <div className="flex-1">
                       <h3 className="text-xl font-semibold text-foreground mb-2">{cert.title}</h3>
@@ -159,7 +159,7 @@ export const Certifications = () => {
                   {cert.title === "Certified Ethical Hacker v13" ? (
                     <img src={cehLogo} alt="CEH Logo" className="h-8 w-8 object-contain flex-shrink-0 mt-1" />
                   ) : (
-                    <Award className="h-8 w-8 text-foreground mt-1 flex-shrink-0" />
+                    <BadgeCheck className="h-8 w-8 text-foreground mt-1 flex-shrink-0" />
                   )}
                   <div className="flex-1">
                     <div className="flex items-center justify-between">
