@@ -1,0 +1,14 @@
+# Security Policy for sujalamichhane.com.np
+# If you discover a security vulnerability, please report it responsibly.
+
+Contact: mailto:lamichhanesujal18@gmail.com
+Preferred-Languages: en, ne
+Canonical: https://sujalamichhane.com.np/.well-known/security.txt
+Expires: 2026-12-31T23:59:59.000Z
+
+# Policy
+# I appreciate responsible disclosure and will work with you to resolve any issues.
+# Please do not publicly disclose vulnerabilities until they have been addressed.
+
+# Acknowledgments
+# Security researchers who have helped improve this site's security will be acknowledged here.
