@@ -72,7 +72,7 @@ export const Projects = () => {
               Designed and implemented a unified Security Operations Center framework with automated threat detection and response. 
               Logs from pfSense and Suricata are collected in Wazuh SIEM and forwarded to Shuffle SOAR via webhooks. 
               The SOAR playbook extracts source IPs and enriches them with threat intelligence from VirusTotal, AlienVault OTX, and AbuseIPDB. 
-              Using Logix for analysis, IPs with severity &gt;7 and high malicious confidence are automatically blocked in pfSense. 
+              Using Python logic for analysis, IPs with severity &gt;7 and high malicious confidence are automatically blocked in pfSense. 
               Alerts above level 3 trigger alert creation in TheHive, while severity &gt;7 creates full cases. 
               All events are notified to the team via Discord, reducing manual alert handling by ~60%.
             </p>
@@ -96,7 +96,7 @@ export const Projects = () => {
               </div>
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <span className="w-2 h-2 rounded-full bg-foreground"></span>
-                <span>Logix (Analysis & Blocking)</span>
+                <span>Python Logic (Analysis & Blocking)</span>
               </div>
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <span className="w-2 h-2 rounded-full bg-foreground"></span>
