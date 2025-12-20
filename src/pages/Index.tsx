@@ -18,7 +18,7 @@ const Index = () => {
   const projects = [
     {
       title: "Unified SOC Framework",
-      description: "Designed and implemented a Security Operations Center framework integrating pfSense, Suricata, Wazuh SIEM, and Shuffle SOAR for automated threat detection and response.",
+      description: "Designed and implemented a Security Operations Center framework integrating pfSense, Suricata, Wazuh SIEM, and Shuffle SOAR for automated threat detection, alert creation, and case management in TheHive.",
       tags: [
         { label: "Enterprise", icon: Briefcase },
         { label: "60% Reduced Manual Handling", highlight: true }
