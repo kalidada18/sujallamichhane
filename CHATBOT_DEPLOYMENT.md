@@ -9,7 +9,8 @@
 4. Replace the Worker's default code with this code
 5. Add environment variable:
    - Variable name: `OPENROUTER_API_KEY`
-   - Value: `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`
+   - Value: Get your API key from [OpenRouter Dashboard](https://openrouter.ai/keys)
+   - ⚠️ **NEVER commit API keys to version control**
 6. Deploy the Worker
 7. Copy the Worker URL (e.g., `https://your-worker-subdomain.your-account.workers.dev`)
 
