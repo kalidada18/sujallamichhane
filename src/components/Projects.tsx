@@ -62,9 +62,14 @@ export const Projects = () => {
                 <h3 className="text-xl sm:text-2xl font-bold text-foreground mb-2">
                   Unified SOC Framework Integration
                 </h3>
-                <span className="px-3 py-1 bg-foreground text-background text-sm rounded-full font-medium">
-                  Major Project
-                </span>
+                <div className="flex flex-wrap gap-2">
+                  <span className="px-3 py-1 bg-foreground text-background text-sm rounded-full font-medium">
+                    Major Project
+                  </span>
+                  <span className="px-3 py-1 bg-green-600 text-white text-sm rounded-full font-medium">
+                    Open Source
+                  </span>
+                </div>
               </div>
             </div>
             
