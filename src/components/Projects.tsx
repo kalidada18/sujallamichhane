@@ -69,35 +69,38 @@ export const Projects = () => {
             </div>
             
             <p className="text-muted-foreground text-base leading-relaxed mb-6">
-              Designed and implemented a unified Security Operations Center framework integrating open-source and enterprise security tools. 
-              Achieved centralized monitoring, automated incident response via SOAR playbooks with automated alert creation and case management in TheHive, and enhanced threat visibility. 
-              Reduced manual alert handling by ~60% through automated correlation and threat intelligence enrichment.
+              Designed and implemented a unified Security Operations Center framework with automated threat detection and response. 
+              Logs from pfSense and Suricata are collected in Wazuh SIEM and forwarded to Shuffle SOAR via webhooks. 
+              The SOAR playbook extracts source IPs and enriches them with threat intelligence from VirusTotal, AlienVault OTX, and AbuseIPDB. 
+              Using Logix for analysis, IPs with severity &gt;7 and high malicious confidence are automatically blocked in pfSense. 
+              Alerts above level 3 trigger alert creation in TheHive, while severity &gt;7 creates full cases. 
+              All events are notified to the team via Discord, reducing manual alert handling by ~60%.
             </p>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6">
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <span className="w-2 h-2 rounded-full bg-foreground"></span>
-                <span>Network Security (pfSense, Suricata)</span>
+                <span>pfSense + Suricata (Logs)</span>
               </div>
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <span className="w-2 h-2 rounded-full bg-foreground"></span>
-                <span>SIEM Platform (Wazuh)</span>
+                <span>Wazuh SIEM (Collection)</span>
               </div>
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <span className="w-2 h-2 rounded-full bg-foreground"></span>
-                <span>SOAR Automation (Shuffle)</span>
+                <span>Shuffle SOAR (Webhooks)</span>
               </div>
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <span className="w-2 h-2 rounded-full bg-foreground"></span>
-                <span>TheHive & Cortex</span>
+                <span>VirusTotal, AlienVault, AbuseIPDB</span>
               </div>
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <span className="w-2 h-2 rounded-full bg-foreground"></span>
-                <span>Threat Intelligence (OTX, VirusTotal)</span>
+                <span>Logix (Analysis & Blocking)</span>
               </div>
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <span className="w-2 h-2 rounded-full bg-foreground"></span>
-                <span>Python & REST APIs</span>
+                <span>TheHive & Discord</span>
               </div>
             </div>
 
