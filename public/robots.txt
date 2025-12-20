@@ -1,0 +1,17 @@
+# Robots.txt for sujalamichhane.com.np
+# https://www.robotstxt.org/
+
+User-agent: *
+Allow: /
+
+# Disallow sensitive paths
+Disallow: /api/
+Disallow: /.well-known/
+Disallow: /admin/
+Disallow: /private/
+
+# Sitemap location
+Sitemap: https://sujalamichhane.com.np/sitemap.xml
+
+# Crawl delay to prevent excessive requests
+Crawl-delay: 1

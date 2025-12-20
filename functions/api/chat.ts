@@ -1,7 +1,15 @@
 // Cloudflare Pages Function for OpenRouter API proxy
 export async function onRequestPost(context: any) {
+  const allowedOrigins = [
+    'https://sujalamichhane.com.np',
+    'https://www.sujalamichhane.com.np'
+  ];
+  
+  const origin = context.request.headers.get('Origin') || '';
+  const isAllowed = allowedOrigins.includes(origin) || origin.endsWith('.lovableproject.com');
+  
   const corsHeaders = {
-    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Origin': isAllowed ? origin : allowedOrigins[0],
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
   };
@@ -75,11 +83,19 @@ export async function onRequestPost(context: any) {
   }
 }
 
-export async function onRequestOptions() {
+export async function onRequestOptions(context: any) {
+  const allowedOrigins = [
+    'https://sujalamichhane.com.np',
+    'https://www.sujalamichhane.com.np'
+  ];
+  
+  const origin = context.request.headers.get('Origin') || '';
+  const isAllowed = allowedOrigins.includes(origin) || origin.endsWith('.lovableproject.com');
+  
   return new Response(null, {
     status: 200,
     headers: {
-      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Origin': isAllowed ? origin : allowedOrigins[0],
       'Access-Control-Allow-Methods': 'POST, OPTIONS',
       'Access-Control-Allow-Headers': 'Content-Type',
     },
