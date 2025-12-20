@@ -70,7 +70,7 @@ export const Projects = () => {
             
             <p className="text-muted-foreground text-base leading-relaxed mb-6">
               Designed and implemented a unified Security Operations Center framework integrating open-source and enterprise security tools. 
-              Achieved centralized monitoring, automated incident response via SOAR playbooks, and enhanced threat visibility. 
+              Achieved centralized monitoring, automated incident response via SOAR playbooks with automated alert creation and case management in TheHive, and enhanced threat visibility. 
               Reduced manual alert handling by ~60% through automated correlation and threat intelligence enrichment.
             </p>
 
