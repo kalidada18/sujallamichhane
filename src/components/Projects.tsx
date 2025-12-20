@@ -145,9 +145,9 @@ export const Projects = () => {
             </div>
             
             <p className="text-muted-foreground text-base mb-6 leading-relaxed">
-              Enterprise-grade security architecture implementing multiple defense layers with centralized monitoring and incident response. 
-              Integrates Wazuh SIEM for real-time event correlation and alerting, pfSense firewall for perimeter protection, 
-              Suricata IDS/IPS for deep packet inspection with VirusTotal hash comparison, and structured incident response workflows for threat containment.
+              Enterprise-grade security architecture implementing multiple defense layers with centralized monitoring. 
+              Integrates Wazuh SIEM for real-time event correlation, pfSense firewall for perimeter protection, 
+              and Suricata IDS/IPS for deep packet inspection with VirusTotal hash comparison.
             </p>
 
             {/* Architecture Diagram */}
