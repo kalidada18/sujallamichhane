@@ -71,6 +71,7 @@ export const Projects = () => {
             <p className="text-muted-foreground text-base leading-relaxed mb-6">
               Designed and implemented a unified Security Operations Center framework with automated threat detection and response. 
               Logs from pfSense and Suricata are collected in Wazuh SIEM and forwarded to Shuffle SOAR via webhooks. 
+              OpenEDR Cloud is used with agents enrolled to endpoints for protection.
               The SOAR playbook extracts source IPs and enriches them with threat intelligence from VirusTotal, AlienVault OTX, and AbuseIPDB. 
               Using Python logic for analysis, IPs with severity &gt;7 and high malicious confidence are automatically blocked in pfSense. 
               Alerts above level 3 trigger alert creation in TheHive, while severity &gt;7 creates full cases. 
@@ -93,6 +94,10 @@ export const Projects = () => {
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <span className="w-2 h-2 rounded-full bg-foreground"></span>
                 <span>VirusTotal, AlienVault, AbuseIPDB</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <span className="w-2 h-2 rounded-full bg-foreground"></span>
+                <span>OpenEDR Cloud (Endpoint)</span>
               </div>
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <span className="w-2 h-2 rounded-full bg-foreground"></span>
