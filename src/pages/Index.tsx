@@ -27,7 +27,7 @@ const Index = () => {
     },
     {
       title: "Multi-Layer Security Integration",
-      description: "Developed a comprehensive security solution with SIEM integration, featuring real-time log analysis, automated alerting, and incident response workflows.",
+      description: "Developed a comprehensive security solution with SIEM integration, featuring real-time log analysis and automated alerting.",
       tags: [
         { label: "Open Source", icon: Shield },
         { label: "Real-time Monitoring", highlight: true }
