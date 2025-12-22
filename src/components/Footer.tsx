@@ -1,7 +1,6 @@
-
 import { Instagram, Facebook, Github } from "lucide-react";
 import { motion } from "framer-motion";
-
+import { SpotifyWidget } from "./SpotifyWidget";
 export const Footer = () => {
   // Custom X icon component for better visual
   const XIcon = () => (
@@ -51,6 +50,9 @@ export const Footer = () => {
     <footer className="bg-card border-t border-border" role="contentinfo">
       <div className="responsive-container py-8 sm:py-12">
         <div className="flex flex-col items-center space-y-6 sm:space-y-8">
+          {/* Spotify Widget */}
+          <SpotifyWidget />
+
           {/* Social Links */}
           <motion.nav
             initial={{ opacity: 0, y: 20 }}
