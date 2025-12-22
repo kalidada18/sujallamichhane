@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { FileText, Download, ExternalLink, Eye } from "lucide-react";
 import { Navigation } from "@/components/Navigation";
@@ -6,14 +6,12 @@ import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { useResponsive } from "@/hooks/use-responsive";
 import NightSkyBackground from "@/components/NightSkyBackground";
+import { SEOBreadcrumb } from "@/components/SEOBreadcrumb";
+import { SEOHead } from "@/components/SEOHead";
 
 const ResumePage = () => {
   const [isLoading, setIsLoading] = useState(true);
   const { isMobile } = useResponsive();
-  
-  useEffect(() => {
-    document.title = "Resume | Sujal Lamichhane (CEH) - Professional CV";
-  }, []);
 
   const handleDownload = () => {
     const link = document.createElement('a');
@@ -28,6 +26,11 @@ const ResumePage = () => {
 
   return (
     <div className="min-h-screen bg-background dotted-grid-bg relative">
+      <SEOHead
+        title="Resume | Sujal Lamichhane (CEH) - Professional CV"
+        description="Download the professional resume of Sujal Lamichhane, Certified Ethical Hacker with expertise in penetration testing, threat analysis, and security operations."
+        canonicalPath="/resume"
+      />
       <NightSkyBackground />
       <Navigation />
       
@@ -39,6 +42,8 @@ const ResumePage = () => {
             transition={{ duration: 0.6 }}
             className="max-w-5xl mx-auto"
           >
+            <SEOBreadcrumb />
+            
             {/* Header */}
             <div className="text-center mb-6 sm:mb-8">
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-3">
