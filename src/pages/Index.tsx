@@ -146,7 +146,7 @@ const Index = () => {
       
       {/* Spotify Music Embed - Non-intrusive floating player */}
       <SpotifyEmbed 
-        spotifyUrl="https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M"
+        spotifyUrl="https://open.spotify.com/track/6VObnIkLVruX4UVyxWhlqm"
         compact={true}
       />
     </div>
