@@ -6,6 +6,7 @@ import { Hero } from "@/components/Hero";
 import { Footer } from "@/components/Footer";
 import { Navigation } from "@/components/Navigation";
 import NightSkyBackground from "@/components/NightSkyBackground";
+import SpotifyEmbed from "@/components/SpotifyEmbed";
 
 const Index = () => {
   const sectionRef = useRef(null);
@@ -142,6 +143,12 @@ const Index = () => {
       </main>
       
       <Footer />
+      
+      {/* Spotify Music Embed - Non-intrusive floating player */}
+      <SpotifyEmbed 
+        spotifyUrl="https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M"
+        compact={true}
+      />
     </div>
   );
 };
