@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from "react";
+import { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { Instagram, Facebook, Twitter, ArrowLeft, Linkedin, MessageCircle, Send, MapPin, Clock, Coffee, Mail, User, Rocket, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -14,6 +14,8 @@ import * as z from "zod";
 import emailjs from "@emailjs/browser";
 import { toast } from "@/hooks/use-toast";
 import NightSkyBackground from "@/components/NightSkyBackground";
+import { SEOBreadcrumb } from "@/components/SEOBreadcrumb";
+import { SEOHead } from "@/components/SEOHead";
 
 const contactSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(100, "Name must be less than 100 characters"),
@@ -50,10 +52,23 @@ const Contact = () => {
     defaultValues: { honeypot: "" }
   });
 
-  useEffect(() => {
-    document.title = "Contact | Sujal Lamichhane (CEH) - Get in Touch";
-    window.scrollTo(0, 0);
-  }, []);
+  const contactJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact Sujal Lamichhane",
+    "description": "Get in touch with Sujal Lamichhane for cybersecurity consultations, collaborations, or inquiries.",
+    "mainEntity": {
+      "@type": "Person",
+      "@id": "https://sujalamichhane.com.np/#person",
+      "name": "Sujal Lamichhane",
+      "email": "lamichhanesujal18@gmail.com",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "Professional Inquiry",
+        "availableLanguage": ["English", "Nepali"]
+      }
+    }
+  };
 
   const onSubmit = async (data: ContactFormData) => {
     const lastSubmission = localStorage.getItem(RATE_LIMIT_KEY);
@@ -115,11 +130,18 @@ const Contact = () => {
 
   return (
     <div className="min-h-screen bg-background dotted-grid-bg relative">
+      <SEOHead
+        title="Contact | Sujal Lamichhane (CEH) - Get in Touch"
+        description="Contact Sujal Lamichhane for cybersecurity consultations, penetration testing services, or professional collaborations. Response within 24 hours."
+        canonicalPath="/contact"
+        jsonLd={contactJsonLd}
+      />
       <NightSkyBackground />
       <Navigation />
       
       <div className="container mx-auto px-4 pt-24 sm:pt-28 pb-16">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
+          <SEOBreadcrumb />
           <Button variant="ghost" className="text-muted-foreground hover:text-foreground hover:bg-muted" onClick={() => navigate(-1)}>
             <ArrowLeft className="mr-2 h-4 w-4" /> Back
           </Button>
