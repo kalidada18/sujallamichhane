@@ -15,7 +15,6 @@ const SpotifyEmbed = ({
   compact = true 
 }: SpotifyEmbedProps) => {
   const [isExpanded, setIsExpanded] = useState(false);
-  const [isLoaded, setIsLoaded] = useState(false);
 
   // Convert Spotify URL to embed URL
   const getEmbedUrl = (url: string) => {
@@ -96,14 +95,7 @@ const SpotifyEmbed = ({
               </div>
             </div>
 
-            {/* Loading skeleton */}
-            {!isLoaded && (
-              <div className="h-[80px] bg-muted animate-pulse flex items-center justify-center">
-                <span className="text-sm text-muted-foreground">Loading player...</span>
-              </div>
-            )}
-
-            {/* Spotify iframe - lazy loaded */}
+            {/* Spotify iframe */}
             <iframe
               src={embedUrl}
               width="100%"
@@ -111,10 +103,9 @@ const SpotifyEmbed = ({
               frameBorder="0"
               allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
               loading="lazy"
-              onLoad={() => setIsLoaded(true)}
-              className={`${!isLoaded ? 'hidden' : 'block'}`}
               title="Spotify music player"
               aria-label="Spotify embedded player"
+              style={{ borderRadius: '0 0 12px 12px' }}
             />
           </motion.div>
         )}
