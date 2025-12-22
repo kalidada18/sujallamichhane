@@ -81,7 +81,7 @@ export const Hero = () => {
           transition={{ delay: 0.2, duration: 0.6 }}
           className="heading-xl text-foreground mb-4 sm:mb-6"
         >
-          Hi, I'm <span className="text-foreground">Sujal</span>
+          Hi, I'm <span className="text-foreground">Sujal Lamichhane</span>
         </motion.h1>
 
         {/* Subtitle with SEO keywords */}
