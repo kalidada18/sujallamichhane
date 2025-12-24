@@ -20,7 +20,7 @@ const Index = () => {
       title: "Unified SOC Framework",
       description: "Unified SOC framework with pfSense, Suricata, Wazuh, Shuffle SOAR, and OpenEDR Cloud endpoint protection. Automated threat intel enrichment via VirusTotal, AlienVault, and AbuseIPDB with Python logic analysis, automated IP blocking, TheHive case management, and Discord notifications.",
       tags: [
-        { label: "Enterprise", icon: Briefcase },
+        { label: "Open Source", icon: Shield },
         { label: "60% Reduced Manual Handling", highlight: true }
       ],
       link: "/projects"
