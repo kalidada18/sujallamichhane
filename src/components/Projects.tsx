@@ -1,8 +1,9 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { ShieldCheck, ScanEye, Network, TerminalSquare, DatabaseZap, Workflow, ServerCog } from "lucide-react";
+import { ShieldCheck, ScanEye, Network, TerminalSquare, DatabaseZap, Workflow, ServerCog, Github, ExternalLink } from "lucide-react";
 import siemDiagram from "@/assets/siem-architecture.png";
+import socFrameworkDiagram from "@/assets/soc-framework-architecture.png";
 
 export const Projects = () => {
   const minorProjectTools = [
@@ -71,6 +72,16 @@ export const Projects = () => {
                   </span>
                 </div>
               </div>
+              <a
+                href="https://github.com/sujallamichhane18/Integration-of-Open-Source-Security-Tools-for-a-Unified-SOC-Framework"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-4 py-2 bg-muted hover:bg-foreground hover:text-background border border-border rounded-lg transition-all duration-300 text-sm font-medium"
+              >
+                <Github className="w-4 h-4" />
+                <span className="hidden sm:inline">View on GitHub</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
             </div>
             
             <p className="text-muted-foreground text-base leading-relaxed mb-6">
@@ -114,6 +125,17 @@ export const Projects = () => {
               </div>
             </div>
 
+            {/* Architecture Diagram */}
+            <div className="mb-6 rounded-xl overflow-hidden border border-border bg-white">
+              <img 
+                src={socFrameworkDiagram} 
+                alt="Unified SOC Framework Architecture by Sujal Lamichhane - featuring pfSense, Wazuh SIEM, Shuffle SOAR, TheHive, and OpenEDR"
+                className="w-full h-auto"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
             <div className="grid grid-cols-3 md:grid-cols-6 gap-3">
               {majorProjectTools.map((tool, index) => (
                 <motion.div
@@ -155,6 +177,16 @@ export const Projects = () => {
                   Minor Project
                 </span>
               </div>
+              <a
+                href="https://github.com/sujallamichhane18/Multi-Layer-Security-Integration-Based-on-SIEM-Solutions"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-4 py-2 bg-muted hover:bg-foreground hover:text-background border border-border rounded-lg transition-all duration-300 text-sm font-medium"
+              >
+                <Github className="w-4 h-4" />
+                <span className="hidden sm:inline">View on GitHub</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
             </div>
             
             <p className="text-muted-foreground text-base mb-6 leading-relaxed">
