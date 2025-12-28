@@ -77,7 +77,7 @@ export const HeroName = () => {
         className="text-lg md:text-xl text-gray-300 mt-4 max-w-2xl mx-auto text-center italic"
       >
         <span className="text-indigo-400 text-2xl">"</span>
-        Dedicated to continuously exploring new methodologies to secure the digital realm.
+        I speak once, I stand by it always—my word is my identity.
         <span className="text-indigo-400 text-2xl">"</span>
       </motion.blockquote>
     </motion.div>
