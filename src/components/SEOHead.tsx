@@ -10,7 +10,7 @@ interface SEOHeadProps {
 }
 
 const BASE_URL = "https://sujalamichhane.com.np";
-const DEFAULT_IMAGE = "/sujal-og-image.jpg";
+const DEFAULT_IMAGE = "/sujal-profile.jpg";
 
 export const SEOHead = ({
   title,
