@@ -19,7 +19,7 @@ const testimonials: {
   {
     name: "Diwash Ghimire",
     role: "College Friend",
-    content: "Sujal is one of the strongest in cybersecurity around me. He's not just theory-focused—he genuinely understands how things work in real environments. Comfortable on both red and blue team sides, he thinks about attacks, detection, and prevention. That mindset is rare at a student level."
+    content: "Sujal is one of the strongest in cybersecurity around me. He genuinely understands how things work in real environments, not just theory. What sets him apart is his comfort on both red and blue team sides. He thinks about attacks, detection, and prevention equally well. That mindset is rare at a student level."
   },
   {
     name: "Ujjwal Kandel",
