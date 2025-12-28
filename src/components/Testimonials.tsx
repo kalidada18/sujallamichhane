@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Quote, MessageSquare, Star, ChevronLeft, ChevronRight } from "lucide-react";
+import { Quote, MessageSquare, Star } from "lucide-react";
 import {
   Carousel,
   CarouselContent,
@@ -7,6 +7,8 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
+import Autoplay from "embla-carousel-autoplay";
+import { useRef } from "react";
 
 const testimonials: {
   name: string;
@@ -95,6 +97,9 @@ const TestimonialCard = ({ testimonial, index }: { testimonial: typeof testimoni
 
 export const Testimonials = () => {
   const showCarousel = testimonials.length > 2;
+  const plugin = useRef(
+    Autoplay({ delay: 5000, stopOnInteraction: true })
+  );
 
   return (
     <section className="py-16 sm:py-20 bg-muted/30">
@@ -139,6 +144,9 @@ export const Testimonials = () => {
               align: "start",
               loop: true,
             }}
+            plugins={[plugin.current]}
+            onMouseEnter={plugin.current.stop}
+            onMouseLeave={plugin.current.reset}
             className="w-full max-w-5xl mx-auto"
           >
             <CarouselContent className="-ml-4">
