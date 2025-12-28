@@ -53,7 +53,7 @@
   --secondary: 210 40% 96%;
   --secondary-foreground: 222 47% 11%;
   --muted: 210 40% 96%;
-  --muted-foreground: 215 20% 40%;
+  --muted-foreground: 215 16% 47%;
   --accent: 263 70% 50%;
   --accent-foreground: 0 0% 98%;
   --destructive: 0 84% 60%;
@@ -62,13 +62,6 @@
   --input: 214 32% 91%;
   --ring: 222 47% 11%;
   --radius: 0.5rem;
-  
-  /* Custom accent colors */
-  --cyber-blue: 217 91% 60%;
-  --cyber-purple: 263 70% 50%;
-  --cyber-green: 142 76% 36%;
-  --gradient-start: 222 47% 11%;
-  --gradient-end: 263 70% 50%;
 }
 
 /* Dark Theme */
@@ -92,13 +85,6 @@
   --border: 217 33% 17%;
   --input: 217 33% 17%;
   --ring: 212 100% 50%;
-  
-  /* Custom accent colors */
-  --cyber-blue: 217 91% 65%;
-  --cyber-purple: 263 70% 65%;
-  --cyber-green: 142 76% 46%;
-  --gradient-start: 217 91% 60%;
-  --gradient-end: 263 70% 60%;
 }
 
 /* Dotted Grid Background */
