@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
-import profileImage from "@/assets/sujal-profile.webp";
+import profileImage from "@/assets/sujal-profile.jpg";
 
 export const AboutMe = () => {
   const fullName = "Sujal Lamichhane";
