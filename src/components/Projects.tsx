@@ -271,78 +271,45 @@ export const Projects = () => {
           <div className="w-16 h-1 bg-foreground mx-auto rounded-full"></div>
         </motion.div>
 
-        <div className="max-w-6xl mx-auto space-y-12">
-          {/* Minor Project Section */}
-          <div>
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="flex items-center gap-3 mb-6"
-            >
-              <span className="px-4 py-1.5 bg-muted text-muted-foreground text-sm font-medium rounded-full">
-                Minor Project
-              </span>
-              <div className="flex-1 h-px bg-border"></div>
-            </motion.div>
-            
-            <div className="max-w-2xl">
-              {isLoading ? (
-                <ProjectCardSkeleton />
-              ) : (
-                <ProjectCard
-                  icon={Lock}
-                  title="Multi-Layer Security Integration"
-                  description="Developed a comprehensive security solution with SIEM integration, featuring real-time log analysis and automated alerting. Enterprise-grade architecture with centralized monitoring, pfSense firewall, and Suricata IDS/IPS for deep packet inspection."
-                  diagram={siemDiagram}
-                  diagramAlt="Multi-Layer Security Integration Architecture"
-                  highlights={minorProjectHighlights}
-                  tags={[
-                    { label: "Open Source" },
-                    { label: "Real-time Monitoring", primary: true }
-                  ]}
-                  githubUrl="https://github.com/sujallamichhane18/Multi-Layer-Security-Integration-Based-on-SIEM-Solutions"
-                  delay={0.1}
-                />
-              )}
-            </div>
-          </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
+          {isLoading ? (
+            <>
+              <ProjectCardSkeleton />
+              <ProjectCardSkeleton />
+            </>
+          ) : (
+            <>
+              <ProjectCard
+                icon={Lock}
+                title="Multi-Layer Security Integration"
+                description="Developed a comprehensive security solution with SIEM integration, featuring real-time log analysis and automated alerting. Enterprise-grade architecture with centralized monitoring, pfSense firewall, and Suricata IDS/IPS for deep packet inspection."
+                diagram={siemDiagram}
+                diagramAlt="Multi-Layer Security Integration Architecture"
+                highlights={minorProjectHighlights}
+                tags={[
+                  { label: "Open Source" },
+                  { label: "Real-time Monitoring", primary: true }
+                ]}
+                githubUrl="https://github.com/sujallamichhane18/Multi-Layer-Security-Integration-Based-on-SIEM-Solutions"
+                delay={0.1}
+              />
 
-          {/* Major Project Section */}
-          <div>
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="flex items-center gap-3 mb-6"
-            >
-              <span className="px-4 py-1.5 bg-foreground text-background text-sm font-medium rounded-full">
-                Major Project
-              </span>
-              <div className="flex-1 h-px bg-border"></div>
-            </motion.div>
-            
-            <div className="max-w-2xl">
-              {isLoading ? (
-                <ProjectCardSkeleton />
-              ) : (
-                <ProjectCard
-                  icon={Network}
-                  title="Unified SOC Framework"
-                  description="Unified SOC framework with pfSense, Suricata, Wazuh, Shuffle SOAR, and OpenEDR Cloud endpoint protection. Automated threat intel enrichment via VirusTotal, AlienVault, and AbuseIPDB with Python logic analysis, automated IP blocking, TheHive case management, and Discord notifications."
-                  diagram={socFrameworkDiagram}
-                  diagramAlt="Unified SOC Framework Architecture"
-                  highlights={majorProjectHighlights}
-                  tags={[
-                    { label: "Open Source" },
-                    { label: "60% Reduced Manual Handling", primary: true }
-                  ]}
-                  githubUrl="https://github.com/sujallamichhane18/Integration-of-Open-Source-Security-Tools-for-a-Unified-SOC-Framework"
-                  delay={0.2}
-                />
-              )}
-            </div>
-          </div>
+              <ProjectCard
+                icon={Network}
+                title="Unified SOC Framework"
+                description="Unified SOC framework with pfSense, Suricata, Wazuh, Shuffle SOAR, and OpenEDR Cloud endpoint protection. Automated threat intel enrichment via VirusTotal, AlienVault, and AbuseIPDB with Python logic analysis, automated IP blocking, TheHive case management, and Discord notifications."
+                diagram={socFrameworkDiagram}
+                diagramAlt="Unified SOC Framework Architecture"
+                highlights={majorProjectHighlights}
+                tags={[
+                  { label: "Open Source" },
+                  { label: "60% Reduced Manual Handling", primary: true }
+                ]}
+                githubUrl="https://github.com/sujallamichhane18/Integration-of-Open-Source-Security-Tools-for-a-Unified-SOC-Framework"
+                delay={0.2}
+              />
+            </>
+          )}
         </div>
       </motion.div>
     </section>
