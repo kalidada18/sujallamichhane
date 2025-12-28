@@ -308,3 +308,17 @@
 .theme-toggle {
   @apply w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full border border-border text-foreground hover:bg-muted transition-all duration-300;
 }
+
+/* 3D Card Flip Utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.backface-hidden {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
