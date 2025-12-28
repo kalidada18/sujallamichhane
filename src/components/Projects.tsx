@@ -280,21 +280,6 @@ export const Projects = () => {
           ) : (
             <>
               <ProjectCard
-                icon={Network}
-                title="Unified SOC Framework"
-                description="Unified SOC framework with pfSense, Suricata, Wazuh, Shuffle SOAR, and OpenEDR Cloud endpoint protection. Automated threat intel enrichment via VirusTotal, AlienVault, and AbuseIPDB with Python logic analysis, automated IP blocking, TheHive case management, and Discord notifications."
-                diagram={socFrameworkDiagram}
-                diagramAlt="Unified SOC Framework Architecture"
-                highlights={majorProjectHighlights}
-                tags={[
-                  { label: "Open Source" },
-                  { label: "60% Reduced Manual Handling", primary: true }
-                ]}
-                githubUrl="https://github.com/sujallamichhane18/Integration-of-Open-Source-Security-Tools-for-a-Unified-SOC-Framework"
-                delay={0.1}
-              />
-
-              <ProjectCard
                 icon={Lock}
                 title="Multi-Layer Security Integration"
                 description="Developed a comprehensive security solution with SIEM integration, featuring real-time log analysis and automated alerting. Enterprise-grade architecture with centralized monitoring, pfSense firewall, and Suricata IDS/IPS for deep packet inspection."
@@ -306,6 +291,21 @@ export const Projects = () => {
                   { label: "Real-time Monitoring", primary: true }
                 ]}
                 githubUrl="https://github.com/sujallamichhane18/Multi-Layer-Security-Integration-Based-on-SIEM-Solutions"
+                delay={0.1}
+              />
+
+              <ProjectCard
+                icon={Network}
+                title="Unified SOC Framework"
+                description="Unified SOC framework with pfSense, Suricata, Wazuh, Shuffle SOAR, and OpenEDR Cloud endpoint protection. Automated threat intel enrichment via VirusTotal, AlienVault, and AbuseIPDB with Python logic analysis, automated IP blocking, TheHive case management, and Discord notifications."
+                diagram={socFrameworkDiagram}
+                diagramAlt="Unified SOC Framework Architecture"
+                highlights={majorProjectHighlights}
+                tags={[
+                  { label: "Open Source" },
+                  { label: "60% Reduced Manual Handling", primary: true }
+                ]}
+                githubUrl="https://github.com/sujallamichhane18/Integration-of-Open-Source-Security-Tools-for-a-Unified-SOC-Framework"
                 delay={0.2}
               />
             </>
