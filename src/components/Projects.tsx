@@ -274,7 +274,7 @@ export const Projects = () => {
               <ProjectCard
                 icon={Lock}
                 title="Multi-Layer Security Integration"
-                description="Developed a comprehensive security solution with SIEM integration, featuring real-time log analysis and automated alerting. Enterprise-grade architecture with centralized monitoring, pfSense firewall, and Suricata IDS/IPS for deep packet inspection."
+                description="Enterprise-grade security architecture implementing multiple defense layers with centralized monitoring. Integrates Wazuh SIEM for real-time event correlation, pfSense firewall for perimeter protection, and Suricata IDS/IPS for deep packet inspection with VirusTotal hash comparison."
                 diagram={siemDiagram}
                 diagramAlt="Multi-Layer Security Integration Architecture"
                 highlights={minorProjectHighlights}
@@ -289,7 +289,7 @@ export const Projects = () => {
               <ProjectCard
                 icon={Network}
                 title="Unified SOC Framework"
-                description="Unified SOC framework with pfSense, Suricata, Wazuh, Shuffle SOAR, and OpenEDR Cloud endpoint protection. Automated threat intel enrichment via VirusTotal, AlienVault, and AbuseIPDB with Python logic analysis, automated IP blocking, TheHive case management, and Discord notifications."
+                description="Designed and implemented a unified Security Operations Center framework with automated threat detection and response. Logs from pfSense and Suricata are collected in Wazuh SIEM and forwarded to Shuffle SOAR via webhooks. OpenEDR Cloud is used with agents enrolled to endpoints for protection. The SOAR playbook extracts source IPs and enriches them with threat intelligence from VirusTotal, AlienVault OTX, and AbuseIPDB. Using Python logic for analysis, IPs with severity >7 and high malicious confidence are automatically blocked in pfSense. Alerts above level 3 trigger alert creation in TheHive, while severity >7 creates full cases. All events are notified to the team via Discord, reducing manual alert handling by ~60%."
                 diagram={socFrameworkDiagram}
                 diagramAlt="Unified SOC Framework Architecture"
                 highlights={majorProjectHighlights}
