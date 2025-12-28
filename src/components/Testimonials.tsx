@@ -10,6 +10,7 @@ import {
 import Autoplay from "embla-carousel-autoplay";
 import { useRef } from "react";
 import ujjwalAvatar from "@/assets/ujjwal-kandel.jpg";
+import diwashAvatar from "@/assets/diwash-ghimire.jpg";
 
 const testimonials: {
   name: string;
@@ -20,7 +21,8 @@ const testimonials: {
   {
     name: "Diwash Ghimire",
     role: "College Friend",
-    content: "Sujal is one of the strongest in cybersecurity around me. He genuinely understands how things work in real environments, not just theory. What sets him apart is his comfort on both red and blue team sides. He thinks about attacks, detection, and prevention equally well. That mindset is rare at a student level."
+    content: "Sujal is one of the strongest in cybersecurity around me. He genuinely understands how things work in real environments, not just theory. What sets him apart is his comfort on both red and blue team sides. He thinks about attacks, detection, and prevention equally well. That mindset is rare at a student level.",
+    avatar: diwashAvatar
   },
   {
     name: "Ujjwal Kandel",
