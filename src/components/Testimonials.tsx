@@ -1,14 +1,26 @@
 import { motion } from "framer-motion";
 import { Quote, MessageSquare } from "lucide-react";
 
-// Add testimonials here when available
 const testimonials: {
   name: string;
   role: string;
   company: string;
   content: string;
   avatar?: string;
-}[] = [];
+}[] = [
+  {
+    name: "Diwash Ghimire",
+    role: "College Friend",
+    company: "Cybersecurity Enthusiast",
+    content: "I genuinely think Sujal is one of the strongest people around me in cybersecurity right now. What stands out most is that he's not just theory-focused—he actually cares about how things work in real environments. Sujal's strength is that he's comfortable on both sides—red team and blue team. He doesn't just understand how attacks happen; he also thinks about how they should be detected and prevented. That mindset is rare at a student level. If he keeps pushing practically, he's definitely on the right track—and it clearly shows."
+  },
+  {
+    name: "Ujjwal Kandel",
+    role: "Project Teammate",
+    company: "Collaborator",
+    content: "I have had the pleasure of knowing and working with Sujal and I can confidently say he is dedicated, reliable, and highly skilled. He approaches every project with focus, creativity, and a strong attention to detail. What stands out most is his willingness to learn, adapt, and consistently improve his work. He communicates clearly, meets deadlines, and takes pride in delivering quality results. Any team or client would benefit greatly from having him on board."
+  }
+];
 
 export const Testimonials = () => {
   return (
