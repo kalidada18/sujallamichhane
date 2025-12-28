@@ -117,7 +117,7 @@ const ProjectCard = ({ icon: Icon, title, description, diagram, diagramAlt, high
             {title}
           </motion.h3>
           
-          <p className="text-muted-foreground leading-relaxed mb-6 line-clamp-4">
+          <p className="text-muted-foreground leading-relaxed mb-6 text-sm">
             {description}
           </p>
 
