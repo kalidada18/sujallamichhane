@@ -222,6 +222,15 @@
   animation: slide-up 0.6s ease-out forwards;
 }
 
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s ease-in-out infinite;
+}
+
 /* Scrollbar styles */
 ::-webkit-scrollbar {
   width: 8px;

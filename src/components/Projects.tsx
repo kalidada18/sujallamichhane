@@ -1,9 +1,40 @@
 
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 import { Github, ArrowUpRight, Shield, Eye, Network, Workflow, Bug, Terminal, Database, Cpu, Lock, Radar, FileCode, RotateCcw } from "lucide-react";
+import { Skeleton } from "@/components/ui/skeleton";
 import siemDiagram from "@/assets/siem-architecture.png";
 import socFrameworkDiagram from "@/assets/soc-framework-architecture.png";
+
+// Skeleton Card Component
+const ProjectCardSkeleton = () => {
+  return (
+    <div className="h-[600px] bg-card border border-border rounded-2xl p-8 animate-pulse">
+      <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center gap-3">
+          <Skeleton className="w-12 h-12 rounded-xl" />
+          <div className="flex gap-2">
+            <Skeleton className="w-24 h-6 rounded-full" />
+            <Skeleton className="w-32 h-6 rounded-full" />
+          </div>
+        </div>
+        <Skeleton className="w-20 h-4 rounded" />
+      </div>
+      
+      <Skeleton className="w-3/4 h-8 rounded mb-4" />
+      
+      <div className="space-y-2 mb-6">
+        <Skeleton className="w-full h-4 rounded" />
+        <Skeleton className="w-full h-4 rounded" />
+        <Skeleton className="w-2/3 h-4 rounded" />
+      </div>
+
+      <Skeleton className="w-full h-48 rounded-xl mb-6" />
+
+      <Skeleton className="w-28 h-5 rounded" />
+    </div>
+  );
+};
 
 interface ProjectCardProps {
   icon: React.ElementType;
@@ -19,6 +50,7 @@ interface ProjectCardProps {
 
 const ProjectCard = ({ icon: Icon, title, description, diagram, diagramAlt, highlights, tags, githubUrl, delay }: ProjectCardProps) => {
   const [isFlipped, setIsFlipped] = useState(false);
+  const [imageLoaded, setImageLoaded] = useState(false);
 
   return (
     <motion.div 
@@ -89,17 +121,23 @@ const ProjectCard = ({ icon: Icon, title, description, diagram, diagramAlt, high
             {description}
           </p>
 
-          {/* Architecture Diagram with hover zoom */}
+          {/* Architecture Diagram with loading skeleton */}
           <motion.div 
-            className="mb-6 rounded-xl overflow-hidden border border-border bg-white"
+            className="mb-6 rounded-xl overflow-hidden border border-border bg-white relative"
             whileHover={{ scale: 1.02 }}
             transition={{ type: "spring", stiffness: 300 }}
           >
+            {!imageLoaded && (
+              <div className="absolute inset-0 flex items-center justify-center bg-muted">
+                <div className="w-full h-48 animate-pulse bg-gradient-to-r from-muted via-muted-foreground/10 to-muted bg-[length:200%_100%] animate-shimmer" />
+              </div>
+            )}
             <img 
               src={diagram} 
               alt={diagramAlt}
-              className="w-full h-auto"
+              className={`w-full h-auto transition-opacity duration-300 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
               loading="lazy"
+              onLoad={() => setImageLoaded(true)}
             />
           </motion.div>
 
@@ -182,6 +220,16 @@ const ProjectCard = ({ icon: Icon, title, description, diagram, diagramAlt, high
 };
 
 export const Projects = () => {
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    // Simulate loading delay for skeleton demonstration
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, []);
+
   const majorProjectHighlights = [
     { icon: Shield, text: "pfSense + Suricata (Logs)" },
     { icon: Database, text: "Wazuh SIEM (Collection)" },
@@ -224,35 +272,44 @@ export const Projects = () => {
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
-          <ProjectCard
-            icon={Network}
-            title="Unified SOC Framework"
-            description="Unified SOC framework with pfSense, Suricata, Wazuh, Shuffle SOAR, and OpenEDR Cloud endpoint protection. Automated threat intel enrichment via VirusTotal, AlienVault, and AbuseIPDB with Python logic analysis, automated IP blocking, TheHive case management, and Discord notifications."
-            diagram={socFrameworkDiagram}
-            diagramAlt="Unified SOC Framework Architecture"
-            highlights={majorProjectHighlights}
-            tags={[
-              { label: "Open Source" },
-              { label: "60% Reduced Manual Handling", primary: true }
-            ]}
-            githubUrl="https://github.com/sujallamichhane18/Integration-of-Open-Source-Security-Tools-for-a-Unified-SOC-Framework"
-            delay={0.1}
-          />
+          {isLoading ? (
+            <>
+              <ProjectCardSkeleton />
+              <ProjectCardSkeleton />
+            </>
+          ) : (
+            <>
+              <ProjectCard
+                icon={Network}
+                title="Unified SOC Framework"
+                description="Unified SOC framework with pfSense, Suricata, Wazuh, Shuffle SOAR, and OpenEDR Cloud endpoint protection. Automated threat intel enrichment via VirusTotal, AlienVault, and AbuseIPDB with Python logic analysis, automated IP blocking, TheHive case management, and Discord notifications."
+                diagram={socFrameworkDiagram}
+                diagramAlt="Unified SOC Framework Architecture"
+                highlights={majorProjectHighlights}
+                tags={[
+                  { label: "Open Source" },
+                  { label: "60% Reduced Manual Handling", primary: true }
+                ]}
+                githubUrl="https://github.com/sujallamichhane18/Integration-of-Open-Source-Security-Tools-for-a-Unified-SOC-Framework"
+                delay={0.1}
+              />
 
-          <ProjectCard
-            icon={Lock}
-            title="Multi-Layer Security Integration"
-            description="Developed a comprehensive security solution with SIEM integration, featuring real-time log analysis and automated alerting. Enterprise-grade architecture with centralized monitoring, pfSense firewall, and Suricata IDS/IPS for deep packet inspection."
-            diagram={siemDiagram}
-            diagramAlt="Multi-Layer Security Integration Architecture"
-            highlights={minorProjectHighlights}
-            tags={[
-              { label: "Open Source" },
-              { label: "Real-time Monitoring", primary: true }
-            ]}
-            githubUrl="https://github.com/sujallamichhane18/Multi-Layer-Security-Integration-Based-on-SIEM-Solutions"
-            delay={0.2}
-          />
+              <ProjectCard
+                icon={Lock}
+                title="Multi-Layer Security Integration"
+                description="Developed a comprehensive security solution with SIEM integration, featuring real-time log analysis and automated alerting. Enterprise-grade architecture with centralized monitoring, pfSense firewall, and Suricata IDS/IPS for deep packet inspection."
+                diagram={siemDiagram}
+                diagramAlt="Multi-Layer Security Integration Architecture"
+                highlights={minorProjectHighlights}
+                tags={[
+                  { label: "Open Source" },
+                  { label: "Real-time Monitoring", primary: true }
+                ]}
+                githubUrl="https://github.com/sujallamichhane18/Multi-Layer-Security-Integration-Based-on-SIEM-Solutions"
+                delay={0.2}
+              />
+            </>
+          )}
         </div>
       </motion.div>
     </section>
