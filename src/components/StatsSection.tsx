@@ -10,9 +10,9 @@ const stats = [
   },
   {
     icon: Award,
-    value: "1",
+    value: "3",
     label: "Certifications",
-    description: "CEH Certified"
+    description: "CEH, ISO 27001, Fortinet"
   },
   {
     icon: FolderKanban,
