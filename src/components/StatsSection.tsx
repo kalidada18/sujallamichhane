@@ -16,7 +16,7 @@ const stats = [
   },
   {
     icon: FolderKanban,
-    value: "5+",
+    value: "2",
     label: "Projects",
     description: "Security focused"
   }

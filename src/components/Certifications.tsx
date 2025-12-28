@@ -20,6 +20,20 @@ const certifications = [
     status: "completed"
   },
   {
+    title: "ISO/IEC 27001:2022 Lead Auditor",
+    issuer: "Mastermind Assurance",
+    date: "2025",
+    link: "",
+    status: "completed"
+  },
+  {
+    title: "Fortinet Certified Associate Cybersecurity",
+    issuer: "Fortinet",
+    date: "2024",
+    link: "https://www.credly.com/badges/9bc1df77-e415-4dc3-8db8-8210a0437633/linked_in_profile",
+    status: "completed"
+  },
+  {
     title: "Junior Cybersecurity Analyst Career Path",
     issuer: "Cisco",
     date: "2024",
@@ -52,13 +66,6 @@ const certifications = [
     issuer: "Fortinet",
     date: "2024",
     link: "https://www.credly.com/badges/044f674e-5897-486a-bca5-04bf264dd5d6/linked_in_profile",
-    status: "completed"
-  },
-  {
-    title: "Fortinet Certified Associate Cybersecurity",
-    issuer: "Fortinet",
-    date: "2024",
-    link: "https://www.credly.com/badges/9bc1df77-e415-4dc3-8db8-8210a0437633/linked_in_profile",
     status: "completed"
   }
 ];
