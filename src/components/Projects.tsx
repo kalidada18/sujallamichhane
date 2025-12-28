@@ -220,15 +220,7 @@ const ProjectCard = ({ icon: Icon, title, description, diagram, diagramAlt, high
 };
 
 export const Projects = () => {
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    // Simulate loading delay for skeleton demonstration
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 1500);
-    return () => clearTimeout(timer);
-  }, []);
+  const [isLoading, setIsLoading] = useState(false);
 
   const majorProjectHighlights = [
     { icon: Shield, text: "pfSense + Suricata (Logs)" },
