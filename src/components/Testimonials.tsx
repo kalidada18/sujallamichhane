@@ -175,13 +175,6 @@ export const Testimonials = () => {
               />
             ))}
           </div>
-
-          {/* Auto-rotation indicator */}
-          <div className="text-center mt-4">
-            <span className="text-xs text-muted-foreground/50">
-              {isPaused ? "Paused" : "Auto-rotating"}
-            </span>
-          </div>
         </div>
       </div>
     </section>
