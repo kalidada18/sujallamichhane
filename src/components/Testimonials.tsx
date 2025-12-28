@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Quote } from "lucide-react";
 import ujjwalAvatar from "@/assets/ujjwal-kandel.jpg";
 import diwashAvatar from "@/assets/diwash-ghimire.jpg";
+import rupeshAvatar from "@/assets/rupesh-mahato.jpg";
 
 const testimonials = [
   {
@@ -20,7 +21,7 @@ const testimonials = [
     name: "Rupesh Mahato",
     role: "Colleague",
     content: "Sujal is hardworking, detail-oriented, and focused. He completes tasks efficiently and accurately, willingly helps team members, and actively contributes to security-related responsibilities. His skills and dedication make him a valuable and indispensable member of any team.",
-    avatar: null
+    avatar: rupeshAvatar
   }
 ];
 
