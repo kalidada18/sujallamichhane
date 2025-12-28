@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
 import { useRef } from "react";
+import ujjwalAvatar from "@/assets/ujjwal-kandel.jpg";
 
 const testimonials: {
   name: string;
@@ -24,7 +25,8 @@ const testimonials: {
   {
     name: "Ujjwal Kandel",
     role: "Project Teammate",
-    content: "Sujal is dedicated, reliable, and highly skilled. He approaches every project with focus, creativity, and strong attention to detail. His willingness to learn and consistently improve stands out. Any team would benefit from having him on board."
+    content: "Sujal is dedicated, reliable, and highly skilled. He approaches every project with focus, creativity, and strong attention to detail. His willingness to learn and consistently improve stands out. Any team would benefit from having him on board.",
+    avatar: ujjwalAvatar
   }
 ];
 
