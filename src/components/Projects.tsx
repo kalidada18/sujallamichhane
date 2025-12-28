@@ -9,7 +9,7 @@ import socFrameworkDiagram from "@/assets/soc-framework-architecture.png";
 // Skeleton Card Component
 const ProjectCardSkeleton = () => {
   return (
-    <div className="h-[600px] bg-card border border-border rounded-2xl p-8 animate-pulse">
+    <div className="min-h-[400px] md:min-h-[600px] bg-card border border-border rounded-2xl p-4 sm:p-6 md:p-8 animate-pulse">
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-3">
           <Skeleton className="w-12 h-12 rounded-xl" />
@@ -54,7 +54,7 @@ const ProjectCard = ({ icon: Icon, title, description, diagram, diagramAlt, high
 
   return (
     <motion.div 
-      className="group perspective-1000 h-[600px]"
+      className="group perspective-1000 min-h-[400px] md:min-h-[600px]"
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -69,10 +69,10 @@ const ProjectCard = ({ icon: Icon, title, description, diagram, diagramAlt, high
       >
         {/* Front of Card */}
         <div 
-          className="absolute inset-0 bg-card border border-border rounded-2xl p-8 hover:border-foreground/30 transition-all duration-300 hover:shadow-xl backface-hidden"
+          className="absolute inset-0 bg-card border border-border rounded-2xl p-4 sm:p-6 md:p-8 hover:border-foreground/30 transition-all duration-300 hover:shadow-xl backface-hidden overflow-y-auto"
           style={{ backfaceVisibility: "hidden" }}
         >
-          <div className="flex items-center justify-between mb-6">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-0 mb-4 sm:mb-6">
             <div className="flex items-center gap-3">
               <motion.div 
                 className="p-3 bg-muted rounded-xl"
@@ -110,20 +110,20 @@ const ProjectCard = ({ icon: Icon, title, description, diagram, diagramAlt, high
           </div>
           
           <motion.h3 
-            className="text-2xl font-bold text-foreground mb-4"
+            className="text-xl sm:text-2xl font-bold text-foreground mb-3 sm:mb-4"
             whileHover={{ x: 4 }}
             transition={{ type: "spring", stiffness: 300 }}
           >
             {title}
           </motion.h3>
           
-          <p className="text-muted-foreground leading-relaxed mb-6 text-sm">
+          <p className="text-muted-foreground leading-relaxed mb-4 sm:mb-6 text-xs sm:text-sm">
             {description}
           </p>
 
           {/* Architecture Diagram with loading skeleton */}
-          <motion.div 
-            className="mb-6 rounded-xl overflow-hidden border border-border bg-white relative"
+          <motion.div
+            className="mb-4 sm:mb-6 rounded-xl overflow-hidden border border-border bg-white relative"
             whileHover={{ scale: 1.02 }}
             transition={{ type: "spring", stiffness: 300 }}
           >
@@ -160,11 +160,11 @@ const ProjectCard = ({ icon: Icon, title, description, diagram, diagramAlt, high
 
         {/* Back of Card */}
         <div 
-          className="absolute inset-0 bg-card border border-border rounded-2xl p-8 backface-hidden overflow-y-auto"
+          className="absolute inset-0 bg-card border border-border rounded-2xl p-4 sm:p-6 md:p-8 backface-hidden overflow-y-auto"
           style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
         >
           <div className="flex items-center justify-between mb-6">
-            <h3 className="text-xl font-bold text-foreground">Tech Stack & Features</h3>
+            <h3 className="text-lg sm:text-xl font-bold text-foreground">Tech Stack & Features</h3>
             <motion.div
               className="text-muted-foreground text-xs flex items-center gap-1"
               animate={{ opacity: [0.5, 1, 0.5] }}
