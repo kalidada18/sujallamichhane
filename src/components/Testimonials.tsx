@@ -15,6 +15,12 @@ const testimonials = [
     role: "Project Teammate",
     content: "Sujal is dedicated, reliable, and highly skilled. He approaches every project with focus and strong attention to detail. Any team would benefit from having him on board.",
     avatar: ujjwalAvatar
+  },
+  {
+    name: "Rupesh Mahato",
+    role: "Colleague",
+    content: "Sujal is hardworking, detail-oriented, and focused. He completes tasks efficiently and accurately, willingly helps team members, and actively contributes to security-related responsibilities. His skills and dedication make him a valuable and indispensable member of any team.",
+    avatar: null
   }
 ];
 
@@ -54,11 +60,17 @@ export const Testimonials = () => {
               </p>
               
               <div className="flex items-center gap-3">
-                <img
-                  src={testimonial.avatar}
-                  alt={testimonial.name}
-                  className="w-10 h-10 rounded-full object-cover"
-                />
+                {testimonial.avatar ? (
+                  <img
+                    src={testimonial.avatar}
+                    alt={testimonial.name}
+                    className="w-10 h-10 rounded-full object-cover"
+                  />
+                ) : (
+                  <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-medium text-sm">
+                    {testimonial.name.split(' ').map(n => n[0]).join('')}
+                  </div>
+                )}
                 <div>
                   <div className="font-medium text-foreground text-sm">
                     {testimonial.name}
