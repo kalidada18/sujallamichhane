@@ -6,6 +6,7 @@ import { Hero } from "@/components/Hero";
 import { Footer } from "@/components/Footer";
 import { Navigation } from "@/components/Navigation";
 import NightSkyBackground from "@/components/NightSkyBackground";
+import { StatsSection } from "@/components/StatsSection";
 
 const Index = () => {
   const sectionRef = useRef(null);
@@ -43,6 +44,7 @@ const Index = () => {
       
       <main>
         <Hero />
+        <StatsSection />
         
         <section 
           id="my-work" 
