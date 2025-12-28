@@ -1,24 +1,21 @@
 import { motion } from "framer-motion";
-import { Quote, MessageSquare } from "lucide-react";
+import { Quote, MessageSquare, Star } from "lucide-react";
 
 const testimonials: {
   name: string;
   role: string;
-  company: string;
   content: string;
   avatar?: string;
 }[] = [
   {
     name: "Diwash Ghimire",
     role: "College Friend",
-    company: "Cybersecurity Enthusiast",
-    content: "I genuinely think Sujal is one of the strongest people around me in cybersecurity right now. What stands out most is that he's not just theory-focused—he actually cares about how things work in real environments. Sujal's strength is that he's comfortable on both sides—red team and blue team. He doesn't just understand how attacks happen; he also thinks about how they should be detected and prevented. That mindset is rare at a student level. If he keeps pushing practically, he's definitely on the right track—and it clearly shows."
+    content: "Sujal is one of the strongest in cybersecurity around me. He's not just theory-focused—he genuinely understands how things work in real environments. Comfortable on both red and blue team sides, he thinks about attacks, detection, and prevention. That mindset is rare at a student level."
   },
   {
     name: "Ujjwal Kandel",
     role: "Project Teammate",
-    company: "Collaborator",
-    content: "I have had the pleasure of knowing and working with Sujal and I can confidently say he is dedicated, reliable, and highly skilled. He approaches every project with focus, creativity, and a strong attention to detail. What stands out most is his willingness to learn, adapt, and consistently improve his work. He communicates clearly, meets deadlines, and takes pride in delivering quality results. Any team or client would benefit greatly from having him on board."
+    content: "Sujal is dedicated, reliable, and highly skilled. He approaches every project with focus, creativity, and strong attention to detail. His willingness to learn and consistently improve stands out. Any team would benefit from having him on board."
   }
 ];
 
@@ -61,39 +58,72 @@ export const Testimonials = () => {
             </p>
           </motion.div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             {testimonials.map((testimonial, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="bg-card border border-border rounded-2xl p-6"
+                transition={{ duration: 0.5, delay: index * 0.15 }}
+                whileHover={{ 
+                  y: -8, 
+                  scale: 1.02,
+                  boxShadow: "0 20px 40px -15px hsl(var(--primary) / 0.2)"
+                }}
+                className="group relative bg-card border border-border rounded-2xl p-8 cursor-pointer transition-all duration-300 hover:border-primary/50 overflow-hidden"
               >
-                <Quote className="h-8 w-8 text-primary/40 mb-4" />
-                <p className="text-foreground mb-6">{testimonial.content}</p>
-                <div className="flex items-center gap-3">
-                  {testimonial.avatar ? (
-                    <img
-                      src={testimonial.avatar}
-                      alt={testimonial.name}
-                      className="w-10 h-10 rounded-full object-cover"
-                    />
-                  ) : (
-                    <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-semibold">
-                      {testimonial.name.charAt(0)}
-                    </div>
-                  )}
+                {/* Gradient overlay on hover */}
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                
+                {/* Quote icon with animation */}
+                <motion.div
+                  whileHover={{ rotate: 12, scale: 1.1 }}
+                  transition={{ type: "spring", stiffness: 300 }}
+                  className="relative z-10"
+                >
+                  <Quote className="h-10 w-10 text-primary/30 group-hover:text-primary/60 transition-colors duration-300 mb-6" />
+                </motion.div>
+
+                {/* Stars rating */}
+                <div className="flex gap-1 mb-4 relative z-10">
+                  {[...Array(5)].map((_, i) => (
+                    <motion.div
+                      key={i}
+                      initial={{ opacity: 0, scale: 0 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      transition={{ delay: 0.3 + i * 0.1 }}
+                    >
+                      <Star className="h-4 w-4 fill-primary text-primary" />
+                    </motion.div>
+                  ))}
+                </div>
+                
+                {/* Content */}
+                <p className="text-foreground/90 mb-8 leading-relaxed relative z-10 group-hover:text-foreground transition-colors duration-300">
+                  "{testimonial.content}"
+                </p>
+                
+                {/* Author info */}
+                <div className="flex items-center gap-4 relative z-10">
+                  <motion.div 
+                    whileHover={{ scale: 1.1 }}
+                    className="w-12 h-12 rounded-full bg-gradient-to-br from-primary/20 to-primary/40 flex items-center justify-center text-primary font-bold text-lg ring-2 ring-primary/20 group-hover:ring-primary/40 transition-all duration-300"
+                  >
+                    {testimonial.name.charAt(0)}
+                  </motion.div>
                   <div>
-                    <div className="font-medium text-foreground">
+                    <div className="font-semibold text-foreground group-hover:text-primary transition-colors duration-300">
                       {testimonial.name}
                     </div>
                     <div className="text-sm text-muted-foreground">
-                      {testimonial.role} at {testimonial.company}
+                      {testimonial.role}
                     </div>
                   </div>
                 </div>
+
+                {/* Decorative corner accent */}
+                <div className="absolute -bottom-2 -right-2 w-24 h-24 bg-gradient-to-tl from-primary/10 to-transparent rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               </motion.div>
             ))}
           </div>
