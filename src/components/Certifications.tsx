@@ -23,7 +23,7 @@ const certifications = [
     title: "ISO/IEC 27001:2022 Lead Auditor",
     issuer: "Mastermind Assurance",
     date: "2025",
-    link: "",
+    link: "https://www.credly.com/badges/a95980f8-bb8c-42e6-a915-60d04369ea46/",
     status: "completed"
   },
   {
