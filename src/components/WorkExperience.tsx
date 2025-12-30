@@ -89,31 +89,23 @@ export const WorkExperience = () => {
                     <div className="flex items-start justify-between mb-3">
                       <div className="flex items-center gap-3">
                         {exp.logo && (
-                          <img 
-                            src={exp.logo} 
-                            alt={`${exp.company} logo`} 
-                            className="w-10 h-10 object-contain rounded"
-                          />
+                          <a
+                            href={exp.companyUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <img 
+                              src={exp.logo} 
+                              alt={`${exp.company} logo`} 
+                              className="w-10 h-10 object-contain rounded hover:opacity-80 transition-opacity"
+                            />
+                          </a>
                         )}
                         <div>
-                          {exp.companyUrl ? (
-                            <a
-                              href={exp.companyUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-lg font-bold text-foreground hover:text-primary transition-colors"
-                            >
-                              {exp.company}
-                            </a>
-                          ) : (
-                            <h3 className="text-lg font-bold text-foreground">{exp.company}</h3>
-                          )}
-                          <p className="text-primary font-medium">{exp.role}</p>
+                          <h3 className="text-lg font-bold text-foreground">{exp.role}</h3>
+                          <p className="text-primary font-medium">{exp.type}</p>
                         </div>
                       </div>
-                      <span className="text-xs font-medium px-2 py-1 rounded-full bg-muted text-muted-foreground">
-                        {exp.type}
-                      </span>
                     </div>
 
                     <div className="flex flex-wrap gap-2 text-sm text-muted-foreground mb-4">
