@@ -23,7 +23,6 @@ const experiences: {
       "Monitoring security events and alerts using Wazuh SIEM",
       "Applying MITRE ATT&CK framework for threat detection and analysis",
       "Understanding TTPs (Tactics, Techniques, and Procedures) of threat actors",
-      "Working with Active Directory environments for security monitoring",
       "Assisting in incident detection, analysis, and response"
     ],
     companyUrl: "https://cryptogennepal.com",
