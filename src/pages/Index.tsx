@@ -8,6 +8,7 @@ import { Navigation } from "@/components/Navigation";
 import NightSkyBackground from "@/components/NightSkyBackground";
 import { StatsSection } from "@/components/StatsSection";
 import { Testimonials } from "@/components/Testimonials";
+import { WorkExperience } from "@/components/WorkExperience";
 
 const Index = () => {
   const sectionRef = useRef(null);
@@ -143,6 +144,7 @@ const Index = () => {
           </div>
         </section>
         
+        <WorkExperience />
         <Testimonials />
       </main>
       
