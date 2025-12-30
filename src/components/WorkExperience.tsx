@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Briefcase } from "lucide-react";
+import cryptogenLogo from "@/assets/cryptogen-logo.png";
 
 // Add work experience entries here when available
 const experiences: {
@@ -10,20 +11,21 @@ const experiences: {
   type: string;
   highlights: string[];
   companyUrl?: string;
+  logo?: string;
 }[] = [
   {
     company: "CryptoGen Nepal",
     role: "Security Operation Intern",
-    period: "Present",
+    period: "December 2024 - Present",
     location: "Kathmandu, Nepal",
     type: "Internship",
     highlights: [
       "Monitoring security events and alerts using SIEM tools",
       "Assisting in incident detection, analysis, and response",
-      "Conducting vulnerability assessments and security audits",
       "Supporting SOC team with threat intelligence and log analysis"
     ],
-    companyUrl: "https://cryptogennepal.com"
+    companyUrl: "https://cryptogennepal.com",
+    logo: cryptogenLogo
   }
 ];
 
@@ -85,20 +87,29 @@ export const WorkExperience = () => {
                 <div className={`ml-12 md:ml-0 md:w-[calc(50%-2rem)] ${index % 2 === 0 ? "md:pr-8" : "md:pl-8"}`}>
                   <div className="bg-card border border-border p-6 rounded-xl shadow-soft hover:shadow-medium transition-shadow duration-300">
                     <div className="flex items-start justify-between mb-3">
-                      <div>
-                        {exp.companyUrl ? (
-                          <a
-                            href={exp.companyUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-lg font-bold text-foreground hover:text-primary transition-colors"
-                          >
-                            {exp.company}
-                          </a>
-                        ) : (
-                          <h3 className="text-lg font-bold text-foreground">{exp.company}</h3>
+                      <div className="flex items-center gap-3">
+                        {exp.logo && (
+                          <img 
+                            src={exp.logo} 
+                            alt={`${exp.company} logo`} 
+                            className="w-10 h-10 object-contain rounded"
+                          />
                         )}
-                        <p className="text-primary font-medium">{exp.role}</p>
+                        <div>
+                          {exp.companyUrl ? (
+                            <a
+                              href={exp.companyUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-lg font-bold text-foreground hover:text-primary transition-colors"
+                            >
+                              {exp.company}
+                            </a>
+                          ) : (
+                            <h3 className="text-lg font-bold text-foreground">{exp.company}</h3>
+                          )}
+                          <p className="text-primary font-medium">{exp.role}</p>
+                        </div>
                       </div>
                       <span className="text-xs font-medium px-2 py-1 rounded-full bg-muted text-muted-foreground">
                         {exp.type}
