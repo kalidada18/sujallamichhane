@@ -10,7 +10,22 @@ const experiences: {
   type: string;
   highlights: string[];
   companyUrl?: string;
-}[] = [];
+}[] = [
+  {
+    company: "CryptoGen Nepal",
+    role: "Security Operation Intern",
+    period: "Present",
+    location: "Kathmandu, Nepal",
+    type: "Internship",
+    highlights: [
+      "Monitoring security events and alerts using SIEM tools",
+      "Assisting in incident detection, analysis, and response",
+      "Conducting vulnerability assessments and security audits",
+      "Supporting SOC team with threat intelligence and log analysis"
+    ],
+    companyUrl: "https://cryptogennepal.com"
+  }
+];
 
 export const WorkExperience = () => {
   return (
