@@ -16,13 +16,15 @@ const experiences: {
   {
     company: "CryptoGen Nepal",
     role: "Security Operation Intern",
-    period: "December 2024 - Present",
+    period: "December 2025 - Present",
     location: "Kathmandu, Nepal",
     type: "Internship",
     highlights: [
-      "Monitoring security events and alerts using SIEM tools",
-      "Assisting in incident detection, analysis, and response",
-      "Supporting SOC team with threat intelligence and log analysis"
+      "Monitoring security events and alerts using Wazuh SIEM",
+      "Applying MITRE ATT&CK framework for threat detection and analysis",
+      "Understanding TTPs (Tactics, Techniques, and Procedures) of threat actors",
+      "Working with Active Directory environments for security monitoring",
+      "Assisting in incident detection, analysis, and response"
     ],
     companyUrl: "https://cryptogennepal.com",
     logo: cryptogenLogo
