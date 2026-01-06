@@ -503,6 +503,12 @@ const NightSkyBackground = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       drawStars(time);
+      
+      if (!prefersReducedMotion) {
+        spawnMeteor(time);
+        updateMeteors();
+        meteorsRef.current.forEach(drawMeteor);
+      }
 
       animationRef.current = requestAnimationFrame(animate);
     };
