@@ -70,16 +70,6 @@ export const HeroName = () => {
         </h1>
       </div>
       
-      <motion.blockquote
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.8, duration: 0.5 }}
-        className="text-lg md:text-xl text-gray-300 mt-4 max-w-2xl mx-auto text-center italic"
-      >
-        <span className="text-indigo-400 text-2xl">"</span>
-        I speak once, I stand by it always—my word is my identity.
-        <span className="text-indigo-400 text-2xl">"</span>
-      </motion.blockquote>
     </motion.div>
   );
 };
