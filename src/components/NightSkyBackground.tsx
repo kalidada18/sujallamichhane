@@ -126,9 +126,9 @@ const NightSkyBackground = () => {
           z: z,
           baseSize: Math.random() * 1.2 + 0.3,
           opacity: 0.3 + z * 0.5,
-          twinkleSpeed: Math.random() * 0.006 + 0.002, // Faster twinkling
+          twinkleSpeed: Math.random() * 0.001 + 0.0005, // Slower twinkling
           twinklePhase: Math.random() * Math.PI * 2,
-          twinkleIntensity: Math.random() * 0.5 + 0.3, // More intense twinkling
+          twinkleIntensity: Math.random() * 0.3 + 0.2, // Gentler twinkling
           color
         });
       }
@@ -503,16 +503,6 @@ const NightSkyBackground = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       drawStars(time);
-      
-      if (!prefersReducedMotion) {
-        spawnMeteor(time);
-        updateMeteors();
-        checkCollisions();
-        updateExplosions();
-        
-        meteorsRef.current.forEach(drawMeteor);
-        explosionsRef.current.forEach(drawExplosion);
-      }
 
       animationRef.current = requestAnimationFrame(animate);
     };
