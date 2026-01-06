@@ -99,8 +99,8 @@ const NightSkyBackground = () => {
 
     const getMeteorSpawnInterval = () => {
       const width = window.innerWidth;
-      if (width < 640) return { min: 4000, max: 8000 };
-      return { min: 2000, max: 5000 };
+      if (width < 640) return { min: 6000, max: 12000 };
+      return { min: 4000, max: 8000 };
     };
 
     const initStars = () => {
@@ -173,8 +173,8 @@ const NightSkyBackground = () => {
       const distance = Math.sqrt(dx * dx + dy * dy);
       const angle = Math.atan2(dy, dx);
       
-      const baseSpeed = Math.random() * 1.5 + 1;
-      const maxLife = Math.min(distance / baseSpeed, 300);
+      const baseSpeed = Math.random() * 0.5 + 0.3;
+      const maxLife = Math.min(distance / baseSpeed, 500);
       
       return {
         id: meteorIdCounter++,
