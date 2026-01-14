@@ -89,21 +89,13 @@ export const AboutMe = () => {
 
         {/* About Text */}
         <motion.div
-          className="space-y-5 sm:space-y-6 text-gray-300 text-base sm:text-lg leading-relaxed px-6 sm:px-12 md:px-16"
+          className="text-gray-300 text-base sm:text-lg leading-relaxed px-6 sm:px-12 md:px-16"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.7, duration: 0.6 }}
         >
           <p className="text-justify hyphens-auto" style={{ textAlignLast: 'left' }}>
-            As a dedicated cybersecurity professional, I bring extensive expertise in network security, penetration testing, and digital forensics. My technical proficiency covers ethical hacking methodologies, advanced threat analysis, and security operations management, backed by hands-on experience in designing secure network architectures, performing comprehensive vulnerability assessments, and executing sophisticated cyber threat investigations.
-          </p>
-          
-          <p className="text-justify hyphens-auto" style={{ textAlignLast: 'left' }}>
-            My professional focus lies in cybersecurity research and development, where I conduct controlled penetration testing scenarios within isolated environments, applying cutting-edge forensic methodologies for malware analysis, network traffic inspection, and incident response.
-          </p>
-          
-          <p className="text-justify hyphens-auto" style={{ textAlignLast: 'left' }}>
-            Looking ahead, my strategic vision is to establish a specialized cybersecurity and digital forensics consultancy aimed at strengthening organizational digital resilience, advancing cybercrime investigation capabilities, and contributing to Nepal&apos;s evolving cybersecurity landscape. I remain committed to driving innovation in cyber defense technologies and fostering a more secure digital ecosystem for the future.
+            I am a motivated cybersecurity professional and bachelor&apos;s-level cybersecurity student with a strong focus on ethical hacking, threat detection, and defensive security operations. My expertise spans Red Team and Blue Team practices, with hands-on exposure to SIEM, SOAR (Security Orchestration, Automation, and Response), and EDR (Endpoint Detection and Response) technologies. I understand the full security operations lifecycle—from attack simulation and detection engineering to automated incident response and endpoint-level threat containment. My goal is to design efficient, scalable, and intelligence-driven security solutions that reduce response time, enhance visibility, and improve organizational cyber resilience.
           </p>
         </motion.div>
       </div>
