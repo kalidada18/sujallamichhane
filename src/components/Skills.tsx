@@ -66,6 +66,20 @@ const skills = [
     details: "Implemented comprehensive monitoring solutions for infrastructure health, security events, and service availability. Custom alert workflows and escalation procedures."
   },
   {
+    title: "FortiSOAR & FortiSIEM",
+    rating: 8,
+    icon: Workflow,
+    description: "Fortinet Security Orchestration, Automation and Response & Security Information and Event Management",
+    details: "Experience with FortiSOAR playbook automation, incident response workflows, and FortiSIEM log correlation, threat detection, and compliance reporting."
+  },
+  {
+    title: "MITRE ATT&CK Framework",
+    rating: 8,
+    icon: ShieldAlert,
+    description: "Knowledge of adversary tactics, techniques, and procedures for threat detection",
+    details: "Proficient in mapping threats to MITRE ATT&CK framework, developing detection rules based on TTPs, and using the framework for threat hunting and security assessments."
+  },
+  {
     title: "SOAR Automation",
     rating: 9,
     icon: Workflow,
