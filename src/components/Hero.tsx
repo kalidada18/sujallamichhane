@@ -91,7 +91,7 @@ export const Hero = () => {
           transition={{ delay: 0.4, duration: 0.6 }}
           className="paragraph-large text-muted-foreground max-w-2xl mx-auto mb-4 sm:mb-6 px-2 sm:px-4"
         >
-          Cybersecurity Enthusiast | <a href="https://aspen.eccouncil.org/VerifyBadge?type=certification&a=nEI28zcR8yxjDlK2RqEz5EIz5r8U3WnN37dtOUzwguU=" target="_blank" rel="noopener noreferrer" className="text-red-500 font-semibold hover:underline transition-all">Certified Ethical Hacker</a> | FortiSOAR & FortiSIEM | MITRE ATT&CK
+          Cybersecurity Enthusiast | <a href="https://aspen.eccouncil.org/VerifyBadge?type=certification&a=nEI28zcR8yxjDlK2RqEz5EIz5r8U3WnN37dtOUzwguU=" target="_blank" rel="noopener noreferrer" className="text-red-500 font-semibold hover:underline transition-all">Certified Ethical Hacker</a>
         </motion.p>
 
 
