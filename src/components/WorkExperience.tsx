@@ -1,6 +1,7 @@
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { Briefcase, MapPin, Calendar, ExternalLink } from "lucide-react";
 import cryptogenLogo from "@/assets/cryptogen-logo.png";
+import { useRef } from "react";
 
 // Add work experience entries here when available
 const experiences: {
@@ -33,41 +34,54 @@ const experiences: {
 ];
 
 export const WorkExperience = () => {
+  const sectionRef = useRef(null);
+  const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
+
   return (
-    <section className="py-16 sm:py-24 relative overflow-hidden">
+    <section ref={sectionRef} className="py-16 sm:py-24 relative overflow-hidden">
       {/* Background decorations */}
       <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-muted/20" />
       
       <div className="container mx-auto px-4 relative z-10">
         <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
           className="text-center mb-12 sm:mb-16"
         >
           {/* Section badge */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
+            animate={isInView ? { opacity: 1, scale: 1 } : {}}
+            transition={{ delay: 0.1 }}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-card/50 backdrop-blur-sm mb-6"
           >
             <Briefcase className="h-4 w-4 text-primary" />
             <span className="text-sm text-muted-foreground">Career Journey</span>
           </motion.div>
           
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">Professional Experience</h2>
-          <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto px-4">
+          <motion.h2 
+            className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4"
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ delay: 0.2 }}
+          >
+            Professional Experience
+          </motion.h2>
+          <motion.p 
+            className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto px-4"
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ delay: 0.3 }}
+          >
             Career journey and professional achievements
-          </p>
+          </motion.p>
         </motion.div>
 
         {experiences.length === 0 ? (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5 }}
             className="flex flex-col items-center justify-center py-16 text-center"
           >
@@ -83,17 +97,21 @@ export const WorkExperience = () => {
         ) : (
           <div className="relative max-w-4xl mx-auto">
             {/* Timeline line with gradient */}
-            <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 md:-translate-x-1/2">
+            <motion.div 
+              className="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 md:-translate-x-1/2 origin-top"
+              initial={{ scaleY: 0 }}
+              animate={isInView ? { scaleY: 1 } : {}}
+              transition={{ duration: 1, delay: 0.3 }}
+            >
               <div className="h-full bg-gradient-to-b from-primary/50 via-accent/30 to-transparent" />
-            </div>
+            </motion.div>
 
             {experiences.map((exp, index) => (
               <motion.div
                 key={`${exp.company}-${index}`}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.15 }}
+                initial={{ opacity: 0, y: 50 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.6, delay: 0.4 + index * 0.2 }}
                 className={`relative flex items-start gap-6 mb-12 ${
                   index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
                 }`}
@@ -102,13 +120,14 @@ export const WorkExperience = () => {
                 <div className="absolute left-4 md:left-1/2 md:-translate-x-1/2 z-10">
                   <motion.div
                     className="absolute inset-0 rounded-full bg-primary/30"
-                    animate={{
+                    animate={isInView ? {
                       scale: [1, 1.5, 1],
                       opacity: [0.5, 0, 0.5]
-                    }}
+                    } : {}}
                     transition={{
                       duration: 2,
-                      repeat: Infinity
+                      repeat: Infinity,
+                      delay: index * 0.3
                     }}
                   />
                   <div className="w-4 h-4 bg-primary rounded-full border-4 border-background relative" />
@@ -182,9 +201,8 @@ export const WorkExperience = () => {
                           key={hIndex} 
                           className="text-sm text-muted-foreground flex items-start gap-2"
                           initial={{ opacity: 0, x: -10 }}
-                          whileInView={{ opacity: 1, x: 0 }}
-                          viewport={{ once: true }}
-                          transition={{ delay: hIndex * 0.05 }}
+                          animate={isInView ? { opacity: 1, x: 0 } : {}}
+                          transition={{ delay: 0.6 + hIndex * 0.05 }}
                         >
                           <span className="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0" />
                           <span>{highlight}</span>

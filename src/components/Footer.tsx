@@ -1,8 +1,12 @@
 
 import { Instagram, Facebook, Github } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
 
 export const Footer = () => {
+  const footerRef = useRef(null);
+  const isInView = useInView(footerRef, { once: true, amount: 0.3 });
+
   // Custom X icon component for better visual
   const XIcon = () => (
     <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
@@ -48,7 +52,7 @@ export const Footer = () => {
   ];
 
   return (
-    <footer className="relative overflow-hidden border-t border-border" role="contentinfo">
+    <footer ref={footerRef} className="relative overflow-hidden border-t border-border" role="contentinfo">
       {/* Background gradient */}
       <div className="absolute inset-0 bg-gradient-to-t from-muted/50 to-background" />
       
@@ -56,9 +60,8 @@ export const Footer = () => {
         <div className="flex flex-col items-center space-y-8">
           {/* Logo/Name */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            initial={{ opacity: 0, y: 30 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6 }}
             className="text-center"
           >
@@ -68,9 +71,8 @@ export const Footer = () => {
 
           {/* Social Links */}
           <motion.nav
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            initial={{ opacity: 0, y: 30 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.1 }}
             className="flex justify-center flex-wrap gap-3 sm:gap-4"
             aria-label="Social media links"
@@ -85,8 +87,8 @@ export const Footer = () => {
                 whileTap={{ scale: 0.95 }}
                 className="relative w-11 h-11 flex items-center justify-center rounded-full border border-border text-muted-foreground hover:text-foreground hover:border-primary/50 transition-all duration-300 group"
                 initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ delay: 0.2 + index * 0.1 }}
                 aria-label={link.label}
               >
                 {/* Hover glow */}
@@ -109,18 +111,16 @@ export const Footer = () => {
               background: 'linear-gradient(90deg, transparent, hsl(var(--border)), transparent)'
             }}
             initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+            animate={isInView ? { scaleX: 1 } : {}}
+            transition={{ duration: 0.8, delay: 0.4 }}
           />
         </div>
         
         {/* Copyright */}
         <motion.div
           initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          animate={isInView ? { opacity: 1 } : {}}
+          transition={{ duration: 0.6, delay: 0.5 }}
           className="text-center pt-8 text-muted-foreground"
         >
           <p className="text-sm">&copy; {new Date().getFullYear()} Sujal Lamichhane. All rights reserved.</p>
