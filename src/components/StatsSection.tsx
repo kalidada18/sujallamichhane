@@ -4,9 +4,9 @@ import { Award, FolderKanban, Briefcase } from "lucide-react";
 const stats = [
   {
     icon: Briefcase,
-    value: "0",
+    value: "3+",
     label: "Years Experience",
-    description: "Open to opportunities"
+    description: "Cybersecurity & Networking"
   },
   {
     icon: Award,
