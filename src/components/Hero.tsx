@@ -1,6 +1,6 @@
 
 import { motion } from "framer-motion";
-import { ArrowRight, Sparkle, ChevronDown } from "lucide-react";
+import { ArrowRight, Sparkle, ChevronDown, Shield, Lock, Terminal } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useState, useEffect, useCallback } from "react";
 
@@ -27,11 +27,62 @@ export const Hero = () => {
     document.getElementById('my-work')?.scrollIntoView({ behavior: 'smooth' });
   }, []);
 
+  // Floating icons for visual interest
+  const floatingElements = [
+    { Icon: Shield, x: -200, y: -100, delay: 0 },
+    { Icon: Lock, x: 220, y: -80, delay: 0.5 },
+    { Icon: Terminal, x: -180, y: 80, delay: 1 },
+  ];
+
   return (
     <section 
-      className="min-h-screen relative overflow-hidden dotted-grid-bg flex items-center justify-center px-4 sm:px-6"
+      className="min-h-screen relative overflow-hidden flex items-center justify-center px-4 sm:px-6"
       aria-label="Hero section - Sujal Lamichhane, Cybersecurity Expert"
     >
+      {/* Enhanced background with animated gradient orb */}
+      <div className="absolute inset-0 dotted-grid-bg" />
+      
+      {/* Animated gradient orb */}
+      <motion.div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full opacity-20 blur-3xl"
+        style={{
+          background: 'radial-gradient(circle, hsl(var(--accent)) 0%, transparent 70%)'
+        }}
+        animate={{
+          scale: [1, 1.2, 1],
+          opacity: [0.1, 0.2, 0.1]
+        }}
+        transition={{
+          duration: 8,
+          repeat: Infinity,
+          ease: "easeInOut"
+        }}
+      />
+
+      {/* Floating security icons */}
+      <div className="absolute inset-0 pointer-events-none hidden lg:block">
+        {floatingElements.map(({ Icon, x, y, delay }, index) => (
+          <motion.div
+            key={index}
+            className="absolute top-1/2 left-1/2 text-primary/10"
+            initial={{ opacity: 0 }}
+            animate={{
+              opacity: [0.05, 0.15, 0.05],
+              x: [x * 0.9, x, x * 0.9],
+              y: [y * 0.9, y, y * 0.9],
+            }}
+            transition={{
+              duration: 8,
+              delay,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+          >
+            <Icon className="h-12 w-12" />
+          </motion.div>
+        ))}
+      </div>
+
       {/* Left floating text - Hidden on mobile for performance */}
       <motion.div
         className="hidden lg:flex absolute left-6 xl:left-8 top-1/2 -translate-y-1/2 items-center gap-2 text-muted-foreground"
@@ -58,30 +109,52 @@ export const Hero = () => {
       </motion.div>
 
       <div className="container mx-auto relative z-10 text-center pt-20 sm:pt-24 md:pt-28 max-w-4xl">
-        {/* Status Badge */}
+        {/* Status Badge with enhanced styling */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           className="flex justify-center mb-6 sm:mb-8"
         >
-          <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-border bg-card/50 backdrop-blur-sm">
-            <span className="relative flex h-2 w-2 sm:h-2.5 sm:w-2.5">
+          <div className="relative inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full border border-border bg-card/50 backdrop-blur-sm">
+            {/* Pulsing ring */}
+            <motion.div
+              className="absolute inset-0 rounded-full border border-green-500/30"
+              animate={{
+                scale: [1, 1.1, 1],
+                opacity: [0.5, 0, 0.5]
+              }}
+              transition={{
+                duration: 2,
+                repeat: Infinity,
+                ease: "easeOut"
+              }}
+            />
+            <span className="relative flex h-2.5 w-2.5 sm:h-3 sm:w-3">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-full w-full bg-green-500"></span>
             </span>
-            <span className="text-xs sm:text-sm text-muted-foreground">Open to Opportunities</span>
+            <span className="text-xs sm:text-sm text-muted-foreground font-medium">Open to Opportunities</span>
           </div>
         </motion.div>
 
-        {/* Main Heading - H1 for SEO */}
+        {/* Main Heading with gradient effect */}
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2, duration: 0.6 }}
-          className="heading-xl text-foreground mb-4 sm:mb-6"
+          className="heading-xl mb-4 sm:mb-6"
         >
-          Hi, I'm <span className="text-foreground">Sujal Lamichhane</span>
+          <span className="text-foreground">Hi, I'm </span>
+          <span className="relative">
+            <span className="text-foreground">Sujal Lamichhane</span>
+            <motion.span
+              className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-accent via-primary to-accent rounded-full"
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ delay: 0.8, duration: 0.8, ease: "easeOut" }}
+            />
+          </span>
         </motion.h1>
 
         {/* Subtitle with SEO keywords */}
@@ -95,15 +168,29 @@ export const Hero = () => {
         </motion.p>
 
 
-        {/* CTA Button */}
+        {/* CTA Button with glow effect */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6, duration: 0.6 }}
+          className="relative inline-block"
         >
+          <motion.div
+            className="absolute inset-0 rounded-full blur-xl opacity-30"
+            style={{ background: 'hsl(var(--accent))' }}
+            animate={{
+              scale: [1, 1.2, 1],
+              opacity: [0.2, 0.4, 0.2]
+            }}
+            transition={{
+              duration: 3,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+          />
           <Link
             to="/contact"
-            className="btn-primary hover:gap-4 group"
+            className="btn-primary hover:gap-4 group relative"
           >
             Let's Connect
             <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
@@ -122,7 +209,7 @@ export const Hero = () => {
             onClick={scrollToWork}
             animate={{ y: [0, 6, 0] }}
             transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-            className="touch-target rounded-full bg-primary flex items-center justify-center hover:bg-primary/90 transition-colors"
+            className="touch-target rounded-full bg-primary flex items-center justify-center hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20"
             aria-label="Scroll to view my work"
           >
             <ChevronDown className="h-5 w-5 sm:h-6 sm:w-6 text-primary-foreground" aria-hidden="true" />

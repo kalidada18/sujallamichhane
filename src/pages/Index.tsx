@@ -85,26 +85,38 @@ const Index = () => {
                       className="group"
                     >
                       <Link to={project.link} aria-label={`View ${project.title} project`}>
-                        <div className="relative bg-card rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 h-full border border-border card-hover">
+                        <motion.div 
+                          className="relative glass-card-enhanced h-full overflow-hidden"
+                          whileHover={{ y: -6 }}
+                          transition={{ duration: 0.3 }}
+                        >
+                          {/* Hover gradient overlay */}
+                          <motion.div
+                            className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                            style={{
+                              background: 'radial-gradient(circle at 50% 0%, hsl(var(--accent) / 0.1), transparent 70%)'
+                            }}
+                          />
+                          
                           {/* Project Title */}
-                          <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground mb-3 sm:mb-4 group-hover:text-foreground/80 transition-colors">
+                          <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground mb-3 sm:mb-4 group-hover:text-foreground/90 transition-colors relative z-10">
                             {project.title}
                           </h3>
                           
                           {/* Project Description */}
-                          <p className="text-muted-foreground text-sm sm:text-base md:text-lg leading-relaxed mb-6 sm:mb-8">
+                          <p className="text-muted-foreground text-sm sm:text-base md:text-lg leading-relaxed mb-6 sm:mb-8 relative z-10">
                             {project.description}
                           </p>
                           
                           {/* Tags */}
-                          <div className="flex flex-wrap gap-2 sm:gap-3 mb-6 sm:mb-8">
+                          <div className="flex flex-wrap gap-2 sm:gap-3 mb-6 sm:mb-8 relative z-10">
                             {project.tags.map((tag, tagIndex) => (
                               <span
                                 key={tagIndex}
-                                className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium border ${
+                                className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium border backdrop-blur-sm ${
                                   tag.highlight 
-                                    ? 'bg-primary/10 text-primary border-primary/20' 
-                                    : 'bg-muted text-foreground border-border'
+                                    ? 'bg-accent/10 text-accent border-accent/30' 
+                                    : 'bg-muted/50 text-foreground border-border'
                                 }`}
                               >
                                 {tag.icon && <tag.icon className="h-3 w-3 sm:h-4 sm:w-4" aria-hidden="true" />}
@@ -114,11 +126,11 @@ const Index = () => {
                           </div>
                           
                           {/* View Project Link */}
-                          <div className="flex items-center gap-2 text-foreground font-medium group-hover:gap-3 transition-all text-sm sm:text-base">
+                          <div className="flex items-center gap-2 text-foreground font-medium group-hover:gap-3 transition-all text-sm sm:text-base relative z-10">
                             <span>View Project</span>
                             <ArrowUpRight className="h-4 w-4 sm:h-5 sm:w-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" aria-hidden="true" />
                           </div>
-                        </div>
+                        </motion.div>
                       </Link>
                     </motion.article>
                   ))}

@@ -48,15 +48,30 @@ export const Footer = () => {
   ];
 
   return (
-    <footer className="bg-card border-t border-border" role="contentinfo">
-      <div className="responsive-container py-8 sm:py-12">
-        <div className="flex flex-col items-center space-y-6 sm:space-y-8">
+    <footer className="relative overflow-hidden border-t border-border" role="contentinfo">
+      {/* Background gradient */}
+      <div className="absolute inset-0 bg-gradient-to-t from-muted/50 to-background" />
+      
+      <div className="responsive-container py-12 sm:py-16 relative z-10">
+        <div className="flex flex-col items-center space-y-8">
+          {/* Logo/Name */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center"
+          >
+            <h3 className="text-xl font-bold text-foreground mb-2">Sujal Lamichhane</h3>
+            <p className="text-sm text-muted-foreground">Cybersecurity Professional</p>
+          </motion.div>
+
           {/* Social Links */}
           <motion.nav
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
             className="flex justify-center flex-wrap gap-3 sm:gap-4"
             aria-label="Social media links"
           >
@@ -66,25 +81,38 @@ export const Footer = () => {
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                whileHover={{ scale: 1.1, y: -2 }}
+                whileHover={{ scale: 1.15, y: -3 }}
                 whileTap={{ scale: 0.95 }}
-                className="touch-target rounded-full border border-border text-muted-foreground hover:text-foreground hover:bg-muted transition-all duration-300"
+                className="relative w-11 h-11 flex items-center justify-center rounded-full border border-border text-muted-foreground hover:text-foreground hover:border-primary/50 transition-all duration-300 group"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
                 aria-label={link.label}
               >
+                {/* Hover glow */}
+                <motion.div
+                  className="absolute inset-0 rounded-full bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity"
+                />
                 {'isCustom' in link && link.isCustom ? (
                   <link.icon />
                 ) : (
-                  <link.icon className="h-5 w-5" aria-hidden="true" />
+                  <link.icon className="h-5 w-5 relative z-10" aria-hidden="true" />
                 )}
               </motion.a>
             ))}
           </motion.nav>
 
-          {/* Divider */}
-          <div className="w-full max-w-xs sm:max-w-md h-px bg-gradient-to-r from-transparent via-border to-transparent"></div>
+          {/* Decorative line */}
+          <motion.div 
+            className="w-full max-w-xs sm:max-w-md h-px"
+            style={{
+              background: 'linear-gradient(90deg, transparent, hsl(var(--border)), transparent)'
+            }}
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+          />
         </div>
         
         {/* Copyright */}
@@ -93,9 +121,9 @@ export const Footer = () => {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-center pt-6 sm:pt-8 text-muted-foreground"
+          className="text-center pt-8 text-muted-foreground"
         >
-          <p className="text-sm sm:text-base">&copy; {new Date().getFullYear()} Sujal Lamichhane. All rights reserved.</p>
+          <p className="text-sm">&copy; {new Date().getFullYear()} Sujal Lamichhane. All rights reserved.</p>
         </motion.div>
       </div>
     </footer>
