@@ -3,6 +3,7 @@ import { MessageCircle, Shield, Lock, Eye, Wifi, Terminal, Code, Server } from "
 import { Button } from "./ui/button";
 import { useNavigate } from "react-router-dom";
 import { useRef } from "react";
+import { Magnetic } from "./ui/magnetic";
 
 const floatingIcons = [
   { Icon: Shield, delay: 0, x: -120, y: -60 },
@@ -169,7 +170,7 @@ export const OpenToOpportunities = () => {
             ))}
           </motion.div>
 
-          {/* CTA Button with glow effect */}
+          {/* CTA Button with glow effect and magnetic */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -190,14 +191,16 @@ export const OpenToOpportunities = () => {
                 ease: "easeInOut"
               }}
             />
-            <Button
-              onClick={handleDM}
-              size="lg"
-              className="relative bg-primary text-primary-foreground hover:bg-primary/90 px-10 py-7 text-lg font-semibold rounded-full shadow-2xl shadow-primary/30 transition-all duration-300 hover:shadow-primary/50 hover:scale-105"
-            >
-              <MessageCircle className="mr-2 h-5 w-5" />
-              Let's Connect
-            </Button>
+            <Magnetic strength={0.4}>
+              <Button
+                onClick={handleDM}
+                size="lg"
+                className="relative bg-primary text-primary-foreground hover:bg-primary/90 px-10 py-7 text-lg font-semibold rounded-full shadow-2xl shadow-primary/30 transition-all duration-300 hover:shadow-primary/50 hover:scale-105"
+              >
+                <MessageCircle className="mr-2 h-5 w-5" />
+                Let's Connect
+              </Button>
+            </Magnetic>
           </motion.div>
 
           {/* Decorative bottom line */}

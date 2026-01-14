@@ -2,6 +2,7 @@
 import { Instagram, Facebook, Github } from "lucide-react";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { Magnetic } from "./ui/magnetic";
 
 export const Footer = () => {
   const footerRef = useRef(null);
@@ -78,29 +79,30 @@ export const Footer = () => {
             aria-label="Social media links"
           >
             {socialLinks.map((link, index) => (
-              <motion.a
-                key={link.label}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ scale: 1.15, y: -3 }}
-                whileTap={{ scale: 0.95 }}
-                className="relative w-11 h-11 flex items-center justify-center rounded-full border border-border text-muted-foreground hover:text-foreground hover:border-primary/50 transition-all duration-300 group"
-                initial={{ opacity: 0, y: 20 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: 0.2 + index * 0.1 }}
-                aria-label={link.label}
-              >
-                {/* Hover glow */}
-                <motion.div
-                  className="absolute inset-0 rounded-full bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity"
-                />
-                {'isCustom' in link && link.isCustom ? (
-                  <link.icon />
-                ) : (
-                  <link.icon className="h-5 w-5 relative z-10" aria-hidden="true" />
-                )}
-              </motion.a>
+              <Magnetic key={link.label} strength={0.35}>
+                <motion.a
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ scale: 1.15 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="relative w-11 h-11 flex items-center justify-center rounded-full border border-border text-muted-foreground hover:text-foreground hover:border-primary/50 transition-all duration-300 group"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={isInView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ delay: 0.2 + index * 0.1 }}
+                  aria-label={link.label}
+                >
+                  {/* Hover glow */}
+                  <motion.div
+                    className="absolute inset-0 rounded-full bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity"
+                  />
+                  {'isCustom' in link && link.isCustom ? (
+                    <link.icon />
+                  ) : (
+                    <link.icon className="h-5 w-5 relative z-10" aria-hidden="true" />
+                  )}
+                </motion.a>
+              </Magnetic>
             ))}
           </motion.nav>
 

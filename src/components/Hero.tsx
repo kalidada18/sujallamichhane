@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Sparkle, ChevronDown, Shield, Lock, Terminal } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useState, useEffect, useCallback } from "react";
+import { MagneticLink, Magnetic } from "./ui/magnetic";
 
 export const Hero = () => {
   const [currentTime, setCurrentTime] = useState(new Date());
@@ -168,7 +169,7 @@ export const Hero = () => {
         </motion.p>
 
 
-        {/* CTA Button with glow effect */}
+        {/* CTA Button with glow effect and magnetic */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -188,16 +189,18 @@ export const Hero = () => {
               ease: "easeInOut"
             }}
           />
-          <Link
-            to="/contact"
-            className="btn-primary hover:gap-4 group relative"
-          >
-            Let's Connect
-            <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-          </Link>
+          <MagneticLink strength={0.4} innerStrength={0.15}>
+            <Link
+              to="/contact"
+              className="btn-primary hover:gap-4 group relative"
+            >
+              Let's Connect
+              <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            </Link>
+          </MagneticLink>
         </motion.div>
 
-        {/* Explore My Work */}
+        {/* Explore My Work with magnetic */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -205,15 +208,17 @@ export const Hero = () => {
           className="mt-12 sm:mt-16 flex flex-col items-center gap-3"
         >
           <span className="text-muted-foreground text-sm sm:text-base">Explore my work</span>
-          <motion.button
-            onClick={scrollToWork}
-            animate={{ y: [0, 6, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-            className="touch-target rounded-full bg-primary flex items-center justify-center hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20"
-            aria-label="Scroll to view my work"
-          >
-            <ChevronDown className="h-5 w-5 sm:h-6 sm:w-6 text-primary-foreground" aria-hidden="true" />
-          </motion.button>
+          <Magnetic strength={0.5}>
+            <motion.button
+              onClick={scrollToWork}
+              animate={{ y: [0, 6, 0] }}
+              transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+              className="touch-target rounded-full bg-primary flex items-center justify-center hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20"
+              aria-label="Scroll to view my work"
+            >
+              <ChevronDown className="h-5 w-5 sm:h-6 sm:w-6 text-primary-foreground" aria-hidden="true" />
+            </motion.button>
+          </Magnetic>
         </motion.div>
       </div>
     </section>

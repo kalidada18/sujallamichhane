@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useResponsive } from "@/hooks/use-responsive";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { ThemeToggle } from "./ThemeToggle";
+import { Magnetic } from "./ui/magnetic";
 import profileImage from "@/assets/sujal-profile.webp";
 
 export const Navigation = () => {
@@ -142,32 +143,36 @@ export const Navigation = () => {
                 {socialLinks.map((link) => (
                   <Tooltip key={link.label}>
                     <TooltipTrigger asChild>
-                      {link.isInternal ? (
-                        <Link
-                          to={link.url}
-                          className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-full border border-border text-foreground hover:bg-muted transition-colors"
-                          aria-label={link.label}
-                        >
-                          <link.icon className="h-4 w-4" />
-                        </Link>
-                      ) : (
-                        <a
-                          href={link.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-full border border-border text-foreground hover:bg-muted transition-colors"
-                          aria-label={link.label}
-                        >
-                          <link.icon className="h-4 w-4" />
-                        </a>
-                      )}
+                      <Magnetic strength={0.3}>
+                        {link.isInternal ? (
+                          <Link
+                            to={link.url}
+                            className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-full border border-border text-foreground hover:bg-muted transition-colors"
+                            aria-label={link.label}
+                          >
+                            <link.icon className="h-4 w-4" />
+                          </Link>
+                        ) : (
+                          <a
+                            href={link.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-full border border-border text-foreground hover:bg-muted transition-colors"
+                            aria-label={link.label}
+                          >
+                            <link.icon className="h-4 w-4" />
+                          </a>
+                        )}
+                      </Magnetic>
                     </TooltipTrigger>
                     <TooltipContent side="bottom" className="bg-foreground text-background text-xs font-medium px-2 py-1">
                       {link.label}
                     </TooltipContent>
                   </Tooltip>
                 ))}
-                <ThemeToggle />
+                <Magnetic strength={0.3}>
+                  <ThemeToggle />
+                </Magnetic>
               </div>
 
               {/* Mobile/Tablet Right Section */}
