@@ -1,5 +1,5 @@
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useState, useCallback } from "react";
 
 type Theme = "dark" | "light" | "system";
 
@@ -7,6 +7,7 @@ type ThemeContextType = {
   theme: Theme;
   setTheme: (theme: Theme) => void;
   resolvedTheme: "dark" | "light";
+  isTransitioning: boolean;
 };
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
@@ -17,7 +18,7 @@ function getSystemTheme(): "dark" | "light" {
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>(() => {
+  const [theme, setThemeState] = useState<Theme>(() => {
     if (typeof window === "undefined") return "system";
     const stored = localStorage.getItem("theme") as Theme;
     return stored || "system";
@@ -28,15 +29,35 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     return theme;
   });
 
-  useEffect(() => {
+  const [isTransitioning, setIsTransitioning] = useState(false);
+
+  const applyTheme = useCallback((newTheme: "dark" | "light", animate = true) => {
     const root = window.document.documentElement;
     
-    const applyTheme = (newTheme: "dark" | "light") => {
-      root.classList.remove("light", "dark");
-      root.classList.add(newTheme);
-      setResolvedTheme(newTheme);
-    };
+    if (animate) {
+      // Add transitioning class for smooth animation
+      root.classList.add("theme-transitioning");
+      setIsTransitioning(true);
+    }
+    
+    root.classList.remove("light", "dark");
+    root.classList.add(newTheme);
+    setResolvedTheme(newTheme);
+    
+    if (animate) {
+      // Remove transitioning class after animation completes
+      setTimeout(() => {
+        root.classList.remove("theme-transitioning");
+        setIsTransitioning(false);
+      }, 500);
+    }
+  }, []);
 
+  const setTheme = useCallback((newTheme: Theme) => {
+    setThemeState(newTheme);
+  }, []);
+
+  useEffect(() => {
     if (theme === "system") {
       applyTheme(getSystemTheme());
       
@@ -50,14 +71,14 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     } else {
       applyTheme(theme);
     }
-  }, [theme]);
+  }, [theme, applyTheme]);
 
   useEffect(() => {
     localStorage.setItem("theme", theme);
   }, [theme]);
 
   return (
-    <ThemeContext.Provider value={{ theme, setTheme, resolvedTheme }}>
+    <ThemeContext.Provider value={{ theme, setTheme, resolvedTheme, isTransitioning }}>
       {children}
     </ThemeContext.Provider>
   );

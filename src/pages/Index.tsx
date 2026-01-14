@@ -1,13 +1,12 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, useInView } from "framer-motion";
-import { ArrowUpRight, Shield, Briefcase } from "lucide-react";
+import { ArrowUpRight, Shield } from "lucide-react";
 import { Hero } from "@/components/Hero";
 import { Footer } from "@/components/Footer";
 import { Navigation } from "@/components/Navigation";
 import NightSkyBackground from "@/components/NightSkyBackground";
 import { StatsSection } from "@/components/StatsSection";
-import { Testimonials } from "@/components/Testimonials";
 import { WorkExperience } from "@/components/WorkExperience";
 import { OpenToOpportunities } from "@/components/OpenToOpportunities";
 
@@ -158,7 +157,6 @@ const Index = () => {
         </section>
         
         <WorkExperience />
-        <Testimonials />
         <OpenToOpportunities />
       </main>
       
