@@ -5,6 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { CustomCursor } from "@/components/CustomCursor";
 import Index from "./pages/Index";
 import Contact from "./pages/Contact";
 import SkillsPage from "./pages/SkillsPage";
@@ -21,6 +22,7 @@ const App = () => (
     <ThemeProvider>
       <TooltipProvider>
         <div className="min-h-screen bg-background transition-colors duration-300">
+          <CustomCursor />
           <Toaster />
           <Sonner />
           <BrowserRouter>
