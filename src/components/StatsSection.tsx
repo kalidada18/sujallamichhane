@@ -5,7 +5,7 @@ const stats = [
   {
     icon: Briefcase,
     value: "3+",
-    label: "Years Experience",
+    label: "Knowledge Experience",
     description: "Cybersecurity & Networking"
   },
   {
