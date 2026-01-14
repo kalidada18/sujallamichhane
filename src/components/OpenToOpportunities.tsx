@@ -150,7 +150,7 @@ export const OpenToOpportunities = () => {
             transition={{ delay: 0.4, duration: 0.6 }}
             className="flex flex-wrap justify-center gap-3 mb-10"
           >
-            {["SOC Analyst", "Threat Hunter", "Security Researcher", "CTF Player"].map((tag, i) => (
+            {["SOC Analyst", "Blue Team", "Red Team", "Penetration Tester"].map((tag, i) => (
               <motion.span
                 key={tag}
                 className="px-4 py-1.5 text-sm rounded-full bg-secondary/50 text-secondary-foreground border border-border/50"
