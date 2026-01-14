@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Briefcase } from "lucide-react";
+import { Briefcase, MapPin, Calendar, ExternalLink } from "lucide-react";
 import cryptogenLogo from "@/assets/cryptogen-logo.png";
 
 // Add work experience entries here when available
@@ -34,8 +34,11 @@ const experiences: {
 
 export const WorkExperience = () => {
   return (
-    <section className="py-8">
-      <div className="container mx-auto px-4">
+    <section className="py-16 sm:py-24 relative overflow-hidden">
+      {/* Background decorations */}
+      <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-muted/20" />
+      
+      <div className="container mx-auto px-4 relative z-10">
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -43,11 +46,21 @@ export const WorkExperience = () => {
           transition={{ duration: 0.8 }}
           className="text-center mb-12 sm:mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">Professional Experience</h2>
+          {/* Section badge */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-card/50 backdrop-blur-sm mb-6"
+          >
+            <Briefcase className="h-4 w-4 text-primary" />
+            <span className="text-sm text-muted-foreground">Career Journey</span>
+          </motion.div>
+          
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">Professional Experience</h2>
           <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto px-4">
             Career journey and professional achievements
           </p>
-          <div className="w-24 h-1 bg-foreground mx-auto mt-6 rounded-full"></div>
         </motion.div>
 
         {experiences.length === 0 ? (
@@ -69,8 +82,10 @@ export const WorkExperience = () => {
           </motion.div>
         ) : (
           <div className="relative max-w-4xl mx-auto">
-            {/* Timeline line */}
-            <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-border md:-translate-x-1/2" />
+            {/* Timeline line with gradient */}
+            <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 md:-translate-x-1/2">
+              <div className="h-full bg-gradient-to-b from-primary/50 via-accent/30 to-transparent" />
+            </div>
 
             {experiences.map((exp, index) => (
               <motion.div
@@ -83,49 +98,100 @@ export const WorkExperience = () => {
                   index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
                 }`}
               >
-                {/* Timeline dot */}
-                <div className="absolute left-4 md:left-1/2 w-4 h-4 bg-foreground rounded-full border-4 border-background md:-translate-x-1/2 z-10" />
+                {/* Timeline dot with pulse */}
+                <div className="absolute left-4 md:left-1/2 md:-translate-x-1/2 z-10">
+                  <motion.div
+                    className="absolute inset-0 rounded-full bg-primary/30"
+                    animate={{
+                      scale: [1, 1.5, 1],
+                      opacity: [0.5, 0, 0.5]
+                    }}
+                    transition={{
+                      duration: 2,
+                      repeat: Infinity
+                    }}
+                  />
+                  <div className="w-4 h-4 bg-primary rounded-full border-4 border-background relative" />
+                </div>
 
                 {/* Content card */}
                 <div className={`ml-12 md:ml-0 md:w-[calc(50%-2rem)] ${index % 2 === 0 ? "md:pr-8" : "md:pl-8"}`}>
-                  <div className="bg-card border border-border p-6 rounded-xl shadow-soft hover:shadow-medium transition-shadow duration-300">
-                    <div className="flex items-start justify-between mb-3">
+                  <motion.div 
+                    className="glass-card-enhanced group"
+                    whileHover={{ y: -4 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <div className="flex items-start justify-between mb-4">
                       <div className="flex items-center gap-3">
                         {exp.logo && (
                           <a
                             href={exp.companyUrl}
                             target="_blank"
                             rel="noopener noreferrer"
+                            className="group/logo"
                           >
-                            <img 
-                              src={exp.logo} 
-                              alt={`${exp.company} logo`} 
-                              className="w-10 h-10 object-contain rounded hover:opacity-80 transition-opacity"
-                            />
+                            <div className="relative">
+                              <motion.div
+                                className="absolute inset-0 bg-primary/20 rounded-lg"
+                                whileHover={{ scale: 1.1 }}
+                              />
+                              <img 
+                                src={exp.logo} 
+                                alt={`${exp.company} logo`} 
+                                className="w-12 h-12 object-contain rounded-lg relative z-10"
+                              />
+                            </div>
                           </a>
                         )}
                         <div>
                           <h3 className="text-lg font-bold text-foreground">{exp.role}</h3>
-                          <p className="text-primary font-medium">{exp.type}</p>
+                          <div className="flex items-center gap-2">
+                            <span className="text-primary font-medium">{exp.company}</span>
+                            {exp.companyUrl && (
+                              <a 
+                                href={exp.companyUrl} 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                className="text-muted-foreground hover:text-primary transition-colors"
+                              >
+                                <ExternalLink className="h-3.5 w-3.5" />
+                              </a>
+                            )}
+                          </div>
                         </div>
                       </div>
+                      <span className="px-3 py-1 text-xs font-medium rounded-full bg-accent/10 text-accent border border-accent/20">
+                        {exp.type}
+                      </span>
                     </div>
 
-                    <div className="flex flex-wrap gap-2 text-sm text-muted-foreground mb-4">
-                      <span>{exp.period}</span>
-                      <span>•</span>
-                      <span>{exp.location}</span>
+                    <div className="flex flex-wrap gap-4 text-sm text-muted-foreground mb-4">
+                      <div className="flex items-center gap-1.5">
+                        <Calendar className="h-4 w-4" />
+                        <span>{exp.period}</span>
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        <MapPin className="h-4 w-4" />
+                        <span>{exp.location}</span>
+                      </div>
                     </div>
 
                     <ul className="space-y-2">
                       {exp.highlights.map((highlight, hIndex) => (
-                        <li key={hIndex} className="text-sm text-muted-foreground flex items-start gap-2">
-                          <span className="text-foreground mt-1.5">•</span>
+                        <motion.li 
+                          key={hIndex} 
+                          className="text-sm text-muted-foreground flex items-start gap-2"
+                          initial={{ opacity: 0, x: -10 }}
+                          whileInView={{ opacity: 1, x: 0 }}
+                          viewport={{ once: true }}
+                          transition={{ delay: hIndex * 0.05 }}
+                        >
+                          <span className="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0" />
                           <span>{highlight}</span>
-                        </li>
+                        </motion.li>
                       ))}
                     </ul>
-                  </div>
+                  </motion.div>
                 </div>
               </motion.div>
             ))}
