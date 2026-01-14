@@ -20,10 +20,12 @@ const experiences: {
     location: "Kathmandu, Nepal",
     type: "Internship",
     highlights: [
-      "Monitoring security events and alerts using Wazuh SIEM",
-      "Applying MITRE ATT&CK framework for threat detection and analysis",
-      "Understanding TTPs (Tactics, Techniques, and Procedures) of threat actors",
-      "Assisting in incident detection, analysis, and response"
+      "24/7 security monitoring using FortiSIEM and Wazuh SIEM platforms",
+      "Security orchestration and automated response with FortiSOAR",
+      "Log analysis and correlation for threat detection",
+      "Threat intelligence gathering and OSINT investigations",
+      "Applying MITRE ATT&CK framework for threat analysis and TTPs identification",
+      "Incident detection, analysis, response, and report submission"
     ],
     companyUrl: "https://cryptogennepal.com",
     logo: cryptogenLogo
