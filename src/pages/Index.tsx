@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, useInView } from "framer-motion";
-import { ArrowUpRight, Shield, Briefcase } from "lucide-react";
+import { ArrowUpRight, Shield, Server, Network, Lock, Eye, Terminal, Database, Layers } from "lucide-react";
 import { Hero } from "@/components/Hero";
 import { Footer } from "@/components/Footer";
 import { Navigation } from "@/components/Navigation";
@@ -21,7 +21,22 @@ const Index = () => {
   const projects = [
     {
       title: "Unified SOC Framework",
-      description: "Unified SOC framework with pfSense, Suricata, Wazuh, Shuffle SOAR, and OpenEDR Cloud endpoint protection. Automated threat intel enrichment via VirusTotal, AlienVault, and AbuseIPDB with Python logic analysis, automated IP blocking, TheHive case management, and Discord notifications.",
+      subtitle: "Enterprise Security Operations Center",
+      description: "Built a comprehensive SOC framework integrating multiple security tools for unified threat detection, automated response, and case management.",
+      image: "/sujal-uploads/825bd8db-f219-487d-945f-2e51366486f1.png",
+      features: [
+        "Automated threat intel enrichment via VirusTotal, AlienVault & AbuseIPDB",
+        "Python-based logic analysis with automated IP blocking",
+        "TheHive case management & Discord notifications",
+        "60% reduction in manual incident handling"
+      ],
+      techStack: [
+        { name: "pfSense", icon: Network },
+        { name: "Suricata", icon: Eye },
+        { name: "Wazuh", icon: Shield },
+        { name: "Shuffle SOAR", icon: Layers },
+        { name: "OpenEDR", icon: Lock }
+      ],
       tags: [
         { label: "Open Source", icon: Shield },
         { label: "60% Reduced Manual Handling", highlight: true }
@@ -29,8 +44,22 @@ const Index = () => {
       link: "/projects"
     },
     {
-      title: "Multi-Layer Security Integration",
-      description: "Developed a comprehensive security solution with SIEM integration, featuring real-time log analysis and automated alerting.",
+      title: "Multi-Layer SIEM Integration",
+      subtitle: "Real-time Security Monitoring",
+      description: "Developed a comprehensive security monitoring solution with centralized log management, real-time threat detection, and automated alerting system.",
+      image: "/sujal-uploads/048953bd-e005-4292-8ffc-47f1ed16f3f0.png",
+      features: [
+        "Centralized log collection from multiple sources",
+        "Real-time threat detection with custom rules",
+        "Automated alerting and escalation workflows",
+        "Dashboard visualization for security metrics"
+      ],
+      techStack: [
+        { name: "SIEM", icon: Server },
+        { name: "Log Analysis", icon: Database },
+        { name: "IDS/IPS", icon: Shield },
+        { name: "Automation", icon: Terminal }
+      ],
       tags: [
         { label: "Open Source", icon: Shield },
         { label: "Real-time Monitoring", highlight: true }
@@ -74,48 +103,93 @@ const Index = () => {
                   </motion.h2>
                 </motion.div>
                 
-                <div className="responsive-grid-2 max-w-5xl mx-auto">
+                <div className="space-y-8 sm:space-y-12 max-w-6xl mx-auto">
                   {projects.map((project, index) => (
                     <motion.article
                       key={project.title}
-                      initial={{ opacity: 0, y: 40 }}
+                      initial={{ opacity: 0, y: 50 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.2 * index + 0.4, duration: 0.7, ease: "easeOut" }}
                       className="group"
                     >
                       <Link to={project.link} aria-label={`View ${project.title} project`}>
-                        <div className="relative bg-card rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 h-full border border-border card-hover">
-                          {/* Project Title */}
-                          <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground mb-3 sm:mb-4 group-hover:text-foreground/80 transition-colors">
-                            {project.title}
-                          </h3>
-                          
-                          {/* Project Description */}
-                          <p className="text-muted-foreground text-sm sm:text-base md:text-lg leading-relaxed mb-6 sm:mb-8">
-                            {project.description}
-                          </p>
-                          
-                          {/* Tags */}
-                          <div className="flex flex-wrap gap-2 sm:gap-3 mb-6 sm:mb-8">
-                            {project.tags.map((tag, tagIndex) => (
-                              <span
-                                key={tagIndex}
-                                className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium border ${
-                                  tag.highlight 
-                                    ? 'bg-primary/10 text-primary border-primary/20' 
-                                    : 'bg-muted text-foreground border-border'
-                                }`}
-                              >
-                                {tag.icon && <tag.icon className="h-3 w-3 sm:h-4 sm:w-4" aria-hidden="true" />}
-                                {tag.label}
-                              </span>
-                            ))}
+                        <div className="relative bg-card rounded-2xl sm:rounded-3xl overflow-hidden border border-border card-hover">
+                          {/* Project Image */}
+                          <div className="relative h-48 sm:h-64 md:h-80 overflow-hidden">
+                            <img 
+                              src={project.image} 
+                              alt={project.title}
+                              className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-card via-card/50 to-transparent" />
+                            
+                            {/* Floating Tags */}
+                            <div className="absolute top-4 left-4 flex flex-wrap gap-2">
+                              {project.tags.map((tag, tagIndex) => (
+                                <span
+                                  key={tagIndex}
+                                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium backdrop-blur-md ${
+                                    tag.highlight 
+                                      ? 'bg-primary/80 text-primary-foreground' 
+                                      : 'bg-background/80 text-foreground border border-border'
+                                  }`}
+                                >
+                                  {tag.icon && <tag.icon className="h-3 w-3" aria-hidden="true" />}
+                                  {tag.label}
+                                </span>
+                              ))}
+                            </div>
                           </div>
                           
-                          {/* View Project Link */}
-                          <div className="flex items-center gap-2 text-foreground font-medium group-hover:gap-3 transition-all text-sm sm:text-base">
-                            <span>View Project</span>
-                            <ArrowUpRight className="h-4 w-4 sm:h-5 sm:w-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" aria-hidden="true" />
+                          {/* Project Content */}
+                          <div className="p-6 sm:p-8 md:p-10">
+                            {/* Title & Subtitle */}
+                            <div className="mb-4">
+                              <p className="text-xs sm:text-sm font-medium text-primary mb-1">{project.subtitle}</p>
+                              <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground group-hover:text-primary transition-colors">
+                                {project.title}
+                              </h3>
+                            </div>
+                            
+                            {/* Description */}
+                            <p className="text-muted-foreground text-sm sm:text-base leading-relaxed mb-6">
+                              {project.description}
+                            </p>
+                            
+                            {/* Features List */}
+                            <div className="mb-6">
+                              <h4 className="text-xs font-semibold text-foreground uppercase tracking-wider mb-3">Key Features</h4>
+                              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                {project.features.map((feature, featureIndex) => (
+                                  <li key={featureIndex} className="flex items-start gap-2 text-sm text-muted-foreground">
+                                    <span className="h-1.5 w-1.5 rounded-full bg-primary mt-2 flex-shrink-0" />
+                                    {feature}
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                            
+                            {/* Tech Stack */}
+                            <div className="mb-6">
+                              <h4 className="text-xs font-semibold text-foreground uppercase tracking-wider mb-3">Tech Stack</h4>
+                              <div className="flex flex-wrap gap-2">
+                                {project.techStack.map((tech, techIndex) => (
+                                  <span
+                                    key={techIndex}
+                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-muted text-foreground text-xs font-medium border border-border"
+                                  >
+                                    <tech.icon className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                                    {tech.name}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                            
+                            {/* View Project Link */}
+                            <div className="flex items-center gap-2 text-primary font-semibold group-hover:gap-3 transition-all text-sm sm:text-base">
+                              <span>View Project Details</span>
+                              <ArrowUpRight className="h-4 w-4 sm:h-5 sm:w-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" aria-hidden="true" />
+                            </div>
                           </div>
                         </div>
                       </Link>
