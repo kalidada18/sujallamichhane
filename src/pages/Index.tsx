@@ -9,6 +9,7 @@ import NightSkyBackground from "@/components/NightSkyBackground";
 import { StatsSection } from "@/components/StatsSection";
 import { Testimonials } from "@/components/Testimonials";
 import { WorkExperience } from "@/components/WorkExperience";
+import { OpenToOpportunities } from "@/components/OpenToOpportunities";
 
 const Index = () => {
   const sectionRef = useRef(null);
@@ -146,6 +147,7 @@ const Index = () => {
         
         <WorkExperience />
         <Testimonials />
+        <OpenToOpportunities />
       </main>
       
       <Footer />
