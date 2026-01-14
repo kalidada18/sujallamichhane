@@ -103,35 +103,35 @@ const Index = () => {
                   </motion.h2>
                 </motion.div>
                 
-                <div className="space-y-8 sm:space-y-12 max-w-6xl mx-auto">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 max-w-6xl mx-auto">
                   {projects.map((project, index) => (
                     <motion.article
                       key={project.title}
                       initial={{ opacity: 0, y: 50 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.2 * index + 0.4, duration: 0.7, ease: "easeOut" }}
-                      className="group"
+                      className="group h-full"
                     >
-                      <Link to={project.link} aria-label={`View ${project.title} project`}>
-                        <div className="relative bg-card rounded-2xl sm:rounded-3xl overflow-hidden border border-border card-hover">
+                      <Link to={project.link} aria-label={`View ${project.title} project`} className="block h-full">
+                        <div className="relative bg-card rounded-2xl overflow-hidden border border-border card-hover h-full flex flex-col">
                           {/* Project Image */}
-                          <div className="relative h-48 sm:h-64 md:h-80 overflow-hidden">
+                          <div className="relative h-44 sm:h-52 overflow-hidden flex-shrink-0">
                             <img 
                               src={project.image} 
                               alt={project.title}
                               className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-card via-card/50 to-transparent" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-card via-card/30 to-transparent" />
                             
                             {/* Floating Tags */}
-                            <div className="absolute top-4 left-4 flex flex-wrap gap-2">
+                            <div className="absolute top-3 left-3 flex flex-wrap gap-2">
                               {project.tags.map((tag, tagIndex) => (
                                 <span
                                   key={tagIndex}
-                                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium backdrop-blur-md ${
+                                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium backdrop-blur-md ${
                                     tag.highlight 
-                                      ? 'bg-primary/80 text-primary-foreground' 
-                                      : 'bg-background/80 text-foreground border border-border'
+                                      ? 'bg-primary/90 text-primary-foreground' 
+                                      : 'bg-background/80 text-foreground border border-border/50'
                                   }`}
                                 >
                                   {tag.icon && <tag.icon className="h-3 w-3" aria-hidden="true" />}
@@ -142,53 +142,42 @@ const Index = () => {
                           </div>
                           
                           {/* Project Content */}
-                          <div className="p-6 sm:p-8 md:p-10">
+                          <div className="p-5 sm:p-6 flex flex-col flex-grow">
                             {/* Title & Subtitle */}
-                            <div className="mb-4">
-                              <p className="text-xs sm:text-sm font-medium text-primary mb-1">{project.subtitle}</p>
-                              <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground group-hover:text-primary transition-colors">
+                            <div className="mb-3">
+                              <p className="text-xs font-medium text-primary mb-1">{project.subtitle}</p>
+                              <h3 className="text-lg sm:text-xl font-bold text-foreground group-hover:text-primary transition-colors">
                                 {project.title}
                               </h3>
                             </div>
                             
                             {/* Description */}
-                            <p className="text-muted-foreground text-sm sm:text-base leading-relaxed mb-6">
+                            <p className="text-muted-foreground text-sm leading-relaxed mb-4 flex-grow">
                               {project.description}
                             </p>
                             
-                            {/* Features List */}
-                            <div className="mb-6">
-                              <h4 className="text-xs font-semibold text-foreground uppercase tracking-wider mb-3">Key Features</h4>
-                              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                {project.features.map((feature, featureIndex) => (
-                                  <li key={featureIndex} className="flex items-start gap-2 text-sm text-muted-foreground">
-                                    <span className="h-1.5 w-1.5 rounded-full bg-primary mt-2 flex-shrink-0" />
-                                    {feature}
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                            
                             {/* Tech Stack */}
-                            <div className="mb-6">
-                              <h4 className="text-xs font-semibold text-foreground uppercase tracking-wider mb-3">Tech Stack</h4>
-                              <div className="flex flex-wrap gap-2">
-                                {project.techStack.map((tech, techIndex) => (
-                                  <span
-                                    key={techIndex}
-                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-muted text-foreground text-xs font-medium border border-border"
-                                  >
-                                    <tech.icon className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
-                                    {tech.name}
-                                  </span>
-                                ))}
-                              </div>
+                            <div className="flex flex-wrap gap-1.5 mb-4">
+                              {project.techStack.slice(0, 4).map((tech, techIndex) => (
+                                <span
+                                  key={techIndex}
+                                  className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-muted/50 text-foreground text-xs font-medium"
+                                >
+                                  <tech.icon className="h-3 w-3 text-primary" aria-hidden="true" />
+                                  {tech.name}
+                                </span>
+                              ))}
+                              {project.techStack.length > 4 && (
+                                <span className="inline-flex items-center px-2 py-1 rounded-md bg-muted/50 text-muted-foreground text-xs">
+                                  +{project.techStack.length - 4} more
+                                </span>
+                              )}
                             </div>
                             
                             {/* View Project Link */}
-                            <div className="flex items-center gap-2 text-primary font-semibold group-hover:gap-3 transition-all text-sm sm:text-base">
-                              <span>View Project Details</span>
-                              <ArrowUpRight className="h-4 w-4 sm:h-5 sm:w-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" aria-hidden="true" />
+                            <div className="flex items-center gap-2 text-primary font-semibold group-hover:gap-3 transition-all text-sm mt-auto">
+                              <span>View Details</span>
+                              <ArrowUpRight className="h-4 w-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" aria-hidden="true" />
                             </div>
                           </div>
                         </div>
