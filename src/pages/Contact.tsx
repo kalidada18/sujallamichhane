@@ -13,7 +13,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import emailjs from "@emailjs/browser";
 import { toast } from "@/hooks/use-toast";
-import NightSkyBackground from "@/components/NightSkyBackground";
 import { SEOBreadcrumb } from "@/components/SEOBreadcrumb";
 import { SEOHead } from "@/components/SEOHead";
 
@@ -129,17 +128,22 @@ const Contact = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background dotted-grid-bg relative">
+    <div className="min-h-screen bg-background relative overflow-hidden">
       <SEOHead
         title="Contact | Sujal Lamichhane (CEH) - Get in Touch"
         description="Contact Sujal Lamichhane for cybersecurity consultations, penetration testing services, or professional collaborations. Response within 24 hours."
         canonicalPath="/contact"
         jsonLd={contactJsonLd}
       />
-      <NightSkyBackground />
+      
+      {/* Background elements */}
+      <div className="absolute inset-0 dotted-grid-bg opacity-50" />
+      <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-accent/5 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] bg-primary/5 rounded-full blur-[80px] pointer-events-none" />
+      
       <Navigation />
       
-      <div className="container mx-auto px-4 pt-24 sm:pt-28 pb-16">
+      <div className="container mx-auto px-4 pt-24 sm:pt-28 pb-16 relative z-10">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
           <SEOBreadcrumb />
           <Button variant="ghost" className="text-muted-foreground hover:text-foreground hover:bg-muted" onClick={() => navigate(-1)}>
@@ -158,7 +162,7 @@ const Contact = () => {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.5 }} className="grid grid-cols-3 gap-3 sm:gap-4 mb-10 max-w-2xl mx-auto">
           {contactInfo.map((item, index) => (
             <motion.div key={item.title} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.3 + index * 0.1, duration: 0.4 }}
-              className="bg-card border border-border rounded-xl p-3 sm:p-4 text-center hover:shadow-sm transition-all duration-300">
+              className="bg-card/80 backdrop-blur-sm border border-border rounded-xl p-3 sm:p-4 text-center hover:shadow-sm transition-all duration-300">
               <div className="inline-flex p-2 rounded-full bg-muted text-foreground mb-2">{item.icon}</div>
               <h3 className="font-medium text-foreground text-sm mb-0.5">{item.title}</h3>
               <p className="text-muted-foreground text-xs">{item.info}</p>
@@ -168,7 +172,7 @@ const Contact = () => {
 
         {/* Contact Form */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, duration: 0.5 }} className="max-w-xl mx-auto mb-12">
-          <div className="bg-card border border-border rounded-2xl p-6 sm:p-8 shadow-sm">
+          <div className="bg-card/80 backdrop-blur-sm border border-border rounded-2xl p-6 sm:p-8 shadow-sm">
             <div className="flex items-center gap-3 mb-6">
               <div className="p-2.5 rounded-full bg-foreground text-background">
                 <Send className="h-5 w-5" />
@@ -282,7 +286,7 @@ const Contact = () => {
                 animate={{ opacity: 1, y: 0 }} 
                 transition={{ delay: 0.6 + index * 0.1, duration: 0.3 }}
                 whileHover={{ y: -2 }}
-                className="bg-card border border-border p-4 rounded-xl hover:shadow-sm hover:border-foreground/20 transition-all duration-300 text-center group"
+                className="bg-card/80 backdrop-blur-sm border border-border p-4 rounded-xl hover:shadow-sm hover:border-foreground/20 transition-all duration-300 text-center group"
               >
                 <div className="flex justify-center mb-2 text-foreground group-hover:scale-110 transition-transform">{link.icon}</div>
                 <h3 className="font-medium text-foreground text-sm">{link.label}</h3>

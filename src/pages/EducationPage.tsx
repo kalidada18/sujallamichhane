@@ -3,7 +3,6 @@ import { Education } from "@/components/Education";
 import { Certifications } from "@/components/Certifications";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
-import NightSkyBackground from "@/components/NightSkyBackground";
 import { SEOBreadcrumb } from "@/components/SEOBreadcrumb";
 import { SEOHead } from "@/components/SEOHead";
 
@@ -31,17 +30,22 @@ const EducationPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background dotted-grid-bg relative">
+    <div className="min-h-screen bg-background relative overflow-hidden">
       <SEOHead
         title="Education & Certifications | Sujal Lamichhane (CEH)"
         description="Educational background and professional certifications of Sujal Lamichhane including Certified Ethical Hacker (CEH) v13 from EC-Council."
         canonicalPath="/education"
         jsonLd={educationJsonLd}
       />
-      <NightSkyBackground />
+      
+      {/* Background elements */}
+      <div className="absolute inset-0 dotted-grid-bg opacity-50" />
+      <div className="absolute top-1/3 right-0 w-[500px] h-[500px] bg-accent/5 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-0 left-1/4 w-[450px] h-[450px] bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
+      
       <Navigation />
       <motion.div 
-        className="container mx-auto px-4 pt-28 pb-16"
+        className="container mx-auto px-4 pt-28 pb-16 relative z-10"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
