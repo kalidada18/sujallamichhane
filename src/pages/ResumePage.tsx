@@ -19,16 +19,16 @@ const ResumePage = () => {
   };
 
   const highlights = [
-    { icon: Shield, label: "Certified Ethical Hacker (CEH v13)" },
+    { icon: Shield, label: "Cybersecurity Specialist" },
     { icon: Briefcase, label: "3+ Years Experience" },
-    { icon: Award, label: "8+ Certifications" },
+    { icon: Award, label: "Multiple Certifications" },
   ];
 
   return (
     <div className="min-h-screen bg-background relative overflow-hidden">
       <SEOHead
-        title="Resume | Sujal Lamichhane (CEH) - Professional CV"
-        description="Download the professional resume of Sujal Lamichhane, Certified Ethical Hacker with expertise in penetration testing, threat analysis, and security operations."
+        title="Resume | Sujal Lamichhane - Cybersecurity Professional"
+        description="Download the professional resume of Sujal Lamichhane, cybersecurity professional with 3+ years of experience in penetration testing, threat analysis, and security operations."
         canonicalPath="/resume"
       />
       
@@ -70,7 +70,7 @@ const ResumePage = () => {
                 Sujal Lamichhane
               </h1>
               <p className="text-muted-foreground text-lg">
-                Cybersecurity Professional & Certified Ethical Hacker
+                Cybersecurity Professional
               </p>
             </motion.div>
             
