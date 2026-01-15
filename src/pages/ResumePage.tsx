@@ -3,7 +3,6 @@ import { FileText, Download, ExternalLink } from "lucide-react";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import NightSkyBackground from "@/components/NightSkyBackground";
 import { SEOBreadcrumb } from "@/components/SEOBreadcrumb";
 import { SEOHead } from "@/components/SEOHead";
 
@@ -20,16 +19,21 @@ const ResumePage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background dotted-grid-bg relative">
+    <div className="min-h-screen bg-background relative overflow-hidden">
       <SEOHead
         title="Resume | Sujal Lamichhane (CEH) - Professional CV"
         description="Download the professional resume of Sujal Lamichhane, Certified Ethical Hacker with expertise in penetration testing, threat analysis, and security operations."
         canonicalPath="/resume"
       />
-      <NightSkyBackground />
+      
+      {/* Background elements */}
+      <div className="absolute inset-0 dotted-grid-bg opacity-50" />
+      <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-accent/5 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
+      
       <Navigation />
       
-      <div className="pt-20 sm:pt-24 pb-16 min-h-[80vh] flex items-center">
+      <div className="pt-20 sm:pt-24 pb-16 min-h-[80vh] flex items-center relative z-10">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -44,7 +48,7 @@ const ResumePage = () => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.2, duration: 0.5 }}
-              className="bg-card border border-border rounded-2xl overflow-hidden shadow-soft p-8 sm:p-12 text-center"
+              className="bg-card/80 backdrop-blur-sm border border-border rounded-2xl overflow-hidden shadow-soft p-8 sm:p-12 text-center"
             >
               {/* Icon */}
               <div className="h-20 w-20 bg-red-500/10 rounded-2xl mx-auto mb-6 flex items-center justify-center">
