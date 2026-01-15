@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, useInView } from "framer-motion";
-import { ArrowUpRight, Shield } from "lucide-react";
+import { ArrowUpRight, Shield, Zap, Code } from "lucide-react";
 import { Hero } from "@/components/Hero";
 import { Footer } from "@/components/Footer";
 import { Navigation } from "@/components/Navigation";
@@ -21,21 +21,23 @@ const Index = () => {
   const projects = [
     {
       title: "Unified SOC Framework",
-      description: "Unified SOC framework with pfSense, Suricata, Wazuh, Shuffle SOAR, and OpenEDR Cloud endpoint protection. Automated threat intel enrichment via VirusTotal, AlienVault, and AbuseIPDB with Python logic analysis, automated IP blocking, TheHive case management, and Discord notifications.",
+      description: "Unified SOC framework with pfSense, Suricata, Wazuh, Shuffle SOAR, and OpenEDR Cloud endpoint protection.",
       tags: [
         { label: "Open Source", icon: Shield },
         { label: "60% Reduced Manual Handling", highlight: true }
       ],
-      link: "/projects"
+      link: "/projects",
+      color: "from-violet-500/20 to-purple-500/10"
     },
     {
       title: "Multi-Layer Security Integration",
-      description: "Developed a comprehensive security solution with SIEM integration, featuring real-time log analysis and automated alerting.",
+      description: "Comprehensive security solution with SIEM integration, featuring real-time log analysis and automated alerting.",
       tags: [
-        { label: "Open Source", icon: Shield },
+        { label: "SIEM", icon: Code },
         { label: "Real-time Monitoring", highlight: true }
       ],
-      link: "/projects"
+      link: "/projects",
+      color: "from-blue-500/20 to-cyan-500/10"
     }
   ];
 
@@ -54,6 +56,9 @@ const Index = () => {
           className="relative section-padding bg-background overflow-hidden"
           aria-labelledby="my-work-heading"
         >
+          {/* Background gradient accent */}
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-accent/[0.02] to-transparent pointer-events-none" />
+          
           <div className="responsive-container relative z-10">
             {isSectionInView && (
               <>
@@ -63,6 +68,17 @@ const Index = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.7, ease: "easeOut" }}
                 >
+                  {/* Section badge */}
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 0.1 }}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-card/50 backdrop-blur-sm mb-6"
+                  >
+                    <Zap className="h-4 w-4 text-accent" />
+                    <span className="text-sm text-muted-foreground">Featured Projects</span>
+                  </motion.div>
+                  
                   <motion.h2 
                     id="my-work-heading"
                     className="heading-lg text-foreground"
@@ -72,6 +88,14 @@ const Index = () => {
                   >
                     My Work
                   </motion.h2>
+                  <motion.p
+                    className="text-muted-foreground mt-4 max-w-2xl mx-auto"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.3 }}
+                  >
+                    Building security solutions that protect and empower organizations
+                  </motion.p>
                 </motion.div>
                 
                 <div className="responsive-grid-2 max-w-5xl mx-auto">
@@ -92,9 +116,14 @@ const Index = () => {
                           glareMaxOpacity={0.2}
                           className="h-full"
                         >
-                          <div className="relative glass-card-enhanced h-full overflow-hidden">
+                          <div className={`relative glass-card-enhanced h-full overflow-hidden bg-gradient-to-br ${project.color}`}>
+                            {/* Decorative number */}
+                            <span className="absolute top-4 right-4 text-6xl font-bold text-foreground/5">
+                              0{index + 1}
+                            </span>
+                            
                             {/* Project Title */}
-                            <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground mb-3 sm:mb-4 group-hover:text-foreground/90 transition-colors relative z-10">
+                            <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground mb-3 sm:mb-4 group-hover:text-accent transition-colors relative z-10">
                               {project.title}
                             </h3>
                             
@@ -121,7 +150,7 @@ const Index = () => {
                             </div>
                             
                             {/* View Project Link */}
-                            <div className="flex items-center gap-2 text-foreground font-medium group-hover:gap-3 transition-all text-sm sm:text-base relative z-10">
+                            <div className="flex items-center gap-2 text-foreground font-medium group-hover:text-accent group-hover:gap-3 transition-all text-sm sm:text-base relative z-10">
                               <span>View Project</span>
                               <ArrowUpRight className="h-4 w-4 sm:h-5 sm:w-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" aria-hidden="true" />
                             </div>
