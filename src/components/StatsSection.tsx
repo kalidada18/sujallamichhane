@@ -66,7 +66,8 @@ export const StatsSection = () => {
                 delay: index * 0.1,
                 ease: "easeOut"
               }}
-              className="flex-1 relative"
+              whileHover={{ scale: 1.05 }}
+              className="flex-1 relative cursor-pointer"
             >
               {/* Vertical divider */}
               {index > 0 && (
