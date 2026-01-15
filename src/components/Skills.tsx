@@ -1,18 +1,11 @@
-
 import { motion } from "framer-motion";
-import { ShieldCheck, ShieldAlert, SearchCode, ServerCog, BellRing, TerminalSquare, ScanEye, Workflow, Network } from "lucide-react";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { ShieldCheck, ShieldAlert, SearchCode, ServerCog, BellRing, TerminalSquare, ScanEye, Workflow, Network, Sparkles, TrendingUp } from "lucide-react";
 
-const getSkillLevel = (rating: number): { label: string; color: string } => {
-  if (rating >= 9) return { label: "Expert", color: "text-emerald-500" };
-  if (rating >= 7) return { label: "Advanced", color: "text-blue-500" };
-  if (rating >= 5) return { label: "Intermediate", color: "text-amber-500" };
-  return { label: "Beginner", color: "text-gray-500" };
+const getSkillLevel = (rating: number): { label: string; color: string; bgColor: string } => {
+  if (rating >= 9) return { label: "Expert", color: "text-emerald-500", bgColor: "bg-emerald-500/10 border-emerald-500/20" };
+  if (rating >= 7) return { label: "Advanced", color: "text-blue-500", bgColor: "bg-blue-500/10 border-blue-500/20" };
+  if (rating >= 5) return { label: "Intermediate", color: "text-amber-500", bgColor: "bg-amber-500/10 border-amber-500/20" };
+  return { label: "Beginner", color: "text-gray-500", bgColor: "bg-gray-500/10 border-gray-500/20" };
 };
 
 const skills = [
@@ -21,216 +14,207 @@ const skills = [
     rating: 9,
     icon: ShieldCheck,
     description: "Expert-level security assessments, penetration testing, and vulnerability management",
-    details: "Specialized in advanced threat hunting, malware analysis, incident response, and security architecture design. Experience with MITRE ATT&CK framework and various security tools."
+    highlights: ["MITRE ATT&CK", "Threat Hunting", "Malware Analysis"]
   },
   {
     title: "SIEM Engineering",
     rating: 9,
     icon: ScanEye,
-    description: "Splunk, Wazuh - Advanced Security Information and Event Management system design and implementation",
-    details: "Expertise in log aggregation, correlation rules, custom dashboards, and real-time alerting. Implemented enterprise-scale SIEM solutions processing millions of events daily."
+    description: "Splunk, Wazuh - Advanced SIEM design and implementation",
+    highlights: ["Log Correlation", "Custom Dashboards", "Real-time Alerting"]
   },
   {
-    title: "Firewalls (Sophos, pfSense, Fortinet, OPNSense)",
+    title: "Enterprise Firewalls",
     rating: 9,
     icon: ShieldAlert,
-    description: "Expert configuration and management of enterprise firewall solutions",
-    details: "Deep experience with firewall rule optimization, VPN configuration, network segmentation, and high-availability setups. Certified in multiple firewall platforms."
+    description: "Sophos, pfSense, Fortinet, OPNSense configuration and management",
+    highlights: ["Rule Optimization", "VPN Setup", "HA Configuration"]
   },
   {
     title: "OSINT & Digital Forensics",
     rating: 8,
     icon: SearchCode,
-    description: "Advanced Open-Source Intelligence methodologies and digital investigations",
-    details: "Proficient in reconnaissance techniques, social engineering assessment, evidence preservation, chain of custody, and forensic analysis tools like Autopsy and FTK."
+    description: "Open-Source Intelligence and digital investigations",
+    highlights: ["Evidence Preservation", "Chain of Custody", "Forensic Analysis"]
   },
   {
-    title: "Network Security & Administration",
+    title: "Network Security",
     rating: 9,
     icon: Network,
     description: "Advanced network security architecture and implementation",
-    details: "Expert in network segmentation, IDS/IPS deployment, traffic analysis, and secure network design. Experience with enterprise routing/switching and network monitoring."
+    highlights: ["IDS/IPS", "Traffic Analysis", "Segmentation"]
   },
   {
     title: "Linux & Server Management",
     rating: 8,
     icon: ServerCog,
-    description: "Professional-grade Linux infrastructure deployment and security",
-    details: "Strong command of Linux administration, shell scripting, server hardening, containerization (Docker), and infrastructure automation with Ansible."
+    description: "Linux infrastructure deployment and security hardening",
+    highlights: ["Shell Scripting", "Docker", "Ansible"]
   },
   {
-    title: "Security Monitoring Tools",
+    title: "Security Monitoring",
     rating: 9,
     icon: BellRing,
-    description: "Expert proficiency in Zabbix, Sophos, and Uptime Kuma",
-    details: "Implemented comprehensive monitoring solutions for infrastructure health, security events, and service availability. Custom alert workflows and escalation procedures."
+    description: "Zabbix, Sophos, and Uptime Kuma proficiency",
+    highlights: ["Infrastructure Health", "Custom Alerts", "Escalation"]
   },
   {
     title: "FortiSOAR & FortiSIEM",
     rating: 8,
     icon: Workflow,
-    description: "Fortinet Security Orchestration, Automation and Response & Security Information and Event Management",
-    details: "Experience with FortiSOAR playbook automation, incident response workflows, and FortiSIEM log correlation, threat detection, and compliance reporting."
-  },
-  {
-    title: "MITRE ATT&CK Framework",
-    rating: 8,
-    icon: ShieldAlert,
-    description: "Knowledge of adversary tactics, techniques, and procedures for threat detection",
-    details: "Proficient in mapping threats to MITRE ATT&CK framework, developing detection rules based on TTPs, and using the framework for threat hunting and security assessments."
+    description: "Fortinet Security Orchestration and SIEM",
+    highlights: ["Playbook Automation", "Incident Response", "Compliance"]
   },
   {
     title: "SOAR Automation",
     rating: 9,
     icon: Workflow,
-    description: "Shuffle SOAR - Security Orchestration, Automation and Response for incident handling",
-    details: "Designed and implemented automated playbooks reducing incident response time by 60%. Integration with ticketing systems, threat intelligence feeds, and remediation tools."
+    description: "Shuffle SOAR for automated incident handling",
+    highlights: ["60% Time Reduction", "Threat Intel", "Auto Remediation"]
   },
   {
-    title: "Terminal & Command Line",
+    title: "Terminal & CLI",
     rating: 9,
     icon: TerminalSquare,
-    description: "Advanced command line proficiency for security operations and automation",
-    details: "Expert in Bash/Zsh scripting, PowerShell, automation workflows, and CLI-based security tools. Comfortable in any terminal environment."
+    description: "Advanced command line for security operations",
+    highlights: ["Bash/Zsh", "PowerShell", "Automation"]
   },
 ];
 
 export const Skills = () => {
   return (
-    <TooltipProvider delayDuration={300}>
-      <section className="py-8">
-        <div className="container mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="text-center mb-12 sm:mb-16"
-          >
-            <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">Expertise & Proficiencies</h2>
-            <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto px-4">
-              Professional competencies refined through years of practice and real-world application
-            </p>
-            <div className="w-24 h-1 bg-foreground mx-auto mt-6 rounded-full"></div>
-          </motion.div>
+    <section className="py-8 sm:py-12">
+      {/* Hero Header */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7 }}
+        className="text-center max-w-4xl mx-auto mb-12 sm:mb-16 px-4"
+      >
+        <motion.div
+          initial={{ scale: 0 }}
+          animate={{ scale: 1 }}
+          transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 text-accent text-sm font-medium mb-6"
+        >
+          <TrendingUp className="w-4 h-4" />
+          Technical Expertise
+        </motion.div>
+        
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground mb-6 leading-tight">
+          Skills &
+          <span className="block text-accent">Proficiencies</span>
+        </h1>
+        
+        <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+          Professional competencies refined through years of hands-on experience in cybersecurity operations and threat management.
+        </p>
+      </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-            {skills.map((skill, index) => {
-              const skillLevel = getSkillLevel(skill.rating);
-              
-              return (
-                <motion.div
-                  key={skill.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                  className="group"
-                >
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <div className="bg-card border border-border p-6 rounded-xl shadow-soft h-full hover:shadow-medium hover:border-foreground/20 transition-all duration-300 cursor-pointer">
-                        <div className="flex items-start gap-4 mb-4">
-                          <div className="p-3 rounded-xl bg-muted group-hover:bg-foreground group-hover:text-background transition-colors duration-300">
-                            <skill.icon className="h-6 w-6" />
-                          </div>
-                          <div className="flex-1">
-                            <h3 className="text-lg font-bold text-foreground leading-tight">{skill.title}</h3>
-                            <span className={`text-xs font-semibold ${skillLevel.color} mt-1 inline-block`}>
-                              {skillLevel.label}
-                            </span>
-                          </div>
-                        </div>
-                        <p className="text-muted-foreground text-sm mb-6 leading-relaxed">{skill.description}</p>
-                        <div className="relative pt-1">
-                          <div className="flex items-center justify-between mb-2">
-                            <span className="text-xs font-semibold py-1 px-2 uppercase rounded-full bg-muted text-muted-foreground">
-                              Proficiency
-                            </span>
-                            <span className="text-xs font-semibold text-foreground">
-                              {skill.rating}/10
-                            </span>
-                          </div>
-                          <div className="overflow-hidden h-3 rounded-full bg-muted relative">
-                            <motion.div
-                              initial={{ width: 0 }}
-                              whileInView={{ width: `${skill.rating * 10}%` }}
-                              viewport={{ once: true }}
-                              transition={{ duration: 1.5, delay: 0.4 + index * 0.1 }}
-                              className="h-full rounded-full relative overflow-hidden"
-                              style={{
-                                background: skill.rating >= 9 
-                                  ? 'linear-gradient(90deg, hsl(var(--primary)) 0%, hsl(160, 84%, 39%) 50%, hsl(142, 76%, 36%) 100%)'
-                                  : skill.rating >= 7
-                                  ? 'linear-gradient(90deg, hsl(var(--primary)) 0%, hsl(217, 91%, 60%) 50%, hsl(221, 83%, 53%) 100%)'
-                                  : 'linear-gradient(90deg, hsl(var(--primary)) 0%, hsl(45, 93%, 47%) 100%)'
-                              }}
-                            >
-                              {/* Glow effect */}
-                              <motion.div
-                                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                                style={{
-                                  background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent)',
-                                  animation: 'shimmer 2s infinite'
-                                }}
-                              />
-                              {/* Pulse glow on hover */}
-                              <div className="absolute inset-0 opacity-0 group-hover:opacity-50 transition-opacity duration-300 blur-sm bg-inherit" />
-                            </motion.div>
-                            {/* Animated glow border on hover */}
-                            <div className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-                              style={{
-                                boxShadow: skill.rating >= 9 
-                                  ? '0 0 12px hsl(142, 76%, 36%, 0.5), inset 0 0 8px hsl(142, 76%, 36%, 0.2)'
-                                  : skill.rating >= 7
-                                  ? '0 0 12px hsl(221, 83%, 53%, 0.5), inset 0 0 8px hsl(221, 83%, 53%, 0.2)'
-                                  : '0 0 12px hsl(45, 93%, 47%, 0.5), inset 0 0 8px hsl(45, 93%, 47%, 0.2)'
-                              }}
-                            />
-                          </div>
-                        </div>
-                      </div>
-                    </TooltipTrigger>
-                    <TooltipContent 
-                      side="top" 
-                      className="max-w-xs p-4 bg-popover border border-border shadow-lg"
+      {/* Skills Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 max-w-7xl mx-auto px-4">
+        {skills.map((skill, index) => {
+          const skillLevel = getSkillLevel(skill.rating);
+          const Icon = skill.icon;
+          
+          return (
+            <motion.div
+              key={skill.title}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ delay: index * 0.08, duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
+              className="group"
+            >
+              <motion.div 
+                className="relative bg-card/80 backdrop-blur-xl border border-border rounded-2xl p-5 sm:p-6 h-full hover:border-accent/40 transition-all duration-300"
+                whileHover={{ y: -4, scale: 1.01 }}
+              >
+                {/* Top Row */}
+                <div className="flex items-start justify-between gap-3 mb-4">
+                  <motion.div 
+                    className="p-3 bg-gradient-to-br from-accent/20 to-primary/10 rounded-xl border border-accent/20"
+                    whileHover={{ scale: 1.1, rotate: 5 }}
+                  >
+                    <Icon className="w-5 h-5 text-accent" />
+                  </motion.div>
+                  
+                  <div className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border ${skillLevel.bgColor} ${skillLevel.color}`}>
+                    <Sparkles className="w-3 h-3" />
+                    {skillLevel.label}
+                  </div>
+                </div>
+
+                {/* Title & Description */}
+                <h3 className="text-lg font-bold text-foreground mb-2 leading-tight">
+                  {skill.title}
+                </h3>
+                <p className="text-muted-foreground text-sm leading-relaxed mb-4">
+                  {skill.description}
+                </p>
+
+                {/* Progress Bar */}
+                <div className="mb-4">
+                  <div className="flex justify-between items-center mb-2">
+                    <span className="text-xs text-muted-foreground uppercase tracking-wide">Proficiency</span>
+                    <span className="text-xs font-bold text-foreground">{skill.rating}/10</span>
+                  </div>
+                  <div className="h-2 rounded-full bg-muted overflow-hidden">
+                    <motion.div
+                      initial={{ width: 0 }}
+                      whileInView={{ width: `${skill.rating * 10}%` }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 1.2, delay: 0.3 + index * 0.05, ease: "easeOut" }}
+                      className="h-full rounded-full bg-gradient-to-r from-accent to-primary"
+                    />
+                  </div>
+                </div>
+
+                {/* Highlights */}
+                <div className="flex flex-wrap gap-1.5">
+                  {skill.highlights.map((highlight, idx) => (
+                    <span
+                      key={idx}
+                      className="px-2 py-1 text-[10px] font-medium bg-muted text-muted-foreground rounded-md border border-border"
                     >
-                      <div className="space-y-2">
-                        <div className="flex items-center justify-between">
-                          <span className="font-semibold text-foreground">{skill.title}</span>
-                          <span className={`text-xs font-bold ${skillLevel.color}`}>
-                            {skillLevel.label}
-                          </span>
-                        </div>
-                        <p className="text-sm text-muted-foreground leading-relaxed">
-                          {skill.details}
-                        </p>
-                        <div className="flex items-center gap-2 pt-1">
-                          <div className="h-1.5 flex-1 rounded-full bg-muted overflow-hidden">
-                            <div 
-                              className="h-full rounded-full"
-                              style={{
-                                width: `${skill.rating * 10}%`,
-                                background: skill.rating >= 9 
-                                  ? 'linear-gradient(90deg, hsl(160, 84%, 39%), hsl(142, 76%, 36%))'
-                                  : skill.rating >= 7
-                                  ? 'linear-gradient(90deg, hsl(217, 91%, 60%), hsl(221, 83%, 53%))'
-                                  : 'linear-gradient(90deg, hsl(38, 92%, 50%), hsl(45, 93%, 47%))'
-                              }}
-                            />
-                          </div>
-                          <span className="text-xs font-bold text-foreground">{skill.rating}/10</span>
-                        </div>
-                      </div>
-                    </TooltipContent>
-                  </Tooltip>
-                </motion.div>
-              );
-            })}
-          </div>
+                      {highlight}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+            </motion.div>
+          );
+        })}
+      </div>
+
+      {/* Stats Summary */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ delay: 0.5, duration: 0.6 }}
+        className="max-w-4xl mx-auto mt-12 sm:mt-16 px-4"
+      >
+        <div className="grid grid-cols-3 gap-4 p-6 bg-card/50 backdrop-blur-sm border border-border rounded-2xl">
+          {[
+            { label: "Expert Skills", value: "7+" },
+            { label: "Years Experience", value: "3+" },
+            { label: "Tools Mastered", value: "50+" },
+          ].map((stat, idx) => (
+            <motion.div
+              key={stat.label}
+              className="text-center"
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.6 + idx * 0.1 }}
+            >
+              <p className="text-2xl sm:text-3xl font-bold text-foreground">{stat.value}</p>
+              <p className="text-xs sm:text-sm text-muted-foreground">{stat.label}</p>
+            </motion.div>
+          ))}
         </div>
-      </section>
-    </TooltipProvider>
+      </motion.div>
+    </section>
   );
 };
