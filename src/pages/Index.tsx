@@ -5,7 +5,6 @@ import { ArrowUpRight, Shield } from "lucide-react";
 import { Hero } from "@/components/Hero";
 import { Footer } from "@/components/Footer";
 import { Navigation } from "@/components/Navigation";
-import NightSkyBackground from "@/components/NightSkyBackground";
 import { StatsSection } from "@/components/StatsSection";
 import { WorkExperience } from "@/components/WorkExperience";
 import { OpenToOpportunities } from "@/components/OpenToOpportunities";
@@ -42,7 +41,7 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background relative">
-      <NightSkyBackground />
+      {/* Stars and meteors removed - using parallax hero background instead */}
       <Navigation />
       
       <main>
