@@ -1,12 +1,27 @@
-
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Sparkle, ChevronDown, Shield, Lock, Terminal } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { MagneticLink, Magnetic } from "./ui/magnetic";
 
 export const Hero = () => {
   const [currentTime, setCurrentTime] = useState(new Date());
+  const sectionRef = useRef<HTMLElement>(null);
+
+  // Parallax scroll setup
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"]
+  });
+
+  // Parallax transforms for different layers
+  const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
+  const orbY = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
+  const orbScale = useTransform(scrollYProgress, [0, 1], [1, 1.3]);
+  const orbOpacity = useTransform(scrollYProgress, [0, 0.5, 1], [0.2, 0.15, 0]);
+  const floatingIconsY = useTransform(scrollYProgress, [0, 1], ["0%", "80%"]);
+  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.4, 0.8], [1, 0.8, 0]);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -30,28 +45,34 @@ export const Hero = () => {
 
   // Floating icons for visual interest
   const floatingElements = [
-    { Icon: Shield, x: -200, y: -100, delay: 0 },
-    { Icon: Lock, x: 220, y: -80, delay: 0.5 },
-    { Icon: Terminal, x: -180, y: 80, delay: 1 },
+    { Icon: Shield, x: -200, y: -100, delay: 0, parallaxSpeed: 0.8 },
+    { Icon: Lock, x: 220, y: -80, delay: 0.5, parallaxSpeed: 1.2 },
+    { Icon: Terminal, x: -180, y: 80, delay: 1, parallaxSpeed: 0.6 },
   ];
 
   return (
     <section 
+      ref={sectionRef}
       className="min-h-screen relative overflow-hidden flex items-center justify-center px-4 sm:px-6"
       aria-label="Hero section - Sujal Lamichhane, Cybersecurity Expert"
     >
-      {/* Enhanced background with animated gradient orb */}
-      <div className="absolute inset-0 dotted-grid-bg" />
+      {/* Parallax background layer */}
+      <motion.div 
+        className="absolute inset-0 dotted-grid-bg"
+        style={{ y: backgroundY }}
+      />
       
-      {/* Animated gradient orb */}
+      {/* Parallax gradient orb */}
       <motion.div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full opacity-20 blur-3xl"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full blur-3xl will-change-transform"
         style={{
-          background: 'radial-gradient(circle, hsl(var(--accent)) 0%, transparent 70%)'
+          background: 'radial-gradient(circle, hsl(var(--accent)) 0%, transparent 70%)',
+          y: orbY,
+          scale: orbScale,
+          opacity: orbOpacity
         }}
         animate={{
           scale: [1, 1.2, 1],
-          opacity: [0.1, 0.2, 0.1]
         }}
         transition={{
           duration: 8,
@@ -60,9 +81,30 @@ export const Hero = () => {
         }}
       />
 
-      {/* Floating security icons */}
-      <div className="absolute inset-0 pointer-events-none hidden lg:block">
-        {floatingElements.map(({ Icon, x, y, delay }, index) => (
+      {/* Secondary parallax orbs for depth */}
+      <motion.div
+        className="absolute top-1/4 left-1/4 w-[400px] h-[400px] rounded-full blur-[100px] will-change-transform"
+        style={{
+          background: 'radial-gradient(circle, hsl(var(--primary) / 0.15) 0%, transparent 70%)',
+          y: useTransform(scrollYProgress, [0, 1], ["0%", "40%"]),
+          opacity: useTransform(scrollYProgress, [0, 0.6, 1], [0.15, 0.1, 0])
+        }}
+      />
+      <motion.div
+        className="absolute bottom-1/3 right-1/4 w-[350px] h-[350px] rounded-full blur-[80px] will-change-transform"
+        style={{
+          background: 'radial-gradient(circle, hsl(var(--accent) / 0.1) 0%, transparent 70%)',
+          y: useTransform(scrollYProgress, [0, 1], ["0%", "60%"]),
+          opacity: useTransform(scrollYProgress, [0, 0.6, 1], [0.12, 0.08, 0])
+        }}
+      />
+
+      {/* Floating security icons with parallax */}
+      <motion.div 
+        className="absolute inset-0 pointer-events-none hidden lg:block"
+        style={{ y: floatingIconsY }}
+      >
+        {floatingElements.map(({ Icon, x, y, delay, parallaxSpeed }, index) => (
           <motion.div
             key={index}
             className="absolute top-1/2 left-1/2 text-primary/10"
@@ -78,11 +120,14 @@ export const Hero = () => {
               repeat: Infinity,
               ease: "easeInOut"
             }}
+            style={{
+              y: useTransform(scrollYProgress, [0, 1], [0, 100 * parallaxSpeed])
+            }}
           >
             <Icon className="h-12 w-12" />
           </motion.div>
         ))}
-      </div>
+      </motion.div>
 
       {/* Left floating text - Hidden on mobile for performance */}
       <motion.div
@@ -109,7 +154,10 @@ export const Hero = () => {
         </time>
       </motion.div>
 
-      <div className="container mx-auto relative z-10 text-center pt-20 sm:pt-24 md:pt-28 max-w-4xl">
+      <motion.div 
+        className="container mx-auto relative z-10 text-center pt-20 sm:pt-24 md:pt-28 max-w-4xl"
+        style={{ y: contentY, opacity: contentOpacity }}
+      >
         {/* Status Badge with enhanced styling */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -220,7 +268,7 @@ export const Hero = () => {
             </motion.button>
           </Magnetic>
         </motion.div>
-      </div>
+      </motion.div>
     </section>
   );
 };
