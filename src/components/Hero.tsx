@@ -1,19 +1,11 @@
-import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
-import { ArrowRight, Sparkle, ChevronDown, Shield, Lock, Terminal, Bug, Wifi, Server } from "lucide-react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { ArrowRight, Sparkle, ChevronDown, Shield, Lock, Terminal } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { MagneticLink, Magnetic } from "./ui/magnetic";
 
-const roles = [
-  "Certified Ethical Hacker",
-  "SOC Analyst",
-  "Penetration Tester",
-  "Security Researcher"
-];
-
 export const Hero = () => {
   const [currentTime, setCurrentTime] = useState(new Date());
-  const [roleIndex, setRoleIndex] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
 
   // Parallax scroll setup
@@ -38,14 +30,6 @@ export const Hero = () => {
     return () => clearInterval(timer);
   }, []);
 
-  // Role rotation effect
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % roles.length);
-    }, 3000);
-    return () => clearInterval(interval);
-  }, []);
-
   const formatTime = (date: Date) => {
     return date.toLocaleTimeString('en-US', {
       hour: '2-digit',
@@ -59,14 +43,11 @@ export const Hero = () => {
     document.getElementById('my-work')?.scrollIntoView({ behavior: 'smooth' });
   }, []);
 
-  // Floating icons for visual interest - expanded
+  // Floating icons for visual interest
   const floatingElements = [
-    { Icon: Shield, x: -220, y: -120, delay: 0, parallaxSpeed: 0.8 },
-    { Icon: Lock, x: 240, y: -100, delay: 0.5, parallaxSpeed: 1.2 },
-    { Icon: Terminal, x: -200, y: 100, delay: 1, parallaxSpeed: 0.6 },
-    { Icon: Bug, x: 200, y: 120, delay: 1.5, parallaxSpeed: 0.9 },
-    { Icon: Wifi, x: -100, y: -150, delay: 2, parallaxSpeed: 1.0 },
-    { Icon: Server, x: 120, y: 160, delay: 2.5, parallaxSpeed: 0.7 },
+    { Icon: Shield, x: -200, y: -100, delay: 0, parallaxSpeed: 0.8 },
+    { Icon: Lock, x: 220, y: -80, delay: 0.5, parallaxSpeed: 1.2 },
+    { Icon: Terminal, x: -180, y: 80, delay: 1, parallaxSpeed: 0.6 },
   ];
 
   return (
@@ -225,67 +206,28 @@ export const Hero = () => {
           </span>
         </motion.h1>
 
-        {/* Animated Role Title */}
-        <motion.div
+        {/* Subtitle with SEO keywords */}
+        <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.6 }}
-          className="mb-6 sm:mb-8 h-10 sm:h-12 overflow-hidden"
+          className="paragraph-large text-muted-foreground max-w-2xl mx-auto mb-4 sm:mb-6 px-2 sm:px-4"
         >
-          <AnimatePresence mode="wait">
-            <motion.p
-              key={roleIndex}
-              initial={{ y: 40, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: -40, opacity: 0 }}
-              transition={{ duration: 0.5, ease: "easeInOut" }}
-              className="paragraph-large text-center"
-            >
-              <span className="text-accent font-semibold">{roles[roleIndex]}</span>
-              <span className="text-muted-foreground"> · Offensive & Defensive Security</span>
-            </motion.p>
-          </AnimatePresence>
-        </motion.div>
+          <a href="https://aspen.eccouncil.org/VerifyBadge?type=certification&a=nEI28zcR8yxjDlK2RqEz5EIz5r8U3WnN37dtOUzwguU=" target="_blank" rel="noopener noreferrer" className="text-red-500 font-semibold hover:underline transition-all">Certified Ethical Hacker</a> | Offensive Security | Defensive Security | Network Security
+        </motion.p>
 
-        {/* Quick Stats Row */}
+
+        {/* CTA Button with glow effect and magnetic */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 0.6 }}
-          className="flex flex-wrap justify-center gap-4 sm:gap-8 mb-8 sm:mb-10"
+          transition={{ delay: 0.6, duration: 0.6 }}
+          className="relative inline-block"
         >
-          {[
-            { value: "8+", label: "Certifications" },
-            { value: "3+", label: "Years Experience" },
-            { value: "10+", label: "Projects" }
-          ].map((stat, i) => (
-            <motion.div
-              key={stat.label}
-              className="text-center"
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.6 + i * 0.1 }}
-            >
-              <div className="text-2xl sm:text-3xl font-bold text-foreground">{stat.value}</div>
-              <div className="text-xs sm:text-sm text-muted-foreground">{stat.label}</div>
-            </motion.div>
-          ))}
-        </motion.div>
-
-
-        {/* CTA Buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.7, duration: 0.6 }}
-          className="flex flex-col sm:flex-row gap-4 justify-center items-center"
-        >
-          {/* Primary CTA */}
-          <div className="relative">
-            <motion.div
-              className="absolute inset-0 rounded-full blur-xl opacity-30"
-              style={{ background: 'hsl(var(--accent))' }}
-              animate={{
+          <motion.div
+            className="absolute inset-0 rounded-full blur-xl opacity-30"
+            style={{ background: 'hsl(var(--accent))' }}
+            animate={{
               scale: [1, 1.2, 1],
               opacity: [0.2, 0.4, 0.2]
             }}
@@ -293,27 +235,15 @@ export const Hero = () => {
               duration: 3,
               repeat: Infinity,
               ease: "easeInOut"
-              }}
-            />
-            <MagneticLink strength={0.4} innerStrength={0.15}>
-              <Link
-                to="/contact"
-                className="btn-primary hover:gap-4 group relative"
-              >
-                Let's Connect
-                <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-              </Link>
-            </MagneticLink>
-          </div>
-
-          {/* Secondary CTA */}
-          <MagneticLink strength={0.3} innerStrength={0.1}>
+            }}
+          />
+          <MagneticLink strength={0.4} innerStrength={0.15}>
             <Link
-              to="/projects"
-              className="btn-secondary group"
+              to="/contact"
+              className="btn-primary hover:gap-4 group relative"
             >
-              View Projects
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              Let's Connect
+              <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </Link>
           </MagneticLink>
         </motion.div>
