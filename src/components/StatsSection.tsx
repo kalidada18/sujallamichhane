@@ -1,27 +1,47 @@
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useSpring, useTransform } from "framer-motion";
 import { Award, FolderKanban, Briefcase } from "lucide-react";
-import { useRef } from "react";
+import { useRef, useEffect } from "react";
 
 const stats = [
   {
     icon: Briefcase,
-    value: "3+",
+    value: 3,
+    suffix: "+",
     label: "Years of Knowledge",
     description: "Cybersecurity & Networking"
   },
   {
     icon: Award,
-    value: "3",
+    value: 3,
+    suffix: "",
     label: "Certifications",
     description: "CEH, ISO 27001, Fortinet"
   },
   {
     icon: FolderKanban,
-    value: "2",
+    value: 2,
+    suffix: "",
     label: "Projects",
     description: "Security focused"
   }
 ];
+
+const AnimatedNumber = ({ value, suffix, isInView }: { value: number; suffix: string; isInView: boolean }) => {
+  const spring = useSpring(0, { duration: 1500, bounce: 0 });
+  const display = useTransform(spring, (current) => Math.round(current));
+
+  useEffect(() => {
+    if (isInView) {
+      spring.set(value);
+    }
+  }, [isInView, spring, value]);
+
+  return (
+    <motion.span>
+      {useTransform(display, (val) => `${val}${suffix}`)}
+    </motion.span>
+  );
+};
 
 export const StatsSection = () => {
   const sectionRef = useRef(null);
@@ -67,19 +87,11 @@ export const StatsSection = () => {
                 </div>
                 
                 {/* Value */}
-                <motion.div 
-                  className="mb-4"
-                  initial={{ scale: 0.9, opacity: 0 }}
-                  animate={isInView ? { scale: 1, opacity: 1 } : {}}
-                  transition={{ 
-                    duration: 0.4, 
-                    delay: index * 0.1 + 0.2
-                  }}
-                >
+                <div className="mb-4">
                   <span className="text-6xl sm:text-7xl font-extralight text-foreground tracking-tight">
-                    {stat.value}
+                    <AnimatedNumber value={stat.value} suffix={stat.suffix} isInView={isInView} />
                   </span>
-                </motion.div>
+                </div>
                 
                 {/* Label */}
                 <h3 className="text-base font-medium text-foreground mb-1">
