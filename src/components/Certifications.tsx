@@ -164,7 +164,7 @@ export const Certifications = () => {
             <div className="h-px flex-1 bg-border" />
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {certifications.map((cert, index) => (
               <motion.a
                 href={cert.link}
@@ -175,10 +175,10 @@ export const Certifications = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.08, duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
-                className="group"
+                className={`group block ${cert.featured ? 'pt-3' : ''}`}
               >
                 <motion.div 
-                  className={`relative bg-card/80 backdrop-blur-xl border rounded-2xl p-5 sm:p-6 transition-all duration-300 h-full ${
+                  className={`relative bg-card/80 backdrop-blur-xl border rounded-2xl p-5 sm:p-6 transition-all duration-300 h-full overflow-visible ${
                     cert.featured 
                       ? 'border-accent/40 hover:border-accent' 
                       : 'border-border hover:border-accent/40'
@@ -187,8 +187,8 @@ export const Certifications = () => {
                 >
                   {/* Featured badge */}
                   {cert.featured && (
-                    <div className="absolute -top-3 left-4 px-3 py-1 bg-accent text-accent-foreground text-xs font-bold rounded-full flex items-center gap-1.5">
-                      <ShieldCheck className="w-3 h-3" />
+                    <div className="absolute -top-3 left-4 px-3 py-1.5 bg-accent text-accent-foreground text-xs font-bold rounded-full flex items-center gap-1.5 shadow-lg z-10">
+                      <ShieldCheck className="w-3.5 h-3.5" />
                       Featured
                     </div>
                   )}
