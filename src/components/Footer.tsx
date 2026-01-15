@@ -59,17 +59,6 @@ export const Footer = () => {
       
       <div className="responsive-container py-12 sm:py-16 relative z-10">
         <div className="flex flex-col items-center space-y-8">
-          {/* Logo/Name */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6 }}
-            className="text-center"
-          >
-            <h3 className="text-xl font-bold text-foreground mb-2">Sujal Lamichhane</h3>
-            <p className="text-sm text-muted-foreground">Cybersecurity Professional</p>
-          </motion.div>
-
           {/* Social Links */}
           <motion.nav
             initial={{ opacity: 0, y: 30 }}
