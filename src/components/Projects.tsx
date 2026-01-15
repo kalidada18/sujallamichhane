@@ -1,11 +1,15 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { Github, ArrowUpRight, Shield } from "lucide-react";
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Github, ArrowUpRight, Shield, ChevronDown } from "lucide-react";
+import siemDiagram from "@/assets/siem-architecture.png";
+import socFrameworkDiagram from "@/assets/soc-framework-architecture.png";
 
 interface ProjectData {
   id: string;
   title: string;
   description: string;
+  diagram: string;
+  diagramAlt: string;
   tags: { label: string; primary?: boolean }[];
   githubUrl: string;
 }
@@ -15,6 +19,8 @@ const projects: ProjectData[] = [
     id: "soc-framework",
     title: "Unified SOC Framework",
     description: "Unified SOC framework with pfSense, Suricata, Wazuh, Shuffle SOAR, and OpenEDR Cloud endpoint protection. Automated threat intel enrichment via VirusTotal, AlienVault, and AbuseIPDB with Python logic analysis, automated IP blocking, TheHive case management, and Discord notifications.",
+    diagram: socFrameworkDiagram,
+    diagramAlt: "Unified SOC Framework Architecture",
     tags: [
       { label: "Open Source" },
       { label: "60% Reduced Manual Handling", primary: true }
@@ -25,6 +31,8 @@ const projects: ProjectData[] = [
     id: "siem-integration",
     title: "Multi-Layer Security Integration",
     description: "Developed a comprehensive security solution with SIEM integration, featuring real-time log analysis and automated alerting.",
+    diagram: siemDiagram,
+    diagramAlt: "Multi-Layer Security Integration Architecture",
     tags: [
       { label: "Open Source" },
       { label: "Real-time Monitoring", primary: true }
@@ -34,6 +42,8 @@ const projects: ProjectData[] = [
 ];
 
 const ProjectCard = ({ project, index }: { project: ProjectData; index: number }) => {
+  const [isExpanded, setIsExpanded] = useState(false);
+
   return (
     <motion.article
       initial={{ opacity: 0, y: 40 }}
@@ -53,7 +63,7 @@ const ProjectCard = ({ project, index }: { project: ProjectData; index: number }
       </p>
 
       {/* Tags */}
-      <div className="flex flex-wrap gap-3 mb-8">
+      <div className="flex flex-wrap gap-3 mb-6">
         {project.tags.map((tag, idx) => (
           <span
             key={idx}
@@ -67,6 +77,43 @@ const ProjectCard = ({ project, index }: { project: ProjectData; index: number }
             {tag.label}
           </span>
         ))}
+      </div>
+
+      {/* Expandable Architecture Diagram */}
+      <div className="mb-6">
+        <button
+          onClick={() => setIsExpanded(!isExpanded)}
+          className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors group"
+        >
+          <motion.span
+            animate={{ rotate: isExpanded ? 180 : 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            <ChevronDown className="w-4 h-4" />
+          </motion.span>
+          <span>{isExpanded ? "Hide" : "View"} Architecture Diagram</span>
+        </button>
+        
+        <AnimatePresence>
+          {isExpanded && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.3, ease: "easeInOut" }}
+              className="overflow-hidden"
+            >
+              <div className="mt-4 rounded-xl overflow-hidden border border-border bg-white">
+                <img
+                  src={project.diagram}
+                  alt={project.diagramAlt}
+                  className="w-full h-auto"
+                  loading="lazy"
+                />
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* View Project Link */}
