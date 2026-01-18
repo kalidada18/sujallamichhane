@@ -185,13 +185,7 @@ export const Certifications = () => {
                   }`}
                   whileHover={{ y: -4, scale: 1.01 }}
                 >
-                  {/* Featured badge */}
-                  {cert.featured && (
-                    <div className="absolute -top-3 left-4 px-3 py-1 bg-accent text-accent-foreground text-xs font-bold rounded-full flex items-center gap-1.5 shadow-md border-0 outline-none ring-0">
-                      <ShieldCheck className="w-3 h-3" />
-                      Featured
-                    </div>
-                  )}
+                  {/* Featured badge - removed due to styling issues */}
                   
                   {/* Accent line */}
                   <div className={`absolute top-0 left-0 w-full h-1 rounded-t-2xl ${cert.featured ? 'bg-accent' : 'bg-gradient-to-r from-accent/50 to-primary/50'}`} />
