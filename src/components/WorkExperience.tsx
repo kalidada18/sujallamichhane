@@ -1,6 +1,5 @@
 import { motion, useInView } from "framer-motion";
 import { Briefcase, MapPin, Calendar, ExternalLink } from "lucide-react";
-import cryptogenLogo from "@/assets/cryptogen-logo.png";
 import { useRef } from "react";
 
 // Add work experience entries here when available
@@ -12,7 +11,6 @@ const experiences: {
   type: string;
   highlights: string[];
   companyUrl?: string;
-  logo?: string;
 }[] = [
   {
     company: "CryptoGen Nepal",
@@ -28,8 +26,7 @@ const experiences: {
       "Applying MITRE ATT&CK framework for threat analysis and TTPs identification",
       "Incident detection, analysis, response, and report submission"
     ],
-    companyUrl: "https://cryptogennepal.com",
-    logo: cryptogenLogo
+    companyUrl: "https://cryptogennepal.com"
   }
 ];
 
@@ -141,42 +138,20 @@ export const WorkExperience = () => {
                     transition={{ duration: 0.3 }}
                   >
                     <div className="flex items-start justify-between mb-4">
-                      <div className="flex items-center gap-3">
-                        {exp.logo && (
-                          <a
-                            href={exp.companyUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="group/logo"
-                          >
-                            <div className="relative">
-                              <motion.div
-                                className="absolute inset-0 bg-primary/20 rounded-lg"
-                                whileHover={{ scale: 1.1 }}
-                              />
-                              <img 
-                                src={exp.logo} 
-                                alt={`${exp.company} logo`} 
-                                className="w-12 h-12 object-contain rounded-lg relative z-10"
-                              />
-                            </div>
-                          </a>
-                        )}
-                        <div>
-                          <h3 className="text-lg font-bold text-foreground">{exp.role}</h3>
-                          <div className="flex items-center gap-2">
-                            <span className="text-primary font-medium">{exp.company}</span>
-                            {exp.companyUrl && (
-                              <a 
-                                href={exp.companyUrl} 
-                                target="_blank" 
-                                rel="noopener noreferrer"
-                                className="text-muted-foreground hover:text-primary transition-colors"
-                              >
-                                <ExternalLink className="h-3.5 w-3.5" />
-                              </a>
-                            )}
-                          </div>
+                      <div>
+                        <h3 className="text-lg font-bold text-foreground">{exp.role}</h3>
+                        <div className="flex items-center gap-2">
+                          <span className="text-primary font-medium">{exp.company}</span>
+                          {exp.companyUrl && (
+                            <a 
+                              href={exp.companyUrl} 
+                              target="_blank" 
+                              rel="noopener noreferrer"
+                              className="text-muted-foreground hover:text-primary transition-colors"
+                            >
+                              <ExternalLink className="h-3.5 w-3.5" />
+                            </a>
+                          )}
                         </div>
                       </div>
                       <span className="px-3 py-1 text-xs font-medium rounded-full bg-accent/10 text-accent border border-accent/20">
