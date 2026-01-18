@@ -25,7 +25,7 @@ export const OpenToOpportunities = () => {
   };
 
   return (
-    <section ref={sectionRef} className="py-20 sm:py-28 relative overflow-hidden">
+    <section ref={sectionRef} className="py-12 sm:py-20 md:py-28 relative overflow-hidden">
       {/* Animated grid background */}
       <motion.div 
         className="absolute inset-0 opacity-10"
@@ -82,7 +82,7 @@ export const OpenToOpportunities = () => {
         ))}
       </div>
 
-      <div className="container mx-auto px-4 relative z-10">
+      <div className="responsive-container relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -118,7 +118,7 @@ export const OpenToOpportunities = () => {
 
           {/* Main heading with gradient */}
           <motion.h2 
-            className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6"
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.3, duration: 0.6 }}
@@ -136,7 +136,7 @@ export const OpenToOpportunities = () => {
             transition={{ delay: 0.4, duration: 0.6 }}
             className="mb-10"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-muted/30 rounded-lg border border-border/50 font-mono text-sm text-muted-foreground">
+            <div className="inline-flex items-center gap-1 sm:gap-2 px-3 sm:px-4 py-2 bg-muted/30 rounded-lg border border-border/50 font-mono text-xs sm:text-sm text-muted-foreground flex-wrap justify-center">
               <span className="text-primary">$</span>
               <span>seeking_opportunities</span>
               <span className="text-green-500">--status</span>
@@ -154,7 +154,7 @@ export const OpenToOpportunities = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.5, duration: 0.6 }}
-            className="flex flex-wrap justify-center gap-3 mb-10"
+            className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8 sm:mb-10 px-2"
           >
             {["SOC Analyst", "Blue Team", "Red Team", "Penetration Tester"].map((tag, i) => (
               <motion.span

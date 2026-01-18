@@ -48,13 +48,13 @@ export const StatsSection = () => {
   const isInView = useInView(sectionRef, { once: true, amount: 0.3 });
 
   return (
-    <section ref={sectionRef} className="py-20 sm:py-28 relative bg-background">
+    <section ref={sectionRef} className="py-12 sm:py-20 md:py-28 relative bg-background">
       <div className="responsive-container">
         <motion.div
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
           transition={{ duration: 0.6 }}
-          className="flex flex-col sm:flex-row items-stretch justify-center"
+          className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-0"
         >
           {stats.map((stat, index) => (
             <motion.div
@@ -69,27 +69,27 @@ export const StatsSection = () => {
               whileHover={{ scale: 1.05 }}
               className="flex-1 relative cursor-pointer"
             >
-              {/* Vertical divider */}
+              {/* Vertical divider - desktop only */}
               {index > 0 && (
-                <div className="hidden sm:block absolute left-0 top-1/2 -translate-y-1/2 h-24 w-px bg-border/50" />
+                <div className="hidden sm:block absolute left-0 top-1/2 -translate-y-1/2 h-20 w-px bg-border/50" />
               )}
               
-              {/* Left border accent on first card */}
-              {index === 0 && (
-                <div className="hidden sm:block absolute left-0 top-8 bottom-8 w-px bg-border/30 rounded-full" />
+              {/* Horizontal divider - mobile only */}
+              {index > 0 && (
+                <div className="sm:hidden absolute top-0 left-1/4 right-1/4 h-px bg-border/30" />
               )}
               
-              <div className="text-center py-8 px-6">
+              <div className="text-center py-4 sm:py-8 px-4 sm:px-6">
                 {/* Icon */}
-                <div className="flex justify-center mb-8">
-                  <div className="w-16 h-16 rounded-full bg-muted/30 flex items-center justify-center">
-                    <stat.icon className="h-7 w-7 text-muted-foreground" strokeWidth={1.5} />
+                <div className="flex justify-center mb-4 sm:mb-8">
+                  <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-muted/30 flex items-center justify-center">
+                    <stat.icon className="h-5 w-5 sm:h-7 sm:w-7 text-muted-foreground" strokeWidth={1.5} />
                   </div>
                 </div>
                 
                 {/* Value */}
-                <div className="mb-4">
-                  <span className="text-6xl sm:text-7xl font-extralight text-foreground tracking-tight">
+                <div className="mb-2 sm:mb-4">
+                  <span className="text-4xl sm:text-6xl md:text-7xl font-extralight text-foreground tracking-tight">
                     <AnimatedNumber value={stat.value} suffix={stat.suffix} isInView={isInView} />
                   </span>
                 </div>

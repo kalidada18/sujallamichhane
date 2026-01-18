@@ -38,11 +38,11 @@ export const WorkExperience = () => {
   const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
 
   return (
-    <section ref={sectionRef} className="py-16 sm:py-24 relative overflow-hidden">
+    <section ref={sectionRef} className="py-12 sm:py-16 md:py-24 relative overflow-hidden">
       {/* Background decorations */}
       <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-muted/20" />
       
-      <div className="container mx-auto px-4 relative z-10">
+      <div className="responsive-container relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -95,10 +95,10 @@ export const WorkExperience = () => {
             </p>
           </motion.div>
         ) : (
-          <div className="relative max-w-4xl mx-auto">
+          <div className="relative max-w-4xl mx-auto px-2 sm:px-0">
             {/* Timeline line with gradient */}
             <motion.div 
-              className="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 md:-translate-x-1/2 origin-top"
+              className="absolute left-2 sm:left-4 md:left-1/2 top-0 bottom-0 w-0.5 md:-translate-x-1/2 origin-top"
               initial={{ scaleY: 0 }}
               animate={isInView ? { scaleY: 1 } : {}}
               transition={{ duration: 1, delay: 0.3 }}
@@ -117,7 +117,7 @@ export const WorkExperience = () => {
                 }`}
               >
                 {/* Timeline dot with pulse */}
-                <div className="absolute left-4 md:left-1/2 md:-translate-x-1/2 z-10">
+                <div className="absolute left-2 sm:left-4 md:left-1/2 md:-translate-x-1/2 z-10">
                   <motion.div
                     className="absolute inset-0 rounded-full bg-primary/30"
                     animate={isInView ? {
@@ -130,11 +130,11 @@ export const WorkExperience = () => {
                       delay: index * 0.3
                     }}
                   />
-                  <div className="w-4 h-4 bg-primary rounded-full border-4 border-background relative" />
+                  <div className="w-3 h-3 sm:w-4 sm:h-4 bg-primary rounded-full border-2 sm:border-4 border-background relative" />
                 </div>
 
                 {/* Content card */}
-                <div className={`ml-12 md:ml-0 md:w-[calc(50%-2rem)] ${index % 2 === 0 ? "md:pr-8" : "md:pl-8"}`}>
+                <div className={`ml-8 sm:ml-12 md:ml-0 md:w-[calc(50%-2rem)] ${index % 2 === 0 ? "md:pr-8" : "md:pl-8"}`}>
                   <motion.div 
                     className="glass-card-enhanced group"
                     whileHover={{ y: -4 }}
