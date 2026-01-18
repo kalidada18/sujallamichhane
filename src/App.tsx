@@ -4,7 +4,6 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import { CustomCursor } from "@/components/CustomCursor";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { AnimatePresence, motion } from "framer-motion";
 import Index from "./pages/Index";
@@ -74,7 +73,6 @@ const App = () => (
       <TooltipProvider>
         <div className="min-h-screen bg-background transition-colors duration-300">
           <ScrollProgress />
-          <CustomCursor />
           <Toaster />
           <Sonner />
           <BrowserRouter>
