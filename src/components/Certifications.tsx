@@ -12,7 +12,7 @@ const inProgressCerts = [
 
 const certifications = [
   {
-    title: "Certified Ethical Hacker v13",
+    title: "Certified Ethical Hacker (CEH)",
     issuer: "EC-Council",
     date: "2025",
     link: "https://aspen.eccouncil.org/VerifyBadge?type=certification&a=nEI28zcR8yxjDlK2RqEz5EIz5r8U3WnN37dtOUzwguU=",
@@ -175,7 +175,7 @@ export const Certifications = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.08, duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
-                className="group"
+                className="group focus:outline-none focus-visible:outline-none"
               >
                 <motion.div 
                   className={`relative bg-card/80 backdrop-blur-xl border rounded-2xl p-5 sm:p-6 transition-all duration-300 h-full ${
@@ -187,7 +187,7 @@ export const Certifications = () => {
                 >
                   {/* Featured badge */}
                   {cert.featured && (
-                    <div className="absolute -top-3 left-4 px-3 py-1 bg-accent text-accent-foreground text-xs font-bold rounded-full flex items-center gap-1.5">
+                    <div className="absolute -top-3 left-4 px-3 py-1 bg-accent text-accent-foreground text-xs font-bold rounded-full flex items-center gap-1.5 shadow-md border-0 outline-none ring-0">
                       <ShieldCheck className="w-3 h-3" />
                       Featured
                     </div>
