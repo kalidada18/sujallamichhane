@@ -53,7 +53,7 @@ export const Hero = () => {
   return (
     <section 
       ref={sectionRef}
-      className="min-h-screen relative overflow-hidden flex items-center justify-center px-4 sm:px-6"
+      className="min-h-[100svh] relative overflow-hidden flex items-center justify-center px-4 sm:px-6 py-16 sm:py-20"
       aria-label="Hero section - Sujal Lamichhane, Cybersecurity Expert"
     >
       {/* Parallax background layer */}
@@ -155,7 +155,7 @@ export const Hero = () => {
       </motion.div>
 
       <motion.div 
-        className="container mx-auto relative z-10 text-center pt-20 sm:pt-24 md:pt-28 max-w-4xl"
+        className="container mx-auto relative z-10 text-center pt-16 sm:pt-20 md:pt-24 max-w-4xl px-2"
         style={{ y: contentY, opacity: contentOpacity }}
       >
         {/* Status Badge with enhanced styling */}
@@ -211,9 +211,11 @@ export const Hero = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.6 }}
-          className="paragraph-large text-muted-foreground max-w-2xl mx-auto mb-4 sm:mb-6 px-2 sm:px-4"
+          className="text-sm sm:text-base md:text-lg lg:text-xl text-muted-foreground max-w-2xl mx-auto mb-4 sm:mb-6 px-1 sm:px-4 leading-relaxed"
         >
-          <a href="https://aspen.eccouncil.org/VerifyBadge?type=certification&a=nEI28zcR8yxjDlK2RqEz5EIz5r8U3WnN37dtOUzwguU=" target="_blank" rel="noopener noreferrer" className="text-red-500 font-semibold hover:underline transition-all">Certified Ethical Hacker</a> | Offensive Security | Defensive Security | Network Security
+          <a href="https://aspen.eccouncil.org/VerifyBadge?type=certification&a=nEI28zcR8yxjDlK2RqEz5EIz5r8U3WnN37dtOUzwguU=" target="_blank" rel="noopener noreferrer" className="text-red-500 font-semibold hover:underline transition-all">Certified Ethical Hacker</a>
+          <span className="hidden sm:inline"> | </span>
+          <span className="block sm:inline mt-1 sm:mt-0">Offensive Security | Defensive Security | Network Security</span>
         </motion.p>
 
 
