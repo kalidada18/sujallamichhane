@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -6,6 +7,7 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { HackerCursorTrail } from "@/components/HackerCursorTrail";
+import { LoadingSplash } from "@/components/LoadingSplash";
 import { AnimatePresence, motion } from "framer-motion";
 import Index from "./pages/Index";
 import Contact from "./pages/Contact";
@@ -68,22 +70,48 @@ function AnimatedRoutes() {
   );
 }
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <ThemeProvider>
-      <TooltipProvider>
-        <div className="min-h-screen bg-background transition-colors duration-300">
-          <HackerCursorTrail />
-          <ScrollProgress />
-          <Toaster />
-          <Sonner />
-          <BrowserRouter>
-            <AnimatedRoutes />
-          </BrowserRouter>
-        </div>
-      </TooltipProvider>
-    </ThemeProvider>
-  </QueryClientProvider>
-);
+const App = () => {
+  const [isLoading, setIsLoading] = useState(true);
+  const [hasLoaded, setHasLoaded] = useState(false);
+
+  useEffect(() => {
+    // Check if already loaded in this session
+    const loaded = sessionStorage.getItem('hasLoaded');
+    if (loaded) {
+      setIsLoading(false);
+      setHasLoaded(true);
+    }
+  }, []);
+
+  const handleLoadComplete = () => {
+    setIsLoading(false);
+    setHasLoaded(true);
+    sessionStorage.setItem('hasLoaded', 'true');
+  };
+
+  return (
+    <QueryClientProvider client={queryClient}>
+      <ThemeProvider>
+        <TooltipProvider>
+          <AnimatePresence mode="wait">
+            {isLoading && !hasLoaded && (
+              <LoadingSplash onComplete={handleLoadComplete} />
+            )}
+          </AnimatePresence>
+          
+          <div className="min-h-screen bg-background transition-colors duration-300">
+            <HackerCursorTrail />
+            <ScrollProgress />
+            <Toaster />
+            <Sonner />
+            <BrowserRouter>
+              <AnimatedRoutes />
+            </BrowserRouter>
+          </div>
+        </TooltipProvider>
+      </ThemeProvider>
+    </QueryClientProvider>
+  );
+};
 
 export default App;
