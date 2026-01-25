@@ -160,62 +160,72 @@ export const Hero = () => {
       >
         {/* Status Badge with enhanced styling */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="flex justify-center mb-6 sm:mb-8"
+          initial={{ opacity: 0, y: 20, scale: 0.95 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="flex justify-center mb-8 sm:mb-10"
         >
-          <div className="relative inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full border border-border bg-card/50 backdrop-blur-sm">
+          <div className="relative inline-flex items-center gap-2.5 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full border border-border bg-card/80 backdrop-blur-md shadow-lg shadow-black/[0.03]">
             {/* Pulsing ring */}
             <motion.div
-              className="absolute inset-0 rounded-full border border-green-500/30"
+              className="absolute inset-0 rounded-full"
+              style={{ border: '1px solid hsl(var(--success) / 0.4)' }}
               animate={{
-                scale: [1, 1.1, 1],
-                opacity: [0.5, 0, 0.5]
+                scale: [1, 1.08, 1],
+                opacity: [0.6, 0, 0.6]
               }}
               transition={{
-                duration: 2,
+                duration: 2.5,
                 repeat: Infinity,
                 ease: "easeOut"
               }}
             />
             <span className="relative flex h-2.5 w-2.5 sm:h-3 sm:w-3">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-full w-full bg-green-500"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style={{ backgroundColor: 'hsl(var(--success))' }}></span>
+              <span className="relative inline-flex rounded-full h-full w-full" style={{ backgroundColor: 'hsl(var(--success))' }}></span>
             </span>
-            <span className="text-xs sm:text-sm text-muted-foreground font-medium">Open to Opportunities</span>
+            <span className="text-sm sm:text-base text-foreground font-medium">Open to Opportunities</span>
           </div>
         </motion.div>
 
-        {/* Main Heading with gradient effect */}
+        {/* Main Heading with enhanced gradient effect */}
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2, duration: 0.6 }}
-          className="heading-xl mb-4 sm:mb-6"
+          transition={{ delay: 0.2, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="heading-xl mb-5 sm:mb-7"
         >
           <span className="text-foreground">Hi, I'm </span>
-          <span className="relative">
+          <span className="relative inline-block">
             <span className="text-foreground">Sujal Lamichhane</span>
             <motion.span
-              className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-accent via-primary to-accent rounded-full"
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
+              className="absolute -bottom-1.5 sm:-bottom-2 left-0 right-0 h-1 sm:h-1.5 rounded-full"
+              style={{ background: 'linear-gradient(90deg, hsl(var(--accent)), hsl(var(--gradient-mid)), hsl(var(--gradient-end)))' }}
+              initial={{ scaleX: 0, opacity: 0 }}
+              animate={{ scaleX: 1, opacity: 1 }}
               transition={{ delay: 0.8, duration: 0.8, ease: "easeOut" }}
             />
           </span>
         </motion.h1>
 
-        {/* Subtitle with SEO keywords */}
+        {/* Subtitle with SEO keywords - Enhanced */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.6 }}
-          className="text-sm sm:text-base md:text-lg lg:text-xl text-muted-foreground max-w-2xl mx-auto mb-4 sm:mb-6 px-1 sm:px-4 leading-relaxed"
+          transition={{ delay: 0.4, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="text-base sm:text-lg md:text-xl lg:text-2xl text-muted-foreground max-w-2xl mx-auto mb-6 sm:mb-8 px-1 sm:px-4 leading-relaxed"
         >
-          <a href="https://aspen.eccouncil.org/VerifyBadge?type=certification&a=nEI28zcR8yxjDlK2RqEz5EIz5r8U3WnN37dtOUzwguU=" target="_blank" rel="noopener noreferrer" className="text-red-500 font-semibold hover:underline transition-all">Certified Ethical Hacker</a>
-          <span className="hidden sm:inline"> | </span>
-          <span className="block sm:inline mt-1 sm:mt-0">Offensive Security | Defensive Security | Network Security</span>
+          <a 
+            href="https://aspen.eccouncil.org/VerifyBadge?type=certification&a=nEI28zcR8yxjDlK2RqEz5EIz5r8U3WnN37dtOUzwguU=" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="font-semibold transition-all duration-300 hover:opacity-80"
+            style={{ color: 'hsl(var(--destructive))' }}
+          >
+            Certified Ethical Hacker
+          </a>
+          <span className="hidden sm:inline mx-2 text-border">|</span>
+          <span className="block sm:inline mt-2 sm:mt-0">Offensive Security • Defensive Security • Network Security</span>
         </motion.p>
 
 

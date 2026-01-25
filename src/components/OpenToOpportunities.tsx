@@ -86,7 +86,7 @@ export const OpenToOpportunities = () => {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="text-center max-w-4xl mx-auto"
         >
           {/* Animated status badge */}
@@ -94,83 +94,85 @@ export const OpenToOpportunities = () => {
             initial={{ opacity: 0, scale: 0.8 }}
             animate={isInView ? { opacity: 1, scale: 1 } : {}}
             transition={{ delay: 0.2 }}
-            className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full border border-primary/40 bg-primary/5 backdrop-blur-sm mb-8 relative"
+            className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full border bg-card/80 backdrop-blur-md mb-10 relative shadow-lg shadow-black/[0.03]"
+            style={{ borderColor: 'hsl(var(--success) / 0.3)' }}
           >
             {/* Pulsing ring effect */}
             <motion.div
-              className="absolute inset-0 rounded-full border border-primary/30"
+              className="absolute inset-0 rounded-full"
+              style={{ border: '1px solid hsl(var(--success) / 0.4)' }}
               animate={isInView ? {
-                scale: [1, 1.15, 1],
+                scale: [1, 1.12, 1],
                 opacity: [0.5, 0, 0.5]
               } : {}}
               transition={{
-                duration: 2,
+                duration: 2.5,
                 repeat: Infinity,
                 ease: "easeOut"
               }}
             />
             <span className="relative flex h-3 w-3">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style={{ backgroundColor: 'hsl(var(--success))' }}></span>
+              <span className="relative inline-flex rounded-full h-3 w-3" style={{ backgroundColor: 'hsl(var(--success))' }}></span>
             </span>
-            <span className="text-sm font-medium text-primary">Available for Hire</span>
+            <span className="text-sm font-semibold" style={{ color: 'hsl(var(--success))' }}>Available for Hire</span>
           </motion.div>
 
           {/* Main heading with gradient */}
           <motion.h2 
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-5 sm:mb-7"
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.3, duration: 0.6 }}
+            transition={{ delay: 0.3, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           >
             <span className="text-foreground">Want me in </span>
-            <span className="bg-gradient-to-r from-primary via-primary/80 to-accent bg-clip-text text-transparent">
+            <span className="text-gradient-animated">
               your team?
             </span>
           </motion.h2>
 
-          {/* Terminal-style subtext */}
+          {/* Terminal-style subtext - Enhanced */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.4, duration: 0.6 }}
-            className="mb-10"
+            className="mb-12"
           >
-            <div className="inline-flex items-center gap-1 sm:gap-2 px-3 sm:px-4 py-2 bg-muted/30 rounded-lg border border-border/50 font-mono text-xs sm:text-sm text-muted-foreground flex-wrap justify-center">
-              <span className="text-primary">$</span>
+            <div className="inline-flex items-center gap-1.5 sm:gap-2 px-4 sm:px-5 py-2.5 bg-card/80 rounded-xl border border-border/60 font-mono text-xs sm:text-sm text-muted-foreground flex-wrap justify-center shadow-lg shadow-black/[0.02]">
+              <span className="text-accent font-bold">$</span>
               <span>seeking_opportunities</span>
-              <span className="text-green-500">--status</span>
-              <span className="text-accent">"active"</span>
+              <span style={{ color: 'hsl(var(--success))' }}>--status</span>
+              <span className="text-accent font-medium">"active"</span>
               <motion.span
                 animate={{ opacity: [1, 0, 1] }}
                 transition={{ duration: 1, repeat: Infinity }}
-                className="w-2 h-4 bg-primary ml-1"
+                className="w-2 h-4 bg-accent ml-1 rounded-sm"
               />
             </div>
           </motion.div>
 
-          {/* Quick highlights */}
+          {/* Quick highlights - Enhanced */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.5, duration: 0.6 }}
-            className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8 sm:mb-10 px-2"
+            className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10 sm:mb-12 px-2"
           >
             {["SOC Analyst", "Blue Team", "Red Team", "Penetration Tester"].map((tag, i) => (
               <motion.span
                 key={tag}
-                className="px-4 py-1.5 text-sm rounded-full bg-secondary/50 text-secondary-foreground border border-border/50"
+                className="px-5 py-2 text-sm font-medium rounded-full bg-card/80 text-foreground border border-border/60 shadow-sm hover:shadow-md transition-all duration-300"
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={isInView ? { opacity: 1, scale: 1 } : {}}
                 transition={{ delay: 0.6 + i * 0.1 }}
-                whileHover={{ scale: 1.05, backgroundColor: 'hsl(var(--primary) / 0.2)' }}
+                whileHover={{ scale: 1.05, borderColor: 'hsl(var(--accent) / 0.5)' }}
               >
                 {tag}
               </motion.span>
             ))}
           </motion.div>
 
-          {/* CTA Button with glow effect and magnetic */}
+          {/* CTA Button with enhanced glow effect and magnetic */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -179,14 +181,14 @@ export const OpenToOpportunities = () => {
           >
             {/* Button glow */}
             <motion.div
-              className="absolute inset-0 rounded-full blur-xl opacity-50"
-              style={{ background: 'hsl(var(--primary))' }}
+              className="absolute inset-0 rounded-full blur-2xl"
+              style={{ background: 'hsl(var(--accent))' }}
               animate={isInView ? {
-                scale: [1, 1.1, 1],
-                opacity: [0.3, 0.5, 0.3]
+                scale: [1, 1.15, 1],
+                opacity: [0.25, 0.4, 0.25]
               } : {}}
               transition={{
-                duration: 2,
+                duration: 3,
                 repeat: Infinity,
                 ease: "easeInOut"
               }}
@@ -195,7 +197,11 @@ export const OpenToOpportunities = () => {
               <Button
                 onClick={handleDM}
                 size="lg"
-                className="relative bg-primary text-primary-foreground hover:bg-primary/90 px-10 py-7 text-lg font-semibold rounded-full shadow-2xl shadow-primary/30 transition-all duration-300 hover:shadow-primary/50 hover:scale-105"
+                className="relative text-accent-foreground hover:opacity-90 px-10 py-7 text-lg font-semibold rounded-full shadow-2xl transition-all duration-300 hover:scale-105"
+                style={{ 
+                  background: 'linear-gradient(135deg, hsl(var(--accent)), hsl(var(--gradient-mid)))',
+                  boxShadow: '0 8px 32px hsl(var(--accent) / 0.35)'
+                }}
               >
                 <MessageCircle className="mr-2 h-5 w-5" />
                 Let's Connect
@@ -205,9 +211,9 @@ export const OpenToOpportunities = () => {
 
           {/* Decorative bottom line */}
           <motion.div
-            className="mt-12 h-px w-full max-w-md mx-auto"
+            className="mt-14 h-px w-full max-w-md mx-auto"
             style={{
-              background: 'linear-gradient(90deg, transparent, hsl(var(--primary) / 0.5), transparent)'
+              background: 'linear-gradient(90deg, transparent, hsl(var(--accent) / 0.4), transparent)'
             }}
             initial={{ scaleX: 0 }}
             animate={isInView ? { scaleX: 1 } : {}}
