@@ -48,57 +48,63 @@ export const StatsSection = () => {
   const isInView = useInView(sectionRef, { once: true, amount: 0.3 });
 
   return (
-    <section ref={sectionRef} className="py-12 sm:py-20 md:py-28 relative bg-background">
-      <div className="responsive-container">
+    <section ref={sectionRef} className="py-16 sm:py-24 md:py-32 relative bg-background">
+      {/* Subtle gradient overlay */}
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-accent/[0.02] to-transparent pointer-events-none" />
+      
+      <div className="responsive-container relative z-10">
         <motion.div
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
           transition={{ duration: 0.6 }}
-          className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-0"
+          className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-4"
         >
           {stats.map((stat, index) => (
             <motion.div
               key={stat.label}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ 
-                duration: 0.5, 
-                delay: index * 0.1,
-                ease: "easeOut"
+                duration: 0.6, 
+                delay: index * 0.15,
+                ease: [0.22, 1, 0.36, 1]
               }}
-              whileHover={{ scale: 1.05 }}
-              className="flex-1 relative cursor-pointer"
+              whileHover={{ scale: 1.03, y: -4 }}
+              className="flex-1 relative cursor-pointer group"
             >
               {/* Vertical divider - desktop only */}
               {index > 0 && (
-                <div className="hidden sm:block absolute left-0 top-1/2 -translate-y-1/2 h-20 w-px bg-border/50" />
+                <div className="hidden sm:block absolute left-0 top-1/2 -translate-y-1/2 h-24 w-px bg-gradient-to-b from-transparent via-border to-transparent" />
               )}
               
               {/* Horizontal divider - mobile only */}
               {index > 0 && (
-                <div className="sm:hidden absolute top-0 left-1/4 right-1/4 h-px bg-border/30" />
+                <div className="sm:hidden absolute top-0 left-1/4 right-1/4 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
               )}
               
-              <div className="text-center py-4 sm:py-8 px-4 sm:px-6">
-                {/* Icon */}
-                <div className="flex justify-center mb-4 sm:mb-8">
-                  <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-muted/30 flex items-center justify-center">
-                    <stat.icon className="h-5 w-5 sm:h-7 sm:w-7 text-muted-foreground" strokeWidth={1.5} />
-                  </div>
+              <div className="text-center py-6 sm:py-10 px-4 sm:px-6">
+                {/* Icon with enhanced styling */}
+                <div className="flex justify-center mb-6 sm:mb-8">
+                  <motion.div 
+                    className="w-14 h-14 sm:w-18 sm:h-18 rounded-2xl bg-gradient-to-br from-muted/80 to-muted/30 flex items-center justify-center border border-border/50 group-hover:border-accent/30 transition-all duration-300"
+                    whileHover={{ rotate: 5 }}
+                  >
+                    <stat.icon className="h-6 w-6 sm:h-8 sm:w-8 text-foreground/70 group-hover:text-accent transition-colors duration-300" strokeWidth={1.5} />
+                  </motion.div>
                 </div>
                 
-                {/* Value */}
-                <div className="mb-2 sm:mb-4">
-                  <span className="text-4xl sm:text-6xl md:text-7xl font-extralight text-foreground tracking-tight">
+                {/* Value with gradient on hover */}
+                <div className="mb-3 sm:mb-4">
+                  <span className="text-5xl sm:text-6xl md:text-7xl font-light text-foreground tracking-tight group-hover:text-gradient-animated transition-all duration-500">
                     <AnimatedNumber value={stat.value} suffix={stat.suffix} isInView={isInView} />
                   </span>
                 </div>
                 
                 {/* Label */}
-                <h3 className="text-base font-medium text-foreground mb-1">
+                <h3 className="text-base sm:text-lg font-semibold text-foreground mb-1.5">
                   {stat.label}
                 </h3>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-muted-foreground font-medium">
                   {stat.description}
                 </p>
               </div>
