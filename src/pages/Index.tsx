@@ -9,6 +9,7 @@ import { StatsSection } from "@/components/StatsSection";
 import { WorkExperience } from "@/components/WorkExperience";
 import { OpenToOpportunities } from "@/components/OpenToOpportunities";
 import { TiltCard } from "@/components/ui/tilt-card";
+import { ScrollReveal, StaggerReveal } from "@/components/ui/scroll-reveal";
 
 const Index = () => {
   const sectionRef = useRef(null);
@@ -57,32 +58,20 @@ const Index = () => {
           <div className="responsive-container relative z-10">
             {isSectionInView && (
               <>
-                <motion.div 
-                  className="text-center mb-12 sm:mb-16 md:mb-20"
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.7, ease: "easeOut" }}
-                >
-                  <motion.h2 
-                    id="my-work-heading"
-                    className="heading-lg text-foreground"
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.8, delay: 0.2 }}
-                  >
-                    My Work
-                  </motion.h2>
-                </motion.div>
-                
-                <div className="responsive-grid-2 max-w-5xl mx-auto">
-                  {projects.map((project, index) => (
-                    <motion.article
-                      key={project.title}
-                      initial={{ opacity: 0, y: 40 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.2 * index + 0.4, duration: 0.7, ease: "easeOut" }}
-                      className="group"
+                <ScrollReveal direction="up" duration={0.7}>
+                  <div className="text-center mb-12 sm:mb-16 md:mb-20">
+                    <h2 
+                      id="my-work-heading"
+                      className="heading-lg text-foreground"
                     >
+                      My Work
+                    </h2>
+                  </div>
+                </ScrollReveal>
+                
+                <StaggerReveal staggerDelay={0.15} className="responsive-grid-2 max-w-5xl mx-auto">
+                  {projects.map((project) => (
+                    <article key={project.title} className="group">
                       <Link to={project.link} aria-label={`View ${project.title} project`}>
                         <TiltCard
                           tiltMaxX={12}
@@ -131,9 +120,9 @@ const Index = () => {
                           </div>
                         </TiltCard>
                       </Link>
-                    </motion.article>
+                    </article>
                   ))}
-                </div>
+                </StaggerReveal>
                 
                 {/* View All Work Button */}
                 <motion.div
