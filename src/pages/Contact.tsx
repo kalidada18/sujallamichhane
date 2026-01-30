@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
-import { motion } from "framer-motion";
-import { Instagram, Facebook, Twitter, ArrowLeft, Linkedin, MessageCircle, Send, MapPin, Clock, Coffee, Mail, User, Rocket, CheckCircle2 } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Instagram, Facebook, Twitter, ArrowLeft, Linkedin, MessageCircle, Send, MapPin, Clock, Coffee, Mail, User, Rocket, CheckCircle2, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { Navigation } from "@/components/Navigation";
@@ -246,22 +246,132 @@ const Contact = () => {
               <Button 
                 type="submit" 
                 disabled={isSending || showSuccess} 
-                className="w-full bg-foreground hover:bg-foreground/90 text-background font-medium py-5 text-sm rounded-xl transition-all duration-300"
+                className="w-full bg-foreground hover:bg-foreground/90 text-background font-medium py-5 text-sm rounded-xl transition-all duration-300 overflow-hidden relative"
               >
-                {showSuccess ? (
-                  <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} className="flex items-center">
-                    <CheckCircle2 className="mr-2 h-4 w-4" />Message Sent!
-                  </motion.div>
-                ) : isSending ? (
-                  <div className="flex items-center justify-center">
-                    <motion.div animate={{ y: [0, -20, -20, 0], opacity: [1, 1, 0, 0] }} transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }} className="mr-2">
-                      <Rocket className="h-4 w-4 rotate-45" />
+                <AnimatePresence mode="wait">
+                  {showSuccess ? (
+                    <motion.div 
+                      key="success"
+                      initial={{ scale: 0, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      exit={{ scale: 0, opacity: 0 }}
+                      className="flex items-center justify-center relative"
+                    >
+                      {/* Success sparkles */}
+                      {[...Array(6)].map((_, i) => (
+                        <motion.div
+                          key={i}
+                          className="absolute"
+                          initial={{ scale: 0, opacity: 1 }}
+                          animate={{ 
+                            scale: [0, 1, 0],
+                            opacity: [1, 1, 0],
+                            x: [0, (i % 2 === 0 ? 1 : -1) * (20 + i * 10)],
+                            y: [0, -15 - i * 5]
+                          }}
+                          transition={{ duration: 0.6, delay: i * 0.05 }}
+                        >
+                          <Sparkles className="h-3 w-3 text-background/60" />
+                        </motion.div>
+                      ))}
+                      <motion.div
+                        initial={{ scale: 0, rotate: -180 }}
+                        animate={{ scale: 1, rotate: 0 }}
+                        transition={{ type: "spring", stiffness: 200, damping: 10 }}
+                      >
+                        <CheckCircle2 className="mr-2 h-5 w-5" />
+                      </motion.div>
+                      <motion.span
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.2 }}
+                      >
+                        Message Sent!
+                      </motion.span>
                     </motion.div>
-                    <span>Sending...</span>
-                  </div>
-                ) : (
-                  <><Send className="mr-2 h-4 w-4" />Send Message</>
-                )}
+                  ) : isSending ? (
+                    <motion.div 
+                      key="sending"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      className="flex items-center justify-center relative"
+                    >
+                      {/* Rocket trail particles */}
+                      {[...Array(5)].map((_, i) => (
+                        <motion.div
+                          key={i}
+                          className="absolute rounded-full bg-background/40"
+                          style={{ width: 4 - i * 0.5, height: 4 - i * 0.5 }}
+                          animate={{
+                            x: [-10 - i * 8, -30 - i * 15],
+                            y: [10 + i * 8, 30 + i * 15],
+                            opacity: [0.8, 0],
+                            scale: [1, 0.3]
+                          }}
+                          transition={{
+                            duration: 0.8,
+                            repeat: Infinity,
+                            delay: i * 0.1,
+                            ease: "easeOut"
+                          }}
+                        />
+                      ))}
+                      
+                      {/* Animated rocket */}
+                      <motion.div
+                        animate={{ 
+                          y: [0, -3, 0],
+                          x: [0, 1, 0],
+                          rotate: [45, 42, 48, 45]
+                        }}
+                        transition={{ 
+                          duration: 0.5, 
+                          repeat: Infinity,
+                          ease: "easeInOut"
+                        }}
+                        className="mr-2"
+                      >
+                        <Rocket className="h-5 w-5" />
+                      </motion.div>
+                      
+                      {/* Animated dots */}
+                      <span className="flex items-center">
+                        Sending
+                        {[0, 1, 2].map((i) => (
+                          <motion.span
+                            key={i}
+                            animate={{ opacity: [0, 1, 0] }}
+                            transition={{
+                              duration: 1,
+                              repeat: Infinity,
+                              delay: i * 0.2
+                            }}
+                          >
+                            .
+                          </motion.span>
+                        ))}
+                      </span>
+                    </motion.div>
+                  ) : (
+                    <motion.div 
+                      key="default"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      className="flex items-center justify-center group"
+                    >
+                      <motion.div
+                        className="mr-2"
+                        whileHover={{ x: 3, y: -3 }}
+                        transition={{ type: "spring", stiffness: 400 }}
+                      >
+                        <Send className="h-4 w-4" />
+                      </motion.div>
+                      Send Message
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </Button>
             </form>
 
