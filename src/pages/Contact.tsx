@@ -40,10 +40,47 @@ const RATE_LIMIT_KEY = "contact_form_last_submission";
 const RATE_LIMIT_DURATION = 60000;
 const MIN_TIME_ON_PAGE = 3000;
 
+// Confetti particle component
+const ConfettiParticle = ({ delay, index }: { delay: number; index: number }) => {
+  const colors = ['#6366f1', '#8b5cf6', '#a855f7', '#ec4899', '#f43f5e', '#22c55e', '#eab308'];
+  const color = colors[index % colors.length];
+  const randomX = (Math.random() - 0.5) * 400;
+  const randomY = -Math.random() * 300 - 100;
+  const randomRotation = Math.random() * 720 - 360;
+  const size = Math.random() * 8 + 4;
+  
+  return (
+    <motion.div
+      className="absolute rounded-sm"
+      style={{ 
+        backgroundColor: color,
+        width: size,
+        height: size * 0.6,
+        left: '50%',
+        bottom: '100%'
+      }}
+      initial={{ opacity: 1, x: 0, y: 0, rotate: 0, scale: 1 }}
+      animate={{ 
+        opacity: [1, 1, 0],
+        x: randomX,
+        y: randomY,
+        rotate: randomRotation,
+        scale: [1, 1.2, 0.5]
+      }}
+      transition={{ 
+        duration: 1.5,
+        delay,
+        ease: [0.25, 0.46, 0.45, 0.94]
+      }}
+    />
+  );
+};
+
 const Contact = () => {
   const navigate = useNavigate();
   const [isSending, setIsSending] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
+  const [showConfetti, setShowConfetti] = useState(false);
   const pageLoadTime = useRef(Date.now());
   
   const { register, handleSubmit, formState: { errors }, reset } = useForm<ContactFormData>({
@@ -103,9 +140,13 @@ const Contact = () => {
 
       localStorage.setItem(RATE_LIMIT_KEY, Date.now().toString());
       setShowSuccess(true);
+      setShowConfetti(true);
       toast({ title: "Message sent successfully!", description: "I'll get back to you within 24 hours." });
       reset();
-      setTimeout(() => setShowSuccess(false), 3000);
+      setTimeout(() => {
+        setShowSuccess(false);
+        setShowConfetti(false);
+      }, 3000);
     } catch (error) {
       console.error("Failed to send email:", error);
       toast({ title: "Failed to send message", description: "Please try again or contact me directly via email.", variant: "destructive" });
@@ -243,11 +284,23 @@ const Contact = () => {
                 <Input {...register("honeypot")} tabIndex={-1} autoComplete="off" />
               </div>
 
-              <Button 
-                type="submit" 
-                disabled={isSending || showSuccess} 
-                className="w-full bg-foreground hover:bg-foreground/90 text-background font-medium py-5 text-sm rounded-xl transition-all duration-300 overflow-hidden relative"
-              >
+              <div className="relative">
+                {/* Confetti container */}
+                <AnimatePresence>
+                  {showConfetti && (
+                    <div className="absolute inset-0 pointer-events-none overflow-visible z-50">
+                      {[...Array(40)].map((_, i) => (
+                        <ConfettiParticle key={i} delay={i * 0.02} index={i} />
+                      ))}
+                    </div>
+                  )}
+                </AnimatePresence>
+                
+                <Button 
+                  type="submit" 
+                  disabled={isSending || showSuccess} 
+                  className="w-full bg-foreground hover:bg-foreground/90 text-background font-medium py-5 text-sm rounded-xl transition-all duration-300 overflow-hidden relative"
+                >
                 <AnimatePresence mode="wait">
                   {showSuccess ? (
                     <motion.div 
@@ -372,7 +425,8 @@ const Contact = () => {
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </Button>
+                </Button>
+              </div>
             </form>
 
             <p className="text-muted-foreground text-xs text-center mt-4 flex items-center justify-center gap-1.5">
