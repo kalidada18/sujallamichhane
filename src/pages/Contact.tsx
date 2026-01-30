@@ -15,6 +15,7 @@ import emailjs from "@emailjs/browser";
 import { toast } from "@/hooks/use-toast";
 import { SEOBreadcrumb } from "@/components/SEOBreadcrumb";
 import { SEOHead } from "@/components/SEOHead";
+import { HackerToast } from "@/components/HackerToast";
 
 const contactSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(100, "Name must be less than 100 characters"),
@@ -81,6 +82,7 @@ const Contact = () => {
   const [isSending, setIsSending] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
   const [showConfetti, setShowConfetti] = useState(false);
+  const [showHackerToast, setShowHackerToast] = useState(false);
   const pageLoadTime = useRef(Date.now());
   
   const { register, handleSubmit, formState: { errors }, reset } = useForm<ContactFormData>({
@@ -141,7 +143,7 @@ const Contact = () => {
       localStorage.setItem(RATE_LIMIT_KEY, Date.now().toString());
       setShowSuccess(true);
       setShowConfetti(true);
-      toast({ title: "Message sent successfully!", description: "I'll get back to you within 24 hours." });
+      setShowHackerToast(true);
       reset();
       setTimeout(() => {
         setShowSuccess(false);
@@ -169,6 +171,13 @@ const Contact = () => {
   ];
 
   return (
+    <>
+      <HackerToast 
+        show={showHackerToast} 
+        onClose={() => setShowHackerToast(false)}
+        title="Message sent successfully!"
+        description="I'll get back to you within 24 hours."
+      />
     <div className="min-h-screen bg-background relative overflow-hidden">
       <SEOHead
         title="Contact | Sujal Lamichhane (CEH) - Get in Touch"
@@ -463,6 +472,7 @@ const Contact = () => {
 
       <Footer />
     </div>
+    </>
   );
 };
 
