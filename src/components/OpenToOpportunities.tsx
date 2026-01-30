@@ -4,6 +4,7 @@ import { Button } from "./ui/button";
 import { useNavigate } from "react-router-dom";
 import { useRef } from "react";
 import { Magnetic } from "./ui/magnetic";
+import { ScrollReveal } from "./ui/scroll-reveal";
 
 const floatingIcons = [
   { Icon: Shield, delay: 0, x: -120, y: -60 },
@@ -83,11 +84,8 @@ export const OpenToOpportunities = () => {
       </div>
 
       <div className="responsive-container relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="text-center max-w-4xl mx-auto"
+        <ScrollReveal direction="up" duration={0.7}>
+          <div className="text-center max-w-4xl mx-auto"
         >
           {/* Animated status badge */}
           <motion.div
@@ -219,7 +217,8 @@ export const OpenToOpportunities = () => {
             animate={isInView ? { scaleX: 1 } : {}}
             transition={{ delay: 0.9, duration: 1 }}
           />
-        </motion.div>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );

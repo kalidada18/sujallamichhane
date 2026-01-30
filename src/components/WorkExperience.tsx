@@ -1,6 +1,7 @@
 import { motion, useInView } from "framer-motion";
 import { Briefcase, MapPin, Calendar, ExternalLink } from "lucide-react";
 import { useRef } from "react";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 // Add work experience entries here when available
 const experiences: {
@@ -40,40 +41,22 @@ export const WorkExperience = () => {
       <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-muted/20" />
       
       <div className="responsive-container relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-12 sm:mb-16"
-        >
-          {/* Section badge */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={isInView ? { opacity: 1, scale: 1 } : {}}
-            transition={{ delay: 0.1 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-card/50 backdrop-blur-sm mb-6"
-          >
-            <Briefcase className="h-4 w-4 text-primary" />
-            <span className="text-sm text-muted-foreground">Career Journey</span>
-          </motion.div>
-          
-          <motion.h2 
-            className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4"
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.2 }}
-          >
-            Professional Experience
-          </motion.h2>
-          <motion.p 
-            className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto px-4"
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.3 }}
-          >
-            Career journey and professional achievements
-          </motion.p>
-        </motion.div>
+        <ScrollReveal direction="up" duration={0.8}>
+          <div className="text-center mb-12 sm:mb-16">
+            {/* Section badge */}
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-card/50 backdrop-blur-sm mb-6">
+              <Briefcase className="h-4 w-4 text-primary" />
+              <span className="text-sm text-muted-foreground">Career Journey</span>
+            </div>
+            
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">
+              Professional Experience
+            </h2>
+            <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto px-4">
+              Career journey and professional achievements
+            </p>
+          </div>
+        </ScrollReveal>
 
         {experiences.length === 0 ? (
           <motion.div
