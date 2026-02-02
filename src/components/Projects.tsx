@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { Github, ArrowUpRight, Shield, Eye, Network, Workflow, Bug, Terminal, Database, Cpu, Lock, Radar, ExternalLink, Sparkles, Linkedin, Globe } from "lucide-react";
+import { Github, ArrowUpRight, Shield, Eye, Network, Workflow, Bug, Terminal, Database, Cpu, Lock, Radar, ExternalLink, Sparkles, Linkedin, Globe, Activity } from "lucide-react";
 import siemDiagram from "@/assets/siem-architecture.png";
 import socFrameworkDiagram from "@/assets/soc-framework-architecture.png";
+import zabbixDiagram from "@/assets/zabbix-network-architecture.png";
 
 interface ProjectData {
   id: string;
@@ -73,6 +74,31 @@ const projects: ProjectData[] = [
       { label: "Defense Layers", value: "4+" },
       { label: "Monitoring", value: "24/7" },
       { label: "Detection Rate", value: "99%" },
+    ]
+  },
+  {
+    id: "zabbix-monitoring",
+    icon: Activity,
+    title: "Secure Network Monitoring",
+    subtitle: "Zabbix + Sophos + Cisco",
+    description: "Implemented a secure network monitoring setup where a Sophos Firewall protects the network perimeter, a Cisco Router handles internal routing, and Zabbix monitors network devices and services using SNMPv3 for real-time detection of performance issues, failures, and security incidents.",
+    diagram: zabbixDiagram,
+    diagramAlt: "Zabbix Network Monitoring Architecture with Sophos Firewall and Cisco Router",
+    highlights: [
+      { icon: Activity, text: "Zabbix Server" },
+      { icon: Shield, text: "Sophos Firewall" },
+      { icon: Network, text: "Cisco Router" },
+      { icon: Lock, text: "SNMPv3" },
+      { icon: Eye, text: "Real-time Monitoring" },
+    ],
+    tags: [
+      { label: "Network Monitoring" },
+      { label: "SNMPv3", primary: true }
+    ],
+    stats: [
+      { label: "Protocol", value: "SNMPv3" },
+      { label: "Monitoring", value: "24/7" },
+      { label: "Detection", value: "Real-time" },
     ]
   },
   {
