@@ -4,6 +4,8 @@ import { Github, ArrowUpRight, Shield, Eye, Network, Workflow, Bug, Terminal, Da
 import siemDiagram from "@/assets/siem-architecture.png";
 import socFrameworkDiagram from "@/assets/soc-framework-architecture.png";
 import zabbixDiagram from "@/assets/zabbix-network-architecture.png";
+import siteToSiteVpnDiagram from "@/assets/site-to-site-vpn-architecture.png";
+
 
 interface ProjectData {
   id: string;
@@ -99,6 +101,31 @@ const projects: ProjectData[] = [
       { label: "Protocol", value: "SNMPv3" },
       { label: "Monitoring", value: "24/7" },
       { label: "Detection", value: "Real-time" },
+    ]
+  },
+  {
+    id: "site-to-site-vpn",
+    icon: Network,
+    title: "Site-to-Site IPsec VPN",
+    subtitle: "pfSense + MikroTik Home Lab",
+    description: "Demonstrates a working Site-to-Site IPsec VPN tunnel between a pfSense firewall and a MikroTik router. Connects two LAN networks securely through an encrypted IPsec tunnel for seamless inter-network communication.",
+    diagram: siteToSiteVpnDiagram,
+    diagramAlt: "Site-to-Site VPN Architecture between pfSense and MikroTik",
+    highlights: [
+      { icon: Shield, text: "pfSense Firewall" },
+      { icon: Network, text: "MikroTik Router" },
+      { icon: Lock, text: "IPsec Tunnel" },
+      { icon: Eye, text: "LAN-to-LAN" },
+    ],
+    tags: [
+      { label: "Home Lab" },
+      { label: "IPsec VPN", primary: true }
+    ],
+    githubUrl: "https://github.com/sujallamichhane18/sitetositevpn-pfsense-mikrotik-",
+    stats: [
+      { label: "Protocol", value: "IPsec" },
+      { label: "Networks", value: "2 LANs" },
+      { label: "Encryption", value: "AES" },
     ]
   },
   {
