@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { Github, ArrowUpRight, Shield, Eye, Network, Workflow, Bug, Terminal, Database, Cpu, Lock, Radar, ExternalLink, Sparkles } from "lucide-react";
+import { Github, ArrowUpRight, Shield, Eye, Network, Workflow, Bug, Terminal, Database, Cpu, Lock, Radar, ExternalLink, Sparkles, Linkedin, Globe } from "lucide-react";
 import siemDiagram from "@/assets/siem-architecture.png";
 import socFrameworkDiagram from "@/assets/soc-framework-architecture.png";
 
@@ -10,11 +10,12 @@ interface ProjectData {
   title: string;
   subtitle: string;
   description: string;
-  diagram: string;
-  diagramAlt: string;
+  diagram?: string;
+  diagramAlt?: string;
   highlights: { icon: React.ElementType; text: string }[];
   tags: { label: string; primary?: boolean }[];
-  githubUrl: string;
+  githubUrl?: string;
+  linkedinUrl?: string;
   stats: { label: string; value: string }[];
 }
 
@@ -73,6 +74,29 @@ const projects: ProjectData[] = [
       { label: "Monitoring", value: "24/7" },
       { label: "Detection Rate", value: "99%" },
     ]
+  },
+  {
+    id: "ssl-vpn",
+    icon: Globe,
+    title: "Remote SSL VPN",
+    subtitle: "Sophos Connect Configuration",
+    description: "Successfully configured a Remote SSL VPN using the Sophos Connect Client, enhancing secure remote access with encrypted and authenticated connections for seamless and secure data exchange.",
+    highlights: [
+      { icon: Lock, text: "SSL Encryption" },
+      { icon: Network, text: "Remote Access" },
+      { icon: Shield, text: "Sophos Connect" },
+      { icon: Eye, text: "Authentication" },
+    ],
+    tags: [
+      { label: "VPN Configuration" },
+      { label: "Secure Access", primary: true }
+    ],
+    linkedinUrl: "https://www.linkedin.com/posts/sujal-lamichhane_cybersecurity-vpn-remoteaccess-activity-7287813890015379456-1Mun",
+    stats: [
+      { label: "Connection Type", value: "SSL" },
+      { label: "Security", value: "AES-256" },
+      { label: "Access", value: "Remote" },
+    ]
   }
 ];
 
@@ -103,6 +127,8 @@ const ProjectCard = ({ project, index }: { project: ProjectData; index: number }
   };
 
   const Icon = project.icon;
+  const hasExternalLink = project.githubUrl || project.linkedinUrl;
+  const externalUrl = project.githubUrl || project.linkedinUrl;
 
   return (
     <motion.div
@@ -149,18 +175,20 @@ const ProjectCard = ({ project, index }: { project: ProjectData; index: number }
               </div>
             </div>
             
-            <motion.a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3 rounded-xl border border-border bg-background/50 hover:bg-accent/10 hover:border-accent/50 transition-all"
-              whileHover={{ scale: 1.1, rotate: -5 }}
-              whileTap={{ scale: 0.95 }}
-              style={{ transform: "translateZ(30px)" }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <Github className="w-5 h-5" />
-            </motion.a>
+            {hasExternalLink && (
+              <motion.a
+                href={externalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-3 rounded-xl border border-border bg-background/50 hover:bg-accent/10 hover:border-accent/50 transition-all"
+                whileHover={{ scale: 1.1, rotate: -5 }}
+                whileTap={{ scale: 0.95 }}
+                style={{ transform: "translateZ(30px)" }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                {project.githubUrl ? <Github className="w-5 h-5" /> : <Linkedin className="w-5 h-5" />}
+              </motion.a>
+            )}
           </div>
 
           {/* Tags */}
@@ -204,22 +232,24 @@ const ProjectCard = ({ project, index }: { project: ProjectData; index: number }
         </div>
 
         {/* Architecture Diagram */}
-        <motion.div
-          className="mx-6 sm:mx-8 mb-6 rounded-2xl overflow-hidden border border-border bg-white relative"
-          style={{ transform: "translateZ(25px)" }}
-        >
-          {!imageLoaded && (
-            <div className="absolute inset-0 bg-muted animate-pulse" />
-          )}
-          <motion.img
-            src={project.diagram}
-            alt={project.diagramAlt}
-            className={`w-full h-auto transition-all duration-500 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
-            loading="lazy"
-            onLoad={() => setImageLoaded(true)}
-            whileHover={{ scale: 1.02 }}
-          />
-        </motion.div>
+        {project.diagram && (
+          <motion.div
+            className="mx-6 sm:mx-8 mb-6 rounded-2xl overflow-hidden border border-border bg-white relative"
+            style={{ transform: "translateZ(25px)" }}
+          >
+            {!imageLoaded && (
+              <div className="absolute inset-0 bg-muted animate-pulse" />
+            )}
+            <motion.img
+              src={project.diagram}
+              alt={project.diagramAlt}
+              className={`w-full h-auto transition-all duration-500 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
+              loading="lazy"
+              onLoad={() => setImageLoaded(true)}
+              whileHover={{ scale: 1.02 }}
+            />
+          </motion.div>
+        )}
 
         {/* Tech Stack */}
         <div className="px-6 sm:px-8 pb-6 sm:pb-8">
@@ -246,16 +276,18 @@ const ProjectCard = ({ project, index }: { project: ProjectData; index: number }
         </div>
 
         {/* Bottom CTA */}
-        <motion.a
-          href={project.githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center justify-center gap-3 py-4 border-t border-border bg-muted/30 text-foreground font-medium hover:bg-accent/10 transition-all group/cta"
-          whileHover={{ backgroundColor: "hsl(var(--accent) / 0.1)" }}
-        >
-          <span>View Full Project</span>
-          <ArrowUpRight className="w-4 h-4 transition-transform group-hover/cta:translate-x-1 group-hover/cta:-translate-y-1" />
-        </motion.a>
+        {hasExternalLink && (
+          <motion.a
+            href={externalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center gap-3 py-4 border-t border-border bg-muted/30 text-foreground font-medium hover:bg-accent/10 transition-all group/cta"
+            whileHover={{ backgroundColor: "hsl(var(--accent) / 0.1)" }}
+          >
+            <span>{project.githubUrl ? "View Full Project" : "View on LinkedIn"}</span>
+            <ArrowUpRight className="w-4 h-4 transition-transform group-hover/cta:translate-x-1 group-hover/cta:-translate-y-1" />
+          </motion.a>
+        )}
       </motion.article>
     </motion.div>
   );
