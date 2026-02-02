@@ -94,7 +94,6 @@ const projects: ProjectData[] = [
     linkedinUrl: "https://www.linkedin.com/posts/sujal-lamichhane_cybersecurity-vpn-remoteaccess-activity-7287813890015379456-1Mun",
     stats: [
       { label: "Connection Type", value: "SSL" },
-      { label: "Security", value: "AES-256" },
       { label: "Access", value: "Remote" },
     ]
   }
