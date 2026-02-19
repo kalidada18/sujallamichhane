@@ -31,23 +31,13 @@ const AboutPage = () => {
 
             {/* Name */}
             <motion.h1
-              className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground text-center mb-3"
+              className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground text-center mb-12"
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.15, duration: 0.5 }}
             >
               Sujal Lamichhane
             </motion.h1>
-
-            {/* Title */}
-            <motion.p
-              className="text-center text-lg sm:text-xl text-muted-foreground mb-12"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.25, duration: 0.5 }}
-            >
-              Cybersecurity Professional
-            </motion.p>
 
             {/* Divider */}
             <motion.div
