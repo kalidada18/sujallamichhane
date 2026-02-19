@@ -89,6 +89,8 @@ const AboutPage = () => {
                   { label: "Vibe Coding", icon: Code },
                   { label: "Cricket", icon: "🏏" },
                   { label: "Listening to Music", icon: Music },
+                  { label: "Sleeping", icon: "😴" },
+                  { label: "Playing Games", icon: "🎮" },
                 ].map((hobby) => (
                   <span
                     key={hobby.label}
