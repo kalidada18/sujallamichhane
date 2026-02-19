@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
+import { Mountain, Code, Music, Footprints } from "lucide-react";
 import aboutPhoto from "@/assets/sujal-about.jpg";
 
 const AboutPage = () => {
@@ -71,6 +72,37 @@ const AboutPage = () => {
               <p className="text-justify hyphens-auto" style={{ textAlignLast: 'left' }}>
                 Looking ahead, my strategic vision is to establish a specialized cybersecurity and digital forensics consultancy aimed at strengthening organizational digital resilience, advancing cybercrime investigation capabilities, and contributing to Nepal&apos;s evolving cybersecurity landscape. I remain committed to driving innovation in cyber defense technologies and fostering a more secure digital ecosystem for the future.
               </p>
+            </motion.div>
+
+            {/* Interests & Hobbies */}
+            <motion.div
+              className="mt-14"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5, duration: 0.5 }}
+            >
+              <h2 className="text-xl sm:text-2xl font-semibold text-foreground mb-6">Beyond the Terminal</h2>
+              <div className="flex flex-wrap gap-3">
+                {[
+                  { label: "Hiking", icon: Mountain },
+                  { label: "Trekking", icon: Footprints },
+                  { label: "Vibe Coding", icon: Code },
+                  { label: "Cricket", icon: "🏏" },
+                  { label: "Listening to Music", icon: Music },
+                ].map((hobby) => (
+                  <span
+                    key={hobby.label}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-card/80 text-foreground text-sm font-medium border border-border hover:border-accent/30 transition-colors"
+                  >
+                    {typeof hobby.icon === "string" ? (
+                      <span>{hobby.icon}</span>
+                    ) : (
+                      <hobby.icon className="w-4 h-4 text-muted-foreground" />
+                    )}
+                    {hobby.label}
+                  </span>
+                ))}
+              </div>
             </motion.div>
           </div>
         </div>
