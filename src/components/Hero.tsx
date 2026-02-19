@@ -1,11 +1,10 @@
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight, Sparkle, ChevronDown, Shield, Lock, Terminal } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useRef } from "react";
 import { MagneticLink, Magnetic } from "./ui/magnetic";
 
 export const Hero = () => {
-  const [currentTime, setCurrentTime] = useState(new Date());
   const sectionRef = useRef<HTMLElement>(null);
 
   // Parallax scroll setup
@@ -14,41 +13,14 @@ export const Hero = () => {
     offset: ["start start", "end start"]
   });
 
-  // Parallax transforms for different layers
+  // Simplified parallax
   const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
-  const orbY = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
-  const orbScale = useTransform(scrollYProgress, [0, 1], [1, 1.3]);
-  const orbOpacity = useTransform(scrollYProgress, [0, 0.5, 1], [0.2, 0.15, 0]);
-  const floatingIconsY = useTransform(scrollYProgress, [0, 1], ["0%", "80%"]);
   const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.4, 0.8], [1, 0.8, 0]);
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentTime(new Date());
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
-
-  const formatTime = (date: Date) => {
-    return date.toLocaleTimeString('en-US', {
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: true
-    });
-  };
-
-  const scrollToWork = useCallback(() => {
+  const scrollToWork = () => {
     document.getElementById('my-work')?.scrollIntoView({ behavior: 'smooth' });
-  }, []);
-
-  // Floating icons for visual interest
-  const floatingElements = [
-    { Icon: Shield, x: -200, y: -100, delay: 0, parallaxSpeed: 0.8 },
-    { Icon: Lock, x: 220, y: -80, delay: 0.5, parallaxSpeed: 1.2 },
-    { Icon: Terminal, x: -180, y: 80, delay: 1, parallaxSpeed: 0.6 },
-  ];
+  };
 
   return (
     <section 
@@ -56,132 +28,33 @@ export const Hero = () => {
       className="min-h-[100svh] relative overflow-hidden flex items-center justify-center px-4 sm:px-6 py-16 sm:py-20"
       aria-label="Hero section - Sujal Lamichhane, Cybersecurity Expert"
     >
-      {/* Parallax background layer */}
+      {/* Subtle dotted grid */}
       <motion.div 
         className="absolute inset-0 dotted-grid-bg"
         style={{ y: backgroundY }}
       />
       
-      {/* Parallax gradient orb */}
-      <motion.div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full blur-3xl will-change-transform"
+      {/* Single subtle gradient - no pulsing */}
+      <div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full blur-3xl opacity-[0.12]"
         style={{
           background: 'radial-gradient(circle, hsl(var(--accent)) 0%, transparent 70%)',
-          y: orbY,
-          scale: orbScale,
-          opacity: orbOpacity
-        }}
-        animate={{
-          scale: [1, 1.2, 1],
-        }}
-        transition={{
-          duration: 8,
-          repeat: Infinity,
-          ease: "easeInOut"
         }}
       />
-
-      {/* Secondary parallax orbs for depth */}
-      <motion.div
-        className="absolute top-1/4 left-1/4 w-[400px] h-[400px] rounded-full blur-[100px] will-change-transform"
-        style={{
-          background: 'radial-gradient(circle, hsl(var(--primary) / 0.15) 0%, transparent 70%)',
-          y: useTransform(scrollYProgress, [0, 1], ["0%", "40%"]),
-          opacity: useTransform(scrollYProgress, [0, 0.6, 1], [0.15, 0.1, 0])
-        }}
-      />
-      <motion.div
-        className="absolute bottom-1/3 right-1/4 w-[350px] h-[350px] rounded-full blur-[80px] will-change-transform"
-        style={{
-          background: 'radial-gradient(circle, hsl(var(--accent) / 0.1) 0%, transparent 70%)',
-          y: useTransform(scrollYProgress, [0, 1], ["0%", "60%"]),
-          opacity: useTransform(scrollYProgress, [0, 0.6, 1], [0.12, 0.08, 0])
-        }}
-      />
-
-      {/* Floating security icons with parallax */}
-      <motion.div 
-        className="absolute inset-0 pointer-events-none hidden lg:block"
-        style={{ y: floatingIconsY }}
-      >
-        {floatingElements.map(({ Icon, x, y, delay, parallaxSpeed }, index) => (
-          <motion.div
-            key={index}
-            className="absolute top-1/2 left-1/2 text-primary/10"
-            initial={{ opacity: 0 }}
-            animate={{
-              opacity: [0.05, 0.15, 0.05],
-              x: [x * 0.9, x, x * 0.9],
-              y: [y * 0.9, y, y * 0.9],
-            }}
-            transition={{
-              duration: 8,
-              delay,
-              repeat: Infinity,
-              ease: "easeInOut"
-            }}
-            style={{
-              y: useTransform(scrollYProgress, [0, 1], [0, 100 * parallaxSpeed])
-            }}
-          >
-            <Icon className="h-12 w-12" />
-          </motion.div>
-        ))}
-      </motion.div>
-
-      {/* Left floating text - Hidden on mobile for performance */}
-      <motion.div
-        className="hidden lg:flex absolute left-6 xl:left-8 top-1/2 -translate-y-1/2 items-center gap-2 text-muted-foreground"
-        initial={{ opacity: 0, x: -20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 1, duration: 0.6 }}
-        style={{ writingMode: 'vertical-rl', textOrientation: 'mixed' }}
-      >
-        <Sparkle className="h-4 w-4 rotate-90" aria-hidden="true" />
-        <span className="text-sm tracking-wider">Securing through Skills & Passion</span>
-      </motion.div>
-
-      {/* Right floating clock - Hidden on mobile for performance */}
-      <motion.div
-        className="hidden lg:block absolute right-6 xl:right-8 top-1/2 -translate-y-1/2 text-muted-foreground"
-        initial={{ opacity: 0, x: 20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 1, duration: 0.6 }}
-        style={{ writingMode: 'vertical-rl', textOrientation: 'mixed' }}
-      >
-        <time className="text-sm font-mono tracking-wider" dateTime={currentTime.toISOString()}>
-          {formatTime(currentTime)}
-        </time>
-      </motion.div>
 
       <motion.div 
         className="container mx-auto relative z-10 text-center pt-16 sm:pt-20 md:pt-24 max-w-4xl px-2"
         style={{ y: contentY, opacity: contentOpacity }}
       >
-        {/* Status Badge with enhanced styling */}
+        {/* Status Badge - clean, no pulsing ring */}
         <motion.div
-          initial={{ opacity: 0, y: 20, scale: 0.95 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="flex justify-center mb-8 sm:mb-10"
         >
-          <div className="relative inline-flex items-center gap-2.5 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full border border-border bg-card/80 backdrop-blur-md shadow-lg shadow-black/[0.03]">
-            {/* Pulsing ring */}
-            <motion.div
-              className="absolute inset-0 rounded-full"
-              style={{ border: '1px solid hsl(var(--success) / 0.4)' }}
-              animate={{
-                scale: [1, 1.08, 1],
-                opacity: [0.6, 0, 0.6]
-              }}
-              transition={{
-                duration: 2.5,
-                repeat: Infinity,
-                ease: "easeOut"
-              }}
-            />
-            <span className="relative flex h-2.5 w-2.5 sm:h-3 sm:w-3">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style={{ backgroundColor: 'hsl(var(--success))' }}></span>
+          <div className="inline-flex items-center gap-2.5 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full border border-border bg-card/80 backdrop-blur-md">
+            <span className="flex h-2.5 w-2.5 sm:h-3 sm:w-3">
               <span className="relative inline-flex rounded-full h-full w-full" style={{ backgroundColor: 'hsl(var(--success))' }}></span>
             </span>
             <span className="text-sm sm:text-base text-foreground font-medium">Open to Opportunities</span>
@@ -229,30 +102,16 @@ export const Hero = () => {
         </motion.p>
 
 
-        {/* CTA Button with glow effect and magnetic */}
+        {/* CTA Button - clean, no glow pulse */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6, duration: 0.6 }}
-          className="relative inline-block"
+          transition={{ delay: 0.5, duration: 0.5 }}
         >
-          <motion.div
-            className="absolute inset-0 rounded-full blur-xl opacity-30"
-            style={{ background: 'hsl(var(--accent))' }}
-            animate={{
-              scale: [1, 1.2, 1],
-              opacity: [0.2, 0.4, 0.2]
-            }}
-            transition={{
-              duration: 3,
-              repeat: Infinity,
-              ease: "easeInOut"
-            }}
-          />
-          <MagneticLink strength={0.4} innerStrength={0.15}>
+          <MagneticLink strength={0.3} innerStrength={0.1}>
             <Link
               to="/contact"
-              className="btn-primary hover:gap-4 group relative"
+              className="btn-primary hover:gap-4 group"
             >
               Let's Connect
               <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />

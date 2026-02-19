@@ -81,14 +81,11 @@ export const Footer = () => {
                   transition={{ delay: 0.2 + index * 0.1 }}
                   aria-label={link.label}
                 >
-                  {/* Hover glow */}
-                  <motion.div
-                    className="absolute inset-0 rounded-full bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity"
-                  />
+                  {/* No hover glow - cleaner */}
                   {'isCustom' in link && link.isCustom ? (
                     <link.icon />
                   ) : (
-                    <link.icon className="h-5 w-5 relative z-10" aria-hidden="true" />
+                    <link.icon className="h-5 w-5" aria-hidden="true" />
                   )}
                 </motion.a>
               </Magnetic>

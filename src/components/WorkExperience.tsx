@@ -96,21 +96,9 @@ export const WorkExperience = () => {
                   index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
                 }`}
               >
-                {/* Timeline dot with pulse */}
+                {/* Timeline dot - simple */}
                 <div className="absolute left-2 sm:left-4 md:left-1/2 md:-translate-x-1/2 z-10">
-                  <motion.div
-                    className="absolute inset-0 rounded-full bg-primary/30"
-                    animate={isInView ? {
-                      scale: [1, 1.5, 1],
-                      opacity: [0.5, 0, 0.5]
-                    } : {}}
-                    transition={{
-                      duration: 2,
-                      repeat: Infinity,
-                      delay: index * 0.3
-                    }}
-                  />
-                  <div className="w-3 h-3 sm:w-4 sm:h-4 bg-primary rounded-full border-2 sm:border-4 border-background relative" />
+                  <div className="w-3 h-3 sm:w-4 sm:h-4 bg-primary rounded-full border-2 sm:border-4 border-background" />
                 </div>
 
                 {/* Content card */}
