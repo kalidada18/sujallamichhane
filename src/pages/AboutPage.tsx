@@ -74,6 +74,16 @@ const AboutPage = () => {
               </p>
             </motion.div>
 
+            {/* Mission statement */}
+            <motion.p
+              className="mt-10 text-center text-muted-foreground text-base sm:text-lg italic"
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.45, duration: 0.5 }}
+            >
+              "On a mission to secure Nepal's digital future."
+            </motion.p>
+
             {/* Interests & Hobbies */}
             <motion.div
               className="mt-14"
