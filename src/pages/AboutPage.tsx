@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
-import { User } from "lucide-react";
+import aboutPhoto from "@/assets/sujal-about.jpg";
 
 const AboutPage = () => {
   useEffect(() => {
@@ -24,8 +24,13 @@ const AboutPage = () => {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5 }}
             >
-              <div className="w-40 h-40 sm:w-48 sm:h-48 rounded-full bg-muted border-2 border-border flex items-center justify-center">
-                <User className="w-20 h-20 sm:w-24 sm:h-24 text-muted-foreground" />
+              <div className="w-48 h-48 sm:w-56 sm:h-56 rounded-full overflow-hidden border-2 border-border">
+                <img
+                  src={aboutPhoto}
+                  alt="Sujal Lamichhane"
+                  className="w-full h-full object-cover"
+                  loading="eager"
+                />
               </div>
             </motion.div>
 
