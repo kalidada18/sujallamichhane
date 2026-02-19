@@ -13,6 +13,7 @@ import ProjectsPage from "./pages/ProjectsPage";
 import ToolsPage from "./pages/ToolsPage";
 import EducationPage from "./pages/EducationPage";
 import ResumePage from "./pages/ResumePage";
+import AboutPage from "./pages/AboutPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -54,6 +55,7 @@ function AnimatedRoutes() {
       >
         <Routes location={location}>
           <Route path="/" element={<Index />} />
+          <Route path="/about" element={<AboutPage />} />
           <Route path="/skills" element={<SkillsPage />} />
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/tools" element={<ToolsPage />} />
