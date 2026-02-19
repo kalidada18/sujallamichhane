@@ -66,8 +66,8 @@ export const StatsSection = () => {
                   delay: index * 0.15,
                   ease: [0.22, 1, 0.36, 1]
                 }}
-                whileHover={{ scale: 1.03, y: -4 }}
-                className="flex-1 relative cursor-pointer group"
+                whileHover={{ y: -2 }}
+                className="flex-1 relative cursor-default group"
               >
                 {/* Vertical divider - desktop only */}
                 {index > 0 && (
