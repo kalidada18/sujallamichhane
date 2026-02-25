@@ -1,5 +1,5 @@
 import { motion, useInView, useSpring, useTransform } from "framer-motion";
-import { Award, FolderKanban, Briefcase } from "lucide-react";
+import { ShieldCheck, FolderKanban, Briefcase } from "lucide-react";
 import { useRef, useEffect } from "react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
@@ -12,7 +12,7 @@ const stats = [
     description: "Cybersecurity & Networking"
   },
   {
-    icon: Award,
+    icon: ShieldCheck,
     value: 3,
     suffix: "",
     label: "Certifications",
