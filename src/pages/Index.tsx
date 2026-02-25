@@ -62,7 +62,7 @@ const Index = () => {
                   <div className="text-center mb-12 sm:mb-16 md:mb-20">
                     <h2 
                       id="my-work-heading"
-                      className="heading-lg text-foreground"
+                      className="heading-lg text-foreground font-display"
                     >
                       My Work
                     </h2>

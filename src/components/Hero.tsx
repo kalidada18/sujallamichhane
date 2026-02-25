@@ -66,7 +66,7 @@ export const Hero = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="heading-xl mb-5 sm:mb-7"
+          className="heading-xl mb-5 sm:mb-7 font-display"
         >
           <span className="text-foreground">Hi, I'm </span>
           <span className="relative inline-block">
