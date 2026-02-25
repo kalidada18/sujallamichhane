@@ -34,12 +34,14 @@ export const Hero = () => {
         style={{ y: backgroundY }}
       />
       
-      {/* Single subtle gradient - no pulsing */}
+      {/* Animated red gradient orbs */}
       <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full blur-3xl opacity-[0.12]"
-        style={{
-          background: 'radial-gradient(circle, hsl(var(--accent)) 0%, transparent 70%)',
-        }}
+        className="absolute top-1/3 left-1/3 w-[400px] h-[400px] rounded-full blur-[120px] opacity-[0.10] dark:opacity-[0.14] animate-float-slow"
+        style={{ background: 'radial-gradient(circle, hsl(var(--accent)) 0%, transparent 70%)' }}
+      />
+      <div
+        className="absolute bottom-1/4 right-1/4 w-[300px] h-[300px] rounded-full blur-[100px] opacity-[0.08] dark:opacity-[0.12] animate-drift"
+        style={{ background: 'radial-gradient(circle, hsl(var(--gradient-mid)) 0%, transparent 70%)' }}
       />
 
       <motion.div 
