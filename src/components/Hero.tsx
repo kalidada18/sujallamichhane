@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import profileImage from "@/assets/sujal-profile.webp";
 
 export const Hero = () => {
   const scrollToWork = () => {
