@@ -33,24 +33,9 @@ export const Hero = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="font-display font-bold tracking-tight mb-10"
+          className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-foreground mb-8 font-display tracking-tight leading-[1.05]"
         >
-          <motion.span
-            className="block text-6xl sm:text-7xl md:text-8xl lg:text-[9rem] leading-[0.95] text-gradient-animated"
-            initial={{ opacity: 0, letterSpacing: "0.15em" }}
-            animate={{ opacity: 1, letterSpacing: "-0.02em" }}
-            transition={{ delay: 0.3, duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          >
-            Sujal
-          </motion.span>
-          <motion.span
-            className="block text-6xl sm:text-7xl md:text-8xl lg:text-[9rem] leading-[0.95] text-gradient-animated"
-            initial={{ opacity: 0, letterSpacing: "0.15em" }}
-            animate={{ opacity: 1, letterSpacing: "-0.02em" }}
-            transition={{ delay: 0.5, duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          >
-            Lamichhane
-          </motion.span>
+          Sujal Lamichhane
         </motion.h1>
 
         {/* Description with bold highlights */}
