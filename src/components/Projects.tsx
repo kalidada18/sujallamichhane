@@ -350,28 +350,17 @@ export const Projects = () => {
     <section className="py-8 sm:py-12">
       {/* Hero Header */}
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7 }}
-        className="text-center max-w-4xl mx-auto mb-12 sm:mb-20 px-4"
+        transition={{ duration: 0.6 }}
+        className="max-w-4xl mb-12 sm:mb-20 px-4"
       >
-        <motion.div
-          initial={{ scale: 0 }}
-          animate={{ scale: 1 }}
-          transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 text-accent text-sm font-medium mb-6"
-        >
-          <Shield className="w-4 h-4" />
-          Security Projects
-        </motion.div>
-        
-        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground mb-6 leading-tight">
-          Building Secure
-          <span className="block text-accent">Digital Defenses</span>
+        <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-foreground tracking-tight lowercase mb-4">
+          projects<span className="text-accent">.</span>
         </h1>
         
-        <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-          Open-source security solutions designed to protect, detect, and respond to modern cyber threats with enterprise-grade capabilities.
+        <p className="text-muted-foreground text-base sm:text-lg max-w-xl leading-relaxed">
+          Open-source security solutions to protect, detect, and respond to modern cyber threats.
         </p>
       </motion.div>
 
