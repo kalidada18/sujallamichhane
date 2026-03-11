@@ -39,7 +39,7 @@ export const useResponsive = (): ScreenSize => {
     updateScreenSize();
 
     // Throttled resize handler
-    let timeoutId: ReturnType<typeof setTimeout>;
+    let timeoutId: NodeJS.Timeout;
     const handleResize = () => {
       clearTimeout(timeoutId);
       timeoutId = setTimeout(updateScreenSize, 100);
@@ -74,7 +74,7 @@ export const useBreakpoint = (breakpoint: 'sm' | 'md' | 'lg' | 'xl' | '2xl'): bo
 
     checkMatch();
 
-    let timeoutId: ReturnType<typeof setTimeout>;
+    let timeoutId: NodeJS.Timeout;
     const handleResize = () => {
       clearTimeout(timeoutId);
       timeoutId = setTimeout(checkMatch, 100);
