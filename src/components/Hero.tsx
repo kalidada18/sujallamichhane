@@ -35,7 +35,7 @@ export const Hero = () => {
           transition={{ delay: 0.15, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-foreground mb-8 font-display tracking-tight leading-[1.05]"
         >
-          Sujal Lamichhane
+          Sujal<br />Lamichhane
         </motion.h1>
 
         {/* Description with bold highlights */}
