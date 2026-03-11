@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import profileImage from "@/assets/sujal-profile.webp";
 
 export const Hero = () => {
   const scrollToWork = () => {
@@ -22,26 +21,8 @@ export const Hero = () => {
       />
 
       <div className="max-w-6xl mx-auto relative z-10 text-center w-full">
-        {/* Profile photo + Currently at badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="flex items-center justify-center gap-3 mb-10 sm:mb-14"
-        >
-          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border-2 border-border">
-            <img
-              src={profileImage}
-              alt="Sujal Lamichhane"
-              className="w-full h-full object-cover"
-              loading="eager"
-            />
-          </div>
-          <div className="text-left">
-            <p className="text-xs sm:text-sm text-muted-foreground">Currently at</p>
-            <p className="text-sm sm:text-base font-bold text-foreground">CryptoGen Nepal<span className="text-accent">.</span></p>
-          </div>
-        </motion.div>
+
+
 
         {/* Massive bold lowercase name */}
         <motion.h1
