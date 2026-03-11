@@ -39,7 +39,7 @@ export const useResponsive = (): ScreenSize => {
     updateScreenSize();
 
     // Throttled resize handler
-    let timeoutId: NodeJS.Timeout;
+    let timeoutId: ReturnType<typeof setTimeout>;
     const handleResize = () => {
       clearTimeout(timeoutId);
       timeoutId = setTimeout(updateScreenSize, 100);
