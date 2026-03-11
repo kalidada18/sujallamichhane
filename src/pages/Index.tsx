@@ -7,7 +7,6 @@ import { Footer } from "@/components/Footer";
 import { Navigation } from "@/components/Navigation";
 import { WorkExperience } from "@/components/WorkExperience";
 import { OpenToOpportunities } from "@/components/OpenToOpportunities";
-import { ScrollReveal, StaggerReveal } from "@/components/ui/scroll-reveal";
 
 const Index = () => {
   const sectionRef = useRef(null);
@@ -45,38 +44,54 @@ const Index = () => {
         <section 
           id="my-work" 
           ref={sectionRef} 
-          className="py-16 sm:py-24 md:py-32 bg-background"
+          className="py-20 sm:py-28 md:py-36 bg-background relative"
           aria-labelledby="my-work-heading"
         >
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Subtle vertical lines */}
+          <div 
+            className="absolute inset-0 opacity-[0.03]"
+            style={{
+              backgroundImage: `repeating-linear-gradient(90deg, hsl(var(--foreground)) 0px, hsl(var(--foreground)) 1px, transparent 1px, transparent 60px)`,
+              backgroundSize: '60px 100%'
+            }}
+          />
+
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             {isSectionInView && (
               <>
-                <ScrollReveal direction="up" duration={0.6}>
-                  <p className="text-muted-foreground text-center text-base sm:text-lg mb-12 sm:mb-16 max-w-2xl mx-auto">
-                    Building open-source security solutions to protect, detect, and respond to modern cyber threats.
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6 }}
+                  className="mb-16 sm:mb-20"
+                >
+                  <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-foreground tracking-tight lowercase mb-4">
+                    selected work<span className="text-accent">.</span>
+                  </h2>
+                  <p className="text-muted-foreground text-base sm:text-lg max-w-xl">
+                    Open-source security solutions to protect, detect, and respond to modern cyber threats.
                   </p>
-                </ScrollReveal>
+                </motion.div>
                 
-                <StaggerReveal staggerDelay={0.12} className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-                  {projects.map((project) => (
-                    <article key={project.title} className="group">
+                <div className="space-y-4 sm:space-y-6">
+                  {projects.map((project, index) => (
+                    <motion.article
+                      key={project.title}
+                      initial={{ opacity: 0, y: 30 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.15 * index, duration: 0.5 }}
+                      className="group"
+                    >
                       <Link to={project.link} aria-label={`View ${project.title} project`}>
-                        <div className="h-full bg-card border border-border rounded-2xl p-6 sm:p-8 transition-all duration-300 hover:border-foreground/20 hover:shadow-lg hover:-translate-y-1">
-                          {/* Subtitle */}
-                          <p className="text-xs uppercase tracking-widest text-muted-foreground mb-2">{project.subtitle}</p>
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-8 sm:py-10 border-t border-border transition-all duration-300 group-hover:pl-4">
+                          <div className="flex-1">
+                            <p className="text-xs uppercase tracking-widest text-muted-foreground mb-2">{project.subtitle}</p>
+                            <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground group-hover:text-accent transition-colors duration-200">
+                              {project.title}
+                            </h3>
+                          </div>
                           
-                          {/* Title */}
-                          <h3 className="text-xl sm:text-2xl font-bold text-foreground mb-3 group-hover:text-accent transition-colors duration-200">
-                            {project.title}
-                          </h3>
-                          
-                          {/* Description */}
-                          <p className="text-muted-foreground text-sm sm:text-base leading-relaxed mb-6">
-                            {project.description}
-                          </p>
-                          
-                          {/* Tags */}
-                          <div className="flex flex-wrap gap-2 mb-6">
+                          <div className="flex items-center gap-3">
                             {project.tags.map((tag) => (
                               <span
                                 key={tag}
@@ -85,33 +100,28 @@ const Index = () => {
                                 {tag}
                               </span>
                             ))}
-                          </div>
-                          
-                          {/* View link */}
-                          <div className="flex items-center gap-1.5 text-sm font-medium text-foreground group-hover:text-accent group-hover:gap-2.5 transition-all duration-200">
-                            <span>View Project</span>
-                            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                            <ArrowUpRight className="h-5 w-5 text-muted-foreground group-hover:text-accent group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-200" aria-hidden="true" />
                           </div>
                         </div>
                       </Link>
-                    </article>
+                    </motion.article>
                   ))}
-                </StaggerReveal>
+                </div>
                 
                 {/* View All */}
                 <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  transition={{ delay: 0.6, duration: 0.5 }}
-                  className="text-center mt-10 sm:mt-14"
+                  transition={{ delay: 0.5, duration: 0.5 }}
+                  className="mt-12 sm:mt-16"
                 >
                   <Link
                     to="/projects"
-                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-border text-sm font-medium text-foreground hover:bg-foreground hover:text-background transition-all duration-200"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-accent transition-colors duration-200 group/link"
                     aria-label="View all projects"
                   >
                     View All Projects
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    <ArrowUpRight className="h-4 w-4 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" aria-hidden="true" />
                   </Link>
                 </motion.div>
               </>

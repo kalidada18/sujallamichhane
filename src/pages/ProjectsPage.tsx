@@ -2,7 +2,6 @@ import { motion } from "framer-motion";
 import { Projects } from "@/components/Projects";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
-import { SEOBreadcrumb } from "@/components/SEOBreadcrumb";
 import { SEOHead } from "@/components/SEOHead";
 
 const ProjectsPage = () => {
@@ -36,20 +35,23 @@ const ProjectsPage = () => {
         jsonLd={projectsJsonLd}
       />
       
-      {/* Background elements */}
-      <div className="absolute inset-0 dotted-grid-bg opacity-50" />
-      <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-accent/5 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
+      {/* Subtle vertical lines */}
+      <div 
+        className="absolute inset-0 opacity-[0.03]"
+        style={{
+          backgroundImage: `repeating-linear-gradient(90deg, hsl(var(--foreground)) 0px, hsl(var(--foreground)) 1px, transparent 1px, transparent 60px)`,
+          backgroundSize: '60px 100%'
+        }}
+      />
       
       <Navigation />
       
       <motion.main 
-        className="container mx-auto px-4 pt-28 pb-16 relative z-10"
+        className="container mx-auto px-4 pt-28 sm:pt-36 pb-16 relative z-10"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.6 }}
       >
-        <SEOBreadcrumb />
         <Projects />
       </motion.main>
       
