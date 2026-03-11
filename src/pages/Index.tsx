@@ -1,14 +1,12 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, useInView } from "framer-motion";
-import { ArrowUpRight, Shield } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Hero } from "@/components/Hero";
 import { Footer } from "@/components/Footer";
 import { Navigation } from "@/components/Navigation";
-import { StatsSection } from "@/components/StatsSection";
 import { WorkExperience } from "@/components/WorkExperience";
 import { OpenToOpportunities } from "@/components/OpenToOpportunities";
-import { TiltCard } from "@/components/ui/tilt-card";
 import { ScrollReveal, StaggerReveal } from "@/components/ui/scroll-reveal";
 
 const Index = () => {
@@ -22,122 +20,98 @@ const Index = () => {
   const projects = [
     {
       title: "Unified SOC Framework",
-      description: "Unified SOC framework with pfSense, Suricata, Wazuh, Shuffle SOAR, and OpenEDR Cloud endpoint protection. Automated threat intel enrichment via VirusTotal, AlienVault, and AbuseIPDB with Python logic analysis, automated IP blocking, TheHive case management, and Discord notifications.",
-      tags: [
-        { label: "Open Source", icon: Shield },
-        { label: "60% Reduced Manual Handling", highlight: true }
-      ],
+      subtitle: "Security Operations Center",
+      description: "Unified SOC framework with pfSense, Suricata, Wazuh, Shuffle SOAR, and OpenEDR Cloud. Automated threat intel enrichment with Python logic and Discord notifications.",
+      tags: ["Open Source", "Automation"],
       link: "/projects"
     },
     {
-      title: "Multi-Layer Security Integration",
-      description: "Developed a comprehensive security solution with SIEM integration, featuring real-time log analysis and automated alerting.",
-      tags: [
-        { label: "Open Source", icon: Shield },
-        { label: "Real-time Monitoring", highlight: true }
-      ],
+      title: "Multi-Layer Security",
+      subtitle: "SIEM Integration",
+      description: "Enterprise security architecture with Wazuh SIEM, pfSense firewall, Suricata IDS/IPS, and real-time event correlation for comprehensive threat monitoring.",
+      tags: ["Open Source", "Real-time"],
       link: "/projects"
     }
   ];
 
   return (
     <div className="min-h-screen bg-background relative">
-      {/* Stars and meteors removed - using parallax hero background instead */}
       <Navigation />
       
       <main>
         <Hero />
-        <StatsSection />
         
+        {/* Featured Work Section */}
         <section 
           id="my-work" 
           ref={sectionRef} 
-          className="relative section-padding bg-background overflow-hidden"
+          className="py-16 sm:py-24 md:py-32 bg-background"
           aria-labelledby="my-work-heading"
         >
-          <div className="responsive-container relative z-10">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             {isSectionInView && (
               <>
-                <ScrollReveal direction="up" duration={0.7}>
-                  <div className="text-center mb-12 sm:mb-16 md:mb-20">
-                    <h2 
-                      id="my-work-heading"
-                      className="heading-lg text-foreground font-display"
-                    >
-                      My Work
-                    </h2>
-                  </div>
+                <ScrollReveal direction="up" duration={0.6}>
+                  <p className="text-muted-foreground text-center text-base sm:text-lg mb-12 sm:mb-16 max-w-2xl mx-auto">
+                    Building open-source security solutions to protect, detect, and respond to modern cyber threats.
+                  </p>
                 </ScrollReveal>
                 
-                <StaggerReveal staggerDelay={0.15} className="responsive-grid-2 max-w-5xl mx-auto">
+                <StaggerReveal staggerDelay={0.12} className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
                   {projects.map((project) => (
                     <article key={project.title} className="group">
                       <Link to={project.link} aria-label={`View ${project.title} project`}>
-                        <TiltCard
-                          tiltMaxX={12}
-                          tiltMaxY={12}
-                          scale={1.02}
-                          glareEnable={true}
-                          glareMaxOpacity={0.2}
-                          className="h-full"
-                        >
-                          <div className="relative glass-card-enhanced h-full overflow-hidden">
-                            {/* Subtle gradient overlay on hover */}
-                            <div className="absolute inset-0 bg-gradient-to-br from-accent/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl" />
-                            
-                            {/* Project Title */}
-                            <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground mb-4 group-hover:text-gradient transition-all duration-300 relative z-10">
-                              {project.title}
-                            </h3>
-                            
-                            {/* Project Description */}
-                            <p className="text-muted-foreground text-sm sm:text-base md:text-lg leading-relaxed mb-6 sm:mb-8 relative z-10">
-                              {project.description}
-                            </p>
-                            
-                            {/* Tags with enhanced styling */}
-                            <div className="flex flex-wrap gap-2 sm:gap-3 mb-6 sm:mb-8 relative z-10">
-                              {project.tags.map((tag, tagIndex) => (
-                                <span
-                                  key={tagIndex}
-                                  className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium border backdrop-blur-sm transition-all duration-300 ${
-                                    tag.highlight 
-                                      ? 'bg-accent/10 text-accent border-accent/30 hover:bg-accent/20' 
-                                      : 'bg-muted/60 text-foreground/80 border-border hover:border-foreground/20'
-                                  }`}
-                                >
-                                  {tag.icon && <tag.icon className="h-3 w-3 sm:h-4 sm:w-4" aria-hidden="true" />}
-                                  {tag.label}
-                                </span>
-                              ))}
-                            </div>
-                            
-                            {/* View Project Link with enhanced arrow animation */}
-                            <div className="flex items-center gap-2 text-foreground font-semibold group-hover:gap-3 transition-all duration-300 text-sm sm:text-base relative z-10">
-                              <span className="group-hover:text-accent transition-colors duration-300">View Project</span>
-                              <ArrowUpRight className="h-4 w-4 sm:h-5 sm:w-5 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-accent transition-all duration-300" aria-hidden="true" />
-                            </div>
+                        <div className="h-full bg-card border border-border rounded-2xl p-6 sm:p-8 transition-all duration-300 hover:border-foreground/20 hover:shadow-lg hover:-translate-y-1">
+                          {/* Subtitle */}
+                          <p className="text-xs uppercase tracking-widest text-muted-foreground mb-2">{project.subtitle}</p>
+                          
+                          {/* Title */}
+                          <h3 className="text-xl sm:text-2xl font-bold text-foreground mb-3 group-hover:text-accent transition-colors duration-200">
+                            {project.title}
+                          </h3>
+                          
+                          {/* Description */}
+                          <p className="text-muted-foreground text-sm sm:text-base leading-relaxed mb-6">
+                            {project.description}
+                          </p>
+                          
+                          {/* Tags */}
+                          <div className="flex flex-wrap gap-2 mb-6">
+                            {project.tags.map((tag) => (
+                              <span
+                                key={tag}
+                                className="px-3 py-1 rounded-full text-xs font-medium bg-muted text-muted-foreground border border-border"
+                              >
+                                {tag}
+                              </span>
+                            ))}
                           </div>
-                        </TiltCard>
+                          
+                          {/* View link */}
+                          <div className="flex items-center gap-1.5 text-sm font-medium text-foreground group-hover:text-accent group-hover:gap-2.5 transition-all duration-200">
+                            <span>View Project</span>
+                            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                          </div>
+                        </div>
                       </Link>
                     </article>
                   ))}
                 </StaggerReveal>
                 
-                {/* View All Work Button */}
+                {/* View All */}
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 1, duration: 0.6 }}
-                  className="text-center mt-12 sm:mt-16"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.6, duration: 0.5 }}
+                  className="text-center mt-10 sm:mt-14"
                 >
                   <Link
                     to="/projects"
-                    className="btn-secondary"
-                    aria-label="View all projects by Sujal Lamichhane"
+                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-border text-sm font-medium text-foreground hover:bg-foreground hover:text-background transition-all duration-200"
+                    aria-label="View all projects"
                   >
                     View All Projects
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 </motion.div>
               </>
