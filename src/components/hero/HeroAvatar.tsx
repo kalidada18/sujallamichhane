@@ -11,9 +11,9 @@ export const HeroAvatar = () => {
         transition={{ duration: 0.4, type: "spring", stiffness: 100 }}
         className="relative"
       >
-        <div className="absolute inset-0 rounded-full bg-indigo-500/20 blur-xl animate-pulse"></div>
+        <div className="absolute inset-0 rounded-full bg-accent/20 blur-xl animate-pulse"></div>
         <Avatar className="w-32 h-32 sm:w-40 sm:h-40 border-4 border-accent/20 shadow-lg archive-image">
-          <AvatarFallback className="bg-indigo-500/20 text-indigo-500">SL</AvatarFallback>
+          <AvatarFallback className="bg-accent/20 text-accent">SL</AvatarFallback>
           <AvatarImage 
             src={sujalProfile} 
             alt="Sujal Lamichhane" 
