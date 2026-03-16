@@ -12,7 +12,7 @@ export const HeroAvatar = () => {
         className="relative"
       >
         <div className="absolute inset-0 rounded-full bg-indigo-500/20 blur-xl animate-pulse"></div>
-        <Avatar className="w-32 h-32 sm:w-40 sm:h-40 border-4 border-indigo-500/20 shadow-lg">
+        <Avatar className="w-32 h-32 sm:w-40 sm:h-40 border-4 border-accent/20 shadow-lg archive-image">
           <AvatarFallback className="bg-indigo-500/20 text-indigo-500">SL</AvatarFallback>
           <AvatarImage 
             src={sujalProfile} 
