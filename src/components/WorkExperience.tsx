@@ -1,21 +1,22 @@
 import { motion, useInView } from "framer-motion";
-import { ExternalLink, ArrowUpRight } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { useRef } from "react";
 
 const experiences = [
   {
+    serial: "OPS_001",
     company: "CryptoGen Nepal",
-    role: "Security Operation Intern",
-    period: "December 2025 - Present",
-    location: "Kathmandu, Nepal",
-    type: "Internship",
+    role: "security operation intern",
+    period: "dec 2025 — present",
+    location: "kathmandu, nepal",
+    type: "internship",
     highlights: [
-      "24/7 security monitoring using FortiSIEM and Wazuh SIEM platforms",
-      "Security orchestration and automated response with FortiSOAR",
-      "Log analysis and correlation for threat detection",
-      "Threat intelligence gathering and OSINT investigations",
-      "Applying MITRE ATT&CK framework for threat analysis and TTPs identification",
-      "Incident detection, analysis, response, and report submission"
+      "24/7 monitoring via FortiSIEM and Wazuh SIEM",
+      "security orchestration with FortiSOAR",
+      "log analysis and event correlation",
+      "threat intelligence and OSINT operations",
+      "MITRE ATT&CK framework for TTP identification",
+      "incident detection, analysis, and response"
     ],
     companyUrl: "https://cryptogennepal.com"
   }
@@ -27,28 +28,19 @@ export const WorkExperience = () => {
 
   return (
     <section ref={sectionRef} className="py-20 sm:py-28 md:py-36 relative overflow-hidden">
-      {/* Subtle vertical lines */}
-      <div 
-        className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: `repeating-linear-gradient(90deg, hsl(var(--foreground)) 0px, hsl(var(--foreground)) 1px, transparent 1px, transparent 60px)`,
-          backgroundSize: '60px 100%'
-        }}
-      />
-      
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
           className="mb-16 sm:mb-20"
         >
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-foreground tracking-tight lowercase mb-4">
-            experience<span className="text-accent">.</span>
-          </h2>
-          <p className="text-muted-foreground text-base sm:text-lg max-w-xl">
-            Career journey and professional achievements in cybersecurity.
+          <p className="text-xs font-mono uppercase tracking-[0.3em] text-muted-foreground mb-3">
+            // operational log
           </p>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-foreground tracking-tight lowercase font-mono mb-4">
+            experience
+          </h2>
         </motion.div>
 
         <div className="space-y-8">
@@ -58,46 +50,45 @@ export const WorkExperience = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.2 + index * 0.15 }}
-              className="border-t border-border pt-8"
+              className="border border-border bg-card p-6 sm:p-8"
             >
-              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-6">
+              <div className="flex items-start justify-between gap-4 mb-1">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
+                  {exp.serial}
+                </span>
+                <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground border border-border px-2 py-0.5">
+                  {exp.type}
+                </span>
+              </div>
+
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 mt-4">
                 <div>
-                  <div className="flex items-center gap-3 mb-1">
-                    <h3 className="text-2xl sm:text-3xl font-bold text-foreground">{exp.role}</h3>
-                    <span className="px-3 py-1 text-xs font-medium rounded-full bg-muted text-muted-foreground border border-border">
-                      {exp.type}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-accent font-semibold">{exp.company}</span>
+                  <h3 className="text-xl sm:text-2xl font-bold text-foreground lowercase font-mono">{exp.role}</h3>
+                  <div className="flex items-center gap-2 mt-1">
+                    <span className="text-sm font-mono" style={{ color: "hsl(var(--terminal-green))" }}>{exp.company}</span>
                     {exp.companyUrl && (
-                      <a 
-                        href={exp.companyUrl} 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        className="text-muted-foreground hover:text-accent transition-colors"
-                      >
-                        <ExternalLink className="h-3.5 w-3.5" />
+                      <a href={exp.companyUrl} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
+                        <ExternalLink className="h-3 w-3" />
                       </a>
                     )}
                   </div>
                 </div>
-                <div className="text-sm text-muted-foreground text-right">
+                <div className="text-xs font-mono text-muted-foreground text-right">
                   <p>{exp.period}</p>
                   <p>{exp.location}</p>
                 </div>
               </div>
 
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {exp.highlights.map((highlight, hIndex) => (
                   <motion.li 
                     key={hIndex} 
-                    className="text-sm text-muted-foreground flex items-start gap-2"
+                    className="text-xs font-mono text-muted-foreground flex items-start gap-2"
                     initial={{ opacity: 0, x: -10 }}
                     animate={isInView ? { opacity: 1, x: 0 } : {}}
                     transition={{ delay: 0.4 + hIndex * 0.05 }}
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-accent mt-2 flex-shrink-0" />
+                    <span className="text-accent mt-0.5">▸</span>
                     <span>{highlight}</span>
                   </motion.li>
                 ))}

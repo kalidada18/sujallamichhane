@@ -13,24 +13,40 @@ const Index = () => {
   const isSectionInView = useInView(sectionRef, { once: true, amount: 0.1 });
 
   useEffect(() => {
-    document.title = "Sujal Lamichhane | Certified Ethical Hacker (CEH) | Cybersecurity Expert";
+    document.title = "sujal lamichhane // cybersecurity operator";
   }, []);
 
   const projects = [
     {
-      title: "Unified SOC Framework",
-      subtitle: "Security Operations Center",
-      description: "Unified SOC framework with pfSense, Suricata, Wazuh, Shuffle SOAR, and OpenEDR Cloud. Automated threat intel enrichment with Python logic and Discord notifications.",
-      tags: ["Open Source", "Automation"],
-      link: "/projects"
+      serial: "CASE_001",
+      title: "unified soc framework",
+      meta: "threat level: critical",
+      arch: "architecture: soc framework",
+      description: "pfSense + Suricata + Wazuh SIEM + Shuffle SOAR. automated threat intel enrichment. discord alerting.",
+      tags: ["open-source", "automation"],
+      link: "/projects",
+      path: "~/projects/soc-framework"
     },
     {
-      title: "Multi-Layer Security",
-      subtitle: "SIEM Integration",
-      description: "Enterprise security architecture with Wazuh SIEM, pfSense firewall, Suricata IDS/IPS, and real-time event correlation for comprehensive threat monitoring.",
-      tags: ["Open Source", "Real-time"],
-      link: "/projects"
-    }
+      serial: "CASE_002",
+      title: "multi-layer security",
+      meta: "threat level: high",
+      arch: "architecture: siem integration",
+      description: "wazuh siem, pfsense firewall, suricata ids/ips. real-time event correlation. comprehensive threat monitoring.",
+      tags: ["open-source", "real-time"],
+      link: "/projects",
+      path: "~/projects/siem-integration"
+    },
+    {
+      serial: "CASE_003",
+      title: "network monitoring",
+      meta: "threat level: moderate",
+      arch: "architecture: zabbix + sophos + cisco",
+      description: "zabbix server monitoring via snmpv3. sophos firewall perimeter. cisco routing. real-time failure detection.",
+      tags: ["network", "snmpv3"],
+      link: "/projects",
+      path: "~/projects/zabbix-monitoring"
+    },
   ];
 
   return (
@@ -40,23 +56,14 @@ const Index = () => {
       <main>
         <Hero />
         
-        {/* Featured Work Section */}
+        {/* Selected Work */}
         <section 
           id="my-work" 
           ref={sectionRef} 
           className="py-20 sm:py-28 md:py-36 bg-background relative"
           aria-labelledby="my-work-heading"
         >
-          {/* Subtle vertical lines */}
-          <div 
-            className="absolute inset-0 opacity-[0.03]"
-            style={{
-              backgroundImage: `repeating-linear-gradient(90deg, hsl(var(--foreground)) 0px, hsl(var(--foreground)) 1px, transparent 1px, transparent 60px)`,
-              backgroundSize: '60px 100%'
-            }}
-          />
-
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             {isSectionInView && (
               <>
                 <motion.div
@@ -65,44 +72,67 @@ const Index = () => {
                   transition={{ duration: 0.6 }}
                   className="mb-16 sm:mb-20"
                 >
-                  <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-foreground tracking-tight lowercase mb-4">
-                    selected work<span className="text-accent">.</span>
+                  <p className="text-xs font-mono uppercase tracking-[0.3em] text-muted-foreground mb-3">
+                    // case files
+                  </p>
+                  <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-foreground tracking-tight lowercase font-mono mb-4">
+                    selected work
                   </h2>
-                  <p className="text-muted-foreground text-base sm:text-lg max-w-xl">
-                    Open-source security solutions to protect, detect, and respond to modern cyber threats.
+                  <p className="text-muted-foreground text-sm font-mono max-w-lg">
+                    open-source security tools. built to detect, defend, and respond.
                   </p>
                 </motion.div>
                 
-                <div className="space-y-4 sm:space-y-6">
+                {/* Staggered grid */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {projects.map((project, index) => (
                     <motion.article
-                      key={project.title}
+                      key={project.serial}
                       initial={{ opacity: 0, y: 30 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.15 * index, duration: 0.5 }}
-                      className="group"
+                      transition={{ delay: 0.1 * index, duration: 0.5 }}
+                      className={`group border border-border bg-card hover:bg-muted/50 transition-all duration-300 ${
+                        index === 0 ? "md:col-span-2" : ""
+                      }`}
                     >
-                      <Link to={project.link} aria-label={`View ${project.title} project`}>
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-8 sm:py-10 border-t border-border transition-all duration-300 group-hover:pl-4">
-                          <div className="flex-1">
-                            <p className="text-xs uppercase tracking-widest text-muted-foreground mb-2">{project.subtitle}</p>
-                            <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground group-hover:text-accent transition-colors duration-200">
-                              {project.title}
-                            </h3>
-                          </div>
-                          
-                          <div className="flex items-center gap-3">
-                            {project.tags.map((tag) => (
-                              <span
-                                key={tag}
-                                className="px-3 py-1 rounded-full text-xs font-medium bg-muted text-muted-foreground border border-border"
-                              >
-                                {tag}
-                              </span>
-                            ))}
-                            <ArrowUpRight className="h-5 w-5 text-muted-foreground group-hover:text-accent group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-200" aria-hidden="true" />
-                          </div>
+                      <Link to={project.link} className="block p-6 sm:p-8">
+                        <div className="flex items-start justify-between gap-4 mb-4">
+                          <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
+                            {project.serial}
+                          </span>
+                          <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-foreground transition-colors" />
                         </div>
+
+                        <h3 className="text-xl sm:text-2xl font-bold text-foreground lowercase font-mono mb-2 group-hover:text-accent transition-colors duration-200" style={{ color: "hsl(var(--foreground))" }}>
+                          {project.title}
+                        </h3>
+                        
+                        <p className="text-sm font-mono text-muted-foreground mb-4 leading-relaxed">
+                          {project.description}
+                        </p>
+
+                        {/* Metadata */}
+                        <div className="flex flex-wrap gap-x-6 gap-y-1 text-[10px] font-mono uppercase tracking-widest text-muted-foreground mb-4">
+                          <span>{project.meta}</span>
+                          <span>{project.arch}</span>
+                        </div>
+
+                        {/* Tags */}
+                        <div className="flex flex-wrap gap-2 mb-4">
+                          {project.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="px-3 py-1 text-[10px] font-mono uppercase tracking-widest border border-border text-muted-foreground"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+
+                        {/* Directory path */}
+                        <span className="text-xs font-mono text-accent group-hover:underline">
+                          {project.path}
+                        </span>
                       </Link>
                     </motion.article>
                   ))}
@@ -113,15 +143,14 @@ const Index = () => {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.5, duration: 0.5 }}
-                  className="mt-12 sm:mt-16"
+                  className="mt-12"
                 >
                   <Link
                     to="/projects"
-                    className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-accent transition-colors duration-200 group/link"
-                    aria-label="View all projects"
+                    className="cmd-button inline-flex"
                   >
-                    View All Projects
-                    <ArrowUpRight className="h-4 w-4 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" aria-hidden="true" />
+                    ls ~/projects --all
+                    <ArrowUpRight className="h-4 w-4" />
                   </Link>
                 </motion.div>
               </>
