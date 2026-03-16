@@ -65,7 +65,7 @@ export const OptimizedImage = ({
   }
 
   return (
-    <div className={cn("relative overflow-hidden", className)} style={{ width, height }}>
+    <div className={cn("relative overflow-hidden archive-image", className)} style={{ width, height }}>
       {/* Blur placeholder */}
       {blurPlaceholder && !isLoaded && (
         <div
