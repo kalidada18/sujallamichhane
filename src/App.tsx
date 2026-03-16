@@ -75,6 +75,7 @@ const App = () => (
     <ThemeProvider>
       <TooltipProvider>
         <div className="min-h-screen bg-background transition-colors duration-300">
+          <div className="noise-overlay" aria-hidden="true" />
           <RedGlowBackground />
           <ScrollProgress />
           <Toaster />
