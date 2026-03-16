@@ -1,8 +1,11 @@
+
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useResponsive } from "@/hooks/use-responsive";
+import { ThemeToggle } from "./ThemeToggle";
+import profileImage from "@/assets/sujal-profile.webp";
 
 export const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -20,6 +23,7 @@ export const Navigation = () => {
     
     const updateScrollY = () => {
       const currentScrollY = window.scrollY;
+      
       if (currentScrollY < 50) {
         setIsVisible(true);
       } else if (currentScrollY > lastScrollY && currentScrollY > 100) {
@@ -28,6 +32,7 @@ export const Navigation = () => {
       } else if (currentScrollY < lastScrollY) {
         setIsVisible(true);
       }
+      
       setLastScrollY(currentScrollY);
       ticking = false;
     };
@@ -40,7 +45,10 @@ export const Navigation = () => {
     };
 
     window.addEventListener('scroll', requestTick, { passive: true });
-    return () => window.removeEventListener('scroll', requestTick);
+    
+    return () => {
+      window.removeEventListener('scroll', requestTick);
+    };
   }, [lastScrollY]);
 
   useEffect(() => {
@@ -49,23 +57,26 @@ export const Navigation = () => {
     } else {
       document.body.style.overflow = 'unset';
     }
-    return () => { document.body.style.overflow = 'unset'; };
+
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
   }, [isMenuOpen, isMobile, isTablet]);
 
   const navItems = [
-    { name: "work", path: "/projects" },
-    { name: "about", path: "/about" },
-    { name: "contact", path: "/contact" },
+    { name: "Work", path: "/projects" },
+    { name: "About", path: "/about" },
+    { name: "Contact", path: "/contact" },
   ];
 
   return (
     <>
       <motion.nav 
-        className="fixed top-0 left-0 right-0 z-50 border-b border-border"
+        className="fixed top-0 left-0 right-0 z-50 py-4"
         style={{ 
-          background: 'hsl(var(--background) / 0.92)',
-          backdropFilter: 'blur(4px)',
-          WebkitBackdropFilter: 'blur(4px)',
+          background: 'hsl(var(--background) / 0.85)',
+          backdropFilter: 'blur(12px)',
+          WebkitBackdropFilter: 'blur(12px)',
         }}
         initial={false}
         animate={{ 
@@ -74,60 +85,79 @@ export const Navigation = () => {
         }}
         transition={{ duration: 0.3, ease: "easeInOut" }}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-12">
-            {/* Logo */}
-            <Link to="/" className="font-mono text-sm font-bold text-foreground lowercase tracking-wider">
-              sujal_
-            </Link>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-center">
+            {/* Centered nav pill */}
+            <div className="inline-flex items-center gap-1 bg-card border border-border rounded-full px-2 py-1.5 shadow-sm">
+              {/* Logo + Name */}
+              <Link to="/" className="flex items-center gap-2.5 pl-1 pr-3" aria-label="Sujal Lamichhane - Home">
+                <img 
+                  src={profileImage}
+                  alt="Sujal Lamichhane"
+                  className="w-8 h-8 rounded-full object-cover"
+                  loading="eager"
+                  width={32}
+                  height={32}
+                />
+                <span className="font-semibold text-sm text-foreground hidden sm:block">Sujal Lamichhane</span>
+              </Link>
 
-            {/* Desktop nav */}
-            <div className="hidden sm:flex items-center gap-6">
-              {navItems.map((item) => (
-                <Link
-                  key={item.name}
-                  to={item.path}
-                  className={`font-mono text-xs uppercase tracking-widest transition-colors duration-200 ${
-                    location.pathname === item.path 
-                      ? "text-foreground" 
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  {item.name}
-                </Link>
-              ))}
+              {/* Divider */}
+              <div className="w-px h-5 bg-border hidden sm:block" />
+
+              {/* Desktop nav links */}
+              <div className="hidden sm:flex items-center gap-0.5">
+                {navItems.map((item) => (
+                  <Link
+                    key={item.name}
+                    to={item.path}
+                    className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition-all duration-200 ${
+                      location.pathname === item.path 
+                        ? "bg-foreground text-background" 
+                        : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                    }`}
+                  >
+                    {item.name}
+                  </Link>
+                ))}
+              </div>
+
+              {/* Resume button */}
               <Link
                 to="/resume"
-                className="font-mono text-xs uppercase tracking-widest px-4 py-1.5 border border-border text-foreground hover:bg-foreground hover:text-background transition-all duration-200"
+                className="hidden sm:inline-flex px-4 py-1.5 rounded-full text-sm font-medium border border-border text-foreground hover:bg-foreground hover:text-background transition-all duration-200"
               >
-                resume
+                Resume
               </Link>
-            </div>
 
-            {/* Mobile menu button */}
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="sm:hidden w-8 h-8 flex items-center justify-center text-foreground"
-              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={isMenuOpen}
-            >
-              <AnimatePresence mode="wait">
-                {isMenuOpen ? (
-                  <motion.div key="close" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.15 }}>
-                    <X size={16} />
-                  </motion.div>
-                ) : (
-                  <motion.div key="menu" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.15 }}>
-                    <Menu size={16} />
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </button>
+              {/* Theme toggle */}
+              <ThemeToggle />
+
+              {/* Mobile menu button */}
+              <button
+                onClick={() => setIsMenuOpen(!isMenuOpen)}
+                className="sm:hidden w-8 h-8 flex items-center justify-center text-foreground rounded-full hover:bg-muted transition-colors"
+                aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={isMenuOpen}
+              >
+                <AnimatePresence mode="wait">
+                  {isMenuOpen ? (
+                    <motion.div key="close" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.15 }}>
+                      <X size={16} />
+                    </motion.div>
+                  ) : (
+                    <motion.div key="menu" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.15 }}>
+                      <Menu size={16} />
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </button>
+            </div>
           </div>
         </div>
       </motion.nav>
 
-      {/* Mobile Navigation */}
+      {/* Mobile Navigation Overlay */}
       <AnimatePresence>
         {isMenuOpen && (
           <>
@@ -136,31 +166,31 @@ export const Navigation = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.3 }}
-              className="fixed inset-0 bg-background/80 z-40 sm:hidden"
+              className="fixed inset-0 bg-foreground/10 backdrop-blur-sm z-40 sm:hidden"
               onClick={() => setIsMenuOpen(false)}
             />
             
             <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.2 }}
-              className="fixed top-12 left-0 right-0 z-50 sm:hidden bg-card border-b border-border"
+              initial={{ opacity: 0, y: -10, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -10, scale: 0.95 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              className="fixed top-16 left-4 right-4 z-50 sm:hidden bg-card border border-border rounded-2xl shadow-lg overflow-hidden"
             >
-              <nav className="p-4">
-                <ul className="space-y-1">
-                  {[{ name: "home", path: "/" }, ...navItems, { name: "resume", path: "/resume" }].map((item) => (
+              <nav className="p-3" aria-label="Mobile navigation">
+                <ul className="space-y-0.5">
+                  {[{ name: "Home", path: "/" }, ...navItems, { name: "Resume", path: "/resume" }].map((item) => (
                     <li key={item.name}>
                       <Link
                         to={item.path}
-                        className={`block py-2.5 px-3 font-mono text-sm lowercase tracking-widest transition-colors ${
+                        className={`block py-2.5 px-4 text-sm rounded-xl transition-colors ${
                           location.pathname === item.path 
-                            ? "text-foreground bg-muted" 
-                            : "text-muted-foreground hover:text-foreground"
+                            ? "text-foreground bg-muted font-medium" 
+                            : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
                         }`}
                         onClick={() => setIsMenuOpen(false)}
                       >
-                        /{item.name}
+                        {item.name}
                       </Link>
                     </li>
                   ))}
