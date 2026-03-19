@@ -74,9 +74,10 @@ export const Navigation = () => {
       <motion.nav 
         className="fixed top-0 left-0 right-0 z-50 py-4"
         style={{ 
-          background: 'hsl(var(--background) / 0.85)',
-          backdropFilter: 'blur(12px)',
-          WebkitBackdropFilter: 'blur(12px)',
+          background: 'hsl(var(--background) / 0.5)',
+          backdropFilter: 'blur(24px) saturate(1.8)',
+          WebkitBackdropFilter: 'blur(24px) saturate(1.8)',
+          borderBottom: '1px solid hsl(var(--foreground) / 0.06)',
         }}
         initial={false}
         animate={{ 
