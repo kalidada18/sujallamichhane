@@ -74,9 +74,10 @@ export const Navigation = () => {
       <motion.nav 
         className="fixed top-0 left-0 right-0 z-50 py-4"
         style={{ 
-          background: 'hsl(var(--background) / 0.85)',
-          backdropFilter: 'blur(12px)',
-          WebkitBackdropFilter: 'blur(12px)',
+          background: 'hsl(var(--background) / 0.5)',
+          backdropFilter: 'blur(24px) saturate(1.8)',
+          WebkitBackdropFilter: 'blur(24px) saturate(1.8)',
+          borderBottom: '1px solid hsl(var(--foreground) / 0.06)',
         }}
         initial={false}
         animate={{ 
@@ -88,7 +89,7 @@ export const Navigation = () => {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-center">
             {/* Centered nav pill */}
-            <div className="inline-flex items-center gap-1 bg-card border border-border rounded-full px-2 py-1.5 shadow-sm">
+            <div className="inline-flex items-center gap-1 rounded-full px-2 py-1.5" style={{ background: 'hsl(var(--card) / 0.5)', backdropFilter: 'blur(16px)', border: '1px solid hsl(var(--foreground) / 0.08)', boxShadow: '0 4px 24px hsl(var(--foreground) / 0.06), inset 0 1px 0 hsl(var(--foreground) / 0.06)' }}>
               {/* Logo + Name */}
               <Link to="/" className="flex items-center gap-2.5 pl-1 pr-3" aria-label="Sujal Lamichhane - Home">
                 <img 
