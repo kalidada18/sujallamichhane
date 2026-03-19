@@ -15,7 +15,7 @@ export const OpenToOpportunities = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="border-t border-border pt-16 sm:pt-20"
+          className="glass-section p-8 sm:p-12"
         >
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
             <div>
@@ -36,7 +36,7 @@ export const OpenToOpportunities = () => {
                 {["SOC Analyst", "Blue Team", "Red Team", "Penetration Tester"].map((tag) => (
                   <span
                     key={tag}
-                    className="px-4 py-2 text-sm font-medium rounded-full bg-muted text-foreground border border-border"
+                    className="glass-tag"
                   >
                     {tag}
                   </span>
@@ -46,7 +46,7 @@ export const OpenToOpportunities = () => {
             
             <motion.button
               onClick={() => navigate('/contact')}
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-foreground text-background font-medium text-base transition-all duration-200 hover:opacity-90 hover:-translate-y-0.5 self-start md:self-auto"
+              className="glass-button-primary self-start md:self-auto"
               whileTap={{ scale: 0.98 }}
             >
               Let's Connect

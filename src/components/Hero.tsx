@@ -21,50 +21,55 @@ export const Hero = () => {
       />
 
       <div className="max-w-6xl mx-auto relative z-10 text-center w-full">
-
-
-
-        {/* Massive bold lowercase name */}
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.15, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="text-[3.5rem] sm:text-[5.5rem] md:text-[7rem] lg:text-[9rem] xl:text-[10rem] font-black text-foreground leading-[0.9] tracking-tighter mb-6 sm:mb-10 lowercase font-display"
-        >
-          sujal
-          <br />
-          lamichhane
-        </motion.h1>
-
-        {/* Role subtitle */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="text-base sm:text-lg md:text-xl text-muted-foreground mb-12 tracking-wide"
-        >
-          Certified Ethical Hacker · Cybersecurity Professional
-        </motion.p>
-
-        {/* CTA Buttons */}
+        {/* Glass container for hero content */}
         <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.45, duration: 0.4 }}
-          className="flex items-center justify-center gap-3 sm:gap-4"
+          initial={{ opacity: 0, scale: 0.98 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="glass-section py-12 sm:py-16 md:py-20 px-6 sm:px-10 md:px-16"
         >
-          <Link
-            to="/about"
-            className="inline-flex items-center justify-center px-7 py-3.5 sm:px-9 sm:py-4 rounded-full bg-foreground text-background font-medium text-sm sm:text-base transition-all duration-200 hover:opacity-90 hover:-translate-y-0.5"
+          {/* Massive bold lowercase name */}
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.15, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="text-[3.5rem] sm:text-[5.5rem] md:text-[7rem] lg:text-[9rem] xl:text-[10rem] font-black text-foreground leading-[0.9] tracking-tighter mb-6 sm:mb-10 lowercase font-display"
           >
-            More about me
-          </Link>
-          <button
-            onClick={scrollToWork}
-            className="inline-flex items-center justify-center px-7 py-3.5 sm:px-9 sm:py-4 rounded-full border border-border text-foreground font-medium text-sm sm:text-base transition-all duration-200 hover:bg-foreground hover:text-background hover:-translate-y-0.5"
+            sujal
+            <br />
+            lamichhane
+          </motion.h1>
+
+          {/* Role subtitle */}
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="text-base sm:text-lg md:text-xl text-muted-foreground mb-12 tracking-wide"
           >
-            View work
-          </button>
+            Certified Ethical Hacker · Cybersecurity Professional
+          </motion.p>
+
+          {/* CTA Buttons */}
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.45, duration: 0.4 }}
+            className="flex items-center justify-center gap-3 sm:gap-4"
+          >
+            <Link
+              to="/about"
+              className="glass-button-primary"
+            >
+              More about me
+            </Link>
+            <button
+              onClick={scrollToWork}
+              className="glass-button-secondary"
+            >
+              View work
+            </button>
+          </motion.div>
         </motion.div>
       </div>
     </section>
