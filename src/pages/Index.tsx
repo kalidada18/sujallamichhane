@@ -58,35 +58,34 @@ const Index = () => {
 
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             {isSectionInView && (
-              <>
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6 }}
-                  className="mb-16 sm:mb-20"
-                >
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+                className="glass-section p-8 sm:p-12"
+              >
+                <div className="mb-12 sm:mb-16">
                   <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-foreground tracking-tight lowercase mb-4">
                     selected work<span className="text-accent">.</span>
                   </h2>
                   <p className="text-muted-foreground text-base sm:text-lg max-w-xl">
                     Open-source security solutions to protect, detect, and respond to modern cyber threats.
                   </p>
-                </motion.div>
+                </div>
                 
-                <div className="space-y-4 sm:space-y-6">
+                <div className="space-y-0">
                   {projects.map((project, index) => (
                     <motion.article
                       key={project.title}
                       initial={{ opacity: 0, y: 30 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.15 * index, duration: 0.5 }}
-                      className="group"
                     >
                       <Link to={project.link} aria-label={`View ${project.title} project`}>
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-8 sm:py-10 border-t border-border transition-all duration-300 group-hover:pl-4">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-8 sm:py-10 border-t border-foreground/10 transition-colors duration-200 hover:bg-foreground/[0.03]">
                           <div className="flex-1">
                             <p className="text-xs uppercase tracking-widest text-muted-foreground mb-2">{project.subtitle}</p>
-                            <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground group-hover:text-accent transition-colors duration-200">
+                            <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground">
                               {project.title}
                             </h3>
                           </div>
@@ -95,12 +94,12 @@ const Index = () => {
                             {project.tags.map((tag) => (
                               <span
                                 key={tag}
-                                className="px-3 py-1 rounded-full text-xs font-medium bg-muted text-muted-foreground border border-border"
+                                className="glass-tag"
                               >
                                 {tag}
                               </span>
                             ))}
-                            <ArrowUpRight className="h-5 w-5 text-muted-foreground group-hover:text-accent group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-200" aria-hidden="true" />
+                            <ArrowUpRight className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
                           </div>
                         </div>
                       </Link>
@@ -113,18 +112,18 @@ const Index = () => {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.5, duration: 0.5 }}
-                  className="mt-12 sm:mt-16"
+                  className="mt-8 sm:mt-12"
                 >
                   <Link
                     to="/projects"
-                    className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-accent transition-colors duration-200 group/link"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-accent transition-colors duration-200"
                     aria-label="View all projects"
                   >
                     View All Projects
-                    <ArrowUpRight className="h-4 w-4 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" aria-hidden="true" />
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </motion.div>
-              </>
+              </motion.div>
             )}
           </div>
         </section>

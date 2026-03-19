@@ -23,96 +23,77 @@ export const Footer = () => {
   );
 
   const socialLinks = [
-    {
-      icon: Instagram,
-      url: "https://www.instagram.com/sujallamichhane_?igsh=N3BmcXF4MzBva3Az",
-      label: "Follow Sujal Lamichhane on Instagram"
-    },
-    {
-      icon: Facebook,
-      url: "https://www.facebook.com/share/191jnCtAt5/",
-      label: "Follow Sujal Lamichhane on Facebook"
-    },
-    {
-      icon: XIcon,
-      url: "https://x.com/sujalsixnine?t=t69Ej7IpxLdprMIg4_scNw&s=09",
-      label: "Follow Sujal Lamichhane on X (Twitter)",
-      isCustom: true
-    },
-    {
-      icon: LinkedInIcon,
-      url: "https://www.linkedin.com/in/sujal-lamichhane/",
-      label: "Connect with Sujal Lamichhane on LinkedIn",
-      isCustom: true
-    },
-    {
-      icon: Github,
-      url: "https://github.com/sujallamichhane18",
-      label: "View Sujal Lamichhane's GitHub profile"
-    }
+    { icon: Instagram, url: "https://www.instagram.com/sujallamichhane_?igsh=N3BmcXF4MzBva3Az", label: "Follow Sujal Lamichhane on Instagram" },
+    { icon: Facebook, url: "https://www.facebook.com/share/191jnCtAt5/", label: "Follow Sujal Lamichhane on Facebook" },
+    { icon: XIcon, url: "https://x.com/sujalsixnine?t=t69Ej7IpxLdprMIg4_scNw&s=09", label: "Follow Sujal Lamichhane on X (Twitter)", isCustom: true },
+    { icon: LinkedInIcon, url: "https://www.linkedin.com/in/sujal-lamichhane/", label: "Connect with Sujal Lamichhane on LinkedIn", isCustom: true },
+    { icon: Github, url: "https://github.com/sujallamichhane18", label: "View Sujal Lamichhane's GitHub profile" }
   ];
 
   return (
-    <footer ref={footerRef} className="relative overflow-hidden border-t border-border" role="contentinfo">
-      {/* Background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-t from-muted/50 to-background" />
-      
-      <div className="responsive-container py-12 sm:py-16 relative z-10">
-        <div className="flex flex-col items-center space-y-8">
-          {/* Social Links */}
-          <motion.nav
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="flex justify-center flex-wrap gap-3 sm:gap-4"
-            aria-label="Social media links"
-          >
-            {socialLinks.map((link, index) => (
-              <Magnetic key={link.label} strength={0.35}>
-                <motion.a
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  whileHover={{ scale: 1.15 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="relative w-11 h-11 flex items-center justify-center rounded-full border border-border text-muted-foreground hover:text-foreground hover:border-primary/50 transition-all duration-300 group"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ delay: 0.2 + index * 0.1 }}
-                  aria-label={link.label}
-                >
-                  {/* No hover glow - cleaner */}
-                  {'isCustom' in link && link.isCustom ? (
-                    <link.icon />
-                  ) : (
-                    <link.icon className="h-5 w-5" aria-hidden="true" />
-                  )}
-                </motion.a>
-              </Magnetic>
-            ))}
-          </motion.nav>
+    <footer ref={footerRef} className="relative overflow-hidden" role="contentinfo">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 relative z-10">
+        <div className="glass-section p-8 sm:p-12">
+          <div className="flex flex-col items-center space-y-8">
+            {/* Social Links */}
+            <motion.nav
+              initial={{ opacity: 0, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="flex justify-center flex-wrap gap-3 sm:gap-4"
+              aria-label="Social media links"
+            >
+              {socialLinks.map((link, index) => (
+                <Magnetic key={link.label} strength={0.35}>
+                  <motion.a
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    whileHover={{ scale: 1.15 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="relative w-11 h-11 flex items-center justify-center rounded-full text-muted-foreground hover:text-foreground transition-all duration-300"
+                    style={{
+                      background: 'hsl(var(--card) / 0.4)',
+                      backdropFilter: 'blur(12px)',
+                      border: '1px solid hsl(var(--foreground) / 0.08)',
+                    }}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={isInView ? { opacity: 1, y: 0 } : {}}
+                    transition={{ delay: 0.2 + index * 0.1 }}
+                    aria-label={link.label}
+                  >
+                    {'isCustom' in link && link.isCustom ? (
+                      <link.icon />
+                    ) : (
+                      <link.icon className="h-5 w-5" aria-hidden="true" />
+                    )}
+                  </motion.a>
+                </Magnetic>
+              ))}
+            </motion.nav>
 
-          {/* Decorative line */}
-          <motion.div 
-            className="w-full max-w-xs sm:max-w-md h-px"
-            style={{
-              background: 'linear-gradient(90deg, transparent, hsl(var(--border)), transparent)'
-            }}
-            initial={{ scaleX: 0 }}
-            animate={isInView ? { scaleX: 1 } : {}}
-            transition={{ duration: 0.8, delay: 0.4 }}
-          />
+            {/* Decorative line */}
+            <motion.div 
+              className="w-full max-w-xs sm:max-w-md h-px"
+              style={{
+                background: 'linear-gradient(90deg, transparent, hsl(var(--foreground) / 0.15), transparent)'
+              }}
+              initial={{ scaleX: 0 }}
+              animate={isInView ? { scaleX: 1 } : {}}
+              transition={{ duration: 0.8, delay: 0.4 }}
+            />
+          </div>
+          
+          {/* Copyright */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={isInView ? { opacity: 1 } : {}}
+            transition={{ duration: 0.6, delay: 0.5 }}
+            className="text-center pt-8 text-muted-foreground"
+          >
+            <p className="text-sm">&copy; {new Date().getFullYear()} Sujal Lamichhane. All rights reserved.</p>
+          </motion.div>
         </div>
-        
-        {/* Copyright */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          className="text-center pt-8 text-muted-foreground"
-        >
-          <p className="text-sm">&copy; {new Date().getFullYear()} Sujal Lamichhane. All rights reserved.</p>
-        </motion.div>
       </div>
     </footer>
   );
