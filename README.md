@@ -1,4 +1,3 @@
-
 <div align="center">
 
 ```
@@ -38,8 +37,8 @@ Cybersecurity professional specializing in **ethical hacking**, **network defens
 ## 🚀 Quick Start
 
 ```bash
-git clone <repository-url>
-cd <project-directory>
+git clone https://github.com/sujallamichhane18/sujallamichhaneportfolio
+cd sujallamichhaneportfolio
 npm install
 npm run dev
 # → http://localhost:8080
