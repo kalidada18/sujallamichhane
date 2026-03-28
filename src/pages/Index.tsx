@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, useInView } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Shield, Terminal, Search, Bug } from "lucide-react";
 import { Hero } from "@/components/Hero";
 import { Footer } from "@/components/Footer";
 import { Navigation } from "@/components/Navigation";
@@ -10,8 +10,10 @@ import { OpenToOpportunities } from "@/components/OpenToOpportunities";
 import { GlassmorphismPortfolioBlock } from "@/components/ui/glassmorphism-portfolio-block";
 
 const Index = () => {
-  const sectionRef = useRef(null);
-  const isSectionInView = useInView(sectionRef, { once: true, amount: 0.1 });
+  const workRef = useRef(null);
+  const servicesRef = useRef(null);
+  const isWorkInView = useInView(workRef, { once: true, amount: 0.1 });
+  const isServicesInView = useInView(servicesRef, { once: true, amount: 0.2 });
 
   useEffect(() => {
     document.title = "Sujal Lamichhane | Certified Ethical Hacker (CEH) | Cybersecurity Expert";
@@ -21,17 +23,38 @@ const Index = () => {
     {
       title: "Unified SOC Framework",
       subtitle: "Security Operations Center",
-      description: "Unified SOC framework with pfSense, Suricata, Wazuh, Shuffle SOAR, and OpenEDR Cloud. Automated threat intel enrichment with Python logic and Discord notifications.",
       tags: ["Open Source", "Automation"],
       link: "/projects"
     },
     {
       title: "Multi-Layer Security",
       subtitle: "SIEM Integration",
-      description: "Enterprise security architecture with Wazuh SIEM, pfSense firewall, Suricata IDS/IPS, and real-time event correlation for comprehensive threat monitoring.",
       tags: ["Open Source", "Real-time"],
       link: "/projects"
     }
+  ];
+
+  const services = [
+    {
+      icon: Shield,
+      title: "Penetration Testing",
+      description: "Identify vulnerabilities in your infrastructure before attackers do. Web apps, networks, and cloud environments.",
+    },
+    {
+      icon: Search,
+      title: "Security Assessment",
+      description: "Comprehensive security audits with actionable remediation strategies aligned to industry frameworks.",
+    },
+    {
+      icon: Terminal,
+      title: "SOC Operations",
+      description: "24/7 security monitoring, incident detection, and response using enterprise SIEM and SOAR platforms.",
+    },
+    {
+      icon: Bug,
+      title: "Vulnerability Management",
+      description: "Systematic identification, classification, and remediation of security vulnerabilities across your stack.",
+    },
   ];
 
   return (
@@ -41,37 +64,95 @@ const Index = () => {
       <main>
         <Hero />
         
-        {/* Featured Work Section */}
+        {/* Services Section */}
+        <section 
+          ref={servicesRef}
+          className="py-20 sm:py-28 relative"
+        >
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            {isServicesInView && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+              >
+                <div className="mb-12 sm:mb-16 text-center">
+                  <motion.p
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.1 }}
+                    className="text-xs uppercase tracking-[0.3em] text-accent font-semibold mb-4"
+                  >
+                    What I Do
+                  </motion.p>
+                  <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-foreground tracking-tight lowercase font-display">
+                    security services<span className="text-accent">.</span>
+                  </h2>
+                </div>
+
+                <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
+                  {services.map((service, index) => {
+                    const Icon = service.icon;
+                    return (
+                      <motion.div
+                        key={service.title}
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.15 * index, duration: 0.5 }}
+                        className="group rounded-2xl border border-foreground/[0.06] p-6 sm:p-8 transition-all duration-300 hover:border-accent/20"
+                        style={{
+                          background: 'hsl(var(--card) / 0.35)',
+                          backdropFilter: 'blur(24px) saturate(1.6)',
+                          WebkitBackdropFilter: 'blur(24px) saturate(1.6)',
+                          boxShadow: '0 4px 24px hsl(var(--foreground) / 0.03), inset 0 1px 0 hsl(var(--foreground) / 0.04)',
+                        }}
+                      >
+                        <div className="flex items-start gap-4">
+                          <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-accent/15 bg-accent/8 flex-shrink-0">
+                            <Icon className="h-5 w-5 text-accent" />
+                          </div>
+                          <div>
+                            <h3 className="text-base font-bold text-foreground mb-2 font-display">{service.title}</h3>
+                            <p className="text-sm text-muted-foreground leading-relaxed">{service.description}</p>
+                          </div>
+                        </div>
+                      </motion.div>
+                    );
+                  })}
+                </div>
+              </motion.div>
+            )}
+          </div>
+        </section>
+
+        {/* Selected Work */}
         <section 
           id="my-work" 
-          ref={sectionRef} 
-          className="py-20 sm:py-28 md:py-36 bg-background relative"
-          aria-labelledby="my-work-heading"
+          ref={workRef} 
+          className="py-20 sm:py-28 relative"
         >
-          {/* Subtle vertical lines */}
-          <div 
-            className="absolute inset-0 opacity-[0.03]"
-            style={{
-              backgroundImage: `repeating-linear-gradient(90deg, hsl(var(--foreground)) 0px, hsl(var(--foreground)) 1px, transparent 1px, transparent 60px)`,
-              backgroundSize: '60px 100%'
-            }}
-          />
-
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            {isSectionInView && (
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            {isWorkInView && (
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
                 className="glass-section p-8 sm:p-12"
               >
-                <div className="mb-12 sm:mb-16">
-                  <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-foreground tracking-tight lowercase mb-4">
-                    selected work<span className="text-accent">.</span>
-                  </h2>
-                  <p className="text-muted-foreground text-base sm:text-lg max-w-xl">
-                    Open-source security solutions to protect, detect, and respond to modern cyber threats.
-                  </p>
+                <div className="mb-12 sm:mb-16 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.3em] text-accent font-semibold mb-4">Portfolio</p>
+                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-foreground tracking-tight lowercase font-display">
+                      selected work<span className="text-accent">.</span>
+                    </h2>
+                  </div>
+                  <Link
+                    to="/projects"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-accent transition-colors duration-200"
+                  >
+                    All Projects
+                    <ArrowUpRight className="h-4 w-4" />
+                  </Link>
                 </div>
                 
                 <div className="space-y-0">
@@ -83,47 +164,25 @@ const Index = () => {
                       transition={{ delay: 0.15 * index, duration: 0.5 }}
                     >
                       <Link to={project.link} aria-label={`View ${project.title} project`}>
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-8 sm:py-10 border-t border-foreground/10 transition-colors duration-200 hover:bg-foreground/[0.03]">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-8 sm:py-10 border-t border-foreground/[0.06] transition-colors duration-200 hover:bg-foreground/[0.02] px-2 -mx-2 rounded-lg">
                           <div className="flex-1">
-                            <p className="text-xs uppercase tracking-widest text-muted-foreground mb-2">{project.subtitle}</p>
-                            <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground">
+                            <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-2">{project.subtitle}</p>
+                            <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground font-display">
                               {project.title}
                             </h3>
                           </div>
                           
                           <div className="flex items-center gap-3">
                             {project.tags.map((tag) => (
-                              <span
-                                key={tag}
-                                className="glass-tag"
-                              >
-                                {tag}
-                              </span>
+                              <span key={tag} className="glass-tag">{tag}</span>
                             ))}
-                            <ArrowUpRight className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
+                            <ArrowUpRight className="h-5 w-5 text-muted-foreground" />
                           </div>
                         </div>
                       </Link>
                     </motion.article>
                   ))}
                 </div>
-                
-                {/* View All */}
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.5, duration: 0.5 }}
-                  className="mt-8 sm:mt-12"
-                >
-                  <Link
-                    to="/projects"
-                    className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-accent transition-colors duration-200"
-                    aria-label="View all projects"
-                  >
-                    View All Projects
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                </motion.div>
               </motion.div>
             )}
           </div>
