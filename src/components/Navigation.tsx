@@ -66,6 +66,7 @@ export const Navigation = () => {
   const navItems = [
     { name: "Work", path: "/projects" },
     { name: "About", path: "/about" },
+    { name: "Education", path: "/education" },
     { name: "Contact", path: "/contact" },
   ];
 
