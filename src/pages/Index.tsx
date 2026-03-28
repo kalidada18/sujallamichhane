@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { Navigation } from "@/components/Navigation";
 import { WorkExperience } from "@/components/WorkExperience";
 import { OpenToOpportunities } from "@/components/OpenToOpportunities";
+import { GlassmorphismPortfolioBlock } from "@/components/ui/glassmorphism-portfolio-block";
 
 const Index = () => {
   const sectionRef = useRef(null);
@@ -128,6 +129,7 @@ const Index = () => {
           </div>
         </section>
         
+        <GlassmorphismPortfolioBlock />
         <WorkExperience />
         <OpenToOpportunities />
       </main>
