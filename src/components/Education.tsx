@@ -9,8 +9,6 @@ const education = [
     period: "2022 - 2026",
     type: "Bachelors",
     location: "Bharatpur, Nepal",
-    affiliation: "Affiliated with Asia Pacific University (APU)",
-    affiliationUrl: "https://www.apu.edu.my/",
     status: "In Progress",
     highlights: ["Cybersecurity Focus", "Digital Forensics", "Network Security"]
   },
