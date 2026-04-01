@@ -9,8 +9,6 @@ const education = [
     period: "2022 - 2026",
     type: "Bachelors",
     location: "Bharatpur, Nepal",
-    affiliation: "Affiliated with Asia Pacific University (APU)",
-    affiliationUrl: "https://www.apu.edu.my/",
     status: "In Progress",
     highlights: ["Cybersecurity Focus", "Digital Forensics", "Network Security"]
   },
@@ -130,24 +128,6 @@ export const Education = () => {
                   {/* Degree */}
                   <p className="text-foreground font-semibold mt-1">{edu.degree}</p>
                   
-                  {/* Affiliation */}
-                  {edu.affiliation && (
-                    <div className="mt-3 p-2.5 bg-muted/50 rounded-lg border border-border inline-flex items-center gap-2">
-                      <ExternalLink className="w-3.5 h-3.5 text-muted-foreground" />
-                      {edu.affiliationUrl ? (
-                        <a 
-                          href={edu.affiliationUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-xs text-muted-foreground hover:text-foreground transition-colors"
-                        >
-                          {edu.affiliation}
-                        </a>
-                      ) : (
-                        <span className="text-xs text-muted-foreground">{edu.affiliation}</span>
-                      )}
-                    </div>
-                  )}
                   
                   {/* Meta Info */}
                   <div className="flex flex-wrap items-center gap-4 mt-4 text-sm text-muted-foreground">

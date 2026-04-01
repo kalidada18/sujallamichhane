@@ -29,23 +29,6 @@ export const Hero = () => {
           {/* Left: Text content */}
           <div className="space-y-8">
             {/* Status badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1, duration: 0.5 }}
-            >
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-accent/20 text-xs font-medium tracking-wide uppercase" style={{
-                background: 'hsl(var(--accent) / 0.08)',
-                color: 'hsl(var(--accent))',
-              }}>
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
-                </span>
-                Available for opportunities
-              </div>
-            </motion.div>
-
             {/* Name */}
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
