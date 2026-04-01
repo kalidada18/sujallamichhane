@@ -76,7 +76,6 @@ export const Hero = () => {
               className="flex flex-wrap gap-8 sm:gap-12"
             >
               {[
-                { value: "3+", label: "Years Experience" },
                 { value: "CEH", label: "EC-Council Certified" },
                 { value: "SOC", label: "Operations Analyst" },
               ].map((stat) => (
