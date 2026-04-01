@@ -89,15 +89,7 @@ export const Education = () => {
                 )}
               </div>
 
-              {/* Content */}
               <div className="flex items-start gap-4">
-                <motion.div 
-                  className="p-3 sm:p-4 bg-gradient-to-br from-accent/20 to-primary/10 rounded-xl border border-accent/20 flex-shrink-0"
-                  whileHover={{ scale: 1.1, rotate: 5 }}
-                >
-                  <GraduationCap className="w-6 h-6 sm:w-7 sm:h-7 text-accent" />
-                </motion.div>
-                
                 <div className="flex-1 min-w-0 pr-20 sm:pr-28">
                   {/* School Name */}
                   {edu.schoolUrl ? (
