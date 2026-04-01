@@ -109,54 +109,6 @@ export const Hero = () => {
             </motion.div>
           </div>
 
-          {/* Right: Profile card */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.4, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="hidden lg:block"
-          >
-            <div className="relative w-[320px] xl:w-[360px]">
-              {/* Glow behind card */}
-              <div className="absolute -inset-8 rounded-3xl bg-accent/10 blur-3xl pointer-events-none" />
-              
-              <div className="relative rounded-3xl overflow-hidden border border-foreground/[0.06]" style={{
-                background: 'hsl(var(--card) / 0.4)',
-                backdropFilter: 'blur(40px) saturate(1.6)',
-                WebkitBackdropFilter: 'blur(40px) saturate(1.6)',
-                boxShadow: '0 8px 60px hsl(var(--foreground) / 0.04), inset 0 1px 0 hsl(var(--foreground) / 0.06)',
-              }}>
-                {/* Profile image */}
-                <div className="aspect-[4/3] overflow-hidden">
-                  <img 
-                    src={profileImage} 
-                    alt="Sujal Lamichhane" 
-                    className="w-full h-full object-cover"
-                    loading="eager"
-                  />
-                </div>
-                
-                {/* Card info */}
-                <div className="p-6 space-y-4">
-                  <div>
-                    <h2 className="text-lg font-bold text-foreground font-display">Sujal Lamichhane</h2>
-                    <p className="text-sm text-muted-foreground">CEH · Penetration Tester · SOC Analyst</p>
-                  </div>
-                  
-                  <div className="flex flex-wrap gap-2">
-                    {["Offensive Security", "Blue Team", "SIEM", "Threat Intel"].map((tag) => (
-                      <span key={tag} className="glass-tag text-[11px]">{tag}</span>
-                    ))}
-                  </div>
-
-                  <div className="flex items-center gap-2 pt-2 border-t border-foreground/[0.06]">
-                    <Shield className="h-4 w-4 text-accent" />
-                    <span className="text-xs text-muted-foreground">CryptoGen Nepal · Security Operations</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </motion.div>
         </div>
       </div>
 

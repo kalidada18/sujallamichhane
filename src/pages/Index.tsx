@@ -188,7 +188,7 @@ const Index = () => {
           </div>
         </section>
         
-        <GlassmorphismPortfolioBlock />
+        
         <WorkExperience />
         <OpenToOpportunities />
       </main>
