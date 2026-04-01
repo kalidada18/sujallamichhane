@@ -25,7 +25,7 @@ export const Hero = () => {
       />
 
       <div className="max-w-7xl mx-auto relative z-10 w-full">
-        <div className="grid lg:grid-cols-[1fr_auto] gap-12 lg:gap-20 items-center">
+        <div className="max-w-3xl">
           {/* Left: Text content */}
           <div className="space-y-8">
             {/* Status badge */}
