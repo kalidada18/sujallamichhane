@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { GraduationCap, CalendarDays, MapPinned, BadgeCheck, ExternalLink, BookOpen } from "lucide-react";
+import { CalendarDays, MapPinned, BadgeCheck, ExternalLink } from "lucide-react";
 
 const education = [
   {
