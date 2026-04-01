@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
+import profilePhoto from "@/assets/sujal-wordcamp.jpg";
 
 export const Hero = () => {
   const scrollToWork = () => {
@@ -24,7 +25,7 @@ export const Hero = () => {
       />
 
       <div className="max-w-7xl mx-auto relative z-10 w-full">
-        <div className="max-w-3xl">
+        <div className="grid lg:grid-cols-[1fr_auto] gap-12 lg:gap-16 items-center">
           {/* Left: Text content */}
           <div className="space-y-8">
             {/* Status badge */}
@@ -108,6 +109,34 @@ export const Hero = () => {
             </motion.div>
           </div>
 
+          {/* Right: Profile photo */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.4, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="hidden lg:block"
+          >
+            <div className="relative">
+              {/* Subtle glow */}
+              <div className="absolute -inset-6 rounded-2xl bg-accent/8 blur-3xl pointer-events-none" />
+              
+              <div 
+                className="relative w-[280px] xl:w-[320px] aspect-[3/4] rounded-2xl overflow-hidden border-2 border-foreground/[0.08]"
+                style={{
+                  boxShadow: '0 20px 60px hsl(var(--foreground) / 0.08), 0 4px 20px hsl(var(--foreground) / 0.04)',
+                }}
+              >
+                <img 
+                  src={profilePhoto} 
+                  alt="Sujal Lamichhane" 
+                  className="w-full h-full object-cover object-top"
+                  loading="eager"
+                />
+                {/* Bottom gradient overlay */}
+                <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-background/60 to-transparent" />
+              </div>
+            </div>
+          </motion.div>
         </div>
       </div>
 
