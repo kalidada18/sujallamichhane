@@ -143,7 +143,7 @@ const Index = () => {
                   <div>
                     <p className="text-xs uppercase tracking-[0.3em] text-accent font-semibold mb-4">Portfolio</p>
                     <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-foreground tracking-tight lowercase font-display">
-                      selected work<span className="text-accent">.</span>
+                      projects<span className="text-accent">.</span>
                     </h2>
                   </div>
                   <Link
