@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Shield, ChevronDown } from "lucide-react";
-import profileImage from "@/assets/sujal-profile.webp";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 
 export const Hero = () => {
   const scrollToWork = () => {
