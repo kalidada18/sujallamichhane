@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { GraduationCap, CalendarDays, MapPinned, BadgeCheck, ExternalLink, BookOpen } from "lucide-react";
+import { CalendarDays, MapPinned, BadgeCheck, ExternalLink } from "lucide-react";
 
 const education = [
   {
@@ -35,29 +35,18 @@ const education = [
 export const Education = () => {
   return (
     <section className="py-8 sm:py-12">
-      {/* Hero Header */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7 }}
-        className="text-center max-w-4xl mx-auto mb-12 sm:mb-16 px-4"
+        className="max-w-4xl mx-auto mb-12 sm:mb-16 px-4"
       >
-        <motion.div
-          initial={{ scale: 0 }}
-          animate={{ scale: 1 }}
-          transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 text-accent text-sm font-medium mb-6"
-        >
-          <BookOpen className="w-4 h-4" />
-          Academic Journey
-        </motion.div>
-        
-        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground mb-6 leading-tight">
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground mb-4 leading-tight">
           Education &
           <span className="block text-accent">Background</span>
         </h1>
         
-        <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+        <p className="text-muted-foreground text-base sm:text-lg max-w-2xl leading-relaxed">
           Academic qualifications and formal training that form the foundation of my cybersecurity expertise.
         </p>
       </motion.div>
@@ -100,15 +89,7 @@ export const Education = () => {
                 )}
               </div>
 
-              {/* Content */}
               <div className="flex items-start gap-4">
-                <motion.div 
-                  className="p-3 sm:p-4 bg-gradient-to-br from-accent/20 to-primary/10 rounded-xl border border-accent/20 flex-shrink-0"
-                  whileHover={{ scale: 1.1, rotate: 5 }}
-                >
-                  <GraduationCap className="w-6 h-6 sm:w-7 sm:h-7 text-accent" />
-                </motion.div>
-                
                 <div className="flex-1 min-w-0 pr-20 sm:pr-28">
                   {/* School Name */}
                   {edu.schoolUrl ? (

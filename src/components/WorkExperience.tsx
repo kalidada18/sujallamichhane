@@ -12,7 +12,8 @@ const experiences = [
     highlights: [
       "24/7 security monitoring using FortiSIEM and Wazuh SIEM platforms",
       "Security orchestration and automated response with FortiSOAR",
-      "Log analysis and correlation for threat detection",
+      "FortiSOAR playbook creation for automated incident response workflows",
+      "Log analysis and correlation for threat detection across network infrastructure",
       "Threat intelligence gathering and OSINT investigations",
       "Applying MITRE ATT&CK framework for threat analysis and TTPs identification",
       "Incident detection, analysis, response, and report submission"
