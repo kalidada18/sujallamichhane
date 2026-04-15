@@ -67,7 +67,7 @@ const Index = () => {
         {/* Services Section */}
         <section 
           ref={servicesRef}
-          className="py-20 sm:py-28 relative"
+          className="py-24 sm:py-32 relative"
         >
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             {isServicesInView && (
@@ -76,7 +76,7 @@ const Index = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
               >
-                <div className="mb-12 sm:mb-16 text-center">
+                <div className="mb-14 sm:mb-20">
                   <motion.p
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
@@ -90,7 +90,7 @@ const Index = () => {
                   </h2>
                 </div>
 
-                <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
+                <div className="grid sm:grid-cols-2 gap-5 sm:gap-6">
                   {services.map((service, index) => {
                     const Icon = service.icon;
                     return (
@@ -99,7 +99,7 @@ const Index = () => {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.15 * index, duration: 0.5 }}
-                        className="group rounded-2xl border border-foreground/[0.06] p-6 sm:p-8 transition-all duration-300 hover:border-accent/20"
+                        className="group relative rounded-2xl border border-foreground/[0.06] p-7 sm:p-8 transition-all duration-500 hover:border-accent/20 hover:-translate-y-1"
                         style={{
                           background: 'hsl(var(--card) / 0.35)',
                           backdropFilter: 'blur(24px) saturate(1.6)',
@@ -107,12 +107,15 @@ const Index = () => {
                           boxShadow: '0 4px 24px hsl(var(--foreground) / 0.03), inset 0 1px 0 hsl(var(--foreground) / 0.04)',
                         }}
                       >
+                        {/* Hover accent line */}
+                        <div className="absolute top-0 left-6 right-6 h-px bg-accent/0 group-hover:bg-accent/30 transition-all duration-500" />
+                        
                         <div className="flex items-start gap-4">
-                          <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-accent/15 bg-accent/8 flex-shrink-0">
+                          <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-accent/15 bg-accent/8 flex-shrink-0 transition-all duration-500 group-hover:bg-accent/15 group-hover:border-accent/25">
                             <Icon className="h-5 w-5 text-accent" />
                           </div>
                           <div>
-                            <h3 className="text-base font-bold text-foreground mb-2 font-display">{service.title}</h3>
+                            <h3 className="text-base font-bold text-foreground mb-2.5 font-display">{service.title}</h3>
                             <p className="text-sm text-muted-foreground leading-relaxed">{service.description}</p>
                           </div>
                         </div>
@@ -129,7 +132,7 @@ const Index = () => {
         <section 
           id="my-work" 
           ref={workRef} 
-          className="py-20 sm:py-28 relative"
+          className="py-24 sm:py-32 relative"
         >
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             {isWorkInView && (
@@ -148,10 +151,10 @@ const Index = () => {
                   </div>
                   <Link
                     to="/projects"
-                    className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-accent transition-colors duration-200"
+                    className="group inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-accent transition-colors duration-300"
                   >
                     All Projects
-                    <ArrowUpRight className="h-4 w-4" />
+                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </Link>
                 </div>
                 
@@ -164,10 +167,10 @@ const Index = () => {
                       transition={{ delay: 0.15 * index, duration: 0.5 }}
                     >
                       <Link to={project.link} aria-label={`View ${project.title} project`}>
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-8 sm:py-10 border-t border-foreground/[0.06] transition-colors duration-200 hover:bg-foreground/[0.02] px-2 -mx-2 rounded-lg">
+                        <div className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-8 sm:py-10 border-t border-foreground/[0.06] transition-all duration-300 hover:bg-foreground/[0.02] px-4 -mx-4 rounded-xl">
                           <div className="flex-1">
                             <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-2">{project.subtitle}</p>
-                            <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground font-display">
+                            <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground font-display transition-colors duration-300 group-hover:text-accent">
                               {project.title}
                             </h3>
                           </div>
@@ -176,7 +179,7 @@ const Index = () => {
                             {project.tags.map((tag) => (
                               <span key={tag} className="glass-tag">{tag}</span>
                             ))}
-                            <ArrowUpRight className="h-5 w-5 text-muted-foreground" />
+                            <ArrowUpRight className="h-5 w-5 text-muted-foreground transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
                           </div>
                         </div>
                       </Link>
