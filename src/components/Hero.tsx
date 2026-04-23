@@ -40,18 +40,6 @@ export const Hero = () => {
         <div className="grid lg:grid-cols-[1fr_auto] gap-12 lg:gap-20 items-center">
           {/* Left: Text content */}
           <div className="space-y-10">
-            {/* Role badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1, duration: 0.5 }}
-            >
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium tracking-widest uppercase border border-accent/20 text-accent" style={{ background: 'hsl(var(--accent) / 0.06)' }}>
-                <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-                Cybersecurity Professional
-              </span>
-            </motion.div>
-
             {/* Name */}
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
