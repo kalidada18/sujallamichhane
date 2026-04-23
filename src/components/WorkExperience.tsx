@@ -10,7 +10,7 @@ const experiences = [
     location: "Kathmandu, Nepal",
     type: "Internship",
     highlights: [
-      "24/7 security monitoring using FortiSIEM and Wazuh SIEM platforms",
+      "24/7 security monitoring using FortiSIEM, Wazuh SIEM, LogRhythm, and LogPoint platforms",
       "Security orchestration and automated response with FortiSOAR",
       "FortiSOAR playbook creation for automated incident response workflows",
       "Log analysis and correlation for threat detection across network infrastructure",
