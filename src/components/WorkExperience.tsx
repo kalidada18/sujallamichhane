@@ -10,10 +10,12 @@ const experiences = [
     location: "Kathmandu, Nepal",
     type: "Internship",
     highlights: [
-      "24/7 security monitoring using FortiSIEM, Wazuh SIEM, LogRhythm, and LogPoint platforms",
+      "24/7 security monitoring using FortiSIEM, LogRhythm, and LogPoint platforms",
+      "SOC L1 analyst responsibilities: alert triage, initial investigation, and escalation",
       "Security orchestration and automated response with FortiSOAR",
       "FortiSOAR playbook creation for automated incident response workflows",
       "Log analysis and correlation for threat detection across network infrastructure",
+      "Daily, monthly, and quarterly security reporting and metrics",
       "Threat intelligence gathering and OSINT investigations",
       "Applying MITRE ATT&CK framework for threat analysis and TTPs identification",
       "Incident detection, analysis, response, and report submission"
