@@ -8,7 +8,6 @@ import { Navigation } from "@/components/Navigation";
 import { WorkExperience } from "@/components/WorkExperience";
 import { OpenToOpportunities } from "@/components/OpenToOpportunities";
 
-
 const Index = () => {
   const workRef = useRef(null);
   const servicesRef = useRef(null);
@@ -30,6 +29,12 @@ const Index = () => {
       title: "Multi-Layer Security",
       subtitle: "SIEM Integration",
       tags: ["Open Source", "Real-time"],
+      link: "/projects"
+    },
+    {
+      title: "Secure Network Monitoring",
+      subtitle: "Zabbix + Sophos + Cisco",
+      tags: ["Network Monitoring", "SNMPv3"],
       link: "/projects"
     }
   ];
@@ -111,7 +116,7 @@ const Index = () => {
                         <div className="absolute top-0 left-6 right-6 h-px bg-accent/0 group-hover:bg-accent/30 transition-all duration-500" />
                         
                         <div className="flex items-start gap-4">
-                          <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-accent/15 bg-accent/8 flex-shrink-0 transition-all duration-500 group-hover:bg-accent/15 group-hover:border-accent/25">
+                          <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-accent/15 flex-shrink-0 transition-all duration-500 group-hover:border-accent/25 group-hover:scale-110" style={{ background: 'hsl(var(--accent) / 0.08)' }}>
                             <Icon className="h-5 w-5 text-accent" />
                           </div>
                           <div>

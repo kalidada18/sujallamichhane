@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { BadgeCheck, ExternalLink, Clock, Medal, Award, ShieldCheck } from "lucide-react";
+import { BadgeCheck, ExternalLink, Clock, Medal, Award } from "lucide-react";
 import cehLogo from "@/assets/ceh-logo.png";
 
 const inProgressCerts = [
@@ -71,30 +71,26 @@ export const Certifications = () => {
       transition={{ duration: 0.5 }}
       viewport={{ once: true }}
     >
-      {/* Hero Header */}
+      {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7 }}
-        className="text-center max-w-4xl mx-auto mb-12 sm:mb-16 px-4"
+        className="max-w-4xl mx-auto mb-12 sm:mb-16 px-4"
       >
-        <motion.div
-          initial={{ scale: 0 }}
-          animate={{ scale: 1 }}
-          transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 text-accent text-sm font-medium mb-6"
-        >
-          <Award className="w-4 h-4" />
-          Professional Credentials
-        </motion.div>
+        <div className="flex items-center gap-3 mb-4">
+          <div className="h-12 w-12 rounded-2xl border border-accent/20 flex items-center justify-center" style={{ background: 'hsl(var(--accent) / 0.08)' }}>
+            <Award className="w-5 h-5 text-accent" />
+          </div>
+          <span className="text-xs uppercase tracking-[0.3em] text-accent font-semibold">Professional Credentials</span>
+        </div>
         
-        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground mb-6 leading-tight">
-          Certifications &
-          <span className="block text-accent">Achievements</span>
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-foreground tracking-tight lowercase font-display mb-4">
+          certifications<span className="text-accent">.</span>
         </h1>
         
-        <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-          Industry-recognized certifications demonstrating commitment to cybersecurity excellence and continuous learning.
+        <p className="text-muted-foreground text-base sm:text-lg max-w-2xl leading-relaxed">
+          Industry-recognized certifications demonstrating commitment to cybersecurity excellence.
         </p>
       </motion.div>
 
@@ -109,7 +105,7 @@ export const Certifications = () => {
         >
           <div className="flex items-center gap-3 mb-6">
             <div className="h-px flex-1 bg-border" />
-            <span className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">Currently Pursuing</span>
+            <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Currently Pursuing</span>
             <div className="h-px flex-1 bg-border" />
           </div>
           
@@ -121,27 +117,27 @@ export const Certifications = () => {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1, duration: 0.5 }}
-                className="group"
               >
                 <motion.div 
-                  className="relative bg-gradient-to-br from-amber-500/5 to-orange-500/5 border-2 border-dashed border-amber-500/30 rounded-2xl p-5 sm:p-6 hover:border-amber-500/50 transition-all duration-300"
+                  className="glass-section p-5 sm:p-6 border-dashed transition-all duration-300"
+                  style={{ borderColor: 'hsl(var(--warning) / 0.3)' }}
                   whileHover={{ y: -2 }}
                 >
                   <div className="flex items-start gap-4">
-                    <div className="p-3 bg-amber-500/10 rounded-xl">
-                      <Medal className="w-6 h-6 text-amber-500" />
+                    <div className="p-3 rounded-xl border" style={{ background: 'hsl(var(--warning) / 0.08)', borderColor: 'hsl(var(--warning) / 0.2)' }}>
+                      <Medal className="w-6 h-6" style={{ color: 'hsl(var(--warning))' }} />
                     </div>
                     <div className="flex-1">
                       <h3 className="text-lg font-bold text-foreground mb-1">{cert.title}</h3>
                       <p className="text-sm text-muted-foreground mb-3">{cert.issuer}</p>
-                      <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-500">
+                      <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-semibold" style={{ background: 'hsl(var(--warning) / 0.08)', borderColor: 'hsl(var(--warning) / 0.2)', color: 'hsl(var(--warning))' }}>
                         <motion.div
                           animate={{ rotate: 360 }}
                           transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
                         >
                           <Clock className="w-3.5 h-3.5" />
                         </motion.div>
-                        <span className="text-xs font-semibold">In Progress</span>
+                        <span>In Progress</span>
                       </div>
                     </div>
                   </div>
@@ -160,7 +156,7 @@ export const Certifications = () => {
         >
           <div className="flex items-center gap-3 mb-6">
             <div className="h-px flex-1 bg-border" />
-            <span className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">Completed</span>
+            <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Completed</span>
             <div className="h-px flex-1 bg-border" />
           </div>
           
@@ -178,24 +174,22 @@ export const Certifications = () => {
                 className="group focus:outline-none focus-visible:outline-none"
               >
                 <motion.div 
-                  className={`relative bg-card/80 backdrop-blur-xl border rounded-2xl p-5 sm:p-6 transition-all duration-300 h-full ${
-                    cert.featured 
-                      ? 'border-accent/40 hover:border-accent' 
-                      : 'border-border hover:border-accent/40'
+                  className={`glass-section p-5 sm:p-6 transition-all duration-300 h-full ${
+                    cert.featured ? 'border-accent/30 hover:border-accent/60' : 'hover:border-accent/20'
                   }`}
-                  whileHover={{ y: -4, scale: 1.01 }}
+                  whileHover={{ y: -3, scale: 1.01 }}
                 >
-                  {/* Featured badge - removed due to styling issues */}
-                  
-                  {/* Accent line */}
-                  <div className={`absolute top-0 left-0 w-full h-1 rounded-t-2xl ${cert.featured ? 'bg-accent' : 'bg-gradient-to-r from-accent/50 to-primary/50'}`} />
+                  {/* Top accent line for featured */}
+                  {cert.featured && (
+                    <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-accent via-accent/60 to-transparent rounded-t-2xl" />
+                  )}
                   
                   <div className="flex items-start gap-4">
                     {cert.featured ? (
                       <img src={cehLogo} alt="CEH Logo" className="h-10 w-10 object-contain flex-shrink-0" />
                     ) : (
-                      <div className="p-2.5 bg-muted rounded-xl group-hover:bg-accent/10 transition-colors">
-                        <BadgeCheck className="w-5 h-5 text-foreground group-hover:text-accent transition-colors" />
+                      <div className="p-2.5 rounded-xl border border-foreground/8 group-hover:border-accent/20 transition-colors" style={{ background: 'hsl(var(--card) / 0.5)' }}>
+                        <BadgeCheck className="w-5 h-5 text-muted-foreground group-hover:text-accent transition-colors" />
                       </div>
                     )}
                     
@@ -204,10 +198,10 @@ export const Certifications = () => {
                         <h3 className="text-base font-bold text-foreground group-hover:text-accent transition-colors leading-tight">
                           {cert.title}
                         </h3>
-                        <ExternalLink className="w-4 h-4 text-muted-foreground group-hover:text-accent transition-colors flex-shrink-0" />
+                        <ExternalLink className="w-4 h-4 text-muted-foreground/40 group-hover:text-accent transition-all flex-shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </div>
-                      <p className="text-sm text-muted-foreground mt-1">{cert.issuer}</p>
-                      <p className="text-xs text-muted-foreground/60 mt-2">{cert.date}</p>
+                      <p className="text-sm text-muted-foreground mt-1.5">{cert.issuer}</p>
+                      <p className="text-xs text-muted-foreground/50 mt-1">{cert.date}</p>
                     </div>
                   </div>
                 </motion.div>
@@ -224,7 +218,7 @@ export const Certifications = () => {
           transition={{ delay: 0.5, duration: 0.6 }}
           className="mt-12 sm:mt-16"
         >
-          <div className="grid grid-cols-3 gap-4 p-6 bg-card/50 backdrop-blur-sm border border-border rounded-2xl">
+          <div className="glass-section p-6 grid grid-cols-3 gap-4">
             {[
               { label: "Certifications", value: "8+" },
               { label: "Issuers", value: "5" },
@@ -238,8 +232,8 @@ export const Certifications = () => {
                 viewport={{ once: true }}
                 transition={{ delay: 0.6 + idx * 0.1 }}
               >
-                <p className="text-2xl sm:text-3xl font-bold text-foreground">{stat.value}</p>
-                <p className="text-xs sm:text-sm text-muted-foreground">{stat.label}</p>
+                <p className="text-2xl sm:text-3xl font-black text-foreground font-display">{stat.value}</p>
+                <p className="text-xs sm:text-sm text-muted-foreground mt-1">{stat.label}</p>
               </motion.div>
             ))}
           </div>
