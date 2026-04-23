@@ -13,22 +13,26 @@ export const Hero = () => {
       className="min-h-[100svh] relative flex flex-col justify-center px-4 sm:px-6 lg:px-8 pt-28 pb-20 overflow-hidden"
       aria-label="Hero section - Sujal Lamichhane, Cybersecurity Expert"
     >
-      {/* Subtle grid background */}
+      {/* Subtle dot grid */}
       <div 
-        className="absolute inset-0 opacity-[0.025]"
+        className="absolute inset-0 opacity-[0.04] dark:opacity-[0.03]"
         style={{
-          backgroundImage: `
-            repeating-linear-gradient(90deg, hsl(var(--foreground)) 0px, hsl(var(--foreground)) 1px, transparent 1px, transparent 80px),
-            repeating-linear-gradient(0deg, hsl(var(--foreground)) 0px, hsl(var(--foreground)) 1px, transparent 1px, transparent 80px)
-          `,
+          backgroundImage: `radial-gradient(circle, hsl(var(--foreground)) 1px, transparent 1px)`,
+          backgroundSize: '32px 32px',
         }}
       />
 
-      {/* Accent radial glow */}
+      {/* Accent gradient wash */}
       <div 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full pointer-events-none"
+        className="absolute top-0 right-0 w-[600px] h-[600px] pointer-events-none"
         style={{
-          background: 'radial-gradient(circle, hsl(var(--accent) / 0.04) 0%, transparent 70%)',
+          background: 'radial-gradient(circle at 80% 20%, hsl(var(--accent) / 0.06) 0%, transparent 60%)',
+        }}
+      />
+      <div 
+        className="absolute bottom-0 left-0 w-[500px] h-[500px] pointer-events-none"
+        style={{
+          background: 'radial-gradient(circle at 20% 80%, hsl(var(--accent) / 0.04) 0%, transparent 60%)',
         }}
       />
 
@@ -36,6 +40,18 @@ export const Hero = () => {
         <div className="grid lg:grid-cols-[1fr_auto] gap-12 lg:gap-20 items-center">
           {/* Left: Text content */}
           <div className="space-y-10">
+            {/* Role badge */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1, duration: 0.5 }}
+            >
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium tracking-widest uppercase border border-accent/20 text-accent" style={{ background: 'hsl(var(--accent) / 0.06)' }}>
+                <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
+                Cybersecurity Professional
+              </span>
+            </motion.div>
+
             {/* Name */}
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
@@ -45,7 +61,7 @@ export const Hero = () => {
             >
               sujal
               <br />
-              <span className="text-accent">lamichhane</span>
+              <span className="text-gradient-animated">lamichhane</span>
             </motion.h1>
 
             {/* Tagline */}
@@ -63,15 +79,17 @@ export const Hero = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5, duration: 0.5 }}
-              className="flex flex-wrap gap-10 sm:gap-14"
+              className="flex flex-wrap gap-8 sm:gap-12"
             >
               {[
                 { value: "CEH", label: "EC-Council Certified" },
                 { value: "SOC", label: "Operations Analyst" },
-              ].map((stat) => (
-                <div key={stat.label} className="relative">
+                { value: "8+", label: "Certifications" },
+              ].map((stat, i) => (
+                <div key={stat.label} className="relative group">
                   <p className="text-2xl sm:text-3xl font-black text-foreground font-display tracking-tight">{stat.value}</p>
-                  <p className="text-xs sm:text-sm text-muted-foreground mt-1.5 tracking-wide">{stat.label}</p>
+                  <p className="text-xs sm:text-sm text-muted-foreground mt-1 tracking-wide">{stat.label}</p>
+                  <div className="absolute -bottom-2 left-0 w-0 h-0.5 bg-accent/40 group-hover:w-full transition-all duration-500" />
                 </div>
               ))}
             </motion.div>
@@ -85,7 +103,7 @@ export const Hero = () => {
             >
               <Link
                 to="/projects"
-                className="group inline-flex items-center gap-2.5 h-13 px-8 rounded-full text-sm font-semibold uppercase tracking-[0.15em] bg-accent text-accent-foreground transition-all duration-300 hover:shadow-[0_8px_30px_hsl(var(--accent)/0.35)] hover:-translate-y-0.5"
+                className="group inline-flex items-center gap-2.5 h-13 px-8 rounded-full text-sm font-semibold uppercase tracking-[0.15em] bg-accent text-accent-foreground transition-all duration-300 hover:shadow-[0_8px_30px_hsl(var(--accent)/0.35)] hover:-translate-y-0.5 active:translate-y-0"
               >
                 View Projects
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -107,8 +125,9 @@ export const Hero = () => {
             className="hidden lg:block"
           >
             <div className="relative">
-              {/* Subtle accent glow behind photo */}
-              <div className="absolute -inset-8 rounded-3xl bg-accent/6 blur-3xl pointer-events-none" />
+              {/* Decorative ring */}
+              <div className="absolute -inset-4 rounded-3xl border border-accent/10" />
+              <div className="absolute -inset-8 rounded-3xl border border-accent/5" />
               
               <div 
                 className="relative w-[280px] xl:w-[320px] aspect-[3/4] rounded-2xl overflow-hidden border border-foreground/[0.08]"
@@ -125,6 +144,15 @@ export const Hero = () => {
                 {/* Bottom gradient overlay */}
                 <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-background/70 to-transparent" />
               </div>
+
+              {/* Floating badge */}
+              <motion.div
+                className="absolute -bottom-4 -left-4 glass-tag shadow-lg"
+                animate={{ y: [0, -4, 0] }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+              >
+                🛡️ CEH Certified
+              </motion.div>
             </div>
           </motion.div>
         </div>

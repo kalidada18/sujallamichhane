@@ -1,5 +1,5 @@
 import { motion, useInView } from "framer-motion";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Briefcase } from "lucide-react";
 import { useRef } from "react";
 
 const experiences = [
@@ -35,11 +35,22 @@ export const WorkExperience = () => {
           transition={{ duration: 0.6 }}
           className="glass-section p-8 sm:p-12"
         >
-          <div className="mb-14 sm:mb-18">
-            <p className="text-xs uppercase tracking-[0.3em] text-accent font-semibold mb-4">Career</p>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-foreground tracking-tight lowercase font-display">
-              experience<span className="text-accent">.</span>
-            </h2>
+          <div className="mb-14 sm:mb-18 flex items-start gap-4">
+            <motion.div
+              initial={{ scale: 0 }}
+              animate={isInView ? { scale: 1 } : {}}
+              transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
+              className="hidden sm:flex h-14 w-14 items-center justify-center rounded-2xl border border-accent/20 flex-shrink-0"
+              style={{ background: 'hsl(var(--accent) / 0.08)' }}
+            >
+              <Briefcase className="h-6 w-6 text-accent" />
+            </motion.div>
+            <div>
+              <p className="text-xs uppercase tracking-[0.3em] text-accent font-semibold mb-3">Career</p>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-foreground tracking-tight lowercase font-display">
+                experience<span className="text-accent">.</span>
+              </h2>
+            </div>
           </div>
 
           <div className="space-y-8">
@@ -55,7 +66,7 @@ export const WorkExperience = () => {
                   <div>
                     <div className="flex items-center gap-3 mb-2">
                       <h3 className="text-xl sm:text-2xl font-bold text-foreground font-display">{exp.role}</h3>
-                      <span className="glass-tag text-[0.7rem]">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[0.7rem] font-semibold border border-accent/20 text-accent" style={{ background: 'hsl(var(--accent) / 0.08)' }}>
                         {exp.type}
                       </span>
                     </div>
@@ -83,13 +94,13 @@ export const WorkExperience = () => {
                   {exp.highlights.map((highlight, hIndex) => (
                     <motion.li 
                       key={hIndex} 
-                      className="text-sm text-muted-foreground flex items-start gap-3"
+                      className="text-sm text-muted-foreground flex items-start gap-3 group/item"
                       initial={{ opacity: 0, x: -10 }}
                       animate={isInView ? { opacity: 1, x: 0 } : {}}
                       transition={{ delay: 0.4 + hIndex * 0.05 }}
                     >
-                      <span className="w-1 h-1 rounded-full bg-accent mt-2 flex-shrink-0" />
-                      <span className="leading-relaxed">{highlight}</span>
+                      <span className="w-1.5 h-1.5 rounded-full bg-accent/60 mt-2 flex-shrink-0 group-hover/item:bg-accent transition-colors" />
+                      <span className="leading-relaxed group-hover/item:text-foreground transition-colors duration-300">{highlight}</span>
                     </motion.li>
                   ))}
                 </ul>
