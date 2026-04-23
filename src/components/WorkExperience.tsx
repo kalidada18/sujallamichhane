@@ -5,10 +5,10 @@ import { useRef } from "react";
 const experiences = [
   {
     company: "CryptoGen Nepal",
-    role: "Security Operation Intern",
-    period: "December 2025 - Present",
+    role: "SOC Analyst",
+    period: "April 2026 - Present",
     location: "Kathmandu, Nepal",
-    type: "Internship",
+    type: "Full-time",
     highlights: [
       "24/7 security monitoring using FortiSIEM, LogRhythm, and LogPoint platforms",
       "SOC L1 analyst responsibilities: alert triage, initial investigation, and escalation",
@@ -19,6 +19,21 @@ const experiences = [
       "Threat intelligence gathering and OSINT investigations",
       "Applying MITRE ATT&CK framework for threat analysis and TTPs identification",
       "Incident detection, analysis, response, and report submission"
+    ],
+    companyUrl: "https://cryptogennepal.com"
+  },
+  {
+    company: "CryptoGen Nepal",
+    role: "Security Operation Intern",
+    period: "December 2025 - March 2026",
+    location: "Kathmandu, Nepal",
+    type: "Internship · Completed",
+    highlights: [
+      "24/7 security monitoring and alert triage",
+      "FortiSOAR playbook creation for automated incident response",
+      "Log analysis and correlation for threat detection",
+      "Threat intelligence gathering and OSINT investigations",
+      "MITRE ATT&CK framework application for threat analysis"
     ],
     companyUrl: "https://cryptogennepal.com"
   }
