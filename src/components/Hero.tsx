@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
-import profilePhoto from "@/assets/sujal-wordcamp.jpg";
+
 
 export const Hero = () => {
   const scrollToWork = () => {
@@ -37,7 +37,7 @@ export const Hero = () => {
       />
 
       <div className="max-w-7xl mx-auto relative z-10 w-full">
-        <div className="grid lg:grid-cols-[1fr_auto] gap-12 lg:gap-20 items-center">
+        <div className="grid grid-cols-1 gap-12 items-center">
           {/* Left: Text content */}
           <div className="space-y-10">
             {/* Name */}
@@ -105,44 +105,6 @@ export const Hero = () => {
             </motion.div>
           </div>
 
-          {/* Right: Profile photo */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.5, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="hidden lg:block"
-          >
-            <div className="relative">
-              {/* Decorative ring */}
-              <div className="absolute -inset-4 rounded-3xl border border-accent/10" />
-              <div className="absolute -inset-8 rounded-3xl border border-accent/5" />
-              
-              <div 
-                className="relative w-[280px] xl:w-[320px] aspect-[3/4] rounded-2xl overflow-hidden border border-foreground/[0.08]"
-                style={{
-                  boxShadow: '0 24px 64px hsl(var(--foreground) / 0.1), 0 8px 24px hsl(var(--foreground) / 0.05)',
-                }}
-              >
-                <img 
-                  src={profilePhoto} 
-                  alt="Sujal Lamichhane" 
-                  className="w-full h-full object-cover object-top"
-                  loading="eager"
-                />
-                {/* Bottom gradient overlay */}
-                <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-background/70 to-transparent" />
-              </div>
-
-              {/* Floating badge */}
-              <motion.div
-                className="absolute -bottom-4 -left-4 glass-tag shadow-lg"
-                animate={{ y: [0, -4, 0] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-              >
-                🛡️ CEH Certified
-              </motion.div>
-            </div>
-          </motion.div>
         </div>
       </div>
 
