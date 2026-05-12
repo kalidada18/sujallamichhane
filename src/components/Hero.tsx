@@ -40,6 +40,20 @@ export const Hero = () => {
         <div className="grid grid-cols-1 gap-12 items-center">
           {/* Left: Text content */}
           <div className="space-y-10">
+            {/* Eyebrow status */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1, duration: 0.5 }}
+              className="inline-flex items-center gap-2.5 text-xs uppercase tracking-[0.25em] text-muted-foreground font-medium"
+            >
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-accent/60 animate-ping" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+              </span>
+              Available for security engagements
+            </motion.div>
+
             {/* Name */}
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
@@ -57,9 +71,9 @@ export const Hero = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.5 }}
-              className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-lg leading-relaxed"
+              className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed"
             >
-              Certified Ethical Hacker & Penetration Tester · SOC Analyst · Helping Businesses Identify and Remediate Security Vulnerabilities
+              Certified Ethical Hacker and SOC Analyst building resilient defenses through penetration testing, threat detection, and incident response.
             </motion.p>
 
             {/* Stats row */}
@@ -71,8 +85,8 @@ export const Hero = () => {
             >
               {[
                 { value: "CEH", label: "EC-Council Certified" },
-                { value: "SOC", label: "Operations Analyst" },
-                { value: "8+", label: "Certifications" },
+                { value: "SOC", label: "Active Analyst Role" },
+                { value: "8+", label: "Industry Certifications" },
               ].map((stat, i) => (
                 <div key={stat.label} className="relative group">
                   <p className="text-2xl sm:text-3xl font-black text-foreground font-display tracking-tight">{stat.value}</p>
