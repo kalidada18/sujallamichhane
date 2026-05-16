@@ -40,17 +40,6 @@ export const Hero = () => {
         <div className="grid grid-cols-1 gap-12 items-center">
           {/* Left: Text content */}
           <div className="space-y-10">
-            {/* Eyebrow */}
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1, duration: 0.5 }}
-              className="inline-flex items-center gap-3 text-xs uppercase tracking-[0.25em] text-muted-foreground font-medium"
-            >
-              <span className="h-px w-8 bg-accent/60" />
-              Cybersecurity Portfolio — 2026
-            </motion.div>
-
             {/* Name */}
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
@@ -81,7 +70,7 @@ export const Hero = () => {
               className="flex flex-wrap gap-8 sm:gap-12"
             >
               {[
-                { value: "CEH", label: "EC-Council Certified" },
+                { value: "Certified Ethical Hacker", label: "EC-Council" },
                 { value: "SOC", label: "Active Analyst Role" },
                 { value: "8+", label: "Industry Certifications" },
               ].map((stat, i) => (
