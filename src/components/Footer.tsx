@@ -1,4 +1,4 @@
-import { Instagram, Facebook, Github } from "lucide-react";
+import { Instagram, Facebook, Github, ArrowUpRight } from "lucide-react";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 
@@ -80,7 +80,18 @@ export const Footer = () => {
             transition={{ duration: 0.6, delay: 0.3 }}
           >
             <div className="h-px w-full mt-8 mb-6" style={{ background: 'linear-gradient(90deg, transparent, hsl(var(--foreground) / 0.1), transparent)' }} />
-            <p className="text-center text-xs text-muted-foreground/60">&copy; {new Date().getFullYear()} Sujal Lamichhane. All rights reserved.</p>
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
+              <p className="text-xs text-muted-foreground/60">&copy; {new Date().getFullYear()} Sujal Lamichhane. All rights reserved.</p>
+              <a
+                href="https://sujallamichhane3d.pages.dev/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.2em] text-muted-foreground hover:text-accent transition-colors duration-300"
+              >
+                My 3D Portfolio
+                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            </div>
           </motion.div>
         </div>
       </div>
