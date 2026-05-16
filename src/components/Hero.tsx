@@ -40,18 +40,15 @@ export const Hero = () => {
         <div className="grid grid-cols-1 gap-12 items-center">
           {/* Left: Text content */}
           <div className="space-y-10">
-            {/* Eyebrow status */}
+            {/* Eyebrow */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1, duration: 0.5 }}
-              className="inline-flex items-center gap-2.5 text-xs uppercase tracking-[0.25em] text-muted-foreground font-medium"
+              className="inline-flex items-center gap-3 text-xs uppercase tracking-[0.25em] text-muted-foreground font-medium"
             >
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full rounded-full bg-accent/60 animate-ping" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-              </span>
-              Available for security engagements
+              <span className="h-px w-8 bg-accent/60" />
+              Cybersecurity Portfolio — 2026
             </motion.div>
 
             {/* Name */}
