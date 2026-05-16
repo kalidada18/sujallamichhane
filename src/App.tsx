@@ -16,6 +16,7 @@ import EducationPage from "./pages/EducationPage";
 import ResumePage from "./pages/ResumePage";
 import AboutPage from "./pages/AboutPage";
 import NotFound from "./pages/NotFound";
+import Secret from "./pages/Secret";
 
 const queryClient = new QueryClient();
 
@@ -63,6 +64,7 @@ function AnimatedRoutes() {
           <Route path="/education" element={<EducationPage />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/resume" element={<ResumePage />} />
+          <Route path="/secret" element={<Secret />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </motion.div>
