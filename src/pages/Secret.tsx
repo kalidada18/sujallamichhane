@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Copy, Check, Terminal, ArrowLeft, Trophy, X, Sparkles } from "lucide-react";
+import { Check, Terminal, ArrowLeft, Trophy, X, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Navigation } from "@/components/Navigation";
 
@@ -34,7 +34,6 @@ const Confetti = () => {
 };
 
 const Secret = () => {
-  const [copied, setCopied] = useState(false);
   const [input, setInput] = useState("");
   const [error, setError] = useState("");
   const [solved, setSolved] = useState(false);
@@ -48,11 +47,8 @@ const Secret = () => {
     );
   }, []);
 
-  const copy = async () => {
-    await navigator.clipboard.writeText(FLAG);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
+
+
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
