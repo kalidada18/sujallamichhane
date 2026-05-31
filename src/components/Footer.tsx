@@ -27,7 +27,7 @@ export const Footer = () => {
   ];
 
   return (
-    <footer ref={footerRef} className="relative overflow-hidden" role="contentinfo">
+    <footer ref={footerRef} className="relative overflow-hidden" role="contentinfo" data-ctf-fragment-c="!!!" data-ctf-hint="combine a+b+c, wrap with flag{}">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 relative z-10">
         <div className="glass-section p-8 sm:p-12">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-8">
