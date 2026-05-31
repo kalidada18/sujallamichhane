@@ -52,7 +52,8 @@ const Secret = () => {
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (input.trim() === FLAG) {
+    const cleaned = input.trim().replace(/^flag\{/i, "").replace(/\}$/, "");
+    if (cleaned === FLAG) {
       setSolved(true);
       setError("");
     } else {
