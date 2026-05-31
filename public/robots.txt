@@ -9,9 +9,12 @@ Disallow: /api/
 Disallow: /.well-known/
 Disallow: /admin/
 Disallow: /private/
+Disallow: /secret/
 
 # Sitemap location
 Sitemap: https://sujalamichhane.com.np/sitemap.xml
 
 # Crawl delay to prevent excessive requests
 Crawl-delay: 1
+
+# [ctf] fragment_b = "vrDies"
