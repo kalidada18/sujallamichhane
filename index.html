@@ -21,8 +21,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     
-    <!-- Preload critical images for better LCP -->
-    <link rel="preload" as="image" href="/sujal-profile.jpg" type="image/jpeg" fetchpriority="high" />
+    <!-- Preloads intentionally omitted: profile image is loaded eagerly by <img fetchpriority="high"> in the Hero, avoiding a duplicated request and memory bloat. -->
     
     <!-- Font loading with display swap for better LCP -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
