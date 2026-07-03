@@ -7,7 +7,7 @@ import { Navigation } from "@/components/Navigation";
 const FLAG = "KaliNvrDies!!!";
 
 const Confetti = () => {
-  const pieces = Array.from({ length: 60 });
+  const pieces = Array.from({ length: 24 });
   const colors = ["bg-accent", "bg-foreground", "bg-accent/70", "bg-foreground/60"];
   return (
     <div className="pointer-events-none fixed inset-0 z-[120] overflow-hidden">
