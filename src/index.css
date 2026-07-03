@@ -21,6 +21,8 @@
   body {
     @apply bg-background text-foreground font-sans antialiased leading-relaxed tracking-normal;
     overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "cv11", "ss01";
   }
 
   /* Smooth theme transition */

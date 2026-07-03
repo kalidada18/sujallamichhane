@@ -55,7 +55,7 @@ export default {
       },
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],
-        display: ["Poppins", "system-ui", "sans-serif"],
+        display: ['"Inter Tight"', 'Inter', 'system-ui', 'sans-serif'],
         mono: ["JetBrains Mono", "monospace"],
       },
       boxShadow: {

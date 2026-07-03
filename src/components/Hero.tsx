@@ -37,7 +37,7 @@ export const Hero = () => {
       />
 
       <div className="max-w-7xl mx-auto relative z-10 w-full">
-        <div className="grid grid-cols-1 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Left: Text content */}
           <div className="space-y-10">
             {/* Name */}
@@ -45,11 +45,11 @@ export const Hero = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="text-[3rem] sm:text-[4.5rem] md:text-[5.5rem] lg:text-[6.5rem] xl:text-[7.5rem] font-black text-foreground leading-[0.88] tracking-[-0.04em] lowercase font-display"
+              className="text-[3rem] sm:text-[4.5rem] md:text-[5.5rem] lg:text-[6.5rem] xl:text-[7.5rem] font-bold text-foreground leading-[0.9] tracking-[-0.045em] lowercase font-display"
             >
               sujal
               <br />
-              <span className="text-gradient-animated">lamichhane</span>
+              <span className="text-gradient">lamichhane</span>
             </motion.h1>
 
             {/* Tagline */}
@@ -59,7 +59,7 @@ export const Hero = () => {
               transition={{ delay: 0.4, duration: 0.5 }}
               className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed"
             >
-              Certified Ethical Hacker and SOC Analyst building resilient defenses through penetration testing, threat detection, and incident response.
+              SOC Analyst | Certified Ethical Hacker | FortiSIEM · LogPoint · LogRhythm · Wazuh | Multi-SIEM Triage
             </motion.p>
 
             {/* Stats row */}
@@ -67,17 +67,23 @@ export const Hero = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5, duration: 0.5 }}
-              className="flex flex-wrap gap-8 sm:gap-12"
+              className="flex flex-wrap items-stretch"
             >
               {[
-                { value: "Certified Ethical Hacker", label: "EC-Council" },
-                { value: "SOC", label: "Active Analyst Role" },
+                { value: "Certified Ethical Hacker", label: "EC-Council Certified" },
+                { value: "SOC Analyst", label: "CryptoGen Nepal" },
                 { value: "8+", label: "Industry Certifications" },
               ].map((stat, i) => (
-                <div key={stat.label} className="relative group">
-                  <p className="text-2xl sm:text-3xl font-black text-foreground font-display tracking-tight">{stat.value}</p>
-                  <p className="text-xs sm:text-sm text-muted-foreground mt-1 tracking-wide">{stat.label}</p>
-                  <div className="absolute -bottom-2 left-0 w-0 h-0.5 bg-accent/40 group-hover:w-full transition-all duration-500" />
+                <div
+                  key={stat.label}
+                  className={`group relative px-6 sm:px-8 first:pl-0 ${i !== 0 ? 'border-l border-foreground/10' : ''}`}
+                >
+                  <p className="text-2xl sm:text-[2rem] font-bold text-foreground font-display tracking-[-0.02em] leading-none">
+                    {stat.value}
+                  </p>
+                  <p className="text-[0.65rem] sm:text-[0.7rem] text-muted-foreground/80 mt-2 tracking-[0.12em] uppercase font-mono">
+                    {stat.label}
+                  </p>
                 </div>
               ))}
             </motion.div>
@@ -87,23 +93,56 @@ export const Hero = () => {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6, duration: 0.4 }}
-              className="flex flex-wrap items-center gap-4 pt-2"
+              className="flex flex-wrap items-center gap-3 pt-2"
             >
               <Link
                 to="/projects"
-                className="group inline-flex items-center gap-2.5 h-13 px-8 rounded-full text-sm font-semibold uppercase tracking-[0.15em] bg-accent text-accent-foreground transition-all duration-300 hover:shadow-[0_8px_30px_hsl(var(--accent)/0.35)] hover:-translate-y-0.5 active:translate-y-0"
+                className="group inline-flex items-center gap-2.5 h-14 pl-8 pr-6 rounded-full text-sm font-semibold uppercase tracking-[0.18em] bg-foreground text-background transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-[0_12px_40px_-8px_hsl(var(--foreground)/0.4)] hover:-translate-y-0.5 active:translate-y-0"
               >
                 View Projects
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <span className="flex items-center justify-center w-7 h-7 rounded-full bg-background/15 transition-transform duration-500 group-hover:rotate-45">
+                  <ArrowUpRight className="h-4 w-4" />
+                </span>
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 h-13 px-8 rounded-full text-sm font-semibold uppercase tracking-[0.15em] border border-foreground/15 text-foreground hover:bg-foreground hover:text-background transition-all duration-300"
+                className="inline-flex items-center h-14 px-8 rounded-full text-sm font-semibold uppercase tracking-[0.18em] border border-foreground/15 text-foreground transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-foreground/40 hover:bg-foreground/[0.03]"
               >
                 Get in Touch
               </Link>
             </motion.div>
           </div>
+
+          {/* Right: Waving avatar */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.5, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            className="relative hidden lg:flex items-center justify-center"
+          >
+            <motion.div
+              animate={{ y: [0, -10, 0] }}
+              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+              className="relative w-full max-w-[24rem] aspect-square"
+            >
+              {/* Polished card frame */}
+              <div className="relative w-full h-full rounded-[1.75rem] overflow-hidden ring-1 ring-foreground/10 shadow-[0_30px_60px_-25px_hsl(var(--foreground)/0.35)]">
+                <video
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  aria-label="Animated cartoon of Sujal Lamichhane waving"
+                  className="absolute inset-0 w-full h-full object-cover"
+                >
+                  <source src="/sujal-uploads/sujal-waving.webm" type="video/webm" />
+                  <source src="/sujal-uploads/sujalwavinganimatedcartoon.mp4" type="video/mp4" />
+                </video>
+                {/* Inset edge highlight */}
+                <div className="absolute inset-0 rounded-[1.75rem] pointer-events-none ring-1 ring-inset ring-white/10" />
+              </div>
+            </motion.div>
+          </motion.div>
 
         </div>
       </div>
