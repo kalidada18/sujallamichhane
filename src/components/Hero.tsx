@@ -9,12 +9,12 @@ export const Hero = () => {
   };
 
   return (
-    <section 
-      className="min-h-[100svh] relative flex flex-col justify-center px-4 sm:px-6 lg:px-8 pt-28 pb-20 overflow-hidden"
+    <section
+      className="min-h-[100svh] relative flex flex-col justify-center px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-16 sm:pb-20 overflow-hidden"
       aria-label="Hero section - Sujal Lamichhane, Cybersecurity Expert"
     >
       {/* Subtle dot grid */}
-      <div 
+      <div
         className="absolute inset-0 opacity-[0.04] dark:opacity-[0.03]"
         style={{
           backgroundImage: `radial-gradient(circle, hsl(var(--foreground)) 1px, transparent 1px)`,
@@ -23,23 +23,23 @@ export const Hero = () => {
       />
 
       {/* Accent gradient wash */}
-      <div 
-        className="absolute top-0 right-0 w-[600px] h-[600px] pointer-events-none"
+      <div
+        className="absolute top-0 right-0 w-[300px] h-[300px] sm:w-[600px] sm:h-[600px] pointer-events-none"
         style={{
           background: 'radial-gradient(circle at 80% 20%, hsl(var(--accent) / 0.06) 0%, transparent 60%)',
         }}
       />
-      <div 
-        className="absolute bottom-0 left-0 w-[500px] h-[500px] pointer-events-none"
+      <div
+        className="absolute bottom-0 left-0 w-[250px] h-[250px] sm:w-[500px] sm:h-[500px] pointer-events-none"
         style={{
           background: 'radial-gradient(circle at 20% 80%, hsl(var(--accent) / 0.04) 0%, transparent 60%)',
         }}
       />
 
       <div className="max-w-7xl mx-auto relative z-10 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-12 lg:gap-16 items-center">
           {/* Left: Text content */}
-          <div className="space-y-10">
+          <div className="space-y-8 sm:space-y-10 order-2 lg:order-1">
             {/* Name */}
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
@@ -67,7 +67,7 @@ export const Hero = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5, duration: 0.5 }}
-              className="flex flex-wrap items-stretch"
+              className="flex flex-col sm:flex-row sm:flex-wrap gap-5 sm:gap-0"
             >
               {[
                 { value: "Certified Ethical Hacker", label: "EC-Council Certified" },
@@ -76,9 +76,9 @@ export const Hero = () => {
               ].map((stat, i) => (
                 <div
                   key={stat.label}
-                  className={`group relative px-6 sm:px-8 first:pl-0 ${i !== 0 ? 'border-l border-foreground/10' : ''}`}
+                  className={`group relative sm:px-8 sm:first:pl-0 ${i !== 0 ? 'sm:border-l sm:border-foreground/10' : ''}`}
                 >
-                  <p className="text-2xl sm:text-[2rem] font-bold text-foreground font-display tracking-[-0.02em] leading-none">
+                  <p className="text-xl sm:text-[2rem] font-bold text-foreground font-display tracking-[-0.02em] leading-none">
                     {stat.value}
                   </p>
                   <p className="text-[0.65rem] sm:text-[0.7rem] text-muted-foreground/80 mt-2 tracking-[0.12em] uppercase font-mono">
@@ -93,11 +93,11 @@ export const Hero = () => {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6, duration: 0.4 }}
-              className="flex flex-wrap items-center gap-3 pt-2"
+              className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2"
             >
               <Link
                 to="/projects"
-                className="group inline-flex items-center gap-2.5 h-14 pl-8 pr-6 rounded-full text-sm font-semibold uppercase tracking-[0.18em] bg-foreground text-background transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-[0_12px_40px_-8px_hsl(var(--foreground)/0.4)] hover:-translate-y-0.5 active:translate-y-0"
+                className="group inline-flex items-center justify-center sm:justify-start gap-2.5 h-14 pl-8 pr-6 rounded-full text-sm font-semibold uppercase tracking-[0.18em] bg-foreground text-background transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-[0_12px_40px_-8px_hsl(var(--foreground)/0.4)] hover:-translate-y-0.5 active:translate-y-0"
               >
                 View Projects
                 <span className="flex items-center justify-center w-7 h-7 rounded-full bg-background/15 transition-transform duration-500 group-hover:rotate-45">
@@ -106,7 +106,7 @@ export const Hero = () => {
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center h-14 px-8 rounded-full text-sm font-semibold uppercase tracking-[0.18em] border border-foreground/15 text-foreground transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-foreground/40 hover:bg-foreground/[0.03]"
+                className="inline-flex items-center justify-center h-14 px-8 rounded-full text-sm font-semibold uppercase tracking-[0.18em] border border-foreground/15 text-foreground transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-foreground/40 hover:bg-foreground/[0.03]"
               >
                 Get in Touch
               </Link>
@@ -118,12 +118,12 @@ export const Hero = () => {
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.5, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="relative hidden lg:flex items-center justify-center"
+            className="relative flex items-center justify-center order-1 lg:order-2"
           >
             <motion.div
               animate={{ y: [0, -10, 0] }}
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              className="relative w-full max-w-[24rem] aspect-square"
+              className="relative w-48 sm:w-64 lg:w-full lg:max-w-[24rem] aspect-square"
             >
               {/* Polished card frame */}
               <div className="relative w-full h-full rounded-[1.75rem] overflow-hidden ring-1 ring-foreground/10 shadow-[0_30px_60px_-25px_hsl(var(--foreground)/0.35)]">
