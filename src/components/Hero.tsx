@@ -62,30 +62,33 @@ export const Hero = () => {
               SOC Analyst | Certified Ethical Hacker | FortiSIEM · LogPoint · LogRhythm · Wazuh | Multi-SIEM Triage
             </motion.p>
 
-            {/* Stats row */}
+            {/* Credential strip — editorial ticker */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5, duration: 0.5 }}
-              className="flex flex-col sm:flex-row sm:flex-wrap gap-5 sm:gap-0"
+              className="relative"
             >
-              {[
-                { value: "Certified Ethical Hacker", label: "EC-Council Certified" },
-                { value: "SOC Analyst", label: "CryptoGen Nepal" },
-                { value: "8+", label: "Industry Certifications" },
-              ].map((stat, i) => (
-                <div
-                  key={stat.label}
-                  className={`group relative sm:px-8 sm:first:pl-0 ${i !== 0 ? 'sm:border-l sm:border-foreground/10' : ''}`}
-                >
-                  <p className="text-xl sm:text-[2rem] font-bold text-foreground font-display tracking-[-0.02em] leading-none">
-                    {stat.value}
-                  </p>
-                  <p className="text-[0.65rem] sm:text-[0.7rem] text-muted-foreground/80 mt-2 tracking-[0.12em] uppercase font-mono">
-                    {stat.label}
-                  </p>
-                </div>
-              ))}
+              <div className="grid grid-cols-1 sm:grid-cols-3 rounded-2xl border border-foreground/10 bg-foreground/[0.02] backdrop-blur-sm overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-foreground/10">
+                {[
+                  { k: "role", value: "SOC Analyst", meta: "CryptoGen Nepal" },
+                  { k: "cert", value: "CEH v13", meta: "EC-Council Certified" },
+                  { k: "count", value: "8+", meta: "Industry Certifications" },
+                ].map((stat) => (
+                  <div key={stat.k} className="group relative px-5 py-5 sm:px-6 sm:py-6 transition-colors hover:bg-foreground/[0.03]">
+                    <span className="absolute top-3 right-4 text-[0.55rem] tracking-[0.25em] uppercase font-mono text-muted-foreground/40">
+                      /{stat.k}
+                    </span>
+                    <p className="text-[1.35rem] sm:text-[1.6rem] font-bold text-foreground font-display tracking-[-0.02em] leading-tight">
+                      {stat.value}
+                    </p>
+                    <p className="text-[0.62rem] sm:text-[0.65rem] text-muted-foreground/80 mt-1.5 tracking-[0.15em] uppercase font-mono">
+                      {stat.meta}
+                    </p>
+                    <span className="absolute left-0 bottom-0 h-[2px] w-0 bg-accent transition-all duration-500 group-hover:w-full" />
+                  </div>
+                ))}
+              </div>
             </motion.div>
 
             {/* CTAs */}
@@ -140,13 +143,6 @@ export const Hero = () => {
                   className="absolute inset-0 w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 rounded-[1.75rem] pointer-events-none ring-1 ring-inset ring-white/10" />
-                {/* Subtle badge overlay */}
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl bg-background/70 backdrop-blur-md border border-foreground/10 px-3 py-2">
-                  <span className="text-[0.6rem] uppercase tracking-[0.2em] text-muted-foreground font-mono">
-                    ceh v13 · soc analyst
-                  </span>
-                  <span className="flex h-2 w-2 rounded-full bg-accent shadow-[0_0_10px_hsl(var(--accent))]" />
-                </div>
               </div>
             </div>
           </motion.div>
