@@ -113,35 +113,42 @@ export const Hero = () => {
             </motion.div>
           </div>
 
-          {/* Right: Waving avatar */}
+          {/* Right: Portrait card (video removed for perf — static, LCP-friendly) */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.5, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ delay: 0.35, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="relative flex items-center justify-center order-1 lg:order-2"
           >
-            <motion.div
-              animate={{ y: [0, -10, 0] }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              className="relative w-48 sm:w-64 lg:w-full lg:max-w-[24rem] aspect-square"
-            >
-              {/* Polished card frame */}
-              <div className="relative w-full h-full rounded-[1.75rem] overflow-hidden ring-1 ring-foreground/10 shadow-[0_30px_60px_-25px_hsl(var(--foreground)/0.35)]">
-                <video
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  aria-label="Animated cartoon of Sujal Lamichhane waving"
+            <div className="relative w-56 sm:w-72 lg:w-full lg:max-w-[26rem] aspect-square">
+              {/* Soft accent halo */}
+              <div
+                aria-hidden="true"
+                className="absolute -inset-6 rounded-[2rem] blur-2xl opacity-60"
+                style={{ background: 'radial-gradient(circle at 30% 30%, hsl(var(--accent) / 0.18), transparent 65%)' }}
+              />
+              {/* Portrait frame */}
+              <div className="relative w-full h-full rounded-[1.75rem] overflow-hidden ring-1 ring-foreground/10 shadow-[0_30px_60px_-25px_hsl(var(--foreground)/0.35)] bg-foreground/[0.02]">
+                <img
+                  src="/sujal-profile.jpg"
+                  alt="Sujal Lamichhane — Certified Ethical Hacker"
+                  width={520}
+                  height={520}
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
                   className="absolute inset-0 w-full h-full object-cover"
-                >
-                  <source src="/sujal-uploads/sujal-waving.webm" type="video/webm" />
-                  <source src="/sujal-uploads/sujalwavinganimatedcartoon.mp4" type="video/mp4" />
-                </video>
-                {/* Inset edge highlight */}
+                />
                 <div className="absolute inset-0 rounded-[1.75rem] pointer-events-none ring-1 ring-inset ring-white/10" />
+                {/* Subtle badge overlay */}
+                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl bg-background/70 backdrop-blur-md border border-foreground/10 px-3 py-2">
+                  <span className="text-[0.6rem] uppercase tracking-[0.2em] text-muted-foreground font-mono">
+                    ceh v13 · soc analyst
+                  </span>
+                  <span className="flex h-2 w-2 rounded-full bg-accent shadow-[0_0_10px_hsl(var(--accent))]" />
+                </div>
               </div>
-            </motion.div>
+            </div>
           </motion.div>
 
         </div>
