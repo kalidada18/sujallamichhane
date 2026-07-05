@@ -2,168 +2,180 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 
-
 export const Hero = () => {
   const scrollToWork = () => {
-    document.getElementById('my-work')?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById("my-work")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
     <section
-      className="min-h-[100svh] relative flex flex-col justify-center px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-16 sm:pb-20 overflow-hidden"
-      aria-label="Hero section - Sujal Lamichhane, Cybersecurity Expert"
+      className="min-h-[100svh] relative flex flex-col justify-center px-4 sm:px-6 lg:px-10 pt-28 sm:pt-32 pb-20 overflow-hidden"
+      aria-label="Sujal Lamichhane — Certified Ethical Hacker"
     >
-      {/* Subtle dot grid */}
+      {/* Editorial dot grid — very quiet */}
       <div
-        className="absolute inset-0 opacity-[0.04] dark:opacity-[0.03]"
+        aria-hidden
+        className="absolute inset-0 opacity-[0.035] dark:opacity-[0.04] pointer-events-none"
         style={{
           backgroundImage: `radial-gradient(circle, hsl(var(--foreground)) 1px, transparent 1px)`,
-          backgroundSize: '32px 32px',
+          backgroundSize: "34px 34px",
         }}
       />
 
-      {/* Accent gradient wash */}
-      <div
-        className="absolute top-0 right-0 w-[300px] h-[300px] sm:w-[600px] sm:h-[600px] pointer-events-none"
-        style={{
-          background: 'radial-gradient(circle at 80% 20%, hsl(var(--accent) / 0.06) 0%, transparent 60%)',
-        }}
-      />
-      <div
-        className="absolute bottom-0 left-0 w-[250px] h-[250px] sm:w-[500px] sm:h-[500px] pointer-events-none"
-        style={{
-          background: 'radial-gradient(circle at 20% 80%, hsl(var(--accent) / 0.04) 0%, transparent 60%)',
-        }}
-      />
+      <div className="max-w-6xl mx-auto relative z-10 w-full">
+        {/* Top meta strip */}
+        <motion.div
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="flex items-center justify-between mb-14 sm:mb-20 text-[0.68rem] font-mono uppercase tracking-[0.28em] text-muted-foreground/70"
+        >
+          <span className="flex items-center gap-2">
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent animate-pulse" />
+            available · q3 2026
+          </span>
+          <span className="hidden sm:inline">kathmandu · nepal</span>
+          <span>portfolio / <span className="text-foreground/80">01</span></span>
+        </motion.div>
 
-      <div className="max-w-7xl mx-auto relative z-10 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-12 lg:gap-16 items-center">
-          {/* Left: Text content */}
-          <div className="space-y-8 sm:space-y-10 order-2 lg:order-1">
-            {/* Name */}
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-14 items-center">
+          {/* Left: editorial title block */}
+          <div className="lg:col-span-8 order-2 lg:order-1">
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="text-[3rem] sm:text-[4.5rem] md:text-[5.5rem] lg:text-[6.5rem] xl:text-[7.5rem] font-bold text-foreground leading-[0.9] tracking-[-0.045em] lowercase font-display"
+              transition={{ delay: 0.15, duration: 0.5 }}
+              className="text-[0.7rem] font-mono uppercase tracking-[0.32em] text-muted-foreground mb-6 sm:mb-8"
+            >
+              — soc analyst · ceh
+            </motion.p>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.22, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              className="font-display font-semibold lowercase leading-[0.9] tracking-[-0.045em] text-[3.25rem] sm:text-[5rem] md:text-[6.25rem] lg:text-[7.25rem] text-foreground"
             >
               sujal
               <br />
-              <span className="text-gradient">lamichhane</span>
+              <span className="font-serif italic font-normal text-foreground/90 tracking-[-0.03em]">
+                lamichhane<span className="text-accent">.</span>
+              </span>
             </motion.h1>
 
-            {/* Tagline */}
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.5 }}
-              className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed"
+              className="mt-8 sm:mt-10 max-w-xl text-base sm:text-[1.05rem] text-muted-foreground leading-[1.65]"
             >
-              SOC Analyst | Certified Ethical Hacker | FortiSIEM · LogPoint · LogRhythm · Wazuh | Multi-SIEM Triage
+              A cybersecurity practitioner working across{" "}
+              <span className="text-foreground">SOC operations</span>, threat
+              triage, and detection engineering — with hands-on time in
+              FortiSIEM, LogPoint, LogRhythm, and Wazuh.
             </motion.p>
 
-            {/* Credential strip — editorial ticker */}
+            {/* CTAs — restrained */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5, duration: 0.5 }}
-              className="relative"
-            >
-              <div className="grid grid-cols-1 sm:grid-cols-3 rounded-2xl border border-foreground/10 bg-foreground/[0.02] backdrop-blur-sm overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-foreground/10">
-                {[
-                  { k: "role", value: "SOC Analyst", meta: "CryptoGen Nepal" },
-                  { k: "cert", value: "CEH v13", meta: "EC-Council Certified" },
-                  { k: "count", value: "8+", meta: "Industry Certifications" },
-                ].map((stat) => (
-                  <div key={stat.k} className="group relative px-5 py-5 sm:px-6 sm:py-6 transition-colors hover:bg-foreground/[0.03]">
-                    <span className="absolute top-3 right-4 text-[0.55rem] tracking-[0.25em] uppercase font-mono text-muted-foreground/40">
-                      /{stat.k}
-                    </span>
-                    <p className="text-[1.35rem] sm:text-[1.6rem] font-bold text-foreground font-display tracking-[-0.02em] leading-tight">
-                      {stat.value}
-                    </p>
-                    <p className="text-[0.62rem] sm:text-[0.65rem] text-muted-foreground/80 mt-1.5 tracking-[0.15em] uppercase font-mono">
-                      {stat.meta}
-                    </p>
-                    <span className="absolute left-0 bottom-0 h-[2px] w-0 bg-accent transition-all duration-500 group-hover:w-full" />
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-
-            {/* CTAs */}
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6, duration: 0.4 }}
-              className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2"
+              className="mt-10 sm:mt-12 flex flex-col sm:flex-row gap-3 sm:gap-4"
             >
               <Link
                 to="/projects"
-                className="group inline-flex items-center justify-center sm:justify-start gap-2.5 h-14 pl-8 pr-6 rounded-full text-sm font-semibold uppercase tracking-[0.18em] bg-foreground text-background transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-[0_12px_40px_-8px_hsl(var(--foreground)/0.4)] hover:-translate-y-0.5 active:translate-y-0"
+                className="group inline-flex items-center justify-between gap-6 h-14 pl-7 pr-3 rounded-full bg-foreground text-background text-[0.72rem] font-medium uppercase tracking-[0.24em] transition-all duration-500 hover:pl-8"
               >
-                View Projects
-                <span className="flex items-center justify-center w-7 h-7 rounded-full bg-background/15 transition-transform duration-500 group-hover:rotate-45">
+                <span>Selected work</span>
+                <span className="flex items-center justify-center h-11 w-11 rounded-full bg-background/10 transition-transform duration-500 group-hover:rotate-45">
                   <ArrowUpRight className="h-4 w-4" />
                 </span>
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center justify-center h-14 px-8 rounded-full text-sm font-semibold uppercase tracking-[0.18em] border border-foreground/15 text-foreground transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-foreground/40 hover:bg-foreground/[0.03]"
+                className="inline-flex items-center justify-center h-14 px-8 rounded-full border border-foreground/15 text-foreground text-[0.72rem] font-medium uppercase tracking-[0.24em] transition-all duration-500 hover:border-foreground/40 hover:bg-foreground/[0.03]"
               >
-                Get in Touch
+                Get in touch
               </Link>
             </motion.div>
           </div>
 
-          {/* Right: Portrait card (video removed for perf — static, LCP-friendly) */}
+          {/* Right: portrait — editorial framed */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="relative flex items-center justify-center order-1 lg:order-2"
+            className="lg:col-span-4 order-1 lg:order-2 flex lg:justify-end"
           >
-            <div className="relative w-56 sm:w-72 lg:w-full lg:max-w-[26rem] aspect-square">
-              {/* Soft accent halo */}
-              <div
-                aria-hidden="true"
-                className="absolute -inset-6 rounded-[2rem] blur-2xl opacity-60"
-                style={{ background: 'radial-gradient(circle at 30% 30%, hsl(var(--accent) / 0.18), transparent 65%)' }}
-              />
-              {/* Portrait frame */}
-              <div className="relative w-full h-full rounded-[1.75rem] overflow-hidden ring-1 ring-foreground/10 shadow-[0_30px_60px_-25px_hsl(var(--foreground)/0.35)] bg-foreground/[0.02]">
+            <figure className="relative w-48 sm:w-60 lg:w-full lg:max-w-[19rem]">
+              {/* Index tag */}
+              <figcaption className="absolute -top-5 -left-1 sm:-left-3 text-[0.62rem] font-mono uppercase tracking-[0.3em] text-muted-foreground/70">
+                fig. i / portrait
+              </figcaption>
+              <div className="relative aspect-[4/5] overflow-hidden rounded-sm ring-1 ring-foreground/10 bg-foreground/[0.02]">
                 <img
                   src="/sujal-profile.jpg"
-                  alt="Sujal Lamichhane — Certified Ethical Hacker"
-                  width={520}
-                  height={520}
+                  alt="Sujal Lamichhane"
+                  width={480}
+                  height={600}
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"
-                  className="absolute inset-0 w-full h-full object-cover"
+                  className="absolute inset-0 h-full w-full object-cover grayscale-[15%] contrast-[1.02]"
                 />
-                <div className="absolute inset-0 rounded-[1.75rem] pointer-events-none ring-1 ring-inset ring-white/10" />
+                <div className="absolute inset-0 ring-1 ring-inset ring-white/5 pointer-events-none" />
               </div>
-            </div>
+              {/* Footer index */}
+              <div className="mt-3 flex items-center justify-between text-[0.62rem] font-mono uppercase tracking-[0.28em] text-muted-foreground/70">
+                <span>ceh v13</span>
+                <span>— 2026</span>
+              </div>
+            </figure>
           </motion.div>
-
         </div>
+
+        {/* Bottom editorial rule + credentials — hairline, no boxed grid */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.7, duration: 0.6 }}
+          className="mt-20 sm:mt-28 pt-6 border-t border-foreground/10 grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8"
+        >
+          {[
+            { k: "role", v: "SOC Analyst", m: "CryptoGen Nepal" },
+            { k: "cert", v: "CEH v13", m: "EC-Council" },
+            { k: "stack", v: "Multi-SIEM", m: "Forti · LogPoint · Wazuh" },
+            { k: "based", v: "Nepal", m: "Remote — worldwide" },
+          ].map((s) => (
+            <div key={s.k} className="min-w-0">
+              <p className="text-[0.58rem] font-mono uppercase tracking-[0.28em] text-muted-foreground/60 mb-2">
+                /{s.k}
+              </p>
+              <p className="text-[0.95rem] sm:text-[1rem] font-display font-medium text-foreground tracking-tight truncate">
+                {s.v}
+              </p>
+              <p className="text-[0.72rem] text-muted-foreground/80 mt-1 truncate">
+                {s.m}
+              </p>
+            </div>
+          ))}
+        </motion.div>
       </div>
 
-      {/* Scroll indicator */}
+      {/* Scroll cue */}
       <motion.button
         onClick={scrollToWork}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 0.5 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-muted-foreground/60 hover:text-foreground transition-colors duration-300"
+        transition={{ delay: 1.2, duration: 0.5 }}
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 text-muted-foreground/60 hover:text-foreground transition-colors"
         aria-label="Scroll to work"
       >
         <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+          animate={{ y: [0, 5, 0] }}
+          transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
         >
-          <ChevronDown className="h-5 w-5" />
+          <ChevronDown className="h-4 w-4" />
         </motion.div>
       </motion.button>
     </section>
