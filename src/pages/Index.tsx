@@ -69,61 +69,54 @@ const Index = () => {
       <main>
         <Hero />
         
-        {/* Services Section */}
-        <section 
-          ref={servicesRef}
-          className="py-24 sm:py-32 relative"
-        >
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Services */}
+        <section ref={servicesRef} className="py-24 sm:py-32 relative">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
             {isServicesInView && (
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
               >
-                <div className="mb-14 sm:mb-20">
-                  <motion.p
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.1 }}
-                    className="text-xs uppercase tracking-[0.3em] text-accent font-semibold mb-4"
-                  >
-                    What I Do
-                  </motion.p>
-                  <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-foreground tracking-tight lowercase font-display">
-                    security services<span className="text-accent">.</span>
-                  </h2>
+                <div className="mb-14 sm:mb-20 flex items-end justify-between gap-6 border-b border-foreground/10 pb-6">
+                  <div>
+                    <p className="text-[0.62rem] font-mono uppercase tracking-[0.3em] text-muted-foreground/70 mb-4">
+                      § 01 — practice
+                    </p>
+                    <h2 className="font-display font-semibold lowercase tracking-[-0.03em] text-3xl sm:text-4xl md:text-5xl text-foreground">
+                      what i <span className="font-serif italic font-normal">do</span>
+                      <span className="text-accent">.</span>
+                    </h2>
+                  </div>
+                  <span className="hidden sm:inline text-[0.62rem] font-mono uppercase tracking-[0.28em] text-muted-foreground/60">
+                    04 disciplines
+                  </span>
                 </div>
 
-                <div className="grid sm:grid-cols-2 gap-5 sm:gap-6">
+                <div className="grid sm:grid-cols-2 divide-y sm:divide-y-0 divide-foreground/10 sm:[&>*:nth-child(even)]:border-l sm:[&>*]:border-foreground/10">
                   {services.map((service, index) => {
                     const Icon = service.icon;
+                    const num = String(index + 1).padStart(2, "0");
                     return (
                       <motion.div
                         key={service.title}
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.15 * index, duration: 0.5 }}
-                        className="group relative rounded-2xl border border-foreground/[0.06] p-7 sm:p-8 transition-all duration-500 hover:border-accent/20 hover:-translate-y-1"
-                        style={{
-                          background: 'hsl(var(--card) / 0.35)',
-                          backdropFilter: 'blur(24px) saturate(1.6)',
-                          WebkitBackdropFilter: 'blur(24px) saturate(1.6)',
-                          boxShadow: '0 4px 24px hsl(var(--foreground) / 0.03), inset 0 1px 0 hsl(var(--foreground) / 0.04)',
-                        }}
+                        transition={{ delay: 0.1 * index, duration: 0.5 }}
+                        className="group relative p-7 sm:p-10 transition-colors duration-500 hover:bg-foreground/[0.015]"
                       >
-                        {/* Hover accent line */}
-                        <div className="absolute top-0 left-6 right-6 h-px bg-accent/0 group-hover:bg-accent/30 transition-all duration-500" />
-                        
-                        <div className="flex items-start gap-4">
-                          <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-accent/15 flex-shrink-0 transition-all duration-500 group-hover:border-accent/25 group-hover:scale-110" style={{ background: 'hsl(var(--accent) / 0.08)' }}>
-                            <Icon className="h-5 w-5 text-accent" />
-                          </div>
-                          <div>
-                            <h3 className="text-base font-bold text-foreground mb-2.5 font-display">{service.title}</h3>
-                            <p className="text-sm text-muted-foreground leading-relaxed">{service.description}</p>
-                          </div>
+                        <div className="flex items-start justify-between mb-8">
+                          <span className="text-[0.62rem] font-mono uppercase tracking-[0.3em] text-muted-foreground/60">
+                            {num} / service
+                          </span>
+                          <Icon className="h-4 w-4 text-muted-foreground/60 transition-colors group-hover:text-accent" strokeWidth={1.5} />
                         </div>
+                        <h3 className="font-display text-xl sm:text-2xl font-medium tracking-tight text-foreground mb-3">
+                          {service.title}
+                        </h3>
+                        <p className="text-sm sm:text-[0.92rem] text-muted-foreground leading-[1.7] max-w-md">
+                          {service.description}
+                        </p>
                       </motion.div>
                     );
                   })}
@@ -134,67 +127,78 @@ const Index = () => {
         </section>
 
         {/* Selected Work */}
-        <section 
-          id="my-work" 
-          ref={workRef} 
-          className="py-24 sm:py-32 relative"
-        >
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <section id="my-work" ref={workRef} className="py-24 sm:py-32 relative">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
             {isWorkInView && (
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
-                className="glass-section p-8 sm:p-12"
               >
-                <div className="mb-12 sm:mb-16 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div className="mb-12 sm:mb-16 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-foreground/10 pb-6">
                   <div>
-                    <p className="text-xs uppercase tracking-[0.3em] text-accent font-semibold mb-4">Portfolio</p>
-                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-foreground tracking-tight lowercase font-display">
-                      projects<span className="text-accent">.</span>
+                    <p className="text-[0.62rem] font-mono uppercase tracking-[0.3em] text-muted-foreground/70 mb-4">
+                      § 02 — selected work
+                    </p>
+                    <h2 className="font-display font-semibold lowercase tracking-[-0.03em] text-3xl sm:text-4xl md:text-5xl text-foreground">
+                      recent <span className="font-serif italic font-normal">projects</span>
+                      <span className="text-accent">.</span>
                     </h2>
                   </div>
                   <Link
                     to="/projects"
-                    className="group inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-accent transition-colors duration-300"
+                    className="group inline-flex items-center gap-2 text-[0.7rem] font-mono uppercase tracking-[0.24em] text-muted-foreground hover:text-accent transition-colors"
                   >
-                    All Projects
-                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    Full archive
+                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </Link>
                 </div>
-                
-                <div className="space-y-0">
-                  {projects.map((project, index) => (
-                    <motion.article
-                      key={project.title}
-                      initial={{ opacity: 0, y: 30 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.15 * index, duration: 0.5 }}
-                    >
-                      <Link to={project.link} aria-label={`View ${project.title} project`}>
-                        <div className="group flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-8 sm:py-10 border-t border-foreground/[0.06] transition-all duration-300 hover:bg-foreground/[0.02] px-4 -mx-4 rounded-xl">
-                          <div className="flex-1">
-                            <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-2">{project.subtitle}</p>
-                            <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground font-display transition-colors duration-300 group-hover:text-accent">
-                              {project.title}
-                            </h3>
-                          </div>
-                          
-                          <div className="flex items-center gap-3">
-                            {project.tags.map((tag) => (
-                              <span key={tag} className="glass-tag">{tag}</span>
-                            ))}
-                            <ArrowUpRight className="h-5 w-5 text-muted-foreground transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
-                          </div>
-                        </div>
-                      </Link>
-                    </motion.article>
-                  ))}
-                </div>
+
+                <ul className="divide-y divide-foreground/10">
+                  {projects.map((project, index) => {
+                    const num = String(index + 1).padStart(2, "0");
+                    return (
+                      <motion.li
+                        key={project.title}
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.1 * index, duration: 0.5 }}
+                      >
+                        <Link to={project.link} aria-label={`View ${project.title}`}>
+                          <article className="group grid grid-cols-12 items-center gap-4 py-7 sm:py-9 px-2 sm:px-4 -mx-2 sm:-mx-4 rounded-sm transition-colors duration-500 hover:bg-foreground/[0.02]">
+                            <span className="col-span-2 sm:col-span-1 text-[0.7rem] font-mono uppercase tracking-[0.24em] text-muted-foreground/60 group-hover:text-accent transition-colors">
+                              {num}
+                            </span>
+                            <div className="col-span-10 sm:col-span-7">
+                              <p className="text-[0.65rem] font-mono uppercase tracking-[0.24em] text-muted-foreground/70 mb-1.5">
+                                {project.subtitle}
+                              </p>
+                              <h3 className="font-display text-xl sm:text-2xl md:text-3xl font-medium tracking-tight text-foreground transition-colors group-hover:text-accent">
+                                {project.title}
+                              </h3>
+                            </div>
+                            <div className="hidden sm:flex col-span-3 items-center gap-3 flex-wrap">
+                              {project.tags.map((tag) => (
+                                <span key={tag} className="text-[0.62rem] font-mono uppercase tracking-[0.22em] text-muted-foreground/70">
+                                  {tag}
+                                </span>
+                              ))}
+                            </div>
+                            <div className="col-span-12 sm:col-span-1 flex sm:justify-end">
+                              <ArrowUpRight className="h-4 w-4 text-muted-foreground/60 transition-all duration-300 group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.5} />
+                            </div>
+                          </article>
+                        </Link>
+                      </motion.li>
+                    );
+                  })}
+                </ul>
               </motion.div>
             )}
           </div>
         </section>
+
+
         
         
         <WorkExperience />
