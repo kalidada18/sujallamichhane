@@ -32,7 +32,7 @@ const SkillsPage = () => {
     "hasCredential": {
       "@type": "EducationalOccupationalCredential",
       "credentialCategory": "Professional Certification",
-      "name": "Certified Ethical Hacker (CEH) v13"
+      "name": "Certified Ethical Hacker"
     }
   };
 

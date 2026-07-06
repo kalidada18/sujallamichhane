@@ -84,32 +84,32 @@
   --warning: 38 92% 50%;
 }
 
-/* Dark Theme - Deep & Red */
+/* Dark Theme - Deep Navy & Electric Blue Glass */
 .dark {
-  --background: 220 20% 6%;
-  --foreground: 220 14% 96%;
-  --card: 220 20% 8%;
-  --card-foreground: 220 14% 96%;
-  --popover: 220 20% 8%;
-  --popover-foreground: 220 14% 96%;
-  --primary: 220 14% 96%;
-  --primary-foreground: 220 20% 10%;
-  --secondary: 220 20% 12%;
-  --secondary-foreground: 220 14% 96%;
-  --muted: 220 20% 11%;
-  --muted-foreground: 220 9% 55%;
-  --accent: 0 78% 58%;
-  --accent-foreground: 0 0% 100%;
+  --background: 222 47% 6%;
+  --foreground: 210 40% 96%;
+  --card: 219 42% 10%;
+  --card-foreground: 210 40% 96%;
+  --popover: 219 42% 10%;
+  --popover-foreground: 210 40% 96%;
+  --primary: 210 40% 96%;
+  --primary-foreground: 222 47% 8%;
+  --secondary: 218 38% 14%;
+  --secondary-foreground: 210 40% 96%;
+  --muted: 218 34% 13%;
+  --muted-foreground: 214 22% 62%;
+  --accent: 205 100% 60%;
+  --accent-foreground: 222 47% 8%;
   --destructive: 0 62% 50%;
   --destructive-foreground: 0 0% 98%;
-  --border: 220 20% 14%;
-  --input: 220 20% 14%;
-  --ring: 0 78% 58%;
-  --glow-primary: 220 14% 96%;
-  --gradient-start: 0 78% 58%;
-  --gradient-mid: 350 80% 52%;
-  --gradient-end: 10 85% 60%;
-  --success: 142 70% 45%;
+  --border: 216 34% 18%;
+  --input: 216 34% 18%;
+  --ring: 205 100% 60%;
+  --glow-primary: 205 100% 60%;
+  --gradient-start: 205 100% 60%;
+  --gradient-mid: 220 90% 62%;
+  --gradient-end: 190 95% 58%;
+  --success: 158 70% 46%;
   --warning: 38 92% 55%;
 }
 

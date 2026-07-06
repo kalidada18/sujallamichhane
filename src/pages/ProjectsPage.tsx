@@ -46,8 +46,8 @@ const ProjectsPage = () => {
       
       <Navigation />
       
-      <motion.main 
-        className="container mx-auto px-4 pt-28 sm:pt-36 pb-16 relative z-10"
+      <motion.main
+        className="px-2 sm:px-4 lg:px-6 pt-28 sm:pt-36 pb-16 relative z-10"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.6 }}

@@ -78,19 +78,11 @@ const Index = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
               >
-                <div className="mb-14 sm:mb-20 flex items-end justify-between gap-6 border-b border-foreground/10 pb-6">
-                  <div>
-                    <p className="text-[0.62rem] font-mono uppercase tracking-[0.3em] text-muted-foreground/70 mb-4">
-                      § 01 — practice
-                    </p>
-                    <h2 className="font-display font-semibold lowercase tracking-[-0.03em] text-3xl sm:text-4xl md:text-5xl text-foreground">
-                      what i <span className="font-serif italic font-normal">do</span>
-                      <span className="text-accent">.</span>
-                    </h2>
-                  </div>
-                  <span className="hidden sm:inline text-[0.62rem] font-mono uppercase tracking-[0.28em] text-muted-foreground/60">
-                    04 disciplines
-                  </span>
+                <div className="mb-14 sm:mb-20 border-b border-foreground/10 pb-6">
+                  <h2 className="font-display font-semibold lowercase tracking-[-0.03em] text-3xl sm:text-4xl md:text-5xl text-foreground">
+                    what i <span className="font-serif italic font-normal">do</span>
+                    <span className="text-accent">.</span>
+                  </h2>
                 </div>
 
                 <div className="grid sm:grid-cols-2 divide-y sm:divide-y-0 divide-foreground/10 sm:[&>*:nth-child(even)]:border-l sm:[&>*]:border-foreground/10">
@@ -137,9 +129,6 @@ const Index = () => {
               >
                 <div className="mb-12 sm:mb-16 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-foreground/10 pb-6">
                   <div>
-                    <p className="text-[0.62rem] font-mono uppercase tracking-[0.3em] text-muted-foreground/70 mb-4">
-                      § 02 — selected work
-                    </p>
                     <h2 className="font-display font-semibold lowercase tracking-[-0.03em] text-3xl sm:text-4xl md:text-5xl text-foreground">
                       recent <span className="font-serif italic font-normal">projects</span>
                       <span className="text-accent">.</span>

@@ -1,10 +1,12 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Github, ArrowUpRight, Shield, Eye, Network, Workflow, Bug, Terminal, Database, Cpu, Lock, Radar, ExternalLink, Sparkles, Linkedin, Globe, Activity } from "lucide-react";
+import { Github, ArrowUpRight, Shield, Eye, Network, Workflow, Bug, Terminal, Database, Cpu, Lock, Radar, Linkedin, Globe, Activity } from "lucide-react";
 import siemDiagram from "@/assets/siem-architecture.png";
 import socFrameworkDiagram from "@/assets/soc-framework-architecture.png";
 import zabbixDiagram from "@/assets/zabbix-network-architecture.png";
 import siteToSiteVpnDiagram from "@/assets/site-to-site-vpn-architecture.png";
+
+const threatbaseImg = "/sujal-uploads/threatbase.png";
 
 interface ProjectData {
   id: string;
@@ -18,10 +20,34 @@ interface ProjectData {
   tags: { label: string; primary?: boolean }[];
   githubUrl?: string;
   linkedinUrl?: string;
+  websiteUrl?: string;
   stats: { label: string; value: string }[];
 }
 
 const projects: ProjectData[] = [
+  {
+    id: "threatbase",
+    icon: Radar,
+    title: "ThreatBase",
+    subtitle: "Threat Intelligence Platform",
+    description: "A live threat intelligence platform for looking up indicators of compromise, enriching IOCs, and tracking emerging threats. Built as a self-hosted, web-based tool for analysts to speed up triage and investigation workflows.",
+    diagram: threatbaseImg,
+    diagramAlt: "ThreatBase threat intelligence platform interface",
+    highlights: [
+      { icon: Eye, text: "IOC Lookup" },
+      { icon: Database, text: "Threat Enrichment" },
+      { icon: Globe, text: "Web Platform" },
+      { icon: Radar, text: "OSINT Feeds" },
+      { icon: Terminal, text: "Analyst Workflow" },
+    ],
+    tags: [{ label: "Live Product" }, { label: "Threat Intel", primary: true }],
+    websiteUrl: "https://threatbase.qzz.io/",
+    stats: [
+      { label: "Status", value: "Live" },
+      { label: "Interface", value: "Web" },
+      { label: "Focus", value: "IOC / TI" },
+    ]
+  },
   {
     id: "soc-framework",
     icon: Network,
@@ -139,150 +165,146 @@ const projects: ProjectData[] = [
 const ProjectCard = ({ project, index }: { project: ProjectData; index: number }) => {
   const [imageLoaded, setImageLoaded] = useState(false);
   const Icon = project.icon;
-  const hasExternalLink = project.githubUrl || project.linkedinUrl;
-  const externalUrl = project.githubUrl || project.linkedinUrl;
+  const externalUrl = project.websiteUrl || project.githubUrl || project.linkedinUrl;
+  const hasExternalLink = Boolean(externalUrl);
+  const LinkIcon = project.websiteUrl ? Globe : project.githubUrl ? Github : Linkedin;
+  const linkLabel = project.websiteUrl ? "Visit website" : project.githubUrl ? "View full project" : "View on LinkedIn";
+  const num = String(index + 1).padStart(2, "0");
 
   return (
-    <motion.div
+    <motion.article
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
-      transition={{ delay: index * 0.1, duration: 0.6 }}
+      transition={{ delay: index * 0.08, duration: 0.6 }}
+      className="group relative flex flex-col border border-foreground/10 rounded-xl bg-card overflow-hidden transition-colors duration-500 hover:border-accent/40"
     >
-      <article className="glass-section overflow-hidden">
-        {/* Header */}
-        <div className="p-6 sm:p-8 pb-0">
-          <div className="flex items-start justify-between gap-4 mb-6">
-            <div className="flex items-center gap-4">
-              <div className="relative p-4 rounded-2xl border border-accent/20" style={{ background: 'hsl(var(--accent) / 0.1)' }}>
-                <Icon className="w-6 h-6 text-accent" />
-              </div>
-              <div>
-                <p className="text-xs uppercase tracking-widest text-muted-foreground mb-1">{project.subtitle}</p>
-                <h3 className="text-xl sm:text-2xl font-bold text-foreground">{project.title}</h3>
-              </div>
+      {/* Header */}
+      <div className="p-6 sm:p-8 pb-0">
+        <div className="flex items-start justify-between gap-4 mb-6">
+          <div className="flex items-center gap-4">
+            <div className="relative flex h-12 w-12 items-center justify-center rounded-xl bg-accent/[0.07] ring-1 ring-inset ring-accent/15 text-accent transition-all duration-500 group-hover:bg-accent group-hover:text-accent-foreground group-hover:ring-accent">
+              <Icon className="w-[1.35rem] h-[1.35rem]" strokeWidth={1.75} />
             </div>
-            
-            {hasExternalLink && (
-              <a
-                href={externalUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 rounded-xl transition-colors"
-                style={{
-                  background: 'hsl(var(--card) / 0.4)',
-                  backdropFilter: 'blur(8px)',
-                  border: '1px solid hsl(var(--foreground) / 0.08)',
-                }}
-                onClick={(e) => e.stopPropagation()}
-              >
-                {project.githubUrl ? <Github className="w-5 h-5" /> : <Linkedin className="w-5 h-5" />}
-              </a>
-            )}
+            <div>
+              <p className="text-[0.62rem] font-mono uppercase tracking-[0.24em] text-muted-foreground/70 mb-1.5">
+                {num} / {project.subtitle}
+              </p>
+              <h3 className="font-display text-xl sm:text-2xl font-medium tracking-tight text-foreground">
+                {project.title}
+              </h3>
+            </div>
           </div>
 
-          {/* Tags */}
-          <div className="flex flex-wrap gap-2 mb-6">
-            {project.tags.map((tag, idx) => (
-              <span
-                key={idx}
-                className={`px-3 py-1.5 text-xs font-medium rounded-full ${
-                  tag.primary
-                    ? "bg-accent/20 text-accent border border-accent/30"
-                    : "glass-tag"
-                }`}
-              >
-                {tag.label}
+          {hasExternalLink && (
+            <a
+              href={externalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-foreground/10 text-muted-foreground transition-colors hover:border-accent hover:text-accent"
+              aria-label={linkLabel}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <LinkIcon className="w-4 h-4" />
+            </a>
+          )}
+        </div>
+
+        {/* Tags */}
+        <div className="flex flex-wrap gap-2 mb-6">
+          {project.tags.map((tag, idx) => (
+            <span
+              key={idx}
+              className={`px-3 py-1 text-[0.62rem] font-mono uppercase tracking-[0.18em] rounded-full border ${
+                tag.primary
+                  ? "bg-accent text-accent-foreground border-accent"
+                  : "text-muted-foreground border-foreground/15"
+              }`}
+            >
+              {tag.label}
+            </span>
+          ))}
+        </div>
+
+        {/* Description */}
+        <p className="text-sm text-muted-foreground leading-[1.7] mb-7 max-w-prose">
+          {project.description}
+        </p>
+
+        {/* Stats — hairline row, no boxed cards */}
+        <div className="grid grid-cols-3 divide-x divide-foreground/10 border-y border-foreground/10 mb-7">
+          {project.stats.map((stat, idx) => (
+            <div key={idx} className="px-2 py-4 text-center first:pl-0 last:pr-0">
+              <p className="font-display text-xl sm:text-2xl font-medium text-accent tabular-nums">{stat.value}</p>
+              <p className="text-[0.56rem] font-mono uppercase tracking-[0.16em] text-muted-foreground/70 mt-1.5 leading-tight">
+                {stat.label}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Architecture Diagram */}
+      {project.diagram && (
+        <div className="mx-6 sm:mx-8 mb-7 rounded-lg overflow-hidden border border-foreground/10 bg-white relative">
+          {!imageLoaded && <div className="absolute inset-0 bg-muted animate-pulse" />}
+          <img
+            src={project.diagram}
+            alt={project.diagramAlt}
+            className={`w-full h-auto transition-opacity duration-300 ${imageLoaded ? "opacity-100" : "opacity-0"}`}
+            loading="lazy"
+            onLoad={() => setImageLoaded(true)}
+          />
+        </div>
+      )}
+
+      {/* Tech Stack */}
+      <div className="px-6 sm:px-8 pb-7 mt-auto">
+        <p className="text-[0.6rem] font-mono uppercase tracking-[0.24em] text-muted-foreground/70 mb-4">
+          stack
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {project.highlights.map((item, idx) => (
+            <span
+              key={idx}
+              className="inline-flex items-center gap-2 rounded-lg border border-foreground/10 bg-foreground/[0.02] pl-1.5 pr-3 py-1.5 text-[0.72rem] font-medium text-foreground/80 transition-colors hover:border-accent/30 hover:text-foreground"
+            >
+              <span className="flex h-5 w-5 items-center justify-center rounded-md bg-accent/10 text-accent">
+                <item.icon className="w-3 h-3" strokeWidth={2} />
               </span>
-            ))}
-          </div>
-
-          {/* Description */}
-          <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-            {project.description}
-          </p>
-
-          {/* Stats Grid */}
-          <div className="grid grid-cols-3 gap-3 mb-6">
-            {project.stats.map((stat, idx) => (
-              <div
-                key={idx}
-                className="text-center p-3 rounded-xl"
-                style={{
-                  background: 'hsl(var(--card) / 0.4)',
-                  border: '1px solid hsl(var(--foreground) / 0.06)',
-                }}
-              >
-                <p className="text-lg sm:text-xl font-bold text-foreground">{stat.value}</p>
-                <p className="text-[10px] sm:text-xs text-muted-foreground uppercase tracking-wide">{stat.label}</p>
-              </div>
-            ))}
-          </div>
+              {item.text}
+            </span>
+          ))}
         </div>
+      </div>
 
-        {/* Architecture Diagram */}
-        {project.diagram && (
-          <div className="mx-6 sm:mx-8 mb-6 rounded-2xl overflow-hidden border border-foreground/10 bg-white relative">
-            {!imageLoaded && (
-              <div className="absolute inset-0 bg-muted animate-pulse" />
-            )}
-            <img
-              src={project.diagram}
-              alt={project.diagramAlt}
-              className={`w-full h-auto transition-opacity duration-300 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
-              loading="lazy"
-              onLoad={() => setImageLoaded(true)}
-            />
-          </div>
-        )}
-
-        {/* Tech Stack */}
-        <div className="px-6 sm:px-8 pb-6 sm:pb-8">
-          <p className="text-xs uppercase tracking-widest text-muted-foreground mb-4 flex items-center gap-2">
-            <Sparkles className="w-3 h-3" />
-            Tech Stack
-          </p>
-          <div className="flex flex-wrap gap-2">
-            {project.highlights.map((item, idx) => (
-              <div
-                key={idx}
-                className="glass-tag"
-              >
-                <item.icon className="w-3.5 h-3.5 text-accent" />
-                {item.text}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Bottom CTA */}
-        {hasExternalLink && (
-          <a
-            href={externalUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-3 py-4 border-t border-foreground/10 text-foreground font-medium transition-colors hover:bg-foreground/[0.03]"
-          >
-            <span>{project.githubUrl ? "View Full Project" : "View on LinkedIn"}</span>
-            <ArrowUpRight className="w-4 h-4" />
-          </a>
-        )}
-      </article>
-    </motion.div>
+      {/* Bottom CTA */}
+      {hasExternalLink && (
+        <a
+          href={externalUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center justify-between gap-3 px-6 sm:px-8 py-4 border-t border-foreground/10 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+        >
+          <span>{linkLabel}</span>
+          <ArrowUpRight className="w-4 h-4" />
+        </a>
+      )}
+    </motion.article>
   );
 };
 
 export const Projects = () => {
   return (
     <section className="py-8 sm:py-12">
-      {/* Hero Header */}
+      {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="max-w-4xl mb-12 sm:mb-20 px-4"
+        className="max-w-6xl mx-auto mb-12 sm:mb-16 px-4 border-b border-foreground/10 pb-8"
       >
-        <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-foreground tracking-tight lowercase mb-4">
+        <h1 className="font-display font-semibold lowercase tracking-[-0.03em] text-5xl sm:text-6xl md:text-7xl text-foreground mb-5">
           projects<span className="text-accent">.</span>
         </h1>
         <p className="text-muted-foreground text-base sm:text-lg max-w-xl leading-relaxed">
@@ -290,8 +312,8 @@ export const Projects = () => {
         </p>
       </motion.div>
 
-      {/* Projects Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 max-w-7xl mx-auto px-4">
+      {/* Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 max-w-6xl mx-auto px-4">
         {projects.map((project, index) => (
           <ProjectCard key={project.id} project={project} index={index} />
         ))}
@@ -302,19 +324,21 @@ export const Projects = () => {
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ delay: 0.5, duration: 0.6 }}
-        className="text-center mt-16 sm:mt-20 px-4"
+        transition={{ delay: 0.4, duration: 0.6 }}
+        className="max-w-6xl mx-auto mt-16 sm:mt-20 px-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 border-t border-foreground/10 pt-10"
       >
-        <p className="text-muted-foreground mb-6">Want to collaborate on security projects?</p>
+        <p className="font-display text-xl sm:text-2xl font-medium tracking-tight text-foreground lowercase">
+          want to collaborate on security<span className="text-accent">?</span>
+        </p>
         <a
           href="https://github.com/sujallamichhane18"
           target="_blank"
           rel="noopener noreferrer"
-          className="glass-button-primary inline-flex"
+          className="group inline-flex items-center gap-3 h-12 px-7 rounded-full bg-accent text-accent-foreground text-[0.72rem] font-medium uppercase tracking-[0.2em] transition-all hover:gap-4"
         >
-          <Github className="w-5 h-5" />
-          View GitHub Profile
-          <ExternalLink className="w-4 h-4" />
+          <Github className="w-4 h-4" />
+          View GitHub
+          <ArrowUpRight className="w-4 h-4" />
         </a>
       </motion.div>
     </section>

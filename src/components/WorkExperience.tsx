@@ -1,12 +1,12 @@
 import { motion, useInView } from "framer-motion";
-import { ExternalLink, Briefcase } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { useRef } from "react";
 
 const experiences = [
   {
     company: "CryptoGen Nepal",
     role: "SOC Analyst",
-    period: "April 2026 - Present",
+    period: "Apr 2026 - Present",
     location: "Kathmandu, Nepal",
     type: "Full-time",
     highlights: [
@@ -18,14 +18,14 @@ const experiences = [
       "Daily, monthly, and quarterly security reporting and metrics",
       "Threat intelligence gathering and OSINT investigations",
       "Applying MITRE ATT&CK framework for threat analysis and TTPs identification",
-      "Incident detection, analysis, response, and report submission"
+      "Incident detection, analysis, response, and report submission",
     ],
-    companyUrl: "https://cryptogennepal.com"
+    companyUrl: "https://cryptogennepal.com",
   },
   {
     company: "CryptoGen Nepal",
     role: "Security Operation Intern",
-    period: "December 2025 - March 2026",
+    period: "Dec 2025 - Mar 2026",
     location: "Kathmandu, Nepal",
     type: "Internship · Completed",
     highlights: [
@@ -33,98 +33,97 @@ const experiences = [
       "FortiSOAR playbook creation for automated incident response",
       "Log analysis and correlation for threat detection",
       "Threat intelligence gathering and OSINT investigations",
-      "MITRE ATT&CK framework application for threat analysis"
+      "MITRE ATT&CK framework application for threat analysis",
     ],
-    companyUrl: "https://cryptogennepal.com"
-  }
+    companyUrl: "https://cryptogennepal.com",
+  },
 ];
 
-export const WorkExperience = () => {
+export const WorkExperience = ({ showHeader = true }: { showHeader?: boolean }) => {
   const sectionRef = useRef(null);
-  const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
+  const isInView = useInView(sectionRef, { once: true, amount: 0.15 });
 
   return (
-    <section ref={sectionRef} className="py-24 sm:py-32 relative overflow-hidden">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="glass-section p-8 sm:p-12"
-        >
-          <div className="mb-14 sm:mb-18 flex items-start gap-4">
-            <motion.div
-              initial={{ scale: 0 }}
-              animate={isInView ? { scale: 1 } : {}}
-              transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
-              className="hidden sm:flex h-14 w-14 items-center justify-center rounded-2xl border border-accent/20 flex-shrink-0"
-              style={{ background: 'hsl(var(--accent) / 0.08)' }}
-            >
-              <Briefcase className="h-6 w-6 text-accent" />
-            </motion.div>
-            <div>
-              <p className="text-xs uppercase tracking-[0.3em] text-accent font-semibold mb-3">Career</p>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-foreground tracking-tight lowercase font-display">
-                experience<span className="text-accent">.</span>
-              </h2>
-            </div>
-          </div>
+    <section ref={sectionRef} className={showHeader ? "py-24 sm:py-32 relative" : "py-8 relative"}>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
+        {/* Section header */}
+        {showHeader && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6 }}
+            className="mb-12 sm:mb-16 border-b border-foreground/10 pb-6"
+          >
+            <h2 className="font-display font-semibold lowercase tracking-[-0.03em] text-3xl sm:text-4xl md:text-5xl text-foreground">
+              experience<span className="text-accent">.</span>
+            </h2>
+          </motion.div>
+        )}
 
-          <div className="space-y-8">
-            {experiences.map((exp, index) => (
-              <motion.div
+        {/* Timeline — hairline rail, no cards */}
+        <div className="space-y-16 sm:space-y-20">
+          {experiences.map((exp, index) => {
+            const num = String(index + 1).padStart(2, "0");
+            return (
+              <motion.article
                 key={`${exp.company}-${index}`}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 24 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: 0.2 + index * 0.15 }}
-                className="border-t border-foreground/[0.08] pt-8"
+                transition={{ duration: 0.6, delay: 0.15 + index * 0.12 }}
+                className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10"
               >
-                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-8">
-                  <div>
-                    <div className="flex items-center gap-3 mb-2">
-                      <h3 className="text-xl sm:text-2xl font-bold text-foreground font-display">{exp.role}</h3>
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[0.7rem] font-semibold border border-accent/20 text-accent" style={{ background: 'hsl(var(--accent) / 0.08)' }}>
-                        {exp.type}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-accent font-semibold text-sm">{exp.company}</span>
-                      {exp.companyUrl && (
-                        <a 
-                          href={exp.companyUrl} 
-                          target="_blank" 
-                          rel="noopener noreferrer"
-                          className="text-muted-foreground hover:text-accent transition-colors duration-300"
-                        >
-                          <ExternalLink className="h-3.5 w-3.5" />
-                        </a>
-                      )}
-                    </div>
+                {/* Left rail: index + meta */}
+                <div className="lg:col-span-4">
+                  <div className="flex items-baseline gap-4 mb-5">
+                    <span className="text-[0.7rem] font-mono uppercase tracking-[0.24em] text-muted-foreground/50">
+                      {num}
+                    </span>
+                    <span className="inline-flex items-center text-[0.6rem] font-mono uppercase tracking-[0.22em] text-accent">
+                      {exp.type}
+                    </span>
                   </div>
-                  <div className="text-sm text-muted-foreground sm:text-right">
-                    <p className="font-medium">{exp.period}</p>
-                    <p className="text-xs mt-0.5">{exp.location}</p>
+                  <h3 className="font-display text-2xl sm:text-3xl font-medium tracking-tight text-foreground mb-3">
+                    {exp.role}
+                  </h3>
+                  <div className="flex items-center gap-2 mb-1">
+                    <a
+                      href={exp.companyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-center gap-1.5 text-sm text-foreground/80 hover:text-accent transition-colors"
+                    >
+                      {exp.company}
+                      <ExternalLink className="h-3 w-3 opacity-60 transition-opacity group-hover:opacity-100" strokeWidth={1.5} />
+                    </a>
                   </div>
+                  <p className="text-[0.72rem] font-mono uppercase tracking-[0.2em] text-muted-foreground/60">
+                    {exp.period}
+                  </p>
+                  <p className="text-[0.72rem] text-muted-foreground/70 mt-1">
+                    {exp.location}
+                  </p>
                 </div>
 
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
-                  {exp.highlights.map((highlight, hIndex) => (
-                    <motion.li 
-                      key={hIndex} 
-                      className="text-sm text-muted-foreground flex items-start gap-3 group/item"
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={isInView ? { opacity: 1, x: 0 } : {}}
-                      transition={{ delay: 0.4 + hIndex * 0.05 }}
-                    >
-                      <span className="w-1.5 h-1.5 rounded-full bg-accent/60 mt-2 flex-shrink-0 group-hover/item:bg-accent transition-colors" />
-                      <span className="leading-relaxed group-hover/item:text-foreground transition-colors duration-300">{highlight}</span>
-                    </motion.li>
-                  ))}
-                </ul>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
+                {/* Right: responsibilities as hairline-divided list */}
+                <div className="lg:col-span-8 lg:border-l lg:border-foreground/10 lg:pl-10">
+                  <ul className="divide-y divide-foreground/[0.07]">
+                    {exp.highlights.map((highlight, hIndex) => (
+                      <li
+                        key={hIndex}
+                        className="group flex items-baseline gap-4 py-3.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                      >
+                        <span className="text-[0.62rem] font-mono tabular-nums text-muted-foreground/40 pt-0.5">
+                          {String(hIndex + 1).padStart(2, "0")}
+                        </span>
+                        <span className="leading-relaxed">{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </motion.article>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

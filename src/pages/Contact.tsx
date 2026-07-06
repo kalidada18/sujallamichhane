@@ -43,7 +43,7 @@ const MIN_TIME_ON_PAGE = 3000;
 
 // Confetti particle component
 const ConfettiParticle = ({ delay, index }: { delay: number; index: number }) => {
-  const colors = ['#6366f1', '#8b5cf6', '#a855f7', '#ec4899', '#f43f5e', '#22c55e', '#eab308'];
+  const colors = ['#e11d2a', '#c81e2b', '#ef4444', '#111111', '#f87171', '#7f1d1d', '#dc2626'];
   const color = colors[index % colors.length];
   const randomX = (Math.random() - 0.5) * 400;
   const randomY = -Math.random() * 300 - 100;
@@ -186,49 +186,48 @@ const Contact = () => {
         jsonLd={contactJsonLd}
       />
       
-      {/* Background elements */}
-      <div className="absolute inset-0 dotted-grid-bg opacity-50" />
-      <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-accent/5 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] bg-primary/5 rounded-full blur-[80px] pointer-events-none" />
-      
       <Navigation />
-      
-      <div className="container mx-auto px-4 pt-24 sm:pt-28 pb-16 relative z-10">
+
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 pt-24 sm:pt-32 pb-16 relative z-10">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
           <SEOBreadcrumb />
-          <Button variant="ghost" className="text-muted-foreground hover:text-foreground hover:bg-muted" onClick={() => navigate(-1)}>
+          <Button variant="ghost" className="text-muted-foreground hover:text-accent hover:bg-transparent px-0" onClick={() => navigate(-1)}>
             <ArrowLeft className="mr-2 h-4 w-4" /> Back
           </Button>
         </motion.div>
 
-        <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-center mb-12">
-          <h1 className="text-4xl sm:text-5xl font-bold mb-4 text-foreground">Let's Connect</h1>
-          <p className="text-muted-foreground text-lg max-w-xl mx-auto">
-            Ready to collaborate on cybersecurity projects? I'm always excited to connect.
+        {/* Header */}
+        <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="border-b border-foreground/10 pb-8 mb-14">
+          <h1 className="font-display font-semibold lowercase tracking-[-0.035em] text-5xl sm:text-6xl md:text-7xl text-foreground mb-5">
+            let's talk<span className="text-accent">.</span>
+          </h1>
+          <p className="text-muted-foreground text-base sm:text-lg max-w-xl leading-relaxed">
+            Ready to collaborate on cybersecurity projects? I'm always open to connect.
           </p>
         </motion.div>
 
-        {/* Contact Info Cards */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.5 }} className="grid grid-cols-3 gap-3 sm:gap-4 mb-10 max-w-2xl mx-auto">
-          {contactInfo.map((item, index) => (
-            <motion.div key={item.title} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.3 + index * 0.1, duration: 0.4 }}
-              className="bg-card/80 backdrop-blur-sm border border-border rounded-xl p-3 sm:p-4 text-center hover:shadow-sm transition-all duration-300">
-              <div className="inline-flex p-2 rounded-full bg-muted text-foreground mb-2">{item.icon}</div>
-              <h3 className="font-medium text-foreground text-sm mb-0.5">{item.title}</h3>
-              <p className="text-muted-foreground text-xs">{item.info}</p>
-            </motion.div>
+        {/* Contact Info — hairline row */}
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.5 }} className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-foreground/10 border-y border-foreground/10 mb-14">
+          {contactInfo.map((item) => (
+            <div key={item.title} className="flex items-center gap-3.5 px-2 sm:px-6 py-5 first:pl-0 last:pr-0">
+              <span className="text-accent">{item.icon}</span>
+              <div>
+                <p className="text-[0.58rem] font-mono uppercase tracking-[0.24em] text-muted-foreground/60 mb-1">{item.title}</p>
+                <p className="text-sm font-medium text-foreground">{item.info}</p>
+              </div>
+            </div>
           ))}
         </motion.div>
 
         {/* Contact Form */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, duration: 0.5 }} className="max-w-xl mx-auto mb-12">
-          <div className="bg-card/80 backdrop-blur-sm border border-border rounded-2xl p-6 sm:p-8 shadow-sm">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="p-2.5 rounded-full bg-foreground text-background">
-                <Send className="h-5 w-5" />
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, duration: 0.5 }} className="max-w-xl mx-auto mb-16">
+          <div className="border border-foreground/10 rounded-xl p-6 sm:p-9 bg-card">
+            <div className="flex items-center gap-3.5 mb-8">
+              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-accent text-accent-foreground">
+                <Send className="h-4 w-4" />
               </div>
               <div>
-                <h2 className="text-xl sm:text-2xl font-bold text-foreground">Send a Message</h2>
+                <h2 className="font-display text-xl sm:text-2xl font-medium tracking-tight text-foreground">Send a message</h2>
                 <p className="text-muted-foreground text-sm">I'll respond within 24 hours</p>
               </div>
             </div>
@@ -305,10 +304,10 @@ const Contact = () => {
                   )}
                 </AnimatePresence>
                 
-                <Button 
-                  type="submit" 
-                  disabled={isSending || showSuccess} 
-                  className="w-full bg-foreground hover:bg-foreground/90 text-background font-medium py-5 text-sm rounded-xl transition-all duration-300 overflow-hidden relative"
+                <Button
+                  type="submit"
+                  disabled={isSending || showSuccess}
+                  className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-medium uppercase tracking-[0.16em] py-6 text-xs rounded-full transition-all duration-300 overflow-hidden relative"
                 >
                 <AnimatePresence mode="wait">
                   {showSuccess ? (
@@ -438,8 +437,8 @@ const Contact = () => {
               </div>
             </form>
 
-            <p className="text-muted-foreground text-xs text-center mt-4 flex items-center justify-center gap-1.5">
-              <CheckCircle2 className="h-3 w-3 text-green-500" />
+            <p className="text-muted-foreground text-xs text-center mt-5 flex items-center justify-center gap-1.5">
+              <CheckCircle2 className="h-3 w-3 text-accent" />
               Protected by spam prevention
             </p>
           </div>
@@ -447,23 +446,24 @@ const Contact = () => {
 
         {/* Social Links */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.5 }} className="max-w-2xl mx-auto">
-          <h2 className="text-lg font-semibold text-foreground text-center mb-6">Connect on Social Media</h2>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <p className="text-[0.62rem] font-mono uppercase tracking-[0.28em] text-muted-foreground/70 text-center mb-7">
+            elsewhere
+          </p>
+          <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-y sm:divide-y-0 divide-foreground/10 border border-foreground/10 rounded-xl overflow-hidden">
             {socialLinks.map((link, index) => (
-              <motion.a 
-                key={link.label} 
-                href={link.url} 
-                target="_blank" 
+              <motion.a
+                key={link.label}
+                href={link.url}
+                target="_blank"
                 rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 10 }} 
-                animate={{ opacity: 1, y: 0 }} 
-                transition={{ delay: 0.6 + index * 0.1, duration: 0.3 }}
-                whileHover={{ y: -2 }}
-                className="bg-card/80 backdrop-blur-sm border border-border p-4 rounded-xl hover:shadow-sm hover:border-foreground/20 transition-all duration-300 text-center group"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.6 + index * 0.08, duration: 0.3 }}
+                className="p-5 text-center group transition-colors hover:bg-accent/[0.04]"
               >
-                <div className="flex justify-center mb-2 text-foreground group-hover:scale-110 transition-transform">{link.icon}</div>
+                <div className="flex justify-center mb-2.5 text-foreground/70 group-hover:text-accent transition-colors">{link.icon}</div>
                 <h3 className="font-medium text-foreground text-sm">{link.label}</h3>
-                <p className="text-muted-foreground text-xs">{link.username}</p>
+                <p className="text-muted-foreground text-xs mt-0.5">{link.username}</p>
               </motion.a>
             ))}
           </div>

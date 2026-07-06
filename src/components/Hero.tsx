@@ -1,16 +1,12 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 export const Hero = () => {
-  const scrollToWork = () => {
-    document.getElementById("my-work")?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
     <section
       className="min-h-[100svh] relative flex flex-col justify-center px-4 sm:px-6 lg:px-10 pt-28 sm:pt-32 pb-20 overflow-hidden"
-      aria-label="Sujal Lamichhane — Certified Ethical Hacker"
+      aria-label="Sujal Lamichhane, Certified Ethical Hacker"
     >
       {/* Editorial dot grid — very quiet */}
       <div
@@ -23,21 +19,6 @@ export const Hero = () => {
       />
 
       <div className="max-w-6xl mx-auto relative z-10 w-full">
-        {/* Top meta strip */}
-        <motion.div
-          initial={{ opacity: 0, y: -8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="flex items-center justify-between mb-14 sm:mb-20 text-[0.68rem] font-mono uppercase tracking-[0.28em] text-muted-foreground/70"
-        >
-          <span className="flex items-center gap-2">
-            <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent animate-pulse" />
-            available · q3 2026
-          </span>
-          <span className="hidden sm:inline">kathmandu · nepal</span>
-          <span>portfolio / <span className="text-foreground/80">01</span></span>
-        </motion.div>
-
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-14 items-center">
           {/* Left: editorial title block */}
           <div className="lg:col-span-8 order-2 lg:order-1">
@@ -47,7 +28,7 @@ export const Hero = () => {
               transition={{ delay: 0.15, duration: 0.5 }}
               className="text-[0.7rem] font-mono uppercase tracking-[0.32em] text-muted-foreground mb-6 sm:mb-8"
             >
-              — soc analyst · ceh
+              soc analyst · ceh
             </motion.p>
 
             <motion.h1
@@ -71,7 +52,7 @@ export const Hero = () => {
             >
               A cybersecurity practitioner working across{" "}
               <span className="text-foreground">SOC operations</span>, threat
-              triage, and detection engineering — with hands-on time in
+              triage, and detection engineering, with hands-on time in
               FortiSIEM, LogPoint, LogRhythm, and Wazuh.
             </motion.p>
 
@@ -84,16 +65,16 @@ export const Hero = () => {
             >
               <Link
                 to="/projects"
-                className="group inline-flex items-center justify-between gap-6 h-14 pl-7 pr-3 rounded-full bg-foreground text-background text-[0.72rem] font-medium uppercase tracking-[0.24em] transition-all duration-500 hover:pl-8"
+                className="group inline-flex items-center justify-between gap-6 h-14 pl-7 pr-3 rounded-full bg-accent text-accent-foreground text-[0.72rem] font-medium uppercase tracking-[0.24em] transition-all duration-500 hover:pl-8"
               >
                 <span>Selected work</span>
-                <span className="flex items-center justify-center h-11 w-11 rounded-full bg-background/10 transition-transform duration-500 group-hover:rotate-45">
+                <span className="flex items-center justify-center h-11 w-11 rounded-full bg-white/15 transition-transform duration-500 group-hover:rotate-45">
                   <ArrowUpRight className="h-4 w-4" />
                 </span>
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center justify-center h-14 px-8 rounded-full border border-foreground/15 text-foreground text-[0.72rem] font-medium uppercase tracking-[0.24em] transition-all duration-500 hover:border-foreground/40 hover:bg-foreground/[0.03]"
+                className="inline-flex items-center justify-center h-14 px-8 rounded-full border border-foreground/15 text-foreground text-[0.72rem] font-medium uppercase tracking-[0.24em] transition-all duration-500 hover:border-accent hover:text-accent"
               >
                 Get in touch
               </Link>
@@ -107,28 +88,25 @@ export const Hero = () => {
             transition={{ delay: 0.35, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-4 order-1 lg:order-2 flex lg:justify-end"
           >
-            <figure className="relative w-48 sm:w-60 lg:w-full lg:max-w-[19rem]">
-              {/* Index tag */}
-              <figcaption className="absolute -top-5 -left-1 sm:-left-3 text-[0.62rem] font-mono uppercase tracking-[0.3em] text-muted-foreground/70">
-                fig. i / portrait
-              </figcaption>
-              <div className="relative aspect-[4/5] overflow-hidden rounded-sm ring-1 ring-foreground/10 bg-foreground/[0.02]">
+            <figure className="relative w-52 sm:w-64 lg:w-full lg:max-w-[20rem] aspect-square">
+              {/* Soft accent halo */}
+              <div
+                aria-hidden
+                className="absolute -inset-3 rounded-full opacity-60 blur-2xl"
+                style={{ background: "radial-gradient(circle, hsl(var(--accent) / 0.18), transparent 70%)" }}
+              />
+              <div className="relative aspect-square overflow-hidden rounded-full ring-1 ring-foreground/10 bg-foreground/[0.02] shadow-2xl">
                 <img
-                  src="/sujal-profile.jpg"
+                  src="/sujal-uploads/sujallamichhane-ai.jpeg"
                   alt="Sujal Lamichhane"
-                  width={480}
-                  height={600}
+                  width={512}
+                  height={512}
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"
-                  className="absolute inset-0 h-full w-full object-cover grayscale-[15%] contrast-[1.02]"
+                  className="absolute inset-0 h-full w-full object-cover"
                 />
-                <div className="absolute inset-0 ring-1 ring-inset ring-white/5 pointer-events-none" />
-              </div>
-              {/* Footer index */}
-              <div className="mt-3 flex items-center justify-between text-[0.62rem] font-mono uppercase tracking-[0.28em] text-muted-foreground/70">
-                <span>ceh v13</span>
-                <span>— 2026</span>
+                <div className="absolute inset-0 rounded-full ring-1 ring-inset ring-white/10 pointer-events-none" />
               </div>
             </figure>
           </motion.div>
@@ -143,9 +121,9 @@ export const Hero = () => {
         >
           {[
             { k: "role", v: "SOC Analyst", m: "CryptoGen Nepal" },
-            { k: "cert", v: "CEH v13", m: "EC-Council" },
+            { k: "cert", v: "Certified Ethical Hacker", m: "EC-Council" },
             { k: "stack", v: "Multi-SIEM", m: "Forti · LogPoint · Wazuh" },
-            { k: "based", v: "Nepal", m: "Remote — worldwide" },
+            { k: "based", v: "Nepal", m: "Remote · worldwide" },
           ].map((s) => (
             <div key={s.k} className="min-w-0">
               <p className="text-[0.58rem] font-mono uppercase tracking-[0.28em] text-muted-foreground/60 mb-2">
@@ -161,23 +139,6 @@ export const Hero = () => {
           ))}
         </motion.div>
       </div>
-
-      {/* Scroll cue */}
-      <motion.button
-        onClick={scrollToWork}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2, duration: 0.5 }}
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 text-muted-foreground/60 hover:text-foreground transition-colors"
-        aria-label="Scroll to work"
-      >
-        <motion.div
-          animate={{ y: [0, 5, 0] }}
-          transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
-        >
-          <ChevronDown className="h-4 w-4" />
-        </motion.div>
-      </motion.button>
     </section>
   );
 };

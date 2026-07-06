@@ -20,7 +20,7 @@ const EducationPage = () => {
       {
         "@type": "EducationalOccupationalCredential",
         "credentialCategory": "Professional Certification",
-        "name": "Certified Ethical Hacker (CEH) v13",
+        "name": "Certified Ethical Hacker",
         "recognizedBy": {
           "@type": "Organization",
           "name": "EC-Council"
@@ -33,7 +33,7 @@ const EducationPage = () => {
     <div className="min-h-screen bg-background relative overflow-hidden">
       <SEOHead
         title="Education & Certifications | Sujal Lamichhane (CEH)"
-        description="Educational background and professional certifications of Sujal Lamichhane including Certified Ethical Hacker (CEH) v13 from EC-Council."
+        description="Educational background and professional certifications of Sujal Lamichhane including Certified Ethical Hacker from EC-Council."
         canonicalPath="/education"
         jsonLd={educationJsonLd}
       />
