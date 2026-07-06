@@ -7,6 +7,7 @@ interface SEOHeadProps {
   type?: "website" | "article" | "profile";
   image?: string;
   jsonLd?: Record<string, unknown>;
+  noindex?: boolean;
 }
 
 const BASE_URL = "https://sujalamichhane.com.np";
@@ -19,6 +20,7 @@ export const SEOHead = ({
   type = "website",
   image = DEFAULT_IMAGE,
   jsonLd,
+  noindex = false,
 }: SEOHeadProps) => {
   useEffect(() => {
     // Update document title
@@ -26,7 +28,10 @@ export const SEOHead = ({
 
     // Update meta description
     updateMetaTag("description", description);
-    
+
+    // Robots: noindex error/utility pages so they never rank as soft-404s
+    updateMetaTag("robots", noindex ? "noindex, follow" : "index, follow");
+
     // Update canonical URL
     updateLink("canonical", `${BASE_URL}${canonicalPath}`);
 
@@ -45,8 +50,9 @@ export const SEOHead = ({
     // Clean up on unmount - restore defaults
     return () => {
       document.title = "Sujal Lamichhane | Cybersecurity Enthusiast | Certified Ethical Hacker";
+      updateMetaTag("robots", "index, follow");
     };
-  }, [title, description, canonicalPath, type, image]);
+  }, [title, description, canonicalPath, type, image, noindex]);
 
   // Inject page-specific JSON-LD
   if (jsonLd) {

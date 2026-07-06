@@ -28,7 +28,7 @@ export const Hero = () => {
               transition={{ delay: 0.15, duration: 0.5 }}
               className="text-[0.7rem] font-mono uppercase tracking-[0.32em] text-muted-foreground mb-6 sm:mb-8"
             >
-              soc analyst · ceh
+              soc analyst · certified ethical hacker
             </motion.p>
 
             <motion.h1
