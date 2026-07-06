@@ -127,7 +127,7 @@ export const Hero = () => {
           ].map((s) => (
             <div key={s.k} className="min-w-0">
               <p className="text-[0.58rem] font-mono uppercase tracking-[0.28em] text-muted-foreground/60 mb-2">
-                /{s.k}
+                <span className="text-accent">/</span>{s.k}
               </p>
               <p className="text-[0.95rem] sm:text-[1rem] font-display font-medium text-foreground tracking-tight truncate">
                 {s.v}

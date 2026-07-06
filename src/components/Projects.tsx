@@ -187,8 +187,10 @@ const ProjectCard = ({ project, index }: { project: ProjectData; index: number }
               <Icon className="w-[1.35rem] h-[1.35rem]" strokeWidth={1.75} />
             </div>
             <div>
-              <p className="text-[0.62rem] font-mono uppercase tracking-[0.24em] text-muted-foreground/70 mb-1.5">
-                {num} / {project.subtitle}
+              <p className="flex items-center gap-2 text-[0.6rem] sm:text-[0.65rem] font-mono uppercase tracking-[0.22em] text-muted-foreground/70 mb-1.5">
+                <span className="text-accent font-medium tabular-nums">{num}</span>
+                <span aria-hidden className="h-px w-4 sm:w-5 bg-foreground/20" />
+                <span className="truncate">{project.subtitle}</span>
               </p>
               <h3 className="font-display text-xl sm:text-2xl font-medium tracking-tight text-foreground">
                 {project.title}

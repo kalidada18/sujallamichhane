@@ -62,6 +62,7 @@ export const Navigation = () => {
 
   const navItems = [
     { name: "Work", path: "/projects" },
+    { name: "Skills", path: "/skills" },
     { name: "Experience", path: "/experience" },
     { name: "About", path: "/about" },
     { name: "Education", path: "/education" },
@@ -97,7 +98,7 @@ export const Navigation = () => {
             </Link>
 
             {/* Desktop nav links */}
-            <div className="hidden sm:flex items-center gap-1">
+            <div className="hidden md:flex items-center gap-1">
               {navItems.map((item) => {
                 const active = location.pathname === item.path;
                 return (
@@ -126,7 +127,7 @@ export const Navigation = () => {
             {/* Mobile menu button */}
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="sm:hidden w-9 h-9 flex items-center justify-center text-foreground rounded-full hover:bg-muted transition-colors"
+              className="md:hidden w-9 h-9 flex items-center justify-center text-foreground rounded-full hover:bg-muted transition-colors"
               aria-label={isMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={isMenuOpen}
             >
@@ -155,7 +156,7 @@ export const Navigation = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.3 }}
-              className="fixed inset-0 bg-foreground/10 backdrop-blur-sm z-40 sm:hidden"
+              className="fixed inset-0 bg-foreground/10 backdrop-blur-sm z-40 md:hidden"
               onClick={() => setIsMenuOpen(false)}
             />
 
@@ -164,7 +165,7 @@ export const Navigation = () => {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.95 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className="fixed top-16 left-4 right-4 z-50 sm:hidden bg-card border border-border rounded-2xl shadow-xl overflow-hidden"
+              className="fixed top-16 left-4 right-4 z-50 md:hidden bg-card border border-border rounded-2xl shadow-xl overflow-hidden"
             >
               <nav className="p-3" aria-label="Mobile navigation">
                 <ul className="space-y-0.5">
