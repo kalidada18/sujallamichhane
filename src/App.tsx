@@ -7,6 +7,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { AnimatePresence, motion } from "framer-motion";
 import RedGlowBackground from "./components/RedGlowBackground";
+import MalwareCreature from "./components/MalwareCreature";
 import Index from "./pages/Index";
 import Contact from "./pages/Contact";
 import SkillsPage from "./pages/SkillsPage";
@@ -81,6 +82,7 @@ const App = () => (
         <div className="min-h-screen bg-background transition-colors duration-300">
           <div className="noise-overlay" aria-hidden="true" />
           <RedGlowBackground />
+          <MalwareCreature />
           <ScrollProgress />
           <Toaster />
           <Sonner />

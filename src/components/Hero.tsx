@@ -88,7 +88,7 @@ export const Hero = () => {
             transition={{ delay: 0.35, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-4 order-1 lg:order-2 flex lg:justify-end"
           >
-            <figure className="relative w-52 sm:w-64 lg:w-full lg:max-w-[20rem] aspect-square">
+            <figure data-bug-target className="relative w-52 sm:w-64 lg:w-full lg:max-w-[20rem] aspect-square">
               {/* Soft accent halo */}
               <div
                 aria-hidden
