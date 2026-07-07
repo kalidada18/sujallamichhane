@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { Navigation } from "@/components/Navigation";
 
 const FLAG = "KaliNvrDies!!!";
+const FLAGS = [FLAG, "y0u_k1lled_the_bug"]; // scattered flag + bug-squash loot
 
 const Confetti = () => {
   const pieces = Array.from({ length: 24 });
@@ -53,7 +54,7 @@ const Secret = () => {
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     const cleaned = input.trim().replace(/^flag\{/i, "").replace(/\}$/, "");
-    if (cleaned === FLAG) {
+    if (FLAGS.includes(cleaned)) {
       setSolved(true);
       setError("");
     } else {
