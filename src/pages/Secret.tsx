@@ -38,6 +38,7 @@ const Secret = () => {
   const [input, setInput] = useState("");
   const [error, setError] = useState("");
   const [solved, setSolved] = useState(false);
+  const [captured, setCaptured] = useState(FLAG); // the flag actually submitted
 
   useEffect(() => {
     document.title = "// classified — Sujal Lamichhane";
@@ -55,6 +56,7 @@ const Secret = () => {
     e.preventDefault();
     const cleaned = input.trim().replace(/^flag\{/i, "").replace(/\}$/, "");
     if (FLAGS.includes(cleaned)) {
+      setCaptured(cleaned);
       setSolved(true);
       setError("");
     } else {
@@ -203,7 +205,7 @@ const Secret = () => {
                   className="mt-6 inline-flex items-center gap-2 rounded-lg border border-accent/30 bg-accent/5 px-4 py-2 font-mono text-sm text-accent"
                 >
                   <Check className="h-4 w-4" />
-                  flag{`{${FLAG}}`}
+                  flag{`{${captured}}`}
                 </motion.div>
 
                 <motion.button
