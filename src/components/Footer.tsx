@@ -43,7 +43,7 @@ export const Footer = () => {
               <span className="text-accent">.</span>
             </p>
             <p className="text-[0.72rem] font-mono uppercase tracking-[0.24em] text-muted-foreground/60 mt-3">
-              soc analyst · ceh · kathmandu
+              soc analyst · certified ethical hacker · kathmandu, nepal
             </p>
           </div>
 
