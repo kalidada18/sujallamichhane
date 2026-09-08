@@ -7,7 +7,6 @@ import { useResponsive } from "@/hooks/use-responsive";
 export const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
   const location = useLocation();
   const { isMobile, isTablet } = useResponsive();
 
@@ -17,20 +16,21 @@ export const Navigation = () => {
 
   useEffect(() => {
     let ticking = false;
+    let lastY = window.scrollY;
 
     const updateScrollY = () => {
       const currentScrollY = window.scrollY;
 
       if (currentScrollY < 50) {
         setIsVisible(true);
-      } else if (currentScrollY > lastScrollY && currentScrollY > 100) {
+      } else if (currentScrollY > lastY && currentScrollY > 100) {
         setIsVisible(false);
         setIsMenuOpen(false);
-      } else if (currentScrollY < lastScrollY) {
+      } else if (currentScrollY < lastY) {
         setIsVisible(true);
       }
 
-      setLastScrollY(currentScrollY);
+      lastY = currentScrollY;
       ticking = false;
     };
 
@@ -46,7 +46,7 @@ export const Navigation = () => {
     return () => {
       window.removeEventListener("scroll", requestTick);
     };
-  }, [lastScrollY]);
+  }, []);
 
   useEffect(() => {
     if (isMenuOpen && (isMobile || isTablet)) {

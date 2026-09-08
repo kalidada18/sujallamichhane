@@ -41,7 +41,7 @@ const TOOLS: Tool[] = [
 
   // SOC & Defense
   { name: "Splunk", slug: "splunk", hex: "000000", mono: "Sp", cat: "SOC & Defense", orbit: "out" },
-  { name: "Wazuh", local: "wazuh", hex: "00A98F", mono: "Wz", cat: "SOC & Defense", orbit: "out" },
+  { name: "Wazuh", hex: "00A98F", mono: "Wz", cat: "SOC & Defense", orbit: "out" },
   { name: "LogRhythm", local: "logrhythmn", hex: "1B7FBD", mono: "Lr", cat: "SOC & Defense", orbit: "out" },
   { name: "LogPoint", local: "logpoint", hex: "F05A28", mono: "Lp", cat: "SOC & Defense", orbit: "out" },
   { name: "FortiGate", slug: "fortinet", hex: "EE3124", mono: "Fg", cat: "SOC & Defense", orbit: "out" },
@@ -58,7 +58,7 @@ const TOOLS: Tool[] = [
   { name: "MITRE ATT&CK", local: "mitre", hex: "E4002B", mono: "At", cat: "Threat Intelligence", orbit: "out" },
 
   // Forensics
-  { name: "Autopsy", local: "autopsy", hex: "5B2C8D", mono: "Au", cat: "Forensics" },
+  { name: "Autopsy", hex: "5B2C8D", mono: "Au", cat: "Forensics" },
   { name: "Volatility", local: "volatility", hex: "C0392B", mono: "Vo", cat: "Forensics" },
   { name: "FTK Imager", hex: "16A085", mono: "Ft", cat: "Forensics" },
 ];
@@ -208,7 +208,7 @@ export const Skills = () => {
       <div className="max-w-6xl mx-auto mt-12 sm:mt-16 px-4 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-10 border-t border-foreground/10 pt-10">
         {CATEGORIES.map((cat) => (
           <div key={cat}>
-            <h2 className="text-[0.62rem] font-mono uppercase tracking-[0.22em] text-muted-foreground/70 mb-4">
+            <h2 className="text-[0.62rem] font-mono uppercase tracking-[0.22em] text-muted-foreground mb-4">
               <span className="text-accent">/</span> {cat}
             </h2>
             <ul className="flex flex-wrap gap-2">

@@ -1,0 +1,23 @@
+# Sujal Lamichhane
+
+> Portfolio of Sujal Lamichhane, a Certified Ethical Hacker from Nepal specializing in penetration testing, security operations, threat intelligence, digital forensics, and incident response.
+
+This site documents Sujal Lamichhane's skills, projects, tools, experience, and education in cybersecurity. All pages are under https://sujalamichhane.com.np.
+
+## Pages
+
+- [Home](https://sujalamichhane.com.np/): Landing page introducing Sujal Lamichhane, Certified Ethical Hacker  based in Chitwan, Nepal
+- [About](https://sujalamichhane.com.np/about): Background, focus areas, and professional summary
+- [Experience](https://sujalamichhane.com.np/experience): Work experience in security operations and ethical hacking
+- [Skills](https://sujalamichhane.com.np/skills): Cybersecurity skills including penetration testing, SIEM, threat intelligence, and digital forensics
+- [Projects](https://sujalamichhane.com.np/projects): Cybersecurity and ethical hacking projects
+- [Tools](https://sujalamichhane.com.np/tools): Security tools used, such as FortiSIEM, Logoint , LogRythmn and Wazuh
+- [Education](https://sujalamichhane.com.np/education): Education (Forbes College) and certifications, including CEH v13 from EC-Council
+- [Contact](https://sujalamichhane.com.np/contact): Ways to get in touch with Sujal Lamichhane
+
+## Optional
+
+- [Resume](https://sujalamichhane.com.np/resume/Sujal_Lamichhane_Resume.pdf): Resume of Sujal Lamichhane (PDF)
+- [LinkedIn](https://www.linkedin.com/in/sujal-lamichhane/): Professional profile
+- [GitHub](https://github.com/sujallamichhane18): Code and security projects
+- [X](https://x.com/sujalsixnine): Social media

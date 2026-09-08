@@ -1,12 +1,12 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { Github, ArrowUpRight, Shield, Eye, Network, Workflow, Bug, Terminal, Database, Cpu, Lock, Radar, Linkedin, Globe, Activity } from "lucide-react";
-import siemDiagram from "@/assets/siem-architecture.png";
-import socFrameworkDiagram from "@/assets/soc-framework-architecture.png";
-import zabbixDiagram from "@/assets/zabbix-network-architecture.png";
+import siemDiagram from "@/assets/siem-architecture.webp";
+import socFrameworkDiagram from "@/assets/soc-framework-architecture.webp";
+import zabbixDiagram from "@/assets/zabbix-network-architecture.webp";
 import siteToSiteVpnDiagram from "@/assets/site-to-site-vpn-architecture.png";
 
-const threatbaseImg = "/sujal-uploads/threatbase.png";
+const threatbaseImg = "/sujal-uploads/threatbase.webp";
 
 interface ProjectData {
   id: string;
@@ -16,6 +16,8 @@ interface ProjectData {
   description: string;
   diagram?: string;
   diagramAlt?: string;
+  diagramW?: number;
+  diagramH?: number;
   highlights: { icon: React.ElementType; text: string }[];
   tags: { label: string; primary?: boolean }[];
   githubUrl?: string;
@@ -33,6 +35,8 @@ const projects: ProjectData[] = [
     description: "A live threat intelligence platform for looking up indicators of compromise, enriching IOCs, and tracking emerging threats. Built as a self-hosted, web-based tool for analysts to speed up triage and investigation workflows.",
     diagram: threatbaseImg,
     diagramAlt: "ThreatBase threat intelligence platform interface",
+    diagramW: 1024,
+    diagramH: 474,
     highlights: [
       { icon: Eye, text: "IOC Lookup" },
       { icon: Database, text: "Threat Enrichment" },
@@ -56,6 +60,8 @@ const projects: ProjectData[] = [
     description: "Designed and implemented a unified Security Operations Center framework with automated threat detection and response. Logs from pfSense and Suricata are collected in Wazuh SIEM and forwarded to Shuffle SOAR via webhooks.",
     diagram: socFrameworkDiagram,
     diagramAlt: "Unified SOC Framework Architecture",
+    diagramW: 1024,
+    diagramH: 643,
     highlights: [
       { icon: Shield, text: "pfSense + Suricata" },
       { icon: Database, text: "Wazuh SIEM" },
@@ -81,6 +87,8 @@ const projects: ProjectData[] = [
     description: "Enterprise-grade security architecture implementing multiple defense layers with centralized monitoring. Integrates Wazuh SIEM for real-time event correlation, pfSense firewall for perimeter protection.",
     diagram: siemDiagram,
     diagramAlt: "Multi-Layer Security Integration Architecture",
+    diagramW: 1024,
+    diagramH: 350,
     highlights: [
       { icon: Shield, text: "pfSense Firewall" },
       { icon: Radar, text: "Suricata IDS/IPS" },
@@ -105,6 +113,8 @@ const projects: ProjectData[] = [
     description: "Implemented a secure network monitoring setup where a Sophos Firewall protects the network perimeter, a Cisco Router handles internal routing, and Zabbix monitors network devices and services using SNMPv3 for real-time detection of performance issues, failures, and security incidents.",
     diagram: zabbixDiagram,
     diagramAlt: "Zabbix Network Monitoring Architecture with Sophos Firewall and Cisco Router",
+    diagramW: 1024,
+    diagramH: 586,
     highlights: [
       { icon: Activity, text: "Zabbix Server" },
       { icon: Shield, text: "Sophos Firewall" },
@@ -127,6 +137,8 @@ const projects: ProjectData[] = [
     description: "Demonstrates a working Site-to-Site IPsec VPN tunnel between a pfSense firewall and a MikroTik router. Connects two LAN networks securely through an encrypted IPsec tunnel for seamless inter-network communication.",
     diagram: siteToSiteVpnDiagram,
     diagramAlt: "Site-to-Site VPN Architecture between pfSense and MikroTik",
+    diagramW: 570,
+    diagramH: 326,
     highlights: [
       { icon: Shield, text: "pfSense Firewall" },
       { icon: Network, text: "MikroTik Router" },
@@ -187,7 +199,7 @@ const ProjectCard = ({ project, index }: { project: ProjectData; index: number }
               <Icon className="w-[1.35rem] h-[1.35rem]" strokeWidth={1.75} />
             </div>
             <div>
-              <p className="flex items-center gap-2 text-[0.6rem] sm:text-[0.65rem] font-mono uppercase tracking-[0.22em] text-muted-foreground/70 mb-1.5">
+              <p className="flex items-center gap-2 text-[0.6rem] sm:text-[0.65rem] font-mono uppercase tracking-[0.22em] text-muted-foreground mb-1.5">
                 <span className="text-accent font-medium tabular-nums">{num}</span>
                 <span aria-hidden className="h-px w-4 sm:w-5 bg-foreground/20" />
                 <span className="truncate">{project.subtitle}</span>
@@ -238,7 +250,7 @@ const ProjectCard = ({ project, index }: { project: ProjectData; index: number }
           {project.stats.map((stat, idx) => (
             <div key={idx} className="px-2 py-4 text-center first:pl-0 last:pr-0">
               <p className="font-display text-xl sm:text-2xl font-medium text-accent tabular-nums">{stat.value}</p>
-              <p className="text-[0.56rem] font-mono uppercase tracking-[0.16em] text-muted-foreground/70 mt-1.5 leading-tight">
+              <p className="text-[0.56rem] font-mono uppercase tracking-[0.16em] text-muted-foreground mt-1.5 leading-tight">
                 {stat.label}
               </p>
             </div>
@@ -253,8 +265,11 @@ const ProjectCard = ({ project, index }: { project: ProjectData; index: number }
           <img
             src={project.diagram}
             alt={project.diagramAlt}
+            width={project.diagramW ?? 1024}
+            height={project.diagramH ?? 640}
             className={`w-full h-auto transition-opacity duration-300 ${imageLoaded ? "opacity-100" : "opacity-0"}`}
             loading="lazy"
+            decoding="async"
             onLoad={() => setImageLoaded(true)}
           />
         </div>
@@ -262,7 +277,7 @@ const ProjectCard = ({ project, index }: { project: ProjectData; index: number }
 
       {/* Tech Stack */}
       <div className="px-6 sm:px-8 pb-7 mt-auto">
-        <p className="text-[0.6rem] font-mono uppercase tracking-[0.24em] text-muted-foreground/70 mb-4">
+        <p className="text-[0.6rem] font-mono uppercase tracking-[0.24em] text-muted-foreground mb-4">
           stack
         </p>
         <div className="flex flex-wrap gap-2">

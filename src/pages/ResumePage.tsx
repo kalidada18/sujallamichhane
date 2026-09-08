@@ -94,11 +94,11 @@ const ResumePage = () => {
           >
             {highlights.map((h) => (
               <div key={h.k}>
-                <dt className="text-[0.58rem] font-mono uppercase tracking-[0.26em] text-muted-foreground/60 mb-2">
+                <dt className="text-[0.58rem] font-mono uppercase tracking-[0.26em] text-muted-foreground mb-2">
                   /{h.k}
                 </dt>
                 <dd className="font-display text-lg font-medium tracking-tight text-foreground">{h.v}</dd>
-                <dd className="text-[0.72rem] text-muted-foreground/80 mt-1">{h.m}</dd>
+                <dd className="text-[0.72rem] text-muted-foreground mt-1">{h.m}</dd>
               </div>
             ))}
           </motion.dl>

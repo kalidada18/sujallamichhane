@@ -25,3 +25,8 @@ dist-ssr
 
 # Local product notes
 PRODUCT.md
+
+# Lighthouse audit reports
+lighthouse*.json
+*.lighthouse.json
+

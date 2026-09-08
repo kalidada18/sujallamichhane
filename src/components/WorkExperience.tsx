@@ -75,7 +75,7 @@ export const WorkExperience = ({ showHeader = true }: { showHeader?: boolean }) 
                 {/* Left rail: index + meta */}
                 <div className="lg:col-span-4">
                   <div className="flex items-baseline gap-4 mb-5">
-                    <span className="text-[0.7rem] font-mono uppercase tracking-[0.24em] text-muted-foreground/50">
+                    <span className="text-[0.7rem] font-mono uppercase tracking-[0.24em] text-muted-foreground">
                       {num}
                     </span>
                     <span className="inline-flex items-center text-[0.6rem] font-mono uppercase tracking-[0.22em] text-accent">
@@ -96,10 +96,10 @@ export const WorkExperience = ({ showHeader = true }: { showHeader?: boolean }) 
                       <ExternalLink className="h-3 w-3 opacity-60 transition-opacity group-hover:opacity-100" strokeWidth={1.5} />
                     </a>
                   </div>
-                  <p className="text-[0.72rem] font-mono uppercase tracking-[0.2em] text-muted-foreground/60">
+                  <p className="text-[0.72rem] font-mono uppercase tracking-[0.2em] text-muted-foreground">
                     {exp.period}
                   </p>
-                  <p className="text-[0.72rem] text-muted-foreground/70 mt-1">
+                  <p className="text-[0.72rem] text-muted-foreground mt-1">
                     {exp.location}
                   </p>
                 </div>
@@ -112,7 +112,7 @@ export const WorkExperience = ({ showHeader = true }: { showHeader?: boolean }) 
                         key={hIndex}
                         className="group flex items-baseline gap-4 py-3.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
                       >
-                        <span className="text-[0.62rem] font-mono tabular-nums text-muted-foreground/40 pt-0.5">
+                        <span className="text-[0.62rem] font-mono tabular-nums text-muted-foreground pt-0.5">
                           {String(hIndex + 1).padStart(2, "0")}
                         </span>
                         <span className="leading-relaxed">{highlight}</span>

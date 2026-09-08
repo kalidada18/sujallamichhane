@@ -32,7 +32,7 @@ export const OpenToOpportunities = () => {
                 {focus.map((tag) => (
                   <span
                     key={tag}
-                    className="text-[0.7rem] font-mono uppercase tracking-[0.2em] text-muted-foreground/70"
+                    className="text-[0.7rem] font-mono uppercase tracking-[0.2em] text-muted-foreground"
                   >
                     {tag}
                   </span>

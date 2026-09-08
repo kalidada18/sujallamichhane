@@ -42,7 +42,6 @@ const Secret = () => {
 
   useEffect(() => {
     document.title = "// classified — Sujal Lamichhane";
-    // eslint-disable-next-line no-console
     console.log(
       "%c[?] the flag is hidden across this site. inspect carefully — html, footer, robots.",
       "color:#ef4444;font-weight:bold"
@@ -108,7 +107,7 @@ const Secret = () => {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="paste flag here..."
-                className="flex-1 rounded-xl border border-foreground/10 bg-foreground/[0.03] px-5 py-4 font-mono text-sm text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-accent/50 transition-colors"
+                className="flex-1 rounded-xl border border-foreground/10 bg-foreground/[0.03] px-5 py-4 font-mono text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-accent/50 transition-colors"
               />
               <button
                 type="submit"

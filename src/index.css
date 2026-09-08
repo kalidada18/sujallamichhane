@@ -1,4 +1,17 @@
 
+/* Self-hosted fonts (fontsource) — no render-blocking Google Fonts request */
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/inter-tight/500.css";
+@import "@fontsource/inter-tight/600.css";
+@import "@fontsource/inter-tight/700.css";
+@import "@fontsource/inter-tight/900.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
 @tailwind base;
 
 /* Shimmer animation for skill bars */
@@ -67,8 +80,8 @@
   --secondary: 220 14% 96%;
   --secondary-foreground: 220 20% 10%;
   --muted: 220 14% 96%;
-  --muted-foreground: 220 9% 46%;
-  --accent: 0 78% 52%;
+  --muted-foreground: 220 9% 42%;
+  --accent: 0 78% 45%;
   --accent-foreground: 0 0% 100%;
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 98%;
@@ -79,7 +92,7 @@
   --glow-primary: 220 20% 10%;
   --gradient-start: 0 78% 52%;
   --gradient-mid: 350 80% 48%;
-  --gradient-end: 10 85% 56%;
+  --gradient-end: 10 85% 45%;
   --success: 142 76% 36%;
   --warning: 38 92% 50%;
 }
@@ -558,12 +571,13 @@
 
 .noise-overlay {
   position: fixed;
-  inset: -50%;
-  width: 200%;
-  height: 200%;
+  inset: -6%; /* grain motion is ≤4%, so 112% coverage is plenty (was 200%) */
+  width: 112%;
+  height: 112%;
   z-index: 9999;
   pointer-events: none;
   opacity: 0.045;
+  will-change: transform; /* own layer: steps() animation must not re-raster the page */
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
   animation: grain-shift 0.8s steps(8) infinite;
 }

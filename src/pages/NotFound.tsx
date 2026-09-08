@@ -20,7 +20,7 @@ const NotFound = () => {
   const path = location.pathname;
 
   useEffect(() => {
-    console.warn(`[404] unresolved route requested: ${path}`);
+    // silent — no console noise for probes/crawlers
   }, [path]);
 
   return (
@@ -118,13 +118,13 @@ const NotFound = () => {
           >
             {RECOVERY.map((r) => (
               <Link key={r.to} to={r.to} className="group min-w-0">
-                <p className="text-[0.56rem] sm:text-[0.58rem] font-mono uppercase tracking-[0.26em] text-muted-foreground/60 mb-2">
+                <p className="text-[0.56rem] sm:text-[0.58rem] font-mono uppercase tracking-[0.26em] text-muted-foreground mb-2">
                   <span className="text-accent">/</span>{r.k}
                 </p>
                 <p className="text-[0.95rem] sm:text-[1rem] font-display font-medium text-foreground tracking-tight truncate transition-colors group-hover:text-accent">
                   {r.label}
                 </p>
-                <p className="text-[0.7rem] sm:text-[0.72rem] text-muted-foreground/80 mt-1 truncate">
+                <p className="text-[0.7rem] sm:text-[0.72rem] text-muted-foreground mt-1 truncate">
                   {r.desc}
                 </p>
               </Link>

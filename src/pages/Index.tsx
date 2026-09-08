@@ -98,10 +98,10 @@ const Index = () => {
                         className="group relative p-7 sm:p-10 transition-colors duration-500 hover:bg-foreground/[0.015]"
                       >
                         <div className="flex items-start justify-between mb-8">
-                          <span className="text-[0.62rem] font-mono uppercase tracking-[0.3em] text-muted-foreground/60">
+                          <span className="text-[0.62rem] font-mono uppercase tracking-[0.3em] text-muted-foreground">
                             {num} / service
                           </span>
-                          <Icon className="h-4 w-4 text-muted-foreground/60 transition-colors group-hover:text-accent" strokeWidth={1.5} />
+                          <Icon className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-accent" strokeWidth={1.5} />
                         </div>
                         <h3 className="font-display text-xl sm:text-2xl font-medium tracking-tight text-foreground mb-3">
                           {service.title}
@@ -155,11 +155,11 @@ const Index = () => {
                       >
                         <Link to={project.link} aria-label={`View ${project.title}`}>
                           <article className="group grid grid-cols-12 items-center gap-4 py-7 sm:py-9 px-2 sm:px-4 -mx-2 sm:-mx-4 rounded-sm transition-colors duration-500 hover:bg-foreground/[0.02]">
-                            <span className="col-span-2 sm:col-span-1 text-[0.7rem] font-mono uppercase tracking-[0.24em] text-muted-foreground/60 group-hover:text-accent transition-colors">
+                            <span className="col-span-2 sm:col-span-1 text-[0.7rem] font-mono uppercase tracking-[0.24em] text-muted-foreground group-hover:text-accent transition-colors">
                               {num}
                             </span>
                             <div className="col-span-10 sm:col-span-7">
-                              <p className="text-[0.65rem] font-mono uppercase tracking-[0.24em] text-muted-foreground/70 mb-1.5">
+                              <p className="text-[0.65rem] font-mono uppercase tracking-[0.24em] text-muted-foreground mb-1.5">
                                 {project.subtitle}
                               </p>
                               <h3 className="font-display text-xl sm:text-2xl md:text-3xl font-medium tracking-tight text-foreground transition-colors group-hover:text-accent">
@@ -168,13 +168,13 @@ const Index = () => {
                             </div>
                             <div className="hidden sm:flex col-span-3 items-center gap-3 flex-wrap">
                               {project.tags.map((tag) => (
-                                <span key={tag} className="text-[0.62rem] font-mono uppercase tracking-[0.22em] text-muted-foreground/70">
+                                <span key={tag} className="text-[0.62rem] font-mono uppercase tracking-[0.22em] text-muted-foreground">
                                   {tag}
                                 </span>
                               ))}
                             </div>
                             <div className="col-span-12 sm:col-span-1 flex sm:justify-end">
-                              <ArrowUpRight className="h-4 w-4 text-muted-foreground/60 transition-all duration-300 group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.5} />
+                              <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-all duration-300 group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.5} />
                             </div>
                           </article>
                         </Link>

@@ -105,9 +105,9 @@ export const Certifications = () => {
                 <h3 className="font-display text-base sm:text-lg font-medium tracking-tight text-foreground leading-snug transition-colors group-hover:text-accent">
                   {cert.title}
                 </h3>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground/40 transition-all group-hover:text-accent group-hover:rotate-45" />
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition-all group-hover:text-accent group-hover:rotate-45" />
               </div>
-              <p className="mt-2 flex items-center gap-2 text-[0.68rem] font-mono uppercase tracking-[0.18em] text-muted-foreground/80">
+              <p className="mt-2 flex items-center gap-2 text-[0.68rem] font-mono uppercase tracking-[0.18em] text-muted-foreground">
                 <span className="text-accent">/</span> {cert.issuer}
                 <span aria-hidden className="h-px w-3 bg-foreground/15" />
                 {cert.date}

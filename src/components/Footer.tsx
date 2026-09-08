@@ -42,7 +42,7 @@ export const Footer = () => {
               sujal <span className="font-serif italic font-normal">lamichhane</span>
               <span className="text-accent">.</span>
             </p>
-            <p className="text-[0.72rem] font-mono uppercase tracking-[0.24em] text-muted-foreground/60 mt-3">
+            <p className="text-[0.72rem] font-mono uppercase tracking-[0.24em] text-muted-foreground mt-3">
               soc analyst · certified ethical hacker · kathmandu, nepal
             </p>
           </div>
@@ -55,7 +55,7 @@ export const Footer = () => {
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 flex items-center justify-center rounded-full text-muted-foreground/70 hover:text-accent hover:bg-foreground/[0.03] transition-all duration-300"
+                className="w-10 h-10 flex items-center justify-center rounded-full text-muted-foreground hover:text-accent hover:bg-foreground/[0.03] transition-all duration-300"
                 initial={{ opacity: 0, y: 10 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: 0.2 + index * 0.05 }}
@@ -78,14 +78,14 @@ export const Footer = () => {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="mt-12 pt-6 border-t border-foreground/[0.07] flex flex-col sm:flex-row items-center justify-between gap-3"
         >
-          <p className="text-[0.68rem] font-mono uppercase tracking-[0.22em] text-muted-foreground/50">
+          <p className="text-[0.68rem] font-mono uppercase tracking-[0.22em] text-muted-foreground">
             &copy; {new Date().getFullYear()} Sujal Lamichhane
           </p>
           <a
             href="https://sujallamichhane3d.pages.dev/"
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-1.5 text-[0.68rem] font-mono uppercase tracking-[0.22em] text-muted-foreground/70 hover:text-accent transition-colors duration-300"
+            className="group inline-flex items-center gap-1.5 text-[0.68rem] font-mono uppercase tracking-[0.22em] text-muted-foreground hover:text-accent transition-colors duration-300"
           >
             My 3D Portfolio
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

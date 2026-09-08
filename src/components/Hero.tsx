@@ -32,9 +32,9 @@ export const Hero = () => {
             </motion.p>
 
             <motion.h1
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.22, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ y: 24 }}
+              animate={{ y: 0 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               className="font-display font-semibold lowercase leading-[0.9] tracking-[-0.045em] text-[3.25rem] sm:text-[5rem] md:text-[6.25rem] lg:text-[7.25rem] text-foreground"
             >
               sujal
@@ -83,9 +83,9 @@ export const Hero = () => {
 
           {/* Right: portrait — editorial framed */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.35, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ y: 20 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-4 order-1 lg:order-2 flex lg:justify-end"
           >
             <figure data-bug-target className="relative w-52 sm:w-64 lg:w-full lg:max-w-[20rem] aspect-square">
@@ -97,10 +97,10 @@ export const Hero = () => {
               />
               <div className="relative aspect-square overflow-hidden rounded-full ring-1 ring-foreground/10 bg-foreground/[0.02] shadow-2xl">
                 <img
-                  src="/sujal-uploads/sujallamichhane-ai.jpeg"
+                  src="/sujal-uploads/sujallamichhane-ai.webp"
                   alt="Sujal Lamichhane"
-                  width={512}
-                  height={512}
+                  width={640}
+                  height={640}
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"
@@ -126,13 +126,13 @@ export const Hero = () => {
             { k: "based", v: "Nepal", m: "Remote · worldwide" },
           ].map((s) => (
             <div key={s.k} className="min-w-0">
-              <p className="text-[0.58rem] font-mono uppercase tracking-[0.28em] text-muted-foreground/60 mb-2">
+              <p className="text-[0.58rem] font-mono uppercase tracking-[0.28em] text-muted-foreground mb-2">
                 <span className="text-accent">/</span>{s.k}
               </p>
               <p className="text-[0.95rem] sm:text-[1rem] font-display font-medium text-foreground tracking-tight truncate">
                 {s.v}
               </p>
-              <p className="text-[0.72rem] text-muted-foreground/80 mt-1 truncate">
+              <p className="text-[0.72rem] text-muted-foreground mt-1 truncate">
                 {s.m}
               </p>
             </div>

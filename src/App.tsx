@@ -1,25 +1,23 @@
+import { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import { ThemeProvider } from "@/components/ThemeProvider";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { AnimatePresence, motion } from "framer-motion";
 import RedGlowBackground from "./components/RedGlowBackground";
 import Index from "./pages/Index";
-import Contact from "./pages/Contact";
-import SkillsPage from "./pages/SkillsPage";
-import ProjectsPage from "./pages/ProjectsPage";
-import ToolsPage from "./pages/ToolsPage";
-import EducationPage from "./pages/EducationPage";
-import ResumePage from "./pages/ResumePage";
-import ExperiencePage from "./pages/ExperiencePage";
-import AboutPage from "./pages/AboutPage";
-import NotFound from "./pages/NotFound";
-import Secret from "./pages/Secret";
 
-const queryClient = new QueryClient();
+// Home stays eager (LCP + SEO). Everything else code-splits:
+// zod/RHF/emailjs/label move out of the initial chunk with them.
+const Contact = lazy(() => import("./pages/Contact"));
+const SkillsPage = lazy(() => import("./pages/SkillsPage"));
+const ProjectsPage = lazy(() => import("./pages/ProjectsPage"));
+const ToolsPage = lazy(() => import("./pages/ToolsPage"));
+const EducationPage = lazy(() => import("./pages/EducationPage"));
+const ResumePage = lazy(() => import("./pages/ResumePage"));
+const ExperiencePage = lazy(() => import("./pages/ExperiencePage"));
+const AboutPage = lazy(() => import("./pages/AboutPage"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const Secret = lazy(() => import("./pages/Secret"));
 
 const pageVariants = {
   initial: {
@@ -44,6 +42,9 @@ const pageVariants = {
   },
 } as const;
 
+// Same bg as every page (bg-background, min-h-screen) → no layout shift while chunk loads.
+const PageFallback = () => <div className="min-h-screen bg-background" aria-hidden="true" />;
+
 function AnimatedRoutes() {
   const location = useLocation();
 
@@ -56,41 +57,38 @@ function AnimatedRoutes() {
         animate="enter"
         exit="exit"
       >
-        <Routes location={location}>
-          <Route path="/" element={<Index />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/experience" element={<ExperiencePage />} />
-          <Route path="/skills" element={<SkillsPage />} />
-          <Route path="/projects" element={<ProjectsPage />} />
-          <Route path="/tools" element={<ToolsPage />} />
-          <Route path="/education" element={<EducationPage />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/resume" element={<ResumePage />} />
-          <Route path="/secret" element={<Secret />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <Suspense fallback={<PageFallback />}>
+          <Routes location={location}>
+            <Route path="/" element={<Index />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/experience" element={<ExperiencePage />} />
+            <Route path="/skills" element={<SkillsPage />} />
+            <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/tools" element={<ToolsPage />} />
+            <Route path="/education" element={<EducationPage />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/resume" element={<ResumePage />} />
+            <Route path="/secret" element={<Secret />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
       </motion.div>
     </AnimatePresence>
   );
 }
 
+// index.html hardcodes <html class="light"> — dark mode was removed, so there is
+// no theme state to provide.
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <ThemeProvider>
-      <TooltipProvider>
-        <div className="min-h-screen bg-background transition-colors duration-300">
-          <div className="noise-overlay" aria-hidden="true" />
-          <RedGlowBackground />
-          <ScrollProgress />
-          <Toaster />
-          <Sonner />
-          <BrowserRouter>
-            <AnimatedRoutes />
-          </BrowserRouter>
-        </div>
-      </TooltipProvider>
-    </ThemeProvider>
-  </QueryClientProvider>
+  <div className="min-h-screen bg-background transition-colors duration-300">
+    <div className="noise-overlay" aria-hidden="true" />
+    <RedGlowBackground />
+    <ScrollProgress />
+    <Toaster />
+    <BrowserRouter>
+      <AnimatedRoutes />
+    </BrowserRouter>
+  </div>
 );
 
 export default App;

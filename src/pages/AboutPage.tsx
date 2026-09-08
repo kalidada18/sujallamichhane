@@ -3,7 +3,7 @@ import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { SEOHead } from "@/components/SEOHead";
 import { Mountain, Code, Music, Footprints, Gamepad2, Moon, Trophy } from "lucide-react";
-import aboutPhoto from "@/assets/sujal-about.jpg";
+import aboutPhoto from "@/assets/sujal-about.webp";
 
 const hobbies = [
   { label: "Hiking", icon: Mountain },
@@ -58,15 +58,18 @@ const AboutPage = () => {
                 <img
                   src={aboutPhoto}
                   alt="Sujal Lamichhane"
+                  width={960}
+                  height={1280}
                   className="w-full h-full object-cover"
                   loading="eager"
+                  fetchPriority="high"
                 />
               </div>
 
               <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6">
                 {facts.map((f) => (
                   <div key={f.k}>
-                    <dt className="text-[0.58rem] font-mono uppercase tracking-[0.26em] text-muted-foreground/60 mb-1.5">
+                    <dt className="text-[0.58rem] font-mono uppercase tracking-[0.26em] text-muted-foreground mb-1.5">
                       /{f.k}
                     </dt>
                     <dd className="font-display text-base font-medium tracking-tight text-foreground">

@@ -68,7 +68,7 @@ export const Education = () => {
 
               {/* Meta row: accent-slash period + location + status */}
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-3">
-                <span className="text-[0.62rem] font-mono uppercase tracking-[0.22em] text-muted-foreground/80">
+                <span className="text-[0.62rem] font-mono uppercase tracking-[0.22em] text-muted-foreground">
                   <span className="text-accent">/</span> {edu.period}
                 </span>
                 <span aria-hidden className="h-px w-4 bg-foreground/15" />

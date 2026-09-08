@@ -6,25 +6,19 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     
     <!-- Security Headers -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.emailjs.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.emailjs.com https://*.supabase.co https://openrouter.ai wss://*.supabase.co; frame-src 'self'; base-uri 'self'; form-action 'self' https://api.emailjs.com; frame-ancestors 'none'; upgrade-insecure-requests; block-all-mixed-content;" />
+    <!-- Trusted Types is meta-deliverable, so it applies on every host. frame-ancestors/XFO/HSTS/COOP
+         are header-only (public/_headers + public/.htaccess) since meta tags can't set them. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://api.emailjs.com; base-uri 'self'; form-action 'self' https://api.emailjs.com; require-trusted-types-for 'script'; trusted-types json-ld; upgrade-insecure-requests;" />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-    <meta http-equiv="X-Frame-Options" content="DENY" />
-    <meta http-equiv="X-XSS-Protection" content="1; mode=block" />
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
     <meta http-equiv="Permissions-Policy" content="accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()" />
-    
+
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="apple-touch-icon" href="/favicon.png" />
-    
-    <!-- Preconnect for performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    
-    <!-- Preloads intentionally omitted: profile image is loaded eagerly by <img fetchpriority="high"> in the Hero, avoiding a duplicated request and memory bloat. -->
-    
-    <!-- Font loading with display swap for better LCP -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Inter+Tight:wght@500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- LCP hero image: starts its fetch during HTML parse instead of after the JS bundle mounts -->
+    <link rel="preload" as="image" href="/sujal-uploads/sujallamichhane-ai.webp" fetchpriority="high" />
     
     <!-- Primary SEO Meta Tags -->
     <title>Sujal Lamichhane | Cybersecurity Enthusiast | Certified Ethical Hacker</title>
@@ -46,7 +40,7 @@
     <meta property="og:url" content="https://sujalamichhane.com.np/" />
     <meta property="og:title" content="Sujal Lamichhane | Cybersecurity Enthusiast | Certified Ethical Hacker" />
     <meta property="og:description" content="Cybersecurity Enthusiast | Certified Ethical Hacker | Penetration Testing & Security Operations" />
-    <meta property="og:image" content="https://sujalamichhane.com.np/sujal-profile.jpg" />
+    <meta property="og:image" content="https://sujalamichhane.com.np/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Sujal Lamichhane - Cybersecurity Enthusiast & Certified Ethical Hacker" />
@@ -58,7 +52,7 @@
     <meta name="twitter:url" content="https://sujalamichhane.com.np/" />
     <meta name="twitter:title" content="Sujal Lamichhane | Cybersecurity Enthusiast | Certified Ethical Hacker" />
     <meta name="twitter:description" content="Cybersecurity Enthusiast | Certified Ethical Hacker | Penetration Testing & Security Operations" />
-    <meta name="twitter:image" content="https://sujalamichhane.com.np/sujal-profile.jpg" />
+    <meta name="twitter:image" content="https://sujalamichhane.com.np/og-image.jpg" />
     <meta name="twitter:creator" content="@sujalsixnine" />
     <meta name="twitter:site" content="@sujalsixnine" />
     
@@ -73,7 +67,7 @@
       "url": "https://sujalamichhane.com.np",
       "image": {
         "@type": "ImageObject",
-        "url": "https://sujalamichhane.com.np/sujal-uploads/100dea00-2a24-40d2-b9ef-a3afe770222d.png",
+        "url": "https://sujalamichhane.com.np/avatar-400.webp",
         "width": 400,
         "height": 400
       },

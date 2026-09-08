@@ -11,7 +11,6 @@ import { Label } from "@/components/ui/label";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import emailjs from "@emailjs/browser";
 import { toast } from "@/hooks/use-toast";
 import { SEOBreadcrumb } from "@/components/SEOBreadcrumb";
 import { SEOHead } from "@/components/SEOHead";
@@ -130,6 +129,7 @@ const Contact = () => {
     setIsSending(true);
     
     try {
+      const { default: emailjs } = await import("@emailjs/browser");
       const templateParams = {
         from_name: data.name,
         from_email: data.email,
@@ -212,7 +212,7 @@ const Contact = () => {
             <div key={item.title} className="flex items-center gap-3.5 px-2 sm:px-6 py-5 first:pl-0 last:pr-0">
               <span className="text-accent">{item.icon}</span>
               <div>
-                <p className="text-[0.58rem] font-mono uppercase tracking-[0.24em] text-muted-foreground/60 mb-1">{item.title}</p>
+                <p className="text-[0.58rem] font-mono uppercase tracking-[0.24em] text-muted-foreground mb-1">{item.title}</p>
                 <p className="text-sm font-medium text-foreground">{item.info}</p>
               </div>
             </div>
@@ -446,7 +446,7 @@ const Contact = () => {
 
         {/* Social Links */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.5 }} className="max-w-2xl mx-auto">
-          <p className="text-[0.62rem] font-mono uppercase tracking-[0.28em] text-muted-foreground/70 text-center mb-7">
+          <p className="text-[0.62rem] font-mono uppercase tracking-[0.28em] text-muted-foreground text-center mb-7">
             elsewhere
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-y sm:divide-y-0 divide-foreground/10 border border-foreground/10 rounded-xl overflow-hidden">

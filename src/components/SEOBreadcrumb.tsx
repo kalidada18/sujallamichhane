@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { ChevronRight, Home } from "lucide-react";
+import { useJsonLd } from "@/hooks/use-json-ld";
 import {
   Breadcrumb,
   BreadcrumbList,
@@ -29,11 +30,7 @@ const routeLabels: Record<string, string> = {
 export const SEOBreadcrumb = () => {
   const location = useLocation();
   const pathnames = location.pathname.split("/").filter((x) => x);
-
-  // Don't show breadcrumb on home page
-  if (location.pathname === "/") {
-    return null;
-  }
+  const isHome = location.pathname === "/";
 
   const breadcrumbs: BreadcrumbItem[] = [
     { label: "Home", path: "/" },
@@ -46,6 +43,27 @@ export const SEOBreadcrumb = () => {
     const label = routeLabels[currentPath] || segment.charAt(0).toUpperCase() + segment.slice(1);
     breadcrumbs.push({ label, path: currentPath });
   });
+
+  // JSON-LD BreadcrumbList — index.html already carries the home-page one
+  useJsonLd(
+    isHome
+      ? undefined
+      : {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: breadcrumbs.map((crumb, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: crumb.label,
+            item: `https://sujalamichhane.com.np${crumb.path === "/" ? "" : crumb.path}`,
+          })),
+        }
+  );
+
+  // Don't show breadcrumb on home page
+  if (isHome) {
+    return null;
+  }
 
   return (
     <nav aria-label="Breadcrumb" className="mb-6">
@@ -95,20 +113,6 @@ export const SEOBreadcrumb = () => {
           })}
         </BreadcrumbList>
       </Breadcrumb>
-
-      {/* JSON-LD Breadcrumb Schema */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{
-        __html: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          "itemListElement": breadcrumbs.map((crumb, index) => ({
-            "@type": "ListItem",
-            "position": index + 1,
-            "name": crumb.label,
-            "item": `https://sujalamichhane.com.np${crumb.path === "/" ? "" : crumb.path}`
-          }))
-        })
-      }} />
     </nav>
   );
 };

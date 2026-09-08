@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useJsonLd } from "@/hooks/use-json-ld";
 
 interface SEOHeadProps {
   title: string;
@@ -11,7 +12,7 @@ interface SEOHeadProps {
 }
 
 const BASE_URL = "https://sujalamichhane.com.np";
-const DEFAULT_IMAGE = "/sujal-profile.jpg";
+const DEFAULT_IMAGE = "/og-image.jpg";
 
 export const SEOHead = ({
   title,
@@ -55,14 +56,7 @@ export const SEOHead = ({
   }, [title, description, canonicalPath, type, image, noindex]);
 
   // Inject page-specific JSON-LD
-  if (jsonLd) {
-    return (
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-    );
-  }
+  useJsonLd(jsonLd);
 
   return null;
 };

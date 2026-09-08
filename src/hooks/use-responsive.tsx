@@ -55,38 +55,3 @@ export const useResponsive = (): ScreenSize => {
 
   return screenSize;
 };
-
-export const useBreakpoint = (breakpoint: 'sm' | 'md' | 'lg' | 'xl' | '2xl'): boolean => {
-  const [isMatch, setIsMatch] = useState(false);
-
-  useEffect(() => {
-    const breakpoints = {
-      sm: 640,
-      md: 768,
-      lg: 1024,
-      xl: 1280,
-      '2xl': 1536,
-    };
-
-    const checkMatch = () => {
-      setIsMatch(window.innerWidth >= breakpoints[breakpoint]);
-    };
-
-    checkMatch();
-
-    let timeoutId: ReturnType<typeof setTimeout>;
-    const handleResize = () => {
-      clearTimeout(timeoutId);
-      timeoutId = setTimeout(checkMatch, 100);
-    };
-
-    window.addEventListener('resize', handleResize, { passive: true });
-    
-    return () => {
-      window.removeEventListener('resize', handleResize);
-      clearTimeout(timeoutId);
-    };
-  }, [breakpoint]);
-
-  return isMatch;
-};
