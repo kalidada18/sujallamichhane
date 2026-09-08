@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# Impeccable design skill workspace (direction rounds, mocks, surface briefs, review captures)
+.impeccable/
+PRODUCT.md
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

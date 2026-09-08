@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useResponsive } from "@/hooks/use-responsive";
+import { cn } from "@/lib/utils";
 
 export const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -10,6 +11,7 @@ export const Navigation = () => {
   const [lastScrollY, setLastScrollY] = useState(0);
   const location = useLocation();
   const { isMobile, isTablet } = useResponsive();
+  const reduce = useReducedMotion();
 
   useEffect(() => {
     setIsMenuOpen(false);
@@ -72,44 +74,59 @@ export const Navigation = () => {
   return (
     <>
       <motion.nav
-        className="fixed top-0 left-0 right-0 z-50 py-4"
-        style={{
-          background: "hsl(var(--background) / 0.72)",
-          backdropFilter: "blur(20px) saturate(1.6)",
-          WebkitBackdropFilter: "blur(20px) saturate(1.6)",
-          borderBottom: "1px solid hsl(var(--foreground) / 0.06)",
-        }}
+        className="fixed top-0 left-0 right-0 z-50"
+        style={{ background: "hsl(var(--background))" }}
         initial={false}
         animate={{
-          y: isVisible ? 0 : -100,
+          y: isVisible ? 0 : reduce ? 0 : -112,
           opacity: isVisible ? 1 : 0,
         }}
         transition={{ duration: 0.3, ease: "easeInOut" }}
+        aria-label="Case file navigation"
       >
+        {/* Status strip */}
+        <div className="file-rule flex items-center justify-between px-4 sm:px-6 lg:px-10 py-1 font-mono text-[0.6rem] uppercase tracking-[0.22em] text-muted-foreground">
+          <span className="hidden sm:inline">
+            Case file SL-2026 <span className="text-accent">/</span> Subject: Lamichhane, S.
+          </span>
+          <span className="sm:hidden">Case SL-2026</span>
+          <span className="flex items-center gap-1.5">
+            Status:
+            <span
+              className="inline-block h-1.5 w-1.5 animate-status-blink bg-[hsl(var(--evidence))]"
+              aria-hidden="true"
+            />
+            <span className="text-[hsl(var(--evidence))]">Open</span>
+          </span>
+        </div>
+
+        {/* Main bar */}
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="flex items-center justify-between h-11">
+          <div className="flex items-center justify-between gap-2 h-12 border-b border-border">
             {/* Wordmark */}
             <Link
               to="/"
-              className="font-display text-base font-semibold lowercase tracking-tight text-foreground"
+              className="font-display text-base font-semibold lowercase tracking-tight text-foreground shrink-0"
               aria-label="Sujal Lamichhane - Home"
             >
               sujal<span className="text-accent">.</span>
             </Link>
 
-            {/* Desktop nav links */}
-            <div className="hidden md:flex items-center gap-1">
+            {/* Desktop exhibit tabs */}
+            <div className="hidden md:flex items-end gap-0.5">
               {navItems.map((item) => {
                 const active = location.pathname === item.path;
                 return (
                   <Link
                     key={item.name}
                     to={item.path}
-                    className={`px-3 py-2 rounded-full text-[0.7rem] font-medium uppercase tracking-[0.14em] transition-all duration-200 ${
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "px-3 pt-1.5 pb-2 font-mono text-[0.65rem] uppercase tracking-[0.16em] border transition-colors",
                       active
-                        ? "bg-accent text-accent-foreground"
-                        : "text-muted-foreground hover:text-foreground"
-                    }`}
+                        ? "exhibit-tab -mb-px"
+                        : "border-transparent text-muted-foreground hover:text-foreground"
+                    )}
                   >
                     {item.name}
                   </Link>
@@ -118,7 +135,7 @@ export const Navigation = () => {
 
               <Link
                 to="/resume"
-                className="ml-2 inline-flex px-5 py-2 rounded-full text-[0.72rem] font-medium uppercase tracking-[0.18em] border border-foreground/15 text-foreground hover:border-accent hover:text-accent transition-all duration-200"
+                className="btn-stamp !min-h-0 ml-3 mb-1 !px-4 !py-1.5 !text-[0.65rem]"
               >
                 Resume
               </Link>
@@ -127,19 +144,31 @@ export const Navigation = () => {
             {/* Mobile menu button */}
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="md:hidden w-9 h-9 flex items-center justify-center text-foreground rounded-full hover:bg-muted transition-colors"
+              className="md:hidden flex h-10 w-10 items-center justify-center border border-border text-foreground hover:border-accent hover:text-accent transition-colors"
               aria-label={isMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={isMenuOpen}
             >
               <AnimatePresence mode="wait">
                 {isMenuOpen ? (
-                  <motion.div key="close" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.15 }}>
-                    <X size={18} />
-                  </motion.div>
+                  <motion.span
+                    key="close"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.15 }}
+                  >
+                    <X size={18} strokeWidth={1.5} />
+                  </motion.span>
                 ) : (
-                  <motion.div key="menu" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.15 }}>
-                    <Menu size={18} />
-                  </motion.div>
+                  <motion.span
+                    key="menu"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.15 }}
+                  >
+                    <Menu size={18} strokeWidth={1.5} />
+                  </motion.span>
                 )}
               </AnimatePresence>
             </button>
@@ -147,50 +176,49 @@ export const Navigation = () => {
         </div>
       </motion.nav>
 
-      {/* Mobile Navigation Overlay */}
+      {/* Filed index — mobile overlay */}
       <AnimatePresence>
         {isMenuOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              className="fixed inset-0 bg-foreground/10 backdrop-blur-sm z-40 md:hidden"
-              onClick={() => setIsMenuOpen(false)}
-            />
-
-            <motion.div
-              initial={{ opacity: 0, y: -10, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -10, scale: 0.95 }}
-              transition={{ duration: 0.2, ease: "easeOut" }}
-              className="fixed top-16 left-4 right-4 z-50 md:hidden bg-card border border-border rounded-2xl shadow-xl overflow-hidden"
-            >
-              <nav className="p-3" aria-label="Mobile navigation">
-                <ul className="space-y-0.5">
-                  {[{ name: "Home", path: "/" }, ...navItems, { name: "Resume", path: "/resume" }].map((item) => {
-                    const active = location.pathname === item.path;
-                    return (
-                      <li key={item.name}>
-                        <Link
-                          to={item.path}
-                          className={`block py-2.5 px-4 text-[0.8rem] uppercase tracking-[0.16em] font-medium rounded-xl transition-colors ${
-                            active
-                              ? "text-accent-foreground bg-accent"
-                              : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
-                          }`}
-                          onClick={() => setIsMenuOpen(false)}
-                        >
-                          {item.name}
-                        </Link>
-                      </li>
-                    );
-                  })}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-40 md:hidden overflow-y-auto"
+            style={{ background: "hsl(var(--background))" }}
+          >
+            <div className="pt-28 px-6 pb-12">
+              <p className="evidence-id mb-2">EX-00-INDEX</p>
+              <p className="font-display text-2xl lowercase font-semibold tracking-tight mb-8">
+                filed under<span className="text-accent">.</span>
+              </p>
+              <nav aria-label="Mobile navigation">
+                <ul>
+                  {[{ name: "Home", path: "/" }, ...navItems, { name: "Resume", path: "/resume" }].map(
+                    (item) => {
+                      const active = location.pathname === item.path;
+                      return (
+                        <li key={item.name} className="border-b border-border">
+                          <Link
+                            to={item.path}
+                            aria-current={active ? "page" : undefined}
+                            className={cn(
+                              "flex items-center justify-between py-4 font-mono text-sm uppercase tracking-[0.18em]",
+                              active ? "text-accent" : "text-muted-foreground"
+                            )}
+                            onClick={() => setIsMenuOpen(false)}
+                          >
+                            {item.name}
+                            <span aria-hidden="true">{active ? "◄" : "+"}</span>
+                          </Link>
+                        </li>
+                      );
+                    }
+                  )}
                 </ul>
               </nav>
-            </motion.div>
-          </>
+            </div>
+          </motion.div>
         )}
       </AnimatePresence>
     </>

@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Check, Terminal, ArrowLeft, Trophy, X, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Navigation } from "@/components/Navigation";
+import { Stamp } from "@/components/dossier";
 
 const FLAG = "KaliNvrDies!!!";
 const FLAGS = [FLAG, "y0u_k1lled_the_bug"]; // scattered flag + bug-squash loot
@@ -49,9 +50,6 @@ const Secret = () => {
     );
   }, []);
 
-
-
-
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     const cleaned = input.trim().replace(/^flag\{/i, "").replace(/\}$/, "");
@@ -66,25 +64,34 @@ const Secret = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background relative">
+    <div className="min-h-screen case-ground relative">
       <Navigation />
       <main className="min-h-[100svh] flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-28 pb-20">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="max-w-2xl w-full glass-section p-8 sm:p-12"
+          className="max-w-2xl w-full case-sheet p-8 sm:p-12 relative"
         >
-          <div className="inline-flex items-center gap-2.5 mb-8 text-xs uppercase tracking-[0.25em] text-accent font-semibold">
-            <Terminal className="h-3.5 w-3.5" />
+          <span aria-hidden className="tape -top-2 left-10 rotate-[-3deg]" />
+          <div className="absolute top-6 right-6 sm:top-8 sm:right-8">
+            <Stamp tone="accent" tilt={6}>
+              <span className="text-sm sm:text-base">Classified</span>
+            </Stamp>
+          </div>
+
+          <div className="inline-flex items-center gap-2.5 mb-8 font-mono text-[0.62rem] uppercase tracking-[0.24em] text-accent">
+            <Terminal className="h-3.5 w-3.5" strokeWidth={1.5} />
             classified // access granted
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-foreground tracking-tight lowercase font-display leading-[0.95]">
+          <h1 className="font-display font-semibold text-3xl sm:text-4xl md:text-5xl text-foreground tracking-tight lowercase leading-[0.95]">
             you found the
             <br />
             secret<span className="text-accent">.</span>
           </h1>
+
+          <div className="evidence-id mt-4">EX-ANNEX-CLASSIFIED</div>
 
           <p className="text-muted-foreground mt-6 leading-relaxed">
             Curiosity is the first skill of every great hacker. The flag is hidden somewhere on this site — not here.
@@ -92,7 +99,7 @@ const Secret = () => {
           </p>
 
           <div className="mt-10">
-            <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-3">hints</p>
+            <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-3 font-mono">hints</p>
             <ul className="space-y-2 font-mono text-sm text-muted-foreground">
               <li><span className="text-accent">$</span> view-source: inspect the page markup</li>
               <li><span className="text-accent">$</span> open devtools console — listen for signals</li>
@@ -102,17 +109,17 @@ const Secret = () => {
           </div>
 
           <form onSubmit={submit} className="mt-8">
-            <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-3">submit flag</p>
+            <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-3 font-mono">submit flag</p>
             <div className="flex flex-col sm:flex-row gap-3">
               <input
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="paste flag here..."
-                className="flex-1 rounded-xl border border-foreground/10 bg-foreground/[0.03] px-5 py-4 font-mono text-sm text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-accent/50 transition-colors"
+                className="flex-1 min-w-0 border border-input bg-card px-5 py-4 font-mono text-sm text-foreground placeholder:text-muted-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:border-accent focus-visible:bg-[hsl(var(--manila)/0.08)]"
               />
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-6 py-4 text-sm font-semibold uppercase tracking-wider text-accent-foreground hover:bg-accent/90 transition-colors"
+                className="btn-stamp"
               >
                 submit
               </button>
@@ -131,12 +138,12 @@ const Secret = () => {
             </AnimatePresence>
           </form>
 
-          <div className="mt-10 pt-8 border-t border-foreground/[0.08]">
+          <div className="mt-10 pt-8 border-t border-border">
             <Link
               to="/"
               className="group inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
-              <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
+              <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" strokeWidth={1.5} />
               back to surface
             </Link>
           </div>
@@ -151,7 +158,7 @@ const Secret = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="fixed inset-0 z-[110] bg-background/70 backdrop-blur-md flex items-center justify-center px-4"
+              className="fixed inset-0 z-[110] bg-background/80 flex items-center justify-center px-4"
               onClick={() => setSolved(false)}
             >
               <motion.div
@@ -160,31 +167,31 @@ const Secret = () => {
                 exit={{ scale: 0.9, opacity: 0 }}
                 transition={{ type: "spring", stiffness: 260, damping: 22 }}
                 onClick={(e) => e.stopPropagation()}
-                className="relative max-w-md w-full glass-section p-8 sm:p-10 text-center"
+                className="relative max-w-md w-full case-sheet p-8 sm:p-10 text-center"
               >
                 <button
                   onClick={() => setSolved(false)}
-                  className="absolute top-4 right-4 p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-foreground/5 transition-colors"
+                  className="absolute top-4 right-4 p-2 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
                   aria-label="Close"
                 >
-                  <X className="h-4 w-4" />
+                  <X className="h-4 w-4" strokeWidth={1.5} />
                 </button>
 
                 <motion.div
                   initial={{ scale: 0, rotate: -180 }}
                   animate={{ scale: 1, rotate: 0 }}
                   transition={{ delay: 0.15, type: "spring", stiffness: 200, damping: 14 }}
-                  className="mx-auto h-20 w-20 rounded-full bg-accent/10 border border-accent/30 flex items-center justify-center mb-6 relative"
+                  className="mx-auto h-20 w-20 border border-accent/50 bg-accent/10 flex items-center justify-center mb-6 relative"
                 >
-                  <Trophy className="h-10 w-10 text-accent" />
-                  <Sparkles className="absolute -top-2 -right-2 h-5 w-5 text-accent animate-pulse" />
+                  <Trophy className="h-10 w-10 text-accent" strokeWidth={1.5} />
+                  <Sparkles className="absolute -top-2 -right-2 h-5 w-5 text-accent animate-pulse" strokeWidth={1.5} />
                 </motion.div>
 
                 <motion.h2
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3 }}
-                  className="text-3xl sm:text-4xl font-black text-foreground lowercase font-display tracking-tight"
+                  className="text-3xl sm:text-4xl font-semibold text-foreground lowercase font-display tracking-tight"
                 >
                   congratulations<span className="text-accent">!</span>
                 </motion.h2>
@@ -202,9 +209,9 @@ const Secret = () => {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.5 }}
-                  className="mt-6 inline-flex items-center gap-2 rounded-lg border border-accent/30 bg-accent/5 px-4 py-2 font-mono text-sm text-accent"
+                  className="mt-6 inline-flex items-center gap-2 border border-accent/50 bg-accent/5 px-4 py-2 font-mono text-sm text-accent"
                 >
-                  <Check className="h-4 w-4" />
+                  <Check className="h-4 w-4" strokeWidth={1.5} />
                   flag{`{${captured}}`}
                 </motion.div>
 
@@ -213,7 +220,7 @@ const Secret = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.6 }}
                   onClick={() => setSolved(false)}
-                  className="mt-8 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-semibold uppercase tracking-wider text-accent-foreground hover:bg-accent/90 transition-colors"
+                  className="btn-stamp mt-8 w-full"
                 >
                   nice work
                 </motion.button>

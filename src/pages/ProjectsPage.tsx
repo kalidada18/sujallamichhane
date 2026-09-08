@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { Projects } from "@/components/Projects";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
@@ -27,34 +26,21 @@ const ProjectsPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background relative overflow-hidden">
+    <div className="case-ground min-h-screen relative">
       <SEOHead
         title="Projects | Sujal Lamichhane (CEH) - Cybersecurity Portfolio"
         description="Explore cybersecurity projects by Sujal Lamichhane including SOC frameworks, SIEM integration, penetration testing, and security operations implementations."
         canonicalPath="/projects"
         jsonLd={projectsJsonLd}
       />
-      
-      {/* Subtle vertical lines */}
-      <div 
-        className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: `repeating-linear-gradient(90deg, hsl(var(--foreground)) 0px, hsl(var(--foreground)) 1px, transparent 1px, transparent 60px)`,
-          backgroundSize: '60px 100%'
-        }}
-      />
-      
+
       <Navigation />
-      
-      <motion.main
-        className="px-2 sm:px-4 lg:px-6 pt-28 sm:pt-36 pb-16 relative z-10"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6 }}
-      >
+
+      <main className="responsive-container pt-28 sm:pt-32 pb-16 relative z-10">
+        <h1 className="sr-only">Projects</h1>
         <Projects />
-      </motion.main>
-      
+      </main>
+
       <Footer />
     </div>
   );

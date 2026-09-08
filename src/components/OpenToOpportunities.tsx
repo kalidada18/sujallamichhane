@@ -1,24 +1,34 @@
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useRef } from "react";
+import { Stamp } from "@/components/dossier";
 
 const focus = ["SOC Analyst", "Blue Team", "Red Team", "Penetration Tester"];
 
 export const OpenToOpportunities = () => {
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, amount: 0.3 });
+  const reduce = useReducedMotion();
 
   return (
     <section ref={sectionRef} className="py-24 sm:py-32 relative">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
+      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={reduce ? false : { opacity: 0, y: 24 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="border-t border-foreground/10 pt-14 sm:pt-20"
+          className="case-sheet relative px-6 sm:px-10 lg:px-14 py-12 sm:py-16"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-end">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="exhibit-tab px-4 py-1.5 text-[0.68rem]">
+              Request for Proposal
+            </div>
+            <span className="evidence-id">EX-03-RFP</span>
+          </div>
+          <div className="file-rule-double mt-6" aria-hidden="true" />
+
+          <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-end">
             {/* Left: editorial statement */}
             <div className="lg:col-span-8">
               <h2 className="font-display font-semibold lowercase tracking-[-0.035em] leading-[0.92] text-4xl sm:text-5xl md:text-6xl lg:text-[4.5rem] text-foreground">
@@ -28,28 +38,28 @@ export const OpenToOpportunities = () => {
                 <span className="text-accent">?</span>
               </h2>
 
-              <div className="mt-9 flex flex-wrap gap-x-6 gap-y-2">
+              <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-2">
                 {focus.map((tag) => (
-                  <span
+                  <li
                     key={tag}
-                    className="text-[0.7rem] font-mono uppercase tracking-[0.2em] text-muted-foreground/70"
+                    className="text-[0.7rem] font-mono uppercase tracking-[0.2em] text-muted-foreground"
                   >
                     {tag}
-                  </span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
 
-            {/* Right: single primary CTA — unified label */}
-            <div className="lg:col-span-4 lg:flex lg:justify-end">
-              <Link
-                to="/contact"
-                className="group inline-flex items-center justify-between gap-6 h-14 pl-7 pr-3 rounded-full bg-accent text-accent-foreground text-[0.72rem] font-medium uppercase tracking-[0.24em] transition-all duration-500 hover:pl-8"
-              >
-                <span>Get in touch</span>
-                <span className="flex items-center justify-center h-11 w-11 rounded-full bg-white/15 transition-transform duration-500 group-hover:rotate-45">
-                  <ArrowUpRight className="h-4 w-4" />
-                </span>
+            {/* Right: stamped CTA */}
+            <div className="lg:col-span-4 flex flex-col items-start lg:items-end gap-8">
+              <div className={reduce ? "" : "animate-stamp-slam"}>
+                <Stamp tone="evidence" tilt={4}>
+                  <span className="text-xl sm:text-2xl">Request Received</span>
+                </Stamp>
+              </div>
+              <Link to="/contact" className="btn-stamp">
+                Get in touch
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
               </Link>
             </div>
           </div>

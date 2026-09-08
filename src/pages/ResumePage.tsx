@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { SEOHead } from "@/components/SEOHead";
+import { CaseSheet, Stamp } from "@/components/dossier";
 
 const highlights = [
   { k: "role", v: "SOC Analyst", m: "CryptoGen Nepal" },
@@ -33,7 +34,7 @@ const ResumePage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen case-ground">
       <SEOHead
         title="Resume | Sujal Lamichhane"
         description="Download the resume of Sujal Lamichhane, cybersecurity professional specializing in SOC operations and detection engineering."
@@ -49,40 +50,64 @@ const ResumePage = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="border-b border-foreground/10 pb-8 mb-14"
+            className="file-rule-double mb-4"
+          />
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="border-b border-border pb-8 mb-14"
           >
+            <div className="exhibit-tab px-4 py-1.5 text-[0.68rem] mb-4" aria-hidden="true">
+              Exhibit &mdash; curriculum vitae
+            </div>
             <h1 className="font-display font-semibold lowercase tracking-[-0.035em] text-5xl sm:text-6xl md:text-7xl text-foreground mb-5">
               resume<span className="text-accent">.</span>
             </h1>
             <p className="text-muted-foreground text-base sm:text-lg">
               Cybersecurity professional · SOC operations &amp; detection engineering
             </p>
+            <div className="evidence-id mt-4">EX-05-CV</div>
           </motion.div>
 
-          {/* Download actions */}
+          {/* Release sheet */}
           <motion.div
-            className="flex flex-col sm:flex-row items-start gap-3 mb-16"
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.15, duration: 0.5 }}
           >
-            <button
-              onClick={handleDownload}
-              className="group inline-flex items-center justify-between gap-6 h-14 pl-7 pr-3 rounded-full bg-accent text-accent-foreground text-[0.72rem] font-medium uppercase tracking-[0.22em] transition-all duration-500 hover:pl-8"
-            >
-              <span>Download PDF</span>
-              <span className="flex items-center justify-center h-11 w-11 rounded-full bg-white/15 transition-transform duration-500 group-hover:translate-y-0.5">
-                <Download className="h-4 w-4" />
-              </span>
-            </button>
+            <CaseSheet className="p-6 sm:p-9 mb-16 relative">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                <div>
+                  <p className="evidence-id mb-3">EX-05-CV / PDF · 1 COPY · CLEARED FOR RELEASE</p>
+                  <p className="font-display text-2xl sm:text-3xl font-medium lowercase tracking-tight text-foreground">
+                    file for release<span className="text-accent">.</span>
+                  </p>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    Sujal_Lamichhane_Resume.pdf — signed, dated, and admissible.
+                  </p>
+                </div>
+                <div className="relative shrink-0">
+                  <Stamp tone="evidence" tilt={-6}>
+                    <span className="text-lg sm:text-xl">Release</span>
+                  </Stamp>
+                </div>
+              </div>
 
-            <button
-              onClick={handleViewFull}
-              className="inline-flex items-center gap-2.5 h-14 px-8 rounded-full border border-foreground/15 text-foreground text-[0.72rem] font-medium uppercase tracking-[0.22em] transition-all duration-500 hover:border-accent hover:text-accent"
-            >
-              <ExternalLink className="h-4 w-4" />
-              View in browser
-            </button>
+              <div className="file-rule my-7" aria-hidden="true" />
+
+              <div className="flex flex-col sm:flex-row items-start gap-3">
+                <button onClick={handleDownload} className="btn-stamp">
+                  <Download className="h-4 w-4" strokeWidth={1.5} />
+                  Download PDF
+                </button>
+
+                <button onClick={handleViewFull} className="btn-queued">
+                  <ExternalLink className="h-4 w-4" strokeWidth={1.5} />
+                  View in browser
+                </button>
+              </div>
+            </CaseSheet>
           </motion.div>
 
           {/* Highlights */}
@@ -90,15 +115,15 @@ const ResumePage = () => {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.25, duration: 0.5 }}
-            className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8 border-y border-foreground/10 py-10 mb-16"
+            className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8 border-y border-border py-10 mb-16"
           >
             {highlights.map((h) => (
               <div key={h.k}>
-                <dt className="text-[0.58rem] font-mono uppercase tracking-[0.26em] text-muted-foreground/60 mb-2">
+                <dt className="text-[0.58rem] font-mono uppercase tracking-[0.26em] text-muted-foreground mb-2">
                   /{h.k}
                 </dt>
                 <dd className="font-display text-lg font-medium tracking-tight text-foreground">{h.v}</dd>
-                <dd className="text-[0.72rem] text-muted-foreground/80 mt-1">{h.m}</dd>
+                <dd className="text-[0.72rem] text-muted-foreground mt-1">{h.m}</dd>
               </div>
             ))}
           </motion.dl>
@@ -116,7 +141,7 @@ const ResumePage = () => {
               {capabilities.map((cap, i) => (
                 <li
                   key={i}
-                  className="group flex items-baseline gap-4 py-4 border-b border-foreground/[0.08] text-sm text-muted-foreground transition-colors hover:text-foreground"
+                  className="group flex items-baseline gap-4 py-4 border-b border-border text-sm text-muted-foreground transition-colors hover:text-foreground"
                 >
                   <span className="text-[0.62rem] font-mono tabular-nums text-accent">
                     {String(i + 1).padStart(2, "0")}
@@ -132,7 +157,7 @@ const ResumePage = () => {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.45, duration: 0.5 }}
-            className="mt-16 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 border-t border-foreground/10 pt-10"
+            className="mt-16 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 border-t border-border pt-10"
           >
             <p className="font-display text-xl font-medium tracking-tight text-foreground lowercase">
               want the full picture<span className="text-accent">?</span>
@@ -142,7 +167,7 @@ const ResumePage = () => {
               className="group inline-flex items-center gap-2 text-[0.72rem] font-mono uppercase tracking-[0.22em] text-foreground hover:text-accent transition-colors"
             >
               See selected work
-              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.5} />
             </a>
           </motion.div>
         </div>

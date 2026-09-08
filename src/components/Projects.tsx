@@ -1,6 +1,9 @@
-import React, { useState } from "react";
-import { motion } from "framer-motion";
+import React from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
+import { useRef } from "react";
 import { Github, ArrowUpRight, Shield, Eye, Network, Workflow, Bug, Terminal, Database, Cpu, Lock, Radar, Linkedin, Globe, Activity } from "lucide-react";
+import { ExhibitHeading } from "@/components/dossier";
+import { cn } from "@/lib/utils";
 import siemDiagram from "@/assets/siem-architecture.png";
 import socFrameworkDiagram from "@/assets/soc-framework-architecture.png";
 import zabbixDiagram from "@/assets/zabbix-network-architecture.png";
@@ -162,134 +165,151 @@ const projects: ProjectData[] = [
   }
 ];
 
-const ProjectCard = ({ project, index }: { project: ProjectData; index: number }) => {
-  const [imageLoaded, setImageLoaded] = useState(false);
+// Masking-tape corners that anchor a taped-in exhibit image.
+function TapeCorners() {
+  return (
+    <>
+      <span
+        aria-hidden="true"
+        className="tape"
+        style={{ top: "-0.55rem", left: "1.25rem", transform: "rotate(-4deg)" }}
+      />
+      <span
+        aria-hidden="true"
+        className="tape"
+        style={{ top: "-0.55rem", right: "1.25rem", transform: "rotate(4deg)" }}
+      />
+    </>
+  );
+}
+
+const ExhibitSheet = ({ project, index }: { project: ProjectData; index: number }) => {
+  const ref = useRef<HTMLElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-60px" });
+  const reduce = useReducedMotion();
   const Icon = project.icon;
   const externalUrl = project.websiteUrl || project.githubUrl || project.linkedinUrl;
   const hasExternalLink = Boolean(externalUrl);
   const LinkIcon = project.websiteUrl ? Globe : project.githubUrl ? Github : Linkedin;
   const linkLabel = project.websiteUrl ? "Visit website" : project.githubUrl ? "View full project" : "View on LinkedIn";
   const num = String(index + 1).padStart(2, "0");
+  const evidenceId = `EX-PJ-${num}`;
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ delay: index * 0.08, duration: 0.6 }}
-      className="group relative flex flex-col border border-foreground/10 rounded-xl bg-card overflow-hidden transition-colors duration-500 hover:border-accent/40"
+      ref={ref}
+      id={`exhibit-${project.id}`}
+      initial={{ opacity: 0, y: reduce ? 0 : 28 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.5 }}
+      className="case-sheet case-sheet-hover p-6 sm:p-8"
     >
-      {/* Header */}
-      <div className="p-6 sm:p-8 pb-0">
-        <div className="flex items-start justify-between gap-4 mb-6">
-          <div className="flex items-center gap-4">
-            <div className="relative flex h-12 w-12 items-center justify-center rounded-xl bg-accent/[0.07] ring-1 ring-inset ring-accent/15 text-accent transition-all duration-500 group-hover:bg-accent group-hover:text-accent-foreground group-hover:ring-accent">
-              <Icon className="w-[1.35rem] h-[1.35rem]" strokeWidth={1.75} />
-            </div>
-            <div>
-              <p className="flex items-center gap-2 text-[0.6rem] sm:text-[0.65rem] font-mono uppercase tracking-[0.22em] text-muted-foreground/70 mb-1.5">
-                <span className="text-accent font-medium tabular-nums">{num}</span>
-                <span aria-hidden className="h-px w-4 sm:w-5 bg-foreground/20" />
-                <span className="truncate">{project.subtitle}</span>
-              </p>
-              <h3 className="font-display text-xl sm:text-2xl font-medium tracking-tight text-foreground">
-                {project.title}
-              </h3>
-            </div>
+      {/* Sheet header: evidence id + status tab */}
+      <div className="flex items-center justify-between gap-4 mb-6">
+        <span className="evidence-id">{evidenceId}</span>
+        <span className="font-mono text-[0.6rem] uppercase tracking-[0.22em] text-muted-foreground">
+          {project.subtitle}
+        </span>
+      </div>
+
+      <div className="flex items-start gap-4 sm:gap-5">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center border border-border bg-foreground/[0.03] text-accent">
+          <Icon className="h-[1.4rem] w-[1.4rem]" strokeWidth={1.75} aria-hidden="true" />
+        </div>
+        <div className="min-w-0">
+          <h3 className="font-display text-2xl sm:text-[1.7rem] font-semibold tracking-tight text-foreground">
+            {project.title}
+            <span className="text-accent">.</span>
+          </h3>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {project.tags.map((tag, idx) => (
+              <span
+                key={idx}
+                className={cn(
+                  "border px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-[0.16em]",
+                  tag.primary
+                    ? "border-accent text-accent"
+                    : "border-border text-muted-foreground"
+                )}
+              >
+                {tag.label}
+              </span>
+            ))}
           </div>
-
-          {hasExternalLink && (
-            <a
-              href={externalUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-foreground/10 text-muted-foreground transition-colors hover:border-accent hover:text-accent"
-              aria-label={linkLabel}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <LinkIcon className="w-4 h-4" />
-            </a>
-          )}
-        </div>
-
-        {/* Tags */}
-        <div className="flex flex-wrap gap-2 mb-6">
-          {project.tags.map((tag, idx) => (
-            <span
-              key={idx}
-              className={`px-3 py-1 text-[0.62rem] font-mono uppercase tracking-[0.18em] rounded-full border ${
-                tag.primary
-                  ? "bg-accent text-accent-foreground border-accent"
-                  : "text-muted-foreground border-foreground/15"
-              }`}
-            >
-              {tag.label}
-            </span>
-          ))}
-        </div>
-
-        {/* Description */}
-        <p className="text-sm text-muted-foreground leading-[1.7] mb-7 max-w-prose">
-          {project.description}
-        </p>
-
-        {/* Stats — hairline row, no boxed cards */}
-        <div className="grid grid-cols-3 divide-x divide-foreground/10 border-y border-foreground/10 mb-7">
-          {project.stats.map((stat, idx) => (
-            <div key={idx} className="px-2 py-4 text-center first:pl-0 last:pr-0">
-              <p className="font-display text-xl sm:text-2xl font-medium text-accent tabular-nums">{stat.value}</p>
-              <p className="text-[0.56rem] font-mono uppercase tracking-[0.16em] text-muted-foreground/70 mt-1.5 leading-tight">
-                {stat.label}
-              </p>
-            </div>
-          ))}
         </div>
       </div>
 
-      {/* Architecture Diagram */}
+      {/* Description */}
+      <p className="mt-6 text-[0.95rem] leading-relaxed text-foreground/90 max-w-prose">
+        {project.description}
+      </p>
+
+      {/* Metadata row — ruled, tabular, never boxed metric cards */}
+      <dl className="mt-6 file-rule flex flex-wrap divide-x divide-border">
+        {project.stats.map((stat, idx) => (
+          <div key={idx} className="flex-1 min-w-[7rem] px-4 py-4 first:pl-0">
+            <dt className="font-mono text-[0.56rem] uppercase tracking-[0.16em] text-muted-foreground">
+              {stat.label}
+            </dt>
+            <dd className="mt-1 font-display text-lg font-medium tabular-nums text-foreground">
+              {stat.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      {/* Taped-in architecture diagram */}
       {project.diagram && (
-        <div className="mx-6 sm:mx-8 mb-7 rounded-lg overflow-hidden border border-foreground/10 bg-white relative">
-          {!imageLoaded && <div className="absolute inset-0 bg-muted animate-pulse" />}
-          <img
-            src={project.diagram}
-            alt={project.diagramAlt}
-            className={`w-full h-auto transition-opacity duration-300 ${imageLoaded ? "opacity-100" : "opacity-0"}`}
-            loading="lazy"
-            onLoad={() => setImageLoaded(true)}
-          />
-        </div>
+        <figure className="mt-7">
+          <div className="relative">
+            <TapeCorners />
+            <div className="archive-image">
+              <img
+                src={project.diagram}
+                alt={project.diagramAlt ?? project.title}
+                loading="lazy"
+                className="w-full h-auto bg-white"
+              />
+            </div>
+          </div>
+          <figcaption className="mt-3 flex items-center gap-3">
+            <span className="evidence-id">{`EV-${num}-ARCH`}</span>
+            <span className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-muted-foreground">
+              Fig. {num} — {project.diagramAlt}
+            </span>
+          </figcaption>
+        </figure>
       )}
 
-      {/* Tech Stack */}
-      <div className="px-6 sm:px-8 pb-7 mt-auto">
-        <p className="text-[0.6rem] font-mono uppercase tracking-[0.24em] text-muted-foreground/70 mb-4">
+      {/* Stack as ruled evidence chips */}
+      <div className="mt-7">
+        <p className="font-mono text-[0.6rem] uppercase tracking-[0.24em] text-muted-foreground mb-3">
           stack
         </p>
         <div className="flex flex-wrap gap-2">
           {project.highlights.map((item, idx) => (
             <span
               key={idx}
-              className="inline-flex items-center gap-2 rounded-lg border border-foreground/10 bg-foreground/[0.02] pl-1.5 pr-3 py-1.5 text-[0.72rem] font-medium text-foreground/80 transition-colors hover:border-accent/30 hover:text-foreground"
+              className="inline-flex items-center gap-2 border border-border bg-card px-2.5 py-1.5 text-[0.72rem] text-foreground"
             >
-              <span className="flex h-5 w-5 items-center justify-center rounded-md bg-accent/10 text-accent">
-                <item.icon className="w-3 h-3" strokeWidth={2} />
-              </span>
+              <item.icon className="h-3.5 w-3.5 text-accent" strokeWidth={2} aria-hidden="true" />
               {item.text}
             </span>
           ))}
         </div>
       </div>
 
-      {/* Bottom CTA */}
+      {/* External action */}
       {hasExternalLink && (
         <a
           href={externalUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-between gap-3 px-6 sm:px-8 py-4 border-t border-foreground/10 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+          className="btn-queued mt-7 w-full sm:w-auto"
         >
-          <span>{linkLabel}</span>
-          <ArrowUpRight className="w-4 h-4" />
+          <LinkIcon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+          {linkLabel}
+          <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
         </a>
       )}
     </motion.article>
@@ -297,50 +317,63 @@ const ProjectCard = ({ project, index }: { project: ProjectData; index: number }
 };
 
 export const Projects = () => {
-  return (
-    <section className="py-8 sm:py-12">
-      {/* Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="max-w-6xl mx-auto mb-12 sm:mb-16 px-4 border-b border-foreground/10 pb-8"
-      >
-        <h1 className="font-display font-semibold lowercase tracking-[-0.03em] text-5xl sm:text-6xl md:text-7xl text-foreground mb-5">
-          projects<span className="text-accent">.</span>
-        </h1>
-        <p className="text-muted-foreground text-base sm:text-lg max-w-xl leading-relaxed">
-          Open-source security solutions to protect, detect, and respond to modern cyber threats.
-        </p>
-      </motion.div>
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const reduce = useReducedMotion();
 
-      {/* Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 max-w-6xl mx-auto px-4">
+  return (
+    <section className="py-4 sm:py-8">
+      <ExhibitHeading
+        tab="Exhibit A — Project File"
+        evidenceId="EX-PROJECTS-01"
+        title="case exhibits."
+        italicWord="exhibits"
+        note="real deployments, real diagrams, taped into the file"
+      />
+
+      {/* Cross-reference index: one manila tab per exhibit, jump to its sheet */}
+      <nav aria-label="Exhibit index" className="mb-10 sm:mb-14 -mx-1 overflow-x-auto pb-1">
+        <div className="flex items-end gap-1 w-max px-1">
+          {projects.map((p, i) => (
+            <a
+              key={p.id}
+              href={`#exhibit-${p.id}`}
+              className="exhibit-tab px-3.5 py-1.5 text-[0.62rem] shrink-0 no-underline"
+            >
+              <span className="font-mono tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+              {p.title}
+            </a>
+          ))}
+        </div>
+        <div className="file-rule-double mt-0" aria-hidden="true" />
+      </nav>
+
+      {/* One sheet per exhibit */}
+      <div ref={ref} className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-start">
         {projects.map((project, index) => (
-          <ProjectCard key={project.id} project={project} index={index} />
+          <ExhibitSheet key={project.id} project={project} index={index} />
         ))}
       </div>
 
-      {/* Bottom CTA */}
+      {/* Closing stamped CTA */}
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.4, duration: 0.6 }}
-        className="max-w-6xl mx-auto mt-16 sm:mt-20 px-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 border-t border-foreground/10 pt-10"
+        initial={{ opacity: 0, y: reduce ? 0 : 24 }}
+        animate={inView ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.5 }}
+        className="mt-14 sm:mt-20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 file-rule-double pt-8"
       >
-        <p className="font-display text-xl sm:text-2xl font-medium tracking-tight text-foreground lowercase">
+        <p className="font-display text-xl sm:text-2xl font-medium lowercase tracking-tight text-foreground">
           want to collaborate on security<span className="text-accent">?</span>
         </p>
         <a
           href="https://github.com/sujallamichhane18"
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex items-center gap-3 h-12 px-7 rounded-full bg-accent text-accent-foreground text-[0.72rem] font-medium uppercase tracking-[0.2em] transition-all hover:gap-4"
+          className="btn-stamp"
         >
-          <Github className="w-4 h-4" />
+          <Github className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
           View GitHub
-          <ArrowUpRight className="w-4 h-4" />
+          <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
         </a>
       </motion.div>
     </section>

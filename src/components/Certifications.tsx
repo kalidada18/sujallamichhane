@@ -1,5 +1,6 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { CaseSheet, ExhibitHeading, Stamp } from "@/components/dossier";
 import cehLogo from "@/assets/ceh-logo.png";
 
 const certifications = [
@@ -54,68 +55,124 @@ const certifications = [
   },
 ];
 
-export const Certifications = () => {
+/** Compact rubber stamp for credential rows — same .stamp material, trimmed ink. */
+function VerifiedStamp() {
   return (
-    <section className="py-8 sm:py-12">
-      {/* Header — editorial, matches Education / Projects language */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="max-w-6xl mx-auto mb-12 sm:mb-16 px-4 border-b border-foreground/10 pb-8"
-      >
-        <h1 className="font-display font-semibold lowercase tracking-[-0.03em] text-5xl sm:text-6xl md:text-7xl text-foreground mb-5">
-          certifications<span className="text-accent">.</span>
-        </h1>
-        <p className="text-muted-foreground text-base sm:text-lg max-w-xl leading-relaxed">
-          Industry-recognized credentials backing the offensive and defensive security work.
-        </p>
-      </motion.div>
+    <span
+      className="stamp text-evidence shrink-0"
+      style={{
+        padding: "0.12rem 0.45rem",
+        letterSpacing: "0.16em",
+        fontSize: "0.55rem",
+        transform: "rotate(-2deg)",
+      }}
+    >
+      Verified
+    </span>
+  );
+}
 
-      <div className="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-        {certifications.map((cert, index) => (
-          <motion.a
-            href={cert.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            key={cert.title}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ delay: index * 0.06, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className={`group relative flex items-start gap-4 rounded-xl border bg-card p-5 sm:p-6 overflow-hidden transition-colors duration-300 ${
-              cert.featured ? "border-accent/30 hover:border-accent/60" : "border-foreground/10 hover:border-accent/40"
-            }`}
-          >
-            {/* Solid red marker line above the featured CEH cert */}
-            {cert.featured && (
-              <div className="absolute top-0 left-0 right-0 h-1" style={{ background: "hsl(0 78% 52%)" }} />
-            )}
+export const Certifications = () => {
+  const reduce = useReducedMotion();
+  const featured = certifications.filter((c) => c.featured);
+  const register = certifications.filter((c) => !c.featured);
 
-            {cert.featured ? (
-              <img src={cehLogo} alt="CEH logo" className="h-10 w-10 object-contain shrink-0" />
-            ) : (
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-foreground/10 bg-foreground/[0.02] font-mono text-[0.62rem] font-medium uppercase tracking-[0.14em] text-muted-foreground transition-colors group-hover:border-accent/30 group-hover:text-accent">
-                {cert.issuer.slice(0, 2)}
-              </span>
-            )}
+  return (
+    <section aria-label="Certified annex">
+      <ExhibitHeading
+        tab="Exhibit G — Certified Annex"
+        evidenceId="EX-CERTS-01"
+        title="credentials verified."
+        italicWord="verified"
+        note="issuer-verified, links live"
+      />
+      <p className="-mt-6 mb-10 max-w-xl text-base leading-relaxed text-muted-foreground">
+        Industry-recognized credentials backing the offensive and defensive
+        security work.
+      </p>
 
+      {/* Primary annex: the CEH badge, certified */}
+      {featured.map((cert) => (
+        <motion.a
+          key={cert.title}
+          href={cert.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          initial={{ opacity: 0, y: reduce ? 0 : 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.5 }}
+          className="group block mb-8"
+        >
+          <CaseSheet hover className="flex flex-col sm:flex-row items-start sm:items-center gap-6 p-6 sm:p-8">
+            <div className="shrink-0 border border-border bg-background p-4">
+              <img
+                src={cehLogo}
+                alt="Certified Ethical Hacker badge"
+                className="h-20 w-20 object-contain"
+                loading="lazy"
+              />
+            </div>
             <div className="min-w-0 flex-1">
-              <div className="flex items-start justify-between gap-3">
-                <h3 className="font-display text-base sm:text-lg font-medium tracking-tight text-foreground leading-snug transition-colors group-hover:text-accent">
-                  {cert.title}
-                </h3>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground/40 transition-all group-hover:text-accent group-hover:rotate-45" />
+              <div className="flex items-center justify-between gap-4">
+                <span className="evidence-id">EX-CERT-01</span>
+                <Stamp tone="evidence" tilt={-3}>
+                  <span className="text-[0.7rem]">Verified</span>
+                </Stamp>
               </div>
-              <p className="mt-2 flex items-center gap-2 text-[0.68rem] font-mono uppercase tracking-[0.18em] text-muted-foreground/80">
-                <span className="text-accent">/</span> {cert.issuer}
-                <span aria-hidden className="h-px w-3 bg-foreground/15" />
-                {cert.date}
+              <h3 className="mt-3 font-display text-2xl font-medium tracking-tight text-foreground transition-colors group-hover:text-accent">
+                {cert.title}
+              </h3>
+              <p className="mt-2 font-mono text-[0.68rem] uppercase tracking-[0.22em] text-muted-foreground">
+                issuer: {cert.issuer} <span aria-hidden="true" className="px-1">·</span>{" "}
+                entered: {cert.date}
               </p>
             </div>
-          </motion.a>
-        ))}
-      </div>
+            <ArrowUpRight
+              className="hidden sm:block h-5 w-5 shrink-0 text-muted-foreground transition-colors group-hover:text-accent"
+              strokeWidth={1.5}
+              aria-hidden="true"
+            />
+          </CaseSheet>
+        </motion.a>
+      ))}
+
+      {/* Credential register — hairline rows, issuer + year in mono */}
+      <CaseSheet>
+        <div className="divide-y divide-border/60">
+          {register.map((cert, index) => (
+            <motion.a
+              key={cert.title}
+              href={cert.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={{ opacity: 0, y: reduce ? 0 : 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.4, delay: reduce ? 0 : index * 0.05 }}
+              className="group flex flex-wrap items-center gap-x-5 gap-y-2 px-5 sm:px-7 py-4 transition-colors hover:bg-[hsl(var(--foreground)/0.03)]"
+            >
+              <span className="font-mono text-[0.62rem] uppercase tracking-[0.24em] text-muted-foreground shrink-0">
+                EX-CERT-0{index + 2}
+              </span>
+              <div className="min-w-0 flex-1">
+                <h3 className="font-display text-base tracking-tight text-foreground transition-colors group-hover:text-accent">
+                  {cert.title}
+                </h3>
+                <p className="mt-1 font-mono text-[0.62rem] uppercase tracking-[0.2em] text-muted-foreground">
+                  {cert.issuer} <span aria-hidden="true">·</span> {cert.date}
+                </p>
+              </div>
+              <VerifiedStamp />
+              <ArrowUpRight
+                className="h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-accent"
+                strokeWidth={1.5}
+                aria-hidden="true"
+              />
+            </motion.a>
+          ))}
+        </div>
+      </CaseSheet>
     </section>
   );
 };

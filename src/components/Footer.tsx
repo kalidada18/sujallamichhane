@@ -1,10 +1,12 @@
 import { Instagram, Facebook, Github, ArrowUpRight } from "lucide-react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useRef } from "react";
+import { Stamp } from "@/components/dossier";
 
 export const Footer = () => {
   const footerRef = useRef(null);
-  const isInView = useInView(footerRef, { once: true, amount: 0.3 });
+  const isInView = useInView(footerRef, { once: true, amount: 0.2 });
+  const reduce = useReducedMotion();
 
   const XIcon = () => (
     <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
@@ -28,35 +30,41 @@ export const Footer = () => {
 
   return (
     <footer ref={footerRef} className="relative" role="contentinfo" data-ctf-fragment-c="!!!" data-ctf-hint="combine a+b+c, wrap with flag{}">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 py-16 sm:py-20 relative z-10">
-        {/* Top rule + brand row */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 pt-0 pb-16 sm:pb-20 relative z-10">
+        <div className="file-rule-double" aria-hidden="true" />
+
+        {/* End of dossier header row */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={reduce ? { opacity: 0 } : { opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="border-t border-foreground/10 pt-10 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-8"
+          className="pt-10 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-8"
         >
-          {/* Brand */}
           <div>
-            <p className="font-display text-2xl sm:text-3xl font-medium lowercase tracking-tight text-foreground">
-              sujal <span className="font-serif italic font-normal">lamichhane</span>
-              <span className="text-accent">.</span>
-            </p>
-            <p className="text-[0.72rem] font-mono uppercase tracking-[0.24em] text-muted-foreground/60 mt-3">
+            <div className="flex items-end gap-5">
+              <Stamp tone="accent" tilt={-4}>
+                <span className="text-2xl sm:text-3xl">EOF</span>
+              </Stamp>
+              <p className="font-display text-2xl sm:text-3xl font-medium lowercase tracking-tight text-foreground">
+                sujal <span className="font-serif italic font-normal">lamichhane</span>
+                <span className="text-accent">.</span>
+              </p>
+            </div>
+            <p className="text-[0.72rem] font-mono uppercase tracking-[0.24em] text-muted-foreground mt-4">
               soc analyst · certified ethical hacker · kathmandu, nepal
             </p>
           </div>
 
-          {/* Social links */}
-          <nav className="flex gap-1" aria-label="Social media links">
+          {/* Social links as square evidence tiles */}
+          <nav className="flex gap-2" aria-label="Social media links">
             {socialLinks.map((link, index) => (
               <motion.a
                 key={link.label}
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 flex items-center justify-center rounded-full text-muted-foreground/70 hover:text-accent hover:bg-foreground/[0.03] transition-all duration-300"
-                initial={{ opacity: 0, y: 10 }}
+                className="case-sheet case-sheet-hover flex h-10 w-10 items-center justify-center text-muted-foreground hover:text-accent"
+                initial={reduce ? { opacity: 0 } : { opacity: 0, y: 10 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: 0.2 + index * 0.05 }}
                 aria-label={link.label}
@@ -64,7 +72,7 @@ export const Footer = () => {
                 {"isCustom" in link && link.isCustom ? (
                   <link.icon />
                 ) : (
-                  <link.icon className="h-4 w-4" aria-hidden="true" />
+                  <link.icon className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                 )}
               </motion.a>
             ))}
@@ -76,19 +84,19 @@ export const Footer = () => {
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="mt-12 pt-6 border-t border-foreground/[0.07] flex flex-col sm:flex-row items-center justify-between gap-3"
+          className="mt-12 pt-6 file-rule flex flex-col sm:flex-row items-center justify-between gap-3"
         >
-          <p className="text-[0.68rem] font-mono uppercase tracking-[0.22em] text-muted-foreground/50">
-            &copy; {new Date().getFullYear()} Sujal Lamichhane
+          <p className="text-[0.68rem] font-mono uppercase tracking-[0.22em] text-muted-foreground">
+            &copy; {new Date().getFullYear()} Sujal Lamichhane · dossier closed
           </p>
           <a
             href="https://sujallamichhane3d.pages.dev/"
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-1.5 text-[0.68rem] font-mono uppercase tracking-[0.22em] text-muted-foreground/70 hover:text-accent transition-colors duration-300"
+            className="group inline-flex items-center gap-1.5 text-[0.68rem] font-mono uppercase tracking-[0.22em] text-muted-foreground hover:text-accent transition-colors"
           >
             My 3D Portfolio
-            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.5} />
           </a>
         </motion.div>
       </div>

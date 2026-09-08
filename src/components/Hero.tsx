@@ -1,101 +1,126 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
+import { Download, ArrowUpRight } from "lucide-react";
+import { Stamp } from "@/components/dossier";
+
+// Exhibit quick-links on the cover's excerpt strip — dossier codenames,
+// real routes. Work / Field Notes / Inventory / Service Record / Contact.
+const excerpts = [
+  { label: "Work", to: "/projects" },
+  { label: "Field Notes", to: "/about" },
+  { label: "Inventory", to: "/skills" },
+  { label: "Service Record", to: "/experience" },
+  { label: "Contact", to: "/contact" },
+];
+
+// Cover metadata register — facts carried from the previous hero verbatim.
+const register = [
+  { k: "role", v: "SOC Analyst", m: "CryptoGen Nepal" },
+  { k: "cert", v: "Certified Ethical Hacker", m: "EC-Council" },
+  { k: "stack", v: "Multi-SIEM", m: "Forti · LogPoint · Wazuh" },
+  { k: "based", v: "Nepal", m: "Remote · worldwide" },
+];
 
 export const Hero = () => {
+  const reduce = useReducedMotion();
+
   return (
     <section
-      className="min-h-[100svh] relative flex flex-col justify-center px-4 sm:px-6 lg:px-10 pt-28 sm:pt-32 pb-20 overflow-hidden"
-      aria-label="Sujal Lamichhane, Certified Ethical Hacker"
+      className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden pt-32 pb-16 sm:pt-36 lg:pt-40"
+      aria-label="Case file cover — Sujal Lamichhane, Certified Ethical Hacker"
     >
-      {/* Editorial dot grid — very quiet */}
+      {/* Hole-punched margin strip riding the case-ground rule */}
       <div
         aria-hidden
-        className="absolute inset-0 opacity-[0.035] dark:opacity-[0.04] pointer-events-none"
-        style={{
-          backgroundImage: `radial-gradient(circle, hsl(var(--foreground)) 1px, transparent 1px)`,
-          backgroundSize: "34px 34px",
-        }}
+        className="punch-strip pointer-events-none absolute inset-y-0 left-0 w-6 sm:w-10 lg:w-16"
       />
 
-      <div className="max-w-6xl mx-auto relative z-10 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-14 items-center">
-          {/* Left: editorial title block */}
-          <div className="lg:col-span-8 order-2 lg:order-1">
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
+      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
+        {/* Mono header line */}
+        <motion.p
+          initial={reduce ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="mb-10 sm:mb-14 flex flex-wrap items-center gap-x-2 font-mono text-[0.62rem] uppercase tracking-[0.28em] text-muted-foreground"
+        >
+          Case file SL-2026 <span className="text-accent">/</span> Kathmandu,
+          Nepal <span className="text-accent">/</span> Opened: 2026
+        </motion.p>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* Left: stamped title block */}
+          <div className="lg:col-span-7">
+            <motion.div
+              initial={reduce ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.15, duration: 0.5 }}
-              className="text-[0.7rem] font-mono uppercase tracking-[0.32em] text-muted-foreground mb-6 sm:mb-8"
+              transition={{ delay: 0.1, duration: 0.5 }}
+              className="mb-6"
             >
-              soc analyst · certified ethical hacker
-            </motion.p>
+              <Stamp tone="muted" tilt={-3}>
+                <span className="text-xs">Subject</span>
+              </Stamp>
+            </motion.div>
 
             <motion.h1
-              initial={{ opacity: 0, y: 24 }}
+              initial={reduce ? false : { opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.22, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="font-display font-semibold lowercase leading-[0.9] tracking-[-0.045em] text-[3.25rem] sm:text-[5rem] md:text-[6.25rem] lg:text-[7.25rem] text-foreground"
+              transition={{ delay: 0.18, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              className="font-display font-extrabold uppercase leading-[0.88] tracking-[0.005em] text-[3.25rem] sm:text-[5rem] md:text-[6rem] lg:text-[6.5rem] text-foreground"
             >
               sujal
               <br />
-              <span className="font-serif italic font-normal text-foreground/90 tracking-[-0.03em]">
-                lamichhane<span className="text-accent">.</span>
-              </span>
+              lamichhane<span className="text-accent">.</span>
             </motion.h1>
 
+            {/* Five-second role declaration */}
             <motion.p
-              initial={{ opacity: 0, y: 12 }}
+              initial={reduce ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.5 }}
-              className="mt-8 sm:mt-10 max-w-xl text-base sm:text-[1.05rem] text-muted-foreground leading-[1.65]"
+              transition={{ delay: 0.34, duration: 0.5 }}
+              className="mt-6 sm:mt-8 font-mono text-xs sm:text-[0.85rem] uppercase tracking-[0.26em] text-foreground"
+            >
+              SOC Analyst <span className="text-accent">·</span> CEH v13
+              <span className="text-muted-foreground"> · CryptoGen Nepal</span>
+            </motion.p>
+
+            <motion.p
+              initial={reduce ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.42, duration: 0.5 }}
+              className="mt-6 max-w-xl text-sm sm:text-base text-muted-foreground leading-[1.7]"
             >
               A cybersecurity practitioner working across{" "}
               <span className="text-foreground">SOC operations</span>, threat
-              triage, and detection engineering, with hands-on time in
-              FortiSIEM, LogPoint, LogRhythm, and Wazuh.
+              triage, and detection engineering, with hands-on time in FortiSIEM,
+              LogPoint, LogRhythm, and Wazuh.
             </motion.p>
 
-            {/* CTAs — restrained */}
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
+              initial={reduce ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5, duration: 0.5 }}
-              className="mt-10 sm:mt-12 flex flex-col sm:flex-row gap-3 sm:gap-4"
+              className="mt-9 sm:mt-10 flex flex-col sm:flex-row gap-3 sm:gap-4"
             >
-              <Link
-                to="/projects"
-                className="group inline-flex items-center justify-between gap-6 h-14 pl-7 pr-3 rounded-full bg-accent text-accent-foreground text-[0.72rem] font-medium uppercase tracking-[0.24em] transition-all duration-500 hover:pl-8"
-              >
-                <span>Selected work</span>
-                <span className="flex items-center justify-center h-11 w-11 rounded-full bg-white/15 transition-transform duration-500 group-hover:rotate-45">
-                  <ArrowUpRight className="h-4 w-4" />
-                </span>
+              <Link to="/resume" className="btn-stamp">
+                <Download className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                Download Case File
               </Link>
-              <Link
-                to="/contact"
-                className="inline-flex items-center justify-center h-14 px-8 rounded-full border border-foreground/15 text-foreground text-[0.72rem] font-medium uppercase tracking-[0.24em] transition-all duration-500 hover:border-accent hover:text-accent"
-              >
-                Get in touch
+              <Link to="/contact" className="btn-queued">
+                Open Channel
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
               </Link>
             </motion.div>
           </div>
 
-          {/* Right: portrait — editorial framed */}
+          {/* Right: ID photo taped into the file */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={reduce ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.35, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-4 order-1 lg:order-2 flex lg:justify-end"
+            transition={{ delay: 0.28, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5 flex lg:justify-end"
           >
-            <figure data-bug-target className="relative w-52 sm:w-64 lg:w-full lg:max-w-[20rem] aspect-square">
-              {/* Soft accent halo */}
-              <div
-                aria-hidden
-                className="absolute -inset-3 rounded-full opacity-60 blur-2xl"
-                style={{ background: "radial-gradient(circle, hsl(var(--accent) / 0.18), transparent 70%)" }}
-              />
-              <div className="relative aspect-square overflow-hidden rounded-full ring-1 ring-foreground/10 bg-foreground/[0.02] shadow-2xl">
+            <figure data-bug-target className="relative w-56 sm:w-72 lg:w-full lg:max-w-[21rem]">
+              <div className="archive-image corner-clip">
                 <img
                   src="/sujal-uploads/sujallamichhane-ai.jpeg"
                   alt="Sujal Lamichhane"
@@ -104,35 +129,67 @@ export const Hero = () => {
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"
-                  className="absolute inset-0 h-full w-full object-cover"
+                  className="block aspect-square w-full object-cover"
                 />
-                <div className="absolute inset-0 rounded-full ring-1 ring-inset ring-white/10 pointer-events-none" />
+              </div>
+              <span
+                aria-hidden
+                className="tape -top-2.5 left-6 -rotate-3"
+              />
+              <span
+                aria-hidden
+                className="tape -bottom-2.5 right-6 rotate-2"
+              />
+              <div
+                className="absolute -bottom-6 -left-2 sm:-left-4 z-10 animate-stamp-slam"
+                style={{ transformOrigin: "center" }}
+              >
+                <Stamp tone="accent" tilt={-6}>
+                  <span className="text-lg sm:text-xl">Open Case</span>
+                </Stamp>
               </div>
             </figure>
           </motion.div>
         </div>
 
-        {/* Bottom editorial rule + credentials — hairline, no boxed grid */}
-        <motion.div
-          initial={{ opacity: 0 }}
+        {/* Excerpt strip — exhibit tabs as quick links */}
+        <motion.nav
+          aria-label="Exhibit quick links"
+          initial={reduce ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 0.7, duration: 0.6 }}
-          className="mt-20 sm:mt-28 pt-6 border-t border-foreground/10 grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8"
+          transition={{ delay: 0.65, duration: 0.6 }}
+          className="mt-16 sm:mt-20 pt-5 file-rule flex flex-wrap items-center gap-x-2 gap-y-3"
         >
-          {[
-            { k: "role", v: "SOC Analyst", m: "CryptoGen Nepal" },
-            { k: "cert", v: "Certified Ethical Hacker", m: "EC-Council" },
-            { k: "stack", v: "Multi-SIEM", m: "Forti · LogPoint · Wazuh" },
-            { k: "based", v: "Nepal", m: "Remote · worldwide" },
-          ].map((s) => (
+          <span className="evidence-id mr-2">EX-00-COVER</span>
+          {excerpts.map((e, i) => (
+            <span key={e.to} className="flex items-center gap-x-2">
+              {i > 0 && <span className="text-accent font-mono text-[0.62rem]" aria-hidden>/</span>}
+              <Link
+                to={e.to}
+                className="min-h-[44px] inline-flex items-center px-2.5 py-1 font-mono text-[0.62rem] uppercase tracking-[0.2em] border border-border text-muted-foreground hover:border-accent hover:text-accent transition-colors"
+              >
+                {e.label}
+              </Link>
+            </span>
+          ))}
+        </motion.nav>
+
+        {/* Cover metadata register */}
+        <motion.div
+          initial={reduce ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.75, duration: 0.6 }}
+          className="mt-8 pt-5 file-rule grid grid-cols-2 sm:grid-cols-4 gap-x-8 gap-y-6"
+        >
+          {register.map((s) => (
             <div key={s.k} className="min-w-0">
-              <p className="text-[0.58rem] font-mono uppercase tracking-[0.28em] text-muted-foreground/60 mb-2">
-                <span className="text-accent">/</span>{s.k}
+              <p className="mb-1.5 font-mono text-[0.58rem] uppercase tracking-[0.28em] text-muted-foreground">
+                {s.k} <span className="text-accent">:</span>
               </p>
-              <p className="text-[0.95rem] sm:text-[1rem] font-display font-medium text-foreground tracking-tight truncate">
+              <p className="text-[0.85rem] sm:text-[0.92rem] font-display font-medium text-foreground tracking-tight truncate">
                 {s.v}
               </p>
-              <p className="text-[0.72rem] text-muted-foreground/80 mt-1 truncate">
+              <p className="text-[0.68rem] font-mono text-muted-foreground/90 mt-0.5 truncate">
                 {s.m}
               </p>
             </div>
