@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
@@ -6,10 +5,6 @@ import { WorkExperience } from "@/components/WorkExperience";
 import { SEOHead } from "@/components/SEOHead";
 
 const ExperiencePage = () => {
-  useEffect(() => {
-    document.title = "Experience - Sujal Lamichhane | SOC Analyst";
-  }, []);
-
   const experienceJsonLd = {
     "@context": "https://schema.org",
     "@type": "ProfilePage",

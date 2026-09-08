@@ -1,7 +1,7 @@
-import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
+import { SEOHead } from "@/components/SEOHead";
 import { Mountain, Code, Music, Footprints, Gamepad2, Moon, Trophy } from "lucide-react";
 import aboutPhoto from "@/assets/sujal-about.jpg";
 
@@ -23,12 +23,13 @@ const facts = [
 ];
 
 const AboutPage = () => {
-  useEffect(() => {
-    document.title = "About - Sujal Lamichhane | Cybersecurity Professional";
-  }, []);
-
   return (
     <div className="min-h-screen bg-background">
+      <SEOHead
+        title="About - Sujal Lamichhane | Cybersecurity Professional"
+        description="Get to know Sujal Lamichhane, SOC Analyst and Certified Ethical Hacker from Chitwan, Nepal. Hobbies, facts, and the person behind the terminal."
+        canonicalPath="/about"
+      />
       <Navigation />
 
       <main className="pt-28 sm:pt-36 pb-20 sm:pb-28 relative">
