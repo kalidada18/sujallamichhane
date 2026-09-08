@@ -265,12 +265,6 @@ input, textarea { caret-color: hsl(var(--accent)); }
   border-top: 3px double hsl(var(--foreground) / 0.4);
 }
 
-/* Evidence photo with the bottom-right corner cropped off — also how the
-   file room hides the AI portrait's watermark spark, no pixels fabricated. */
-.corner-clip {
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2.5rem), calc(100% - 2.5rem) 100%, 0 100%);
-}
-
 /* ---------- Scan-photo treatment (real images enter the file) ---------- */
 .archive-image {
   position: relative;

@@ -16,10 +16,35 @@ const excerpts = [
 // Cover metadata register — facts carried from the previous hero verbatim.
 const register = [
   { k: "role", v: "SOC Analyst", m: "CryptoGen Nepal" },
-  { k: "cert", v: "Certified Ethical Hacker", m: "EC-Council" },
+  { k: "cert", v: "CEH v13", m: "EC-Council" },
   { k: "stack", v: "Multi-SIEM", m: "Forti · LogPoint · Wazuh" },
   { k: "based", v: "Nepal", m: "Remote · worldwide" },
 ];
+
+// Red pushpin — authored SVG so it reads as an object hanging the photo:
+// dome with specular, rim, tapered needle, cast shadow on the paper.
+const Pushpin = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 40 46" aria-hidden className={className}>
+    <defs>
+      <radialGradient id="pin-head" cx="34%" cy="28%" r="80%">
+        <stop offset="0%" stopColor="#ff8a80" />
+        <stop offset="38%" stopColor="#e8452c" />
+        <stop offset="82%" stopColor="#b3210f" />
+        <stop offset="100%" stopColor="#7e1607" />
+      </radialGradient>
+      <linearGradient id="pin-needle" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stopColor="#e6e9ec" />
+        <stop offset="45%" stopColor="#9aa2aa" />
+        <stop offset="100%" stopColor="#4d555c" />
+      </linearGradient>
+    </defs>
+    <ellipse cx="20" cy="42.6" rx="7.5" ry="2.1" fill="#000" opacity="0.22" />
+    <path d="M19.1 26 L20.9 26 L20.3 42.4 L19.7 42.4 Z" fill="url(#pin-needle)" />
+    <circle cx="20" cy="16.5" r="13" fill="url(#pin-head)" stroke="#6f1306" strokeWidth="1.4" />
+    <ellipse cx="15.4" cy="11.6" rx="4.6" ry="2.9" fill="#fff" opacity="0.5" transform="rotate(-24 15.4 11.6)" />
+    <path d="M8.6 23.4 A13 13 0 0 0 31.4 23.4" fill="none" stroke="#4d0e04" strokeWidth="2.2" opacity="0.45" />
+  </svg>
+);
 
 export const Hero = () => {
   const reduce = useReducedMotion();
@@ -87,12 +112,11 @@ export const Hero = () => {
               initial={reduce ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.42, duration: 0.5 }}
-              className="mt-6 max-w-xl text-sm sm:text-base text-muted-foreground leading-[1.7]"
+              className="mt-6 max-w-xl text-base sm:text-lg text-muted-foreground leading-[1.7]"
             >
-              A cybersecurity practitioner working across{" "}
-              <span className="text-foreground">SOC operations</span>, threat
-              triage, and detection engineering, with hands-on time in FortiSIEM,
-              LogPoint, LogRhythm, and Wazuh.
+              I find what&apos;s already inside{" "}
+              <span className="text-foreground">your network</span>. Then I make
+              sure it <span className="font-serif italic font-normal text-foreground">can&apos;t happen again</span>.
             </motion.p>
 
             <motion.div
@@ -120,7 +144,7 @@ export const Hero = () => {
             className="lg:col-span-5 flex lg:justify-end"
           >
             <figure data-bug-target className="relative w-56 sm:w-72 lg:w-full lg:max-w-[21rem]">
-              <div className="archive-image corner-clip">
+              <div className="archive-image">
                 <img
                   src="/sujal-uploads/sujallamichhane-ai.jpeg"
                   alt="Sujal Lamichhane"
@@ -136,10 +160,8 @@ export const Hero = () => {
                 aria-hidden
                 className="tape -top-2.5 left-6 -rotate-3"
               />
-              <span
-                aria-hidden
-                className="tape -bottom-2.5 right-6 rotate-2"
-              />
+              {/* pinned at the corner, the way the photo actually hangs */}
+              <Pushpin className="absolute right-4 bottom-1 w-6 sm:w-7 drop-shadow-sm" />
               <div
                 className="absolute -bottom-6 -left-2 sm:-left-4 z-10 animate-stamp-slam"
                 style={{ transformOrigin: "center" }}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- The Audit Dossier emblem: manila exhibit tab + red rubber stamp "S" on case slate -->
+  <rect width="64" height="64" rx="4" fill="#0a0f14"/>
+  <path d="M6 14 h22 l5 7 h25 v36 a4 4 0 0 1 -4 4 H10 a4 4 0 0 1 -4 -4 Z" fill="#c8a44a"/>
+  <path d="M6 21 h52" stroke="#a3822f" stroke-width="2"/>
+  <circle cx="36" cy="40" r="15" fill="none" stroke="#e8452c" stroke-width="4"/>
+  <circle cx="36" cy="40" r="10.5" fill="none" stroke="#e8452c" stroke-width="1.6"/>
+  <text x="36" y="47.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="21" fill="#e8452c">S</text>
+</svg>
