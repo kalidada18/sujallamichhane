@@ -160,10 +160,12 @@ export const Hero = () => {
                 aria-hidden
                 className="tape -top-2.5 left-6 -rotate-3"
               />
-              {/* pinned at the corner, the way the photo actually hangs */}
-              <Pushpin className="absolute right-4 bottom-1 w-6 sm:w-7 drop-shadow-sm" />
+              {/* pinned at the top corner, so the photo hangs from tape-left + pin-right */}
+              <Pushpin className="absolute -top-2.5 right-5 w-6 sm:w-7 drop-shadow-sm" />
+              {/* stamp breaks the photo's bottom-left corner; left-4 (not negative)
+                  keeps it on-screen when the column stacks on mobile */}
               <div
-                className="absolute -bottom-6 -left-2 sm:-left-4 z-10 animate-stamp-slam"
+                className="absolute -bottom-5 left-4 sm:left-6 z-10 animate-stamp-slam"
                 style={{ transformOrigin: "center" }}
               >
                 <Stamp tone="accent" tilt={-6}>

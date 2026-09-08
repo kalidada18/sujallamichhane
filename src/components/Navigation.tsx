@@ -84,21 +84,8 @@ export const Navigation = () => {
         transition={{ duration: 0.3, ease: "easeInOut" }}
         aria-label="Case file navigation"
       >
-        {/* Status strip */}
-        <div className="file-rule flex items-center justify-between px-4 sm:px-6 lg:px-10 py-1 font-mono text-[0.6rem] uppercase tracking-[0.22em] text-muted-foreground">
-          <span className="hidden sm:inline">
-            Case file SL-2026 <span className="text-accent">/</span> Subject: Lamichhane, S.
-          </span>
-          <span className="sm:hidden">Case SL-2026</span>
-          <span className="flex items-center gap-1.5">
-            Status:
-            <span
-              className="inline-block h-1.5 w-1.5 animate-status-blink bg-[hsl(var(--evidence))]"
-              aria-hidden="true"
-            />
-            <span className="text-[hsl(var(--evidence))]">Open</span>
-          </span>
-        </div>
+        {/* Margin strip — kept as a spacer so page top padding stays tuned */}
+        <div aria-hidden className="file-rule py-1" />
 
         {/* Main bar */}
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10">

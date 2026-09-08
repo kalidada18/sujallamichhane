@@ -1,7 +1,13 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
-import { CaseSheet, ExhibitHeading, Stamp } from "@/components/dossier";
+import { ExhibitHeading } from "@/components/dossier";
 import cehLogo from "@/assets/ceh-logo.png";
+
+/**
+ * THE SEAL PAGE — the back of the registrar's folio. One CEH seal block
+ * (the certificate itself, pressed into view) over a ruled register of
+ * endorsements. VERIFY links are always visible; the rubber stamp is a
+ * hover/focus impression, never the carrier of the fact. All counts derived.
+ */
 
 const certifications = [
   {
@@ -55,27 +61,19 @@ const certifications = [
   },
 ];
 
-/** Compact rubber stamp for credential rows — same .stamp material, trimmed ink. */
-function VerifiedStamp() {
-  return (
-    <span
-      className="stamp text-evidence shrink-0"
-      style={{
-        padding: "0.12rem 0.45rem",
-        letterSpacing: "0.16em",
-        fontSize: "0.55rem",
-        transform: "rotate(-2deg)",
-      }}
-    >
-      Verified
-    </span>
-  );
-}
+const featured = certifications.find((c) => c.featured)!;
+const register = certifications.filter((c) => !c.featured);
+const total = certifications.length;
+const entered2024 = register.filter((c) => c.date === "2024").length;
 
 export const Certifications = () => {
-  const reduce = useReducedMotion();
-  const featured = certifications.filter((c) => c.featured);
-  const register = certifications.filter((c) => !c.featured);
+  const reduce = !!useReducedMotion();
+
+  const sealGraphic = (
+    <div className="cert-seal" aria-hidden="true" {...(reduce ? { style: { transform: "rotate(-1.5deg)" } } : {})}>
+      <img src={cehLogo} alt="" loading="lazy" />
+    </div>
+  );
 
   return (
     <section aria-label="Certified annex">
@@ -86,93 +84,100 @@ export const Certifications = () => {
         italicWord="verified"
         note="issuer-verified, links live"
       />
-      <p className="-mt-6 mb-10 max-w-xl text-base leading-relaxed text-muted-foreground">
-        Industry-recognized credentials backing the offensive and defensive
-        security work.
-      </p>
 
-      {/* Primary annex: the CEH badge, certified */}
-      {featured.map((cert) => (
-        <motion.a
-          key={cert.title}
-          href={cert.link}
+      <article className="folio-sheet folio-sheet--annex">
+        <header className="folio-mast">
+          <span>annex of endorsements — credentials</span>
+          <span>
+            {total} credentials · all issuer-verifiable
+          </span>
+        </header>
+        <div className="file-rule-double" aria-hidden="true" />
+
+        <a
+          className="seal-block"
+          href={featured.link}
           target="_blank"
           rel="noopener noreferrer"
-          initial={{ opacity: 0, y: reduce ? 0 : 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.5 }}
-          className="group block mb-8"
+          aria-label={`Verify ${featured.title} at ${featured.issuer}`}
         >
-          <CaseSheet hover className="flex flex-col sm:flex-row items-start sm:items-center gap-6 p-6 sm:p-8">
-            <div className="shrink-0 border border-border bg-background p-4">
-              <img
-                src={cehLogo}
-                alt="Certified Ethical Hacker badge"
-                className="h-20 w-20 object-contain"
-                loading="lazy"
-              />
-            </div>
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center justify-between gap-4">
-                <span className="evidence-id">EX-CERT-01</span>
-                <Stamp tone="evidence" tilt={-3}>
-                  <span className="text-[0.7rem]">Verified</span>
-                </Stamp>
-              </div>
-              <h3 className="mt-3 font-display text-2xl font-medium tracking-tight text-foreground transition-colors group-hover:text-accent">
-                {cert.title}
-              </h3>
-              <p className="mt-2 font-mono text-[0.68rem] uppercase tracking-[0.22em] text-muted-foreground">
-                issuer: {cert.issuer} <span aria-hidden="true" className="px-1">·</span>{" "}
-                entered: {cert.date}
-              </p>
-            </div>
-            <ArrowUpRight
-              className="hidden sm:block h-5 w-5 shrink-0 text-muted-foreground transition-colors group-hover:text-accent"
-              strokeWidth={1.5}
-              aria-hidden="true"
-            />
-          </CaseSheet>
-        </motion.a>
-      ))}
-
-      {/* Credential register — hairline rows, issuer + year in mono */}
-      <CaseSheet>
-        <div className="divide-y divide-border/60">
-          {register.map((cert, index) => (
-            <motion.a
-              key={cert.title}
-              href={cert.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              initial={{ opacity: 0, y: reduce ? 0 : 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.4, delay: reduce ? 0 : index * 0.05 }}
-              className="group flex flex-wrap items-center gap-x-5 gap-y-2 px-5 sm:px-7 py-4 transition-colors hover:bg-[hsl(var(--foreground)/0.03)]"
+          {reduce ? (
+            sealGraphic
+          ) : (
+            // the seal gets pressed onto the page, once
+            <motion.div
+              initial={{ opacity: 0, scale: 1.25, rotate: -8, filter: "blur(3px)" }}
+              whileInView={{
+                opacity: [0, 1, 1],
+                scale: [1.25, 0.97, 1],
+                rotate: [-8, 1, -1.5],
+                filter: ["blur(3px)", "blur(0px)", "blur(0px)"],
+              }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.6, times: [0, 0.6, 1], ease: [0.2, 0.9, 0.3, 1] }}
             >
-              <span className="font-mono text-[0.62rem] uppercase tracking-[0.24em] text-muted-foreground shrink-0">
-                EX-CERT-0{index + 2}
-              </span>
-              <div className="min-w-0 flex-1">
-                <h3 className="font-display text-base tracking-tight text-foreground transition-colors group-hover:text-accent">
-                  {cert.title}
-                </h3>
-                <p className="mt-1 font-mono text-[0.62rem] uppercase tracking-[0.2em] text-muted-foreground">
-                  {cert.issuer} <span aria-hidden="true">·</span> {cert.date}
-                </p>
-              </div>
-              <VerifiedStamp />
-              <ArrowUpRight
-                className="h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-accent"
-                strokeWidth={1.5}
-                aria-hidden="true"
-              />
-            </motion.a>
-          ))}
-        </div>
-      </CaseSheet>
+              {sealGraphic}
+            </motion.div>
+          )}
+          <div className="seal-meta">
+            <p className="seal-caption">EC·COUNCIL · Certified Ethical Hacker · v13 · verified</p>
+            <p className="seal-facts">
+              ISSUED {featured.date} · CERT. CEH v13 · AUTHORITY {featured.issuer.toUpperCase()}
+            </p>
+            <span className="ribbon-link">Verify badge</span>
+          </div>
+        </a>
+
+        <div className="file-rule-double" aria-hidden="true" />
+        <p className="register-eyebrow">
+          {entered2024} entered 2024 — while the degree was in progress
+        </p>
+
+        {reduce ? (
+          <ol className="seal-register">{registerRows}</ol>
+        ) : (
+          <motion.ol
+            className="seal-register"
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.5 }}
+          >
+            {registerRows}
+          </motion.ol>
+        )}
+
+        <div className="file-rule-double" aria-hidden="true" />
+        <p className="end-annex">End of annex</p>
+      </article>
     </section>
   );
 };
+
+const registerRows = register.map((cert, i) => (
+  <li className="register-row" key={cert.title}>
+    <span className="endorse-no">
+      Endorsement {String(i + 2).padStart(2, "0")}/{String(total).padStart(2, "0")}
+    </span>
+    <div className="cred">
+      <h3>{cert.title}</h3>
+      <p className="cred-meta">
+        {cert.issuer} · {cert.date}
+      </p>
+    </div>
+    <div className="verify-stub">
+      <a
+        href={cert.link}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Verify ${cert.title} at ${cert.issuer}`}
+        className="verify-link"
+      >
+        Verify ↗
+      </a>
+      <span className="stamp-box" aria-hidden="true">
+        <span className="stamp stamp--verified text-evidence">Verified</span>
+      </span>
+    </div>
+  </li>
+));

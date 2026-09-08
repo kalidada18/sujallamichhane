@@ -36,7 +36,7 @@ const ProjectsPage = () => {
 
       <Navigation />
 
-      <main className="responsive-container pt-28 sm:pt-32 pb-16 relative z-10">
+      <main className="responsive-container pt-28 sm:pt-32 pb-16 relative z-10 lg:pl-24 xl:pl-10">
         <h1 className="sr-only">Projects</h1>
         <Projects />
       </main>

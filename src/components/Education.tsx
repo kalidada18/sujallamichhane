@@ -1,37 +1,121 @@
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, MapPin } from "lucide-react";
-import { CaseSheet, ExhibitHeading } from "@/components/dossier";
+import { useRef, type ReactNode } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
+import { ExternalLink } from "lucide-react";
+import { ExhibitHeading, Stamp } from "@/components/dossier";
 
-const education = [
+/**
+ * THE REGISTRAR'S FOLIO — /education is not a list of records, it IS
+ * the records: one continuous course-ruled transcript sheet whose three
+ * entries are pages of the same document. The data is uneven on purpose:
+ * Lyceum is loud (13 years -> stencil numeral + measured year-rule band),
+ * Orchid is quiet (2 years, no numeral), Forbes is the premium leaf (the
+ * only guilloché frame, the only apostille with an issuing-authority link).
+ * Three hand-written blocks, no card loop.
+ */
+
+type EduKind = "school" | "plus2" | "degree";
+const education: {
+  id: string;
+  kind: EduKind;
+  regNo: string;
+  school: string;
+  schoolUrl?: string;
+  degree: string;
+  start: number;
+  end: number;
+  location: string;
+  highlights: string[];
+}[] = [
   {
-    school: "Forbes College",
-    schoolUrl: "https://forbescollege.edu.np/",
-    degree: "Bachelor's Degree in Computer Science (Cyber Security & Networking)",
-    period: "2023 - 2026",
-    location: "Bharatpur, Nepal",
-    status: "Completed",
-    highlights: ["Cybersecurity Focus", "Digital Forensics", "Network Security"],
+    id: "EX-EDU-A",
+    kind: "school",
+    regNo: "REG. 2007/1",
+    school: "Lyceum International Model School",
+    degree: "High School",
+    start: 2007,
+    end: 2020,
+    location: "Ratnanagar",
+    highlights: ["Science Stream", "Mathematics", "Computer Studies"],
   },
   {
+    id: "EX-EDU-B",
+    kind: "plus2",
+    regNo: "REG. 2020/2",
     school: "Orchid Science College",
-    degree: "Computer Science",
-    period: "2020 - 2022",
-    location: "Bharatpur, Nepal",
-    status: "Completed",
+    degree: "Computer Science (+2)",
+    start: 2020,
+    end: 2022,
+    location: "Bharatpur",
     highlights: ["Programming", "Database Management", "Web Development"],
   },
   {
-    school: "Lyceum International Model School",
-    degree: "High School",
-    period: "2007 - 2020",
-    location: "Ratnanagar, Nepal",
-    status: "Completed",
-    highlights: ["Science Stream", "Mathematics", "Computer Studies"],
+    id: "EX-EDU-C",
+    kind: "degree",
+    regNo: "REG. 2023/3",
+    school: "Forbes College",
+    schoolUrl: "https://forbescollege.edu.np/",
+    degree: "Bachelor's Degree in Computer Science (Cyber Security & Networking)",
+    start: 2023,
+    end: 2026,
+    location: "Bharatpur",
+    highlights: ["Cybersecurity Focus", "Digital Forensics", "Network Security"],
   },
 ];
 
+// chronological — the folio reads oldest leaf first
+const [lyceum, orchid, forbes] = education;
+const span = (e: (typeof education)[number]) => e.end - e.start;
+const period = (e: (typeof education)[number]) => `${e.start}–${e.end}`;
+
+/** Registrar stamp that lands (slams) once its entry scrolls into view. */
+function LandedStamp({
+  reduce,
+  tone,
+  children,
+}: {
+  reduce: boolean;
+  tone: "evidence" | "muted";
+  children: ReactNode;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-80px" });
+  return (
+    <span ref={ref} className={reduce ? undefined : inView ? "animate-stamp-slam" : "opacity-0"}>
+      <Stamp tone={tone} tilt={-4}>
+        {children}
+      </Stamp>
+    </span>
+  );
+}
+
+function RegLines({ entry }: { entry: (typeof education)[number] }) {
+  return (
+    <ul className="mt-3" role="list">
+      {entry.highlights.map((h) => (
+        <li className="reg-line" key={h}>
+          <span>{h}</span>
+          <span className="dot-leader" aria-hidden="true" />
+          <span className="reg-yr">
+            <time dateTime={String(entry.start)}>{entry.start}</time>–<time dateTime={String(entry.end)}>{entry.end}</time>
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const feed = (reduce: boolean, delay: number) =>
+  reduce
+    ? {}
+    : {
+        initial: { opacity: 0, y: 14 },
+        whileInView: { opacity: 1, y: 0 },
+        viewport: { once: true, margin: "-60px" },
+        transition: { duration: 0.5, delay },
+      };
+
 export const Education = () => {
-  const reduce = useReducedMotion();
+  const reduce = !!useReducedMotion();
 
   return (
     <section aria-label="Academic records">
@@ -42,78 +126,117 @@ export const Education = () => {
         italicWord="transcripts"
         note="attached academic records"
       />
-      <p className="-mt-6 mb-10 max-w-xl text-base leading-relaxed text-muted-foreground">
-        The academic path behind the security work, from school through a
-        cybersecurity-focused Computer Science degree.
-      </p>
 
-      <div className="space-y-6">
-        {education.map((edu, index) => (
-          <motion.div
-            key={edu.school}
-            initial={{ opacity: 0, y: reduce ? 0 : 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.5, delay: reduce ? 0 : index * 0.1 }}
-          >
-            <CaseSheet hover className="p-5 sm:p-7">
-              <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-                <span className="evidence-id">EX-TRANS-0{index + 1}</span>
-                <span className="font-mono text-[0.62rem] uppercase tracking-[0.24em] text-evidence">
-                  {edu.status}
-                </span>
-              </div>
+      <article className="folio-sheet">
+        <header className="folio-mast">
+          <span>office of the registrar — academic record</span>
+          <span>
+            file edu·2007–2026 · {education.length} records
+          </span>
+        </header>
+        <div className="file-rule-double" aria-hidden="true" />
 
-              <p className="mt-4 font-mono text-xs uppercase tracking-[0.24em] text-foreground">
-                {edu.period}
-              </p>
+        {/* 1 · LYCEUM — thirteen years, the loud leaf */}
+        <motion.section className="entry" data-kind="school" {...feed(reduce, 0)}>
+          <span className="wm-numeral" aria-hidden="true">
+            {span(lyceum)}
+          </span>
+          <div className="entry-head">
+            <span className="reg-no">{lyceum.regNo}</span>
+            <span className="flex items-center gap-3">
+              <span className="font-mono text-[0.58rem] uppercase tracking-[0.18em] text-muted-foreground sm:hidden">
+                {span(lyceum)} yrs
+              </span>
+              <LandedStamp reduce={reduce} tone="evidence">
+                <span className="text-[0.7rem]">Completed · registrar</span>
+              </LandedStamp>
+            </span>
+          </div>
+          <h3 className="serif-title">{lyceum.school}</h3>
+          <p className="entry-aside">
+            {span(lyceum)} years on one record — school through +2 science stream · {lyceum.location}
+          </p>
+          <div className="year-rules" aria-hidden="true">
+            <span className="yr">{lyceum.start}</span>
+            <span className="yr yr--end">{lyceum.end}</span>
+          </div>
+          <RegLines entry={lyceum} />
+        </motion.section>
 
-              {edu.schoolUrl ? (
+        <div className="cut-rule" aria-hidden="true" />
+
+        {/* 2 · ORCHID — two years, deliberately quiet */}
+        <motion.section className="entry" data-kind="plus2" {...feed(reduce, 0.08)}>
+          <div className="entry-head">
+            <span className="reg-no">{orchid.regNo}</span>
+            <LandedStamp reduce={reduce} tone="muted">
+              <span className="text-[0.7rem]">Completed · registrar</span>
+            </LandedStamp>
+          </div>
+          <h3 className="serif-title">{orchid.school}</h3>
+          <p className="entry-aside">
+            SEE / +2 system — +2 {orchid.degree} · {orchid.location}
+          </p>
+          <RegLines entry={orchid} />
+        </motion.section>
+
+        <div className="cut-rule" aria-hidden="true" />
+
+        {/* 3 · FORBES — the premium leaf: guilloché frame + apostille */}
+        <motion.section className="entry" data-kind="degree" {...feed(reduce, 0.16)}>
+          <div className="guilloche-frame">
+            <span className="corner-tick" aria-hidden="true" />
+            <span className="corner-tick" aria-hidden="true" />
+            <span className="corner-tick" aria-hidden="true" />
+            <span className="corner-tick" aria-hidden="true" />
+            <span className="ribbon-marker" aria-hidden="true" />
+            <span className="seal-ghost" aria-hidden="true" />
+
+            <div className="entry-head">
+              <span className="reg-no">{forbes.regNo}</span>
+              <LandedStamp reduce={reduce} tone="evidence">
+                <span className="text-[0.7rem]">Completed · registrar</span>
+              </LandedStamp>
+            </div>
+            <p className="diploma-kicker">bachelor's degree</p>
+            <h3 className="diploma-degree">Computer Science</h3>
+            <p className="diploma-conc">Cyber Security &amp; Networking</p>
+            <h4 className="serif-title">Forbes College — {forbes.location}</h4>
+            <p className="mt-4 font-mono text-[0.56rem] uppercase tracking-[0.22em] text-muted-foreground">
+              core modules
+            </p>
+            <RegLines entry={forbes} />
+
+            <div className="apostille">
+              <span className="stamp-mount">
+                <LandedStamp reduce={reduce} tone="evidence">
+                  <span className="text-[0.62rem]">Registrar ended</span>
+                </LandedStamp>
+              </span>
+              <p>ISSUING AUTHORITY: Forbes College, {forbes.location}</p>
+              <p>PERIOD ON FILE: {period(forbes)}</p>
+              <p>
+                AUTHORITY RECORD:{" "}
                 <a
-                  href={edu.schoolUrl}
+                  href={forbes.schoolUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group mt-2 inline-flex items-center gap-2 font-display text-xl sm:text-2xl font-medium lowercase tracking-tight text-foreground transition-colors hover:text-accent"
+                  aria-label="Verify degree against issuing authority Forbes College"
                 >
-                  {edu.school}
-                  <ArrowUpRight
-                    className="h-4 w-4 shrink-0 opacity-40 transition-opacity group-hover:opacity-100"
-                    strokeWidth={1.5}
-                    aria-hidden="true"
-                  />
+                  verify against issuing authority
+                  <ExternalLink className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" />
                 </a>
-              ) : (
-                <h3 className="mt-2 font-display text-xl sm:text-2xl font-medium lowercase tracking-tight text-foreground">
-                  {edu.school}
-                </h3>
-              )}
-
-              <p className="mt-1.5 text-[0.95rem] leading-relaxed text-muted-foreground max-w-2xl">
-                {edu.degree}
               </p>
+            </div>
+          </div>
+        </motion.section>
 
-              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5">
-                <span className="inline-flex items-center gap-1.5 text-[0.72rem] text-muted-foreground">
-                  <MapPin className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-                  {edu.location}
-                </span>
-              </div>
-
-              <div className="file-rule mt-5 mb-4" aria-hidden="true" />
-              <div className="flex flex-wrap gap-2">
-                {edu.highlights.map((h) => (
-                  <span
-                    key={h}
-                    className="border border-border bg-background px-2.5 py-1 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-foreground"
-                  >
-                    {h}
-                  </span>
-                ))}
-              </div>
-            </CaseSheet>
-          </motion.div>
-        ))}
-      </div>
+        <footer className="folio-memo">
+          Endorsement: all {education.length} records completed. Gap on file: {orchid.end}–
+          {forbes.start}. Verification hierarchy: the degree carries an issuing-authority link;
+          school and +2 entries are on file with no public online registry — stated, not missing.
+        </footer>
+      </article>
     </section>
   );
 };
