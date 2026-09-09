@@ -1,10 +1,9 @@
 /*
   # Dropped vs old policy: 'unsafe-eval', cdn.emailjs.com (emailjs is bundled), fonts.googleapis/gstatic
-  # (fonts are self-hosted via fontsource), supabase/openrouter (no code references), img-src https: wildcard.
-  # 'unsafe-inline' in script-src is kept only so the Vite dev HMR preamble runs; prod build has no inline
-  # scripts (JSON-LD blocks are ld+json data blocks, CSP-exempt). Remove if dev is served CSP-free.
+  # (fonts are self-hosted via fontsource), supabase/openrouter (no code references), img-src https: wildcard,
+  # and script-src 'unsafe-inline' (prod build has no inline scripts; Vite dev server does not apply this file).
   # style-src 'unsafe-inline' is required by framer-motion's runtime <style> injection + inline style attrs.
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.simpleicons.org; font-src 'self' data:; connect-src 'self' https://api.emailjs.com https://cloudflareinsights.com https://static.cloudflareinsights.com; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.simpleicons.org; font-src 'self' data:; connect-src 'self' https://api.emailjs.com https://cloudflareinsights.com https://static.cloudflareinsights.com; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
 
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   X-Content-Type-Options: nosniff

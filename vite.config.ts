@@ -37,7 +37,18 @@ export default defineConfig(({ mode }) => ({
   esbuild: {
     drop: mode === "production" ? ["console", "debugger"] : [],
   },
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      // CSP is header-only (public/_headers) in prod. The index.html meta CSP is the
+      // only CSP the dev server applies — and script-src dropped 'unsafe-inline', which
+      // would block Vite's inline HMR preamble. Strip the meta in dev, keep in build.
+      name: "drop-csp-meta-in-dev",
+      apply: "serve",
+      transformIndexHtml: (html: string) =>
+        html.replace(/\s*<meta http-equiv="Content-Security-Policy"[^>]*>/, ""),
+    },
+  ],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

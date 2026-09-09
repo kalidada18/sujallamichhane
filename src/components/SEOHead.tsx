@@ -85,4 +85,3 @@ function updateLink(rel: string, href: string) {
   element.setAttribute("href", href);
 }
 
-export default SEOHead;
