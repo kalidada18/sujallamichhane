@@ -35,7 +35,7 @@ const NotFound = () => {
       {/* Editorial dot grid - matches the Hero language */}
       <div
         aria-hidden
-        className="absolute inset-0 opacity-[0.035] dark:opacity-[0.04] pointer-events-none"
+        className="absolute inset-0 opacity-[0.035] pointer-events-none"
         style={{
           backgroundImage: `radial-gradient(circle, hsl(var(--foreground)) 1px, transparent 1px)`,
           backgroundSize: "34px 34px",
