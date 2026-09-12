@@ -1,6 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
+import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
@@ -39,6 +40,25 @@ export default defineConfig(({ mode }) => ({
   },
   plugins: [
     react(),
+    {
+      // Kill the render-blocking stylesheet: inline the (small) built CSS into the HTML
+      // so first paint gates on nothing but the document.
+      name: "inline-critical-css",
+      apply: "build",
+      closeBundle() {
+        const css = readdirSync(path.resolve(__dirname, "dist/assets")).find(
+          (f) => f.startsWith("index-") && f.endsWith(".css"),
+        );
+        if (!css) return;
+        const body = readFileSync(path.resolve(__dirname, "dist/assets", css), "utf8");
+        const htmlFile = path.resolve(__dirname, "dist/index.html");
+        let html = readFileSync(htmlFile, "utf8");
+        html = html
+          .replace(new RegExp(`\\s*<link[^>]*href="/assets/${css}"[^>]*>`, "g"), "")
+          .replace("</head>", `  <style>${body}</style>\n  </head>`);
+        writeFileSync(htmlFile, html);
+      },
+    },
     {
       // CSP is header-only (public/_headers) in prod. The index.html meta CSP is the
       // only CSP the dev server applies — and script-src dropped 'unsafe-inline', which
