@@ -139,6 +139,24 @@ const AboutPage = () => {
                     </span>
                   ))}
                 </div>
+
+                <div className="mt-10">
+                  <h3 className="font-display text-lg font-medium lowercase tracking-tight text-foreground mb-5">
+                    now playing<span className="text-accent">.</span>
+                  </h3>
+                  <div className="rounded-lg overflow-hidden border border-foreground/10 shadow-xl">
+                    <iframe
+                      title="Now playing on Spotify — Starboy"
+                      src="https://open.spotify.com/embed/track/7MXVkk9YMctZqd1Srtv4MB?utm_source=generator&autoplay=1"
+                      width="100%"
+                      height="152"
+                      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                      loading="lazy"
+                      className="block"
+                      style={{ border: 0 }}
+                    />
+                  </div>
+                </div>
               </div>
             </motion.div>
           </div>
