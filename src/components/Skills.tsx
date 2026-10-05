@@ -41,7 +41,7 @@ const TOOLS: Tool[] = [
 
   // SOC & Defense
   { name: "Splunk", slug: "splunk", hex: "000000", mono: "Sp", cat: "SOC & Defense", orbit: "out" },
-  { name: "Wazuh", hex: "00A98F", mono: "Wz", cat: "SOC & Defense", orbit: "out" },
+  { name: "Wazuh", local: "wazuh", hex: "3585F9", mono: "Wz", cat: "SOC & Defense", orbit: "out" },
   { name: "LogRhythm", local: "logrhythmn", hex: "1B7FBD", mono: "Lr", cat: "SOC & Defense", orbit: "out" },
   { name: "LogPoint", local: "logpoint", hex: "F05A28", mono: "Lp", cat: "SOC & Defense", orbit: "out" },
   { name: "FortiGate", slug: "fortinet", hex: "EE3124", mono: "Fg", cat: "SOC & Defense", orbit: "out" },
