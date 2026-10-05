@@ -66,6 +66,14 @@
   --input: 220 13% 91%;
   --ring: 0 78% 52%;
   --success: 142 76% 36%;
+  --accent-soft: 0 92% 96%;
+  --elevated: 0 0% 100%;
+  --line: 220 13% 90%;
+}
+
+::selection {
+  background: hsl(var(--accent) / 0.16);
+  color: hsl(var(--foreground));
 }
 
 /* Dotted Grid Background */
@@ -105,6 +113,74 @@
   will-change: transform; /* own layer: steps() animation must not re-raster the page */
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
   animation: grain-shift 0.8s steps(8) infinite;
+}
+
+/* Spotlight card: cursor-tracked accent glow on the border ring + a faint
+   interior wash. Vars (--mx/--my) are set from a pointermove handler; gated to
+   fine pointers so touch devices never pay for it. */
+.spotlight-card {
+  position: relative;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      hsl(var(--accent) / 0.05),
+      transparent 65%
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+
+  .spotlight-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(
+      360px circle at var(--mx, 50%) var(--my, 50%),
+      hsl(var(--accent) / 0.5),
+      transparent 65%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+
+  .spotlight-card:hover::before,
+  .spotlight-card:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Directional CTA fill: accent sweeps in from the left on hover */
+.cta-fill {
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-fill > .cta-fill-bg {
+  position: absolute;
+  inset: 0;
+  background: hsl(var(--accent));
+  transform: translateX(-101%);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cta-fill:hover > .cta-fill-bg,
+.cta-fill:focus-visible > .cta-fill-bg {
+  transform: translateX(0);
 }
 
 /* ========== GLASSMORPHISM SYSTEM ========== */

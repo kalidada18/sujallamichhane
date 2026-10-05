@@ -1,10 +1,12 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Github, ArrowUpRight, Shield, Eye, Network, Workflow, Bug, Terminal, Database, Cpu, Lock, Radar, Linkedin, Globe, Activity } from "lucide-react";
 import siemDiagram from "@/assets/siem-architecture.webp";
 import socFrameworkDiagram from "@/assets/soc-framework-architecture.webp";
 import zabbixDiagram from "@/assets/zabbix-network-architecture.webp";
 import siteToSiteVpnDiagram from "@/assets/site-to-site-vpn-architecture.png";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 const threatbaseImg = "/sujal-uploads/threatbase.webp";
 
@@ -176,20 +178,37 @@ const projects: ProjectData[] = [
 
 const ProjectCard = ({ project, index }: { project: ProjectData; index: number }) => {
   const [imageLoaded, setImageLoaded] = useState(false);
+  const cardRef = useRef<HTMLElement>(null);
+  const rectRef = useRef<DOMRect | null>(null);
   const Icon = project.icon;
   const externalUrl = project.websiteUrl || project.githubUrl || project.linkedinUrl;
   const hasExternalLink = Boolean(externalUrl);
   const LinkIcon = project.websiteUrl ? Globe : project.githubUrl ? Github : Linkedin;
   const linkLabel = project.websiteUrl ? "Visit website" : project.githubUrl ? "View full project" : "View on LinkedIn";
-  const num = String(index + 1).padStart(2, "0");
+
+  // Spotlight tracking: cache the card rect on enter, write cursor position
+  // straight to CSS vars. No state, so hovering never re-renders the tree.
+  const cacheRect = () => {
+    rectRef.current = cardRef.current?.getBoundingClientRect() ?? null;
+  };
+  const trackCursor = (e: React.PointerEvent) => {
+    const el = cardRef.current;
+    const rect = rectRef.current;
+    if (!el || !rect) return;
+    el.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+    el.style.setProperty("--my", `${e.clientY - rect.top}px`);
+  };
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 40 }}
+      ref={cardRef}
+      onPointerEnter={cacheRect}
+      onPointerMove={trackCursor}
+      initial={{ opacity: 0, y: 32 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ delay: index * 0.08, duration: 0.6 }}
-      className="group relative flex flex-col border border-foreground/10 rounded-xl bg-card overflow-hidden transition-colors duration-500 hover:border-accent/40"
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.65, ease: EASE, delay: (index % 2) * 0.08 }}
+      className="spotlight-card group relative flex flex-col border border-foreground/10 rounded-xl bg-card overflow-hidden transition-colors duration-500 hover:border-accent/40"
     >
       {/* Header */}
       <div className="p-6 sm:p-8 pb-0">
@@ -199,10 +218,8 @@ const ProjectCard = ({ project, index }: { project: ProjectData; index: number }
               <Icon className="w-[1.35rem] h-[1.35rem]" strokeWidth={1.75} />
             </div>
             <div>
-              <p className="flex items-center gap-2 text-[0.6rem] sm:text-[0.65rem] font-mono uppercase tracking-[0.22em] text-muted-foreground mb-1.5">
-                <span className="text-accent font-medium tabular-nums">{num}</span>
-                <span aria-hidden className="h-px w-4 sm:w-5 bg-foreground/20" />
-                <span className="truncate">{project.subtitle}</span>
+              <p className="text-[0.65rem] font-mono uppercase tracking-[0.22em] text-muted-foreground mb-1.5">
+                {project.subtitle}
               </p>
               <h3 className="font-display text-xl sm:text-2xl font-medium tracking-tight text-foreground">
                 {project.title}
@@ -267,7 +284,7 @@ const ProjectCard = ({ project, index }: { project: ProjectData; index: number }
             alt={project.diagramAlt}
             width={project.diagramW ?? 1024}
             height={project.diagramH ?? 640}
-            className={`w-full h-auto transition-opacity duration-300 ${imageLoaded ? "opacity-100" : "opacity-0"}`}
+            className={`w-full h-auto transition-all duration-700 ease-out ${imageLoaded ? "opacity-100" : "opacity-0"} group-hover:scale-[1.02]`}
             loading="lazy"
             decoding="async"
             onLoad={() => setImageLoaded(true)}
@@ -301,10 +318,11 @@ const ProjectCard = ({ project, index }: { project: ProjectData; index: number }
           href={externalUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-between gap-3 px-6 sm:px-8 py-4 border-t border-foreground/10 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+          className="cta-fill group/cta flex items-center justify-between gap-3 px-6 sm:px-8 py-4 border-t border-foreground/10 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-foreground transition-colors duration-300 hover:text-accent-foreground"
         >
-          <span>{linkLabel}</span>
-          <ArrowUpRight className="w-4 h-4" />
+          <span className="cta-fill-bg" aria-hidden="true" />
+          <span className="relative">{linkLabel}</span>
+          <ArrowUpRight className="relative w-4 h-4 transition-transform duration-300 group-hover/cta:-translate-y-0.5 group-hover/cta:translate-x-0.5" />
         </a>
       )}
     </motion.article>
@@ -315,19 +333,35 @@ export const Projects = () => {
   return (
     <section className="py-8 sm:py-12">
       {/* Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="max-w-6xl mx-auto mb-12 sm:mb-16 px-4 border-b border-foreground/10 pb-8"
-      >
+      <div className="max-w-6xl mx-auto mb-12 sm:mb-16 px-4 pb-8">
         <h1 className="font-display font-semibold lowercase tracking-[-0.03em] text-5xl sm:text-6xl md:text-7xl text-foreground mb-5">
-          projects<span className="text-accent">.</span>
+          <span className="block overflow-hidden pb-[0.14em] -mb-[0.14em]">
+            <motion.span
+              className="block"
+              initial={{ y: "115%" }}
+              animate={{ y: "0%" }}
+              transition={{ duration: 0.8, ease: EASE }}
+            >
+              projects<span className="text-accent">.</span>
+            </motion.span>
+          </span>
         </h1>
-        <p className="text-muted-foreground text-base sm:text-lg max-w-xl leading-relaxed">
+        <motion.p
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.25, duration: 0.6, ease: EASE }}
+          className="text-muted-foreground text-base sm:text-lg max-w-xl leading-relaxed"
+        >
           Open-source security solutions to protect, detect, and respond to modern cyber threats.
-        </p>
-      </motion.div>
+        </motion.p>
+        <motion.div
+          aria-hidden="true"
+          className="mt-8 h-px w-full origin-left bg-foreground/10"
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ duration: 0.9, ease: EASE, delay: 0.2 }}
+        />
+      </div>
 
       {/* Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 max-w-6xl mx-auto px-4">

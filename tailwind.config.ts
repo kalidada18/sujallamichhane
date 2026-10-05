@@ -41,16 +41,23 @@ export default {
         accent: {
           DEFAULT: "hsl(var(--accent))",
           foreground: "hsl(var(--accent-foreground))",
+          soft: "hsl(var(--accent-soft))",
         },
         card: {
           DEFAULT: "hsl(var(--card))",
         },
+        elevated: "hsl(var(--elevated))",
+        line: "hsl(var(--line))",
       },
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],
         display: ['"Inter Tight"', 'Inter', 'system-ui', 'sans-serif'],
         serif: ['"Instrument Serif"', 'ui-serif', 'Georgia', 'serif'],
         mono: ["JetBrains Mono", "monospace"],
+      },
+      boxShadow: {
+        card: "0 1px 0 hsl(var(--foreground) / 0.04), 0 18px 50px -30px hsl(var(--foreground) / 0.22)",
+        "card-hover": "0 1px 0 hsl(var(--foreground) / 0.05), 0 26px 70px -34px hsl(var(--accent) / 0.28)",
       },
       keyframes: {},
       animation: {},

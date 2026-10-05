@@ -2,7 +2,7 @@ import { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { ScrollProgress } from "@/components/ScrollProgress";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import RedGlowBackground from "./components/RedGlowBackground";
 import Index from "./pages/Index";
 
@@ -79,6 +79,8 @@ function AnimatedRoutes() {
 
 // index.html hardcodes <html class="light"> — dark mode was removed, so there is
 // no theme state to provide.
+// reducedMotion="user": every transform/layout animation in the tree collapses
+// for visitors with prefers-reduced-motion (opacity fades still run).
 const App = () => (
   <div className="min-h-screen bg-background transition-colors duration-300">
     <div className="noise-overlay" aria-hidden="true" />
@@ -86,7 +88,9 @@ const App = () => (
     <ScrollProgress />
     <Toaster />
     <BrowserRouter>
-      <AnimatedRoutes />
+      <MotionConfig reducedMotion="user">
+        <AnimatedRoutes />
+      </MotionConfig>
     </BrowserRouter>
   </div>
 );
