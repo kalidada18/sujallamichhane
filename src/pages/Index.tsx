@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { Shield, Terminal, Search, Bug } from "lucide-react";
 import { Hero } from "@/components/Hero";
@@ -8,14 +8,12 @@ import { WorkExperience } from "@/components/WorkExperience";
 import { OpenToOpportunities } from "@/components/OpenToOpportunities";
 import { SectionHeader } from "@/components/SectionHeader";
 import { SelectedWork } from "@/components/SelectedWork";
+import { SEOHead } from "@/components/SEOHead";
 
 const Index = () => {
   const servicesRef = useRef(null);
   const isServicesInView = useInView(servicesRef, { once: true, amount: 0.2 });
 
-  useEffect(() => {
-    document.title = "Sujal Lamichhane | Certified Ethical Hacker (CEH) | Cybersecurity Expert";
-  }, []);
 
   const services = [
     {
@@ -42,6 +40,11 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background relative">
+      <SEOHead
+        title="Sujal Lamichhane | SOC Analyst & Detection Engineering"
+        description="SOC Analyst in Nepal focused on detection engineering, incident response, and threat hunting across SIEM, EDR, network, and Microsoft 365 environments."
+        canonicalPath="/"
+      />
       <Navigation />
       
       <main>
