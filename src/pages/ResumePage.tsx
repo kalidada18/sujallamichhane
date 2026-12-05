@@ -6,18 +6,18 @@ import { SEOHead } from "@/components/SEOHead";
 
 const highlights = [
   { k: "role", v: "SOC Analyst", m: "CryptoGen Nepal" },
-  { k: "cert", v: "Certified Ethical Hacker", m: "EC-Council" },
-  { k: "stack", v: "Multi-SIEM", m: "FortiSIEM · LogPoint · Wazuh" },
-  { k: "focus", v: "Blue Team", m: "Detection · DFIR · SOAR" },
+  { k: "cert", v: "Certified Ethical Hacker", m: "CEH v13 · EC-Council" },
+  { k: "stack", v: "Detection Engineering", m: "SIEM · EDR · MITRE ATT&CK" },
+  { k: "focus", v: "Blue Team", m: "Threat Hunting · Incident Response" },
 ];
 
 const capabilities = [
-  "24/7 SOC monitoring, alert triage, and incident escalation",
-  "SIEM engineering across FortiSIEM, LogRhythm, LogPoint, and Wazuh",
-  "SOAR playbook automation with FortiSOAR and Shuffle",
-  "Threat intelligence, OSINT, and MITRE ATT&CK mapping",
-  "Network security with pfSense, Suricata, and Sophos",
-  "Vulnerability assessment and forensic incident response",
+  "24/7 SOC monitoring, alert triage, and incident escalation for banking clients",
+  "Detection engineering across Splunk, Wazuh, FortiSIEM, LogRhythm, and LogPoint",
+  "Custom log parser development with field extraction and normalization",
+  "Threat hunting, APT detection, and MITRE ATT&CK mapping",
+  "EDR investigations across CrowdStrike Falcon, SentinelOne, and Microsoft Defender",
+  "Threat intelligence, dark web monitoring, IOC analysis, and incident response",
 ];
 
 const ResumePage = () => {
