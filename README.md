@@ -1,62 +1,31 @@
-<div align="center">
+# Sujal Lamichhane
 
+SOC Analyst · Detection Engineering · Incident Response · CEH v13
 
-# Sujal Lamichhane · Cybersecurity Portfolio
+Nepal · Open to remote roles worldwide
 
-*Ethical Hacker · Penetration Tester · Digital Forensics Specialist*
+[Portfolio](https://sujallamichhane.com.np) · [LinkedIn](https://linkedin.com/in/sujal-lamichhane) · [GitHub](https://github.com/kalidada18) · [Email](mailto:lamichhanesujal18@gmail.com)
 
-[![CEH](https://img.shields.io/badge/Pursuing-CEH-red?style=flat-square)](https://www.eccouncil.org/)
-[![OSCP](https://img.shields.io/badge/Pursuing-OSCP-orange?style=flat-square)](https://www.offensive-security.com/)
-[![Cisco](https://img.shields.io/badge/Certified-Cisco-blue?style=flat-square)](https://www.cisco.com/)
-[![Fortinet](https://img.shields.io/badge/Certified-Fortinet-darkred?style=flat-square)](https://www.fortinet.com/)
+## About
 
-</div>
+I’m a SOC Analyst at CryptoGen Nepal, supporting 24/7 monitoring, alert triage, and incident response for 7+ Class A and B banks. My work includes SIEM rule tuning and authoring, custom log parser development, APT threat hunting, and EDR investigations. I map detections to MITRE ATT&CK and investigate activity across endpoint, firewall, and Microsoft 365 telemetry. CryptoGen Nepal ranked #81 worldwide in MSSP Alert’s 2024 Top 250 MSSPs.
 
----
+## Selected work
 
-## 🛡️ About
+- **[Threatbase](https://threatbase.qzz.io/)** — A live threat-intelligence platform that aggregates and deduplicates IOC feeds. Its feeds are official defaults in MISP, with four feeds merged upstream.
+- **Unified SOC lab** — Integrated pfSense, Suricata, Wazuh, and Shuffle SOAR. Lab playbooks reduced simulated response time by about 40%, with detections mapped to 15+ MITRE ATT&CK techniques.
+- **Multi-layer defense lab** — Ran 10+ simulated attacks using Wazuh, Suricata, and ELK, then tuned rules to address detection gaps.
 
-Cybersecurity professional specializing in **ethical hacking**, **network defense**, and **digital forensics**. This portfolio showcases my certifications, projects, and journey through the offensive and defensive security landscape.
+## Security toolkit
 
----
+- **SIEM:** Splunk, Wazuh, FortiSIEM, LogRhythm, LogPoint
+- **EDR:** CrowdStrike Falcon, SentinelOne, Microsoft Defender
+- **Network:** FortiGate, Palo Alto, Barracuda, pfSense, Suricata
+- **Threat intelligence & SOAR:** MISP, Threatbase, Shuffle SOAR, TheHive, Cortex
+- **Systems & scripting:** RHEL, Linux, Docker, Python, Bash
 
-## ⚡ Stack
+## Education & recognition
 
-`React` · `TypeScript` · `Vite` · `Tailwind CSS` · `shadcn-ui` · `Framer Motion`
+Bachelor of Information Technology (Cyber Security & Networking), Forbes College, 2023–2026. Program completed; official transcript and degree certificate pending.
 
----
-
-## 🚀 Quick Start
-
-```bash
-git clone https://github.com/sujallamichhane18/sujallamichhaneportfolio
-cd sujallamichhaneportfolio
-npm install
-npm run dev
-# → http://localhost:8080
-```
-
----
-
-## ☁️ Deploy to Cloudflare Pages
-
-| Setting | Value |
-|---|---|
-| Framework | Vite |
-| Build command | `bun install --no-frozen-lockfile && bun run build` |
-| Output directory | `dist` |
-| Node.js | `18.x+` |
-
-> **Note:** Use `package-lock.json` (npm). Remove `bun.lockb` before deploying.
-
----
-
-## 📬 Contact
-
-Open to collaboration and professional opportunities — reach out via **LinkedIn** or **email**.
-
-<div align="center">
-
-*"Security is not a product, but a process." — Bruce Schneier*
-
-</div>
+CEH v13, EC-Council. Ranked #1 in Nepal and #32 globally on Blue Team Labs Online.

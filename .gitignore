@@ -31,3 +31,15 @@ PRODUCT.md
 lighthouse*.json
 *.lighthouse.json
 
+# Local documentation and planning notes
+/docs/
+
+# Local assistant settings and generated review artifacts
+/.claude/
+/.impeccable/
+
+# Local user data and caches
+/AppData/
+/npm-cache/
+/unsloth-tmp/
+
