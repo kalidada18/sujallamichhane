@@ -43,3 +43,6 @@ lighthouse*.json
 /npm-cache/
 /unsloth-tmp/
 
+# Local Superpowers plans and review artifacts
+/.superpowers/
+
