@@ -29,7 +29,7 @@ I’m a SOC Analyst focused on blue-team operations, detection engineering, and 
 
 ## Tools & technologies
 
-- **SIEM & logging:** Splunk, Wazuh, FortiSIEM, LogRhythm, LogPoint, AlienVault OSSIM, ELK Stack
+- **SIEM & logging:** Wazuh, FortiSIEM, LogRhythm, LogPoint, ELK Stack
 - **EDR:** CrowdStrike Falcon, SentinelOne, Microsoft Defender
 - **Network security:** FortiGate, Palo Alto, Barracuda, pfSense, Suricata, Wireshark
 - **Threat intelligence & SOAR:** MISP, Threatbase, Shuffle SOAR, TheHive, Cortex
