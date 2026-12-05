@@ -1,31 +1,42 @@
-# Sujal Lamichhane
+<div align="center">
+  <h1>Sujal Lamichhane</h1>
+  <p>
+    <strong>SOC Analyst · Blue Team · Detection Engineering · Incident Response</strong><br />
+    CEH v13 · Nepal · Open to remote roles worldwide
+  </p>
+  <p>
+    <a href="https://sujallamichhane.com.np">Portfolio</a> ·
+    <a href="https://linkedin.com/in/sujal-lamichhane">LinkedIn</a> ·
+    <a href="https://github.com/kalidada18">GitHub</a> ·
+    <a href="mailto:lamichhanesujal18@gmail.com">Email</a>
+  </p>
+  <p>
+    <img src="./public/tool-logos/wazuh.webp" alt="Wazuh" height="40" />
+    <img src="./public/tool-logos/logpoint.webp" alt="LogPoint" height="40" />
+    <img src="./public/tool-logos/mitre.webp" alt="MITRE ATT&CK" height="40" />
+    <img src="./public/tool-logos/shuffle.webp" alt="Shuffle SOAR" height="40" />
+    <img src="./public/tool-logos/suricata.webp" alt="Suricata" height="40" />
+    <img src="./public/tool-logos/nmap.webp" alt="Nmap" height="40" />
+    <img src="./public/tool-logos/nessus.webp" alt="Nessus" height="40" />
+  </p>
+</div>
 
-SOC Analyst · Detection Engineering · Incident Response · CEH v13
-
-Nepal · Open to remote roles worldwide
-
-[Portfolio](https://sujallamichhane.com.np) · [LinkedIn](https://linkedin.com/in/sujal-lamichhane) · [GitHub](https://github.com/kalidada18) · [Email](mailto:lamichhanesujal18@gmail.com)
+---
 
 ## About
 
-I’m a SOC Analyst at CryptoGen Nepal, supporting 24/7 monitoring, alert triage, and incident response for 7+ Class A and B banks. My work includes SIEM rule tuning and authoring, custom log parser development, APT threat hunting, and EDR investigations. I map detections to MITRE ATT&CK and investigate activity across endpoint, firewall, and Microsoft 365 telemetry. CryptoGen Nepal ranked #81 worldwide in MSSP Alert’s 2024 Top 250 MSSPs.
+I’m a SOC Analyst focused on blue-team operations, detection engineering, and incident response. I have hands-on experience supporting 24/7 security monitoring for 7+ Class A and B banks, investigating SIEM, EDR, firewall, and Microsoft 365 alerts, and hunting threats with MITRE ATT&CK. My work also includes threat intelligence, IOC analysis, and SOAR workflows.
 
-## Selected work
+## Tools & technologies
 
-- **[Threatbase](https://threatbase.qzz.io/)** — A live threat-intelligence platform that aggregates and deduplicates IOC feeds. Its feeds are official defaults in MISP, with four feeds merged upstream.
-- **Unified SOC lab** — Integrated pfSense, Suricata, Wazuh, and Shuffle SOAR. Lab playbooks reduced simulated response time by about 40%, with detections mapped to 15+ MITRE ATT&CK techniques.
-- **Multi-layer defense lab** — Ran 10+ simulated attacks using Wazuh, Suricata, and ELK, then tuned rules to address detection gaps.
-
-## Security toolkit
-
-- **SIEM:** Splunk, Wazuh, FortiSIEM, LogRhythm, LogPoint
+- **SIEM & logging:** Splunk, Wazuh, FortiSIEM, LogRhythm, LogPoint, AlienVault OSSIM, ELK Stack
 - **EDR:** CrowdStrike Falcon, SentinelOne, Microsoft Defender
-- **Network:** FortiGate, Palo Alto, Barracuda, pfSense, Suricata
+- **Network security:** FortiGate, Palo Alto, Barracuda, pfSense, Suricata, Wireshark
 - **Threat intelligence & SOAR:** MISP, Threatbase, Shuffle SOAR, TheHive, Cortex
-- **Systems & scripting:** RHEL, Linux, Docker, Python, Bash
+- **Systems & scripting:** RHEL, Linux, Docker, Active Directory, Python, Bash
 
-## Education & recognition
+## Highlights
 
-Bachelor of Information Technology (Cyber Security & Networking), Forbes College, 2023–2026. Program completed; official transcript and degree certificate pending.
-
-CEH v13, EC-Council. Ranked #1 in Nepal and #32 globally on Blue Team Labs Online.
+- Founded [Threatbase](https://threatbase.qzz.io/), a live threat-intelligence platform. Its IOC feeds are official defaults in MISP, and four have been merged upstream.
+- Ranked **#1 in Nepal** and **#32 globally** on Blue Team Labs Online.
+- **Certified Ethical Hacker (CEH) v13**, EC-Council.
